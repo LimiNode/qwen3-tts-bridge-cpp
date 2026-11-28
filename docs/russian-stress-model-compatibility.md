@@ -65,12 +65,22 @@ python scripts/merge-russian-stress-lora.py `
 ```
 
 It fails closed on the pinned Base/adapter SHA-256, Base revision, exact 196
-LoRA-pair contract, target root, LoRA shapes, and non-zero deltas. The output
+LoRA-pair contract, target root, LoRA shapes, finite adapter tensors, and
+non-zero *source* deltas. A strength of `0` is valid: it preserves the Base
+tensors while the receipt records zero effective changes. The output
 directory is converter-ready: alongside the merged `model.safetensors`, the
 script copies and hashes `config.json`, `generation_config.json`, `merges.txt`,
 `tokenizer_config.json`, and `vocab.json` from that same exact Base directory.
 It writes no files under the repository's `models/` directory and does not
 alter a bridge profile.
+
+For the model-level EOS investigation the same merger accepts the explicit
+research-only option `--adapter-strength` in the closed interval `[0, 1]`.
+The default `1.0` preserves the qualified merge; values such as `0`, `0.25`,
+`0.5` and `0.75` materialize the planned LoRA-strength candidates and record
+both the nominal and effective scales in the merge receipt. No candidate is a
+production profile until its source-level logits, complete codes, speech,
+stress behaviour and voice identity have been independently qualified.
 
 The published package itself remains **not directly split-GGUF-compatible**:
 
