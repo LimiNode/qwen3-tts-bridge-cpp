@@ -18,11 +18,11 @@ from unittest.mock import patch
 
 try:
     import torch as torch_module  # type: ignore[import-not-found]
-    from safetensors.torch import (
-        load_file as load_file_function,  # type: ignore[import-not-found]
+    from safetensors.torch import (  # type: ignore[import-not-found]
+        load_file as load_file_function,
     )
-    from safetensors.torch import (
-        save_file as save_file_function,  # type: ignore[import-not-found]
+    from safetensors.torch import (  # type: ignore[import-not-found]
+        save_file as save_file_function,
     )
 except ModuleNotFoundError:  # pragma: no cover - exercised by worker-only CI
     torch_module = None
