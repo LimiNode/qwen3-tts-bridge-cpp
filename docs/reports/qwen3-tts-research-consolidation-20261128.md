@@ -34,14 +34,15 @@ negative results are preserved.
 | A — EOS and first frames | pass | fail | Base controls are normal, but the startup candidate speaks `All right` in the wrong voice and the CF candidate ends at `проце` in `процессор`. |
 | B — terminal decoder | pass | partial | All three CF18 variants end at `проце`; all three RU06 variants are normal. Full terminal decoding does not recover the missing phoneme. |
 | C — voice stability | pass | partial | The short RU case changes voice in the second half; the remaining tested short/medium/original cases are stable. |
-| F — Engine #51 batch | pass | fail | Six WAVs are clean; F07 (`n3-en-short-seed-5204`) has no audible voice. |
+| F — Engine #51 batch | fail | fail | Six WAVs are clean; F07 (`n3-en-short-seed-5204`) reaches `MAX_TOKENS` without natural EOS or audible voice. |
 | EOS-hold | pass | partial | Base short/long controls are normal. RU/RU-CF short controls remain non-speech; long controls are mostly complete, with a small abrupt-tail defect in two CF cases. |
 | ESpeech smoke | pass as execution | fail | `ru-yes` is normal; `ru-ladno` is silent; `ru-medium` loses the final `а`; `ru-long` is complete but too fast. |
 
-Consequently, mechanical `case_result: pass` is not a speech-quality pass.
+Consequently, a mechanical completion result is not a speech-quality pass;
+F07 is explicitly a natural-EOS failure, not an early-EOS case.
 The canonical structured receipt records the semantic failure and keeps the
 release disposition blocked:
-[`native-eos-phase2-cmp50hx-20261127.json`](native-eos-phase2-cmp50hx-20261127.json).
+[`native-eos-phase2-listening-cmp50hx-20261128.json`](native-eos-phase2-listening-cmp50hx-20261128.json).
 
 ### F07 technical audit
 
@@ -90,8 +91,10 @@ repeat only if a maintainer needs reproducibility evidence.
    cannot recreate a missing phoneme; CF18 is the negative control.
 5. Base is more stable on the tested short responses than RU-stress/RU-CF, but
    Base is not a replacement for the required model/profile behaviour of
-   controlled Russian stress. The old RU-stress acceptance receipt remains
-   historical evidence and is not silently rewritten.
+   controlled Russian stress. For clone-quality acceptance, full-text ICL and
+   normative U+0301 stress contrasts remain mandatory; short-reference latency
+   runs are opt-in diagnostics and cannot promote a profile. The old RU-stress
+   acceptance receipt remains historical evidence and is not silently rewritten.
 6. Prefix-KV reuse produced a latency gain but failed numerical/audio parity;
    production reuse remains prohibited. ESpeech did not pass the smoke gate.
    MOSS-TTS is still `not_run`.

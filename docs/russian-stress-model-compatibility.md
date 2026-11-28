@@ -65,7 +65,9 @@ python scripts/merge-russian-stress-lora.py `
 ```
 
 It fails closed on the pinned Base/adapter SHA-256, Base revision, exact 196
-LoRA-pair contract, target root, LoRA shapes, and non-zero deltas. The output
+LoRA-pair contract, target root, LoRA shapes, finite adapter tensors, and
+non-zero *source* deltas. A strength of `0` is valid: it preserves the Base
+tensors while the receipt records zero effective changes. The output
 directory is converter-ready: alongside the merged `model.safetensors`, the
 script copies and hashes `config.json`, `generation_config.json`, `merges.txt`,
 `tokenizer_config.json`, and `vocab.json` from that same exact Base directory.

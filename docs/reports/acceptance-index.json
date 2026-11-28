@@ -19,8 +19,8 @@
       "release_status": "conditional"
     },
     {
-      "acceptance_id": "native-eos-phase2-cmp50hx-20261127",
-      "receipt": "docs/reports/native-eos-phase2-cmp50hx-20261127.json",
+      "acceptance_id": "native-eos-phase2-listening-cmp50hx-20261128",
+      "receipt": "docs/reports/native-eos-phase2-listening-cmp50hx-20261128.json",
       "model_family": "other",
       "backend": "native",
       "human_listening": "fail",
