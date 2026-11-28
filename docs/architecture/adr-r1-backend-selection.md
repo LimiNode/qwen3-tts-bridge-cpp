@@ -26,6 +26,13 @@ backend-selection record. Native process-worker and in-process `qwen.dll`
 adapter acceptance are separate gates. Native gaps for CustomVoice or
 VoiceDesign do not invalidate Python acceptance for those families.
 
+For the declared voice-cloning quality profile, full-text ICL and normative
+combining-accent input (U+0301) remain acceptance requirements. A shortened
+reference is a latency diagnostic profile only: it may be enabled explicitly
+after a separate voice-identity check and must not silently replace the
+quality reference. A backend that produces complete text but does not preserve
+the required stress contrasts is not equivalent for the RU-stress profile.
+
 The Python user CLI remains the current installed command contract. The
 future C++17 user CLI, speech.cpp optimisation research, and expressive-speech
 composition remain R2 work and are not introduced by this decision.

@@ -23,6 +23,22 @@ The raw WAV, model files, tensor dumps and runner logs remain in ignored
 `.tmp/` payloads. This tracked note records their paths and semantic outcome,
 not a portable audio package.
 
+## Measurement lineage
+
+The evidence has two non-interchangeable lineages. Historical Python/Faster
+and Faster E8/W33 measurements describe the persistent Python worker and its
+conditioning/streaming path. The later native direct-engine measurements
+describe qwentts.cpp/GGUF or direct codec probes. A timing or quality result
+from one lineage is not a result for the other, and neither lineage transfers
+automatically between CMP 50HX and RTX 4090. Receipts therefore name the
+backend, engine revision, model hashes and surface under test; this note does
+not merge the numbers into one aggregate benchmark.
+
+The same separation applies to voice quality: full-text ICL and normative
+U+0301 stress contrasts are required for the quality-cloning profile. Short
+references remain opt-in latency diagnostics and require their own voice-
+identity check.
+
 ## Corrected phase-2 listening result
 
 The exact listening set was `.tmp/listening-pending-20261128/`. The following
@@ -147,3 +163,46 @@ is not a success criterion.
 
 No new broad EOS penalty/hold, full-text ICL or prefix-KV matrix is justified
 without a new discriminating hypothesis.
+
+## Corrective follow-up (2026-11-29)
+
+Bridge #336 is merged at `cf487b693f1e34d3e3e2139cd0f2874b1ab242f8`; the
+corrective merger tests and receipt changes are therefore part of `main`.
+Engine #51 is merged in `qwentts.cpp` at `91052c1ac79790532fb591da51a08bc78a2eb51a`.
+The bridge engine pin remains unchanged by design; pin promotion is a separate
+compatibility decision.
+
+The EOS-hold and temperature-control source is published separately in
+`qwentts.cpp` on `research/eos-logit-control` at
+`1f7f799e84ce48eb120e76bb470e8d251e985341`. It remains research-only and is
+not part of the production engine pin; its runner and contract tests are the
+reproducible source for the negative EOS-hold result.
+
+The model-level LoRA sensitivity experiment is not complete. Streaming merges
+for β=`0.25`, `0.5` and `0.75` were created and each reports 196 targets and
+196 changed tensors. Loading β=`0.25` into the Python Qwen model failed in
+`safe_open` with Windows `OSError 1455` (paging-file/commit pressure); no WAV,
+logit, EOS, stress or voice result was produced. This is a resource-blocked
+investigation target, not evidence for or against an intermediate β. β=`0` is
+covered by model-free synthetic tests; β=`1` is covered against the legacy
+formula on synthetic tensors, but not yet byte/hash-compared with the existing
+full-strength checkpoint.
+
+The current CPU-only fade probe was rerun against the saved baseline and CF18
+terminal WAVs. At 24 kHz with a 15 ms fade and 85 ms completion silence it
+reported `prefix_equal=1`, contiguous timeline, and 2,040 zero silence frames
+for each checked file. The CF18 recording remains a negative semantic control:
+the postprocessor can smooth a sharp complete tail, but cannot recreate a
+missing phoneme. The command and input paths remain local under `.tmp/`; no
+new model generation was needed.
+
+The detailed RU06 listening record is: `04-ru06-retained.wav`,
+`05-ru06-full.wav` and `06-ru06-t1.wav` were all reported normal, while the
+three CF18 variants ended at `проце`. The earlier listening note also marked
+the RU06 group as normal; that earlier note is retained as historical
+evidence, not silently replaced by the later terminal-decoder observation.
+
+MOSS-TTS is documented separately in
+[`moss-tts-alternatives-20261129.md`](moss-tts-alternatives-20261129.md). The
+bounded next step is a pinned CPU/ONNX smoke of MOSS-TTS-Nano. No MOSS
+dependency, model, production backend or acceptance claim is added here.

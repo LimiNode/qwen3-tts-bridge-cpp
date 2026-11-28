@@ -165,13 +165,30 @@ class MergeRussianStressLoraTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "adapter_strength"):
                     self._merge(strength, f"invalid-{str(strength).replace('-', 'm')}")
 
-        invalid_adapter = dict(self.adapter_tensors)
-        invalid_adapter[self.adapter_a_key] = torch.tensor(
-            [[math.nan, 1.0], [0.0, 1.0]], dtype=torch.float32
+        invalid_sources = {
+            "adapter-a": (self.adapter_a_key, math.nan),
+            "adapter-b": (self.adapter_b_key, math.inf),
+        }
+        for label, (key, value) in invalid_sources.items():
+            with self.subTest(source=label):
+                invalid_adapter = dict(self.adapter_tensors)
+                invalid_adapter[key] = torch.tensor(
+                    [[value, 1.0], [0.0, 1.0]], dtype=torch.float32
+                )
+                save_file(
+                    invalid_adapter,
+                    str(self.adapter_dir / "adapter.safetensors"),
+                )
+                with self.assertRaisesRegex(ValueError, "non-finite"):
+                    self._merge(1.0, f"nonfinite-{label}")
+
+        invalid_base = dict(self.base_tensors)
+        invalid_base[self.target_key] = torch.tensor(
+            [[1.0, 2.0], [3.0, math.nan]], dtype=torch.float32
         )
-        save_file(invalid_adapter, str(self.adapter_dir / "adapter.safetensors"))
+        save_file(invalid_base, str(self.base_dir / "model.safetensors"))
         with self.assertRaisesRegex(ValueError, "non-finite"):
-            self._merge(1.0, "nonfinite")
+            self._merge(1.0, "nonfinite-base")
 
     def test_zero_source_delta_is_rejected_but_zero_strength_is_valid(self) -> None:
         zero_adapter = {

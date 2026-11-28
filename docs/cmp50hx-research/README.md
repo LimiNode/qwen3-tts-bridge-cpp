@@ -61,6 +61,8 @@ not the historical experiment branches, define current runtime policy.
 - [Qwen3-TTS research consolidation and phase-2 listening correction](../reports/qwen3-tts-research-consolidation-20261128.md)
 - [Native EOS phase-2 post-listening receipt (current)](../reports/native-eos-phase2-listening-cmp50hx-20261128.json)
 - [Native EOS phase-2 mechanical handoff (historical)](../reports/native-eos-phase2-cmp50hx-20261127.json)
+- [Terminal fade invariant receipt](../reports/terminal-fade-cmp50hx-20261129.json)
+- [MOSS-TTS alternative-engine audit](../reports/moss-tts-alternatives-20261129.md)
 - [Native engine boundary ADR](../architecture/adr-native-engine-boundaries.md)
 
 The final production measurements are in
