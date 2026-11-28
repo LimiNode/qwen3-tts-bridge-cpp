@@ -17,15 +17,24 @@ from typing import Any
 from unittest.mock import patch
 
 try:
-    import torch  # type: ignore[import-not-found]
-    from safetensors.torch import (  # type: ignore[import-not-found]
-        load_file,
-        save_file,
+    import torch as torch_module  # type: ignore[import-not-found]
+    from safetensors.torch import (
+        load_file as load_file_function,  # type: ignore[import-not-found]
+    )
+    from safetensors.torch import (
+        save_file as save_file_function,  # type: ignore[import-not-found]
     )
 except ModuleNotFoundError:  # pragma: no cover - exercised by worker-only CI
-    torch = None  # type: ignore[assignment]
-    load_file = None  # type: ignore[assignment]
-    save_file = None  # type: ignore[assignment]
+    torch_module = None
+    load_file_function = None
+    save_file_function = None
+
+# The research stack is optional in the normal worker environment.  Keep the
+# imported handles dynamic so Pyright does not turn every synthetic fixture
+# into an Optional-member diagnostic when the modules are unavailable.
+torch: Any = torch_module
+load_file: Any = load_file_function
+save_file: Any = save_file_function
 
 
 def _load_merger() -> Any:
