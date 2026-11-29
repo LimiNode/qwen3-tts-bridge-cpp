@@ -197,6 +197,8 @@ class TalkerObservation:
             )
         self._had_instance_method = "_sample" in self.talker.__dict__
         self._instance_method = self.talker.__dict__.get("_sample")
+        self._talker_type = type(self.talker)
+        self._class_method = self._talker_type.__dict__.get("_sample")
         original = self.talker._sample
 
         def observed_sample(
@@ -270,6 +272,10 @@ class TalkerObservation:
             return result
 
         self.talker._sample = MethodType(observed_sample, self.talker)
+        # Some GenerationMixin implementations resolve the sampling method
+        # through the class even when an instance attribute is present. Keep a
+        # class-level seam as well; this process owns one Talker instance.
+        self._talker_type._sample = observed_sample
         return self
 
     def finish(self, result: Any, prompt_length: int) -> None:
@@ -338,6 +344,10 @@ class TalkerObservation:
             self.talker._sample = self._instance_method
         else:
             del self.talker._sample
+        if self._class_method is None:
+            delattr(self._talker_type, "_sample")
+        else:
+            self._talker_type._sample = self._class_method
 
     def save(self, directory: Any) -> dict[str, Any]:
         """Write small JSON plus lossless score/codes arrays; never Torch pickle."""
@@ -363,10 +373,20 @@ class TalkerObservation:
         if self.enabled:
             np.savez_compressed(
                 directory / "sampler-scores.npz",
-                raw_logits=np.stack([row.numpy() for row in self.raw]),
-                effective_scores=np.stack([row.numpy() for row in self.effective]),
-                effective_probabilities=np.stack(
-                    [row.numpy() for row in self.probabilities]
+                raw_logits=(
+                    np.stack([row.numpy() for row in self.raw])
+                    if self.raw
+                    else np.empty((0, 0), dtype=np.float32)
+                ),
+                effective_scores=(
+                    np.stack([row.numpy() for row in self.effective])
+                    if self.effective
+                    else np.empty((0, 0), dtype=np.float32)
+                ),
+                effective_probabilities=(
+                    np.stack([row.numpy() for row in self.probabilities])
+                    if self.probabilities
+                    else np.empty((0, 0), dtype=np.float32)
                 ),
             )
         report = {
