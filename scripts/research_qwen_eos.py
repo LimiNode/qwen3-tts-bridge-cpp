@@ -168,6 +168,7 @@ class TalkerObservation:
         self.processor_configuration: list[dict[str, Any]] = []
         self.summary: dict[str, Any] = {}
         self.codes: Any = None
+        self.raw_codes: Any = None
         self.selected_ids: list[int] = []
         self._calls = 0
 
@@ -275,10 +276,15 @@ class TalkerObservation:
         import torch
 
         self.selected_ids = result.sequences[0, prompt_length:].detach().cpu().tolist()
-        frames = [item[-1] for item in result.hidden_states if item[-1] is not None]
-        if not frames:
-            raise ValueError("Qwen returned no complete codec histories")
-        raw_codes = torch.stack(frames, dim=1)[0].detach().cpu()
+        if self.raw_codes is not None:
+            raw_codes = self.raw_codes
+        else:
+            frames = [
+                item[-1] for item in result.hidden_states or () if item[-1] is not None
+            ]
+            if not frames:
+                raise ValueError("Qwen returned no complete codec histories")
+            raw_codes = torch.stack(frames, dim=1)[0].detach().cpu()
         stop_rows = (raw_codes[:, 0] == self.eos_id).nonzero().flatten()
         length = int(stop_rows[0]) if stop_rows.numel() else int(raw_codes.shape[0])
         self.codes = raw_codes[:length].clone()
@@ -313,6 +319,19 @@ class TalkerObservation:
             )
         else:
             self.summary["stop_reason"] = "not_observed"
+
+    def capture_raw_codes(self, talker_result: Any) -> None:
+        """Capture pre-trim Talker histories without changing generation."""
+        import torch
+
+        frames = [
+            item[-1]
+            for item in talker_result.hidden_states or ()
+            if item[-1] is not None
+        ]
+        if not frames:
+            raise ValueError("Talker returned no codec histories")
+        self.raw_codes = torch.stack(frames, dim=1)[0].detach().cpu()
 
     def __exit__(self, *_: Any) -> None:
         if self._had_instance_method:
