@@ -170,7 +170,7 @@ class TalkerObservationTests(unittest.TestCase):
     def test_writes_portable_arrays_and_valid_json(self):
         import json
 
-        import numpy as np
+        import numpy as np  # type: ignore[import-not-found]
 
         talker = self.make_talker([0, 1, 3])
         with observer.TalkerObservation(talker) as observation:
