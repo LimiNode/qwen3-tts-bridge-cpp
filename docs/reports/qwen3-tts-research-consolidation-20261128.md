@@ -89,11 +89,12 @@ repeat only if a maintainer needs reproducibility evidence.
 - Engine #51 is merged at `91052c1ac79790532fb591da51a08bc78a2eb51a`.
   The phase-2 receipt still identifies the actual tested `541f1f70` candidate;
   it is not rewritten as a test of the merge commit.
-- Engine #53 remains a draft at `3a896743ada11cba6bfa7e6fd69c06ec39a10283`.
-  EOS-hold commit `1f7f799e84ce48eb120e76bb470e8d251e985341` exists locally
-  but GitHub returns HTTP 422 for that SHA and the remote research branch
-  still points at `3a896743`. Its publication is pending; the earlier claim
-  that it was published is withdrawn.
+- Engine #53 remains a draft. The review correctly found that EOS-hold commit
+  `1f7f799e84ce48eb120e76bb470e8d251e985341` was local only (HTTP 422,
+  remote at `3a896743`). It was subsequently pushed on 2026-11-29;
+  the GitHub commit API now resolves that exact SHA and
+  `research/eos-logit-control` points to it. Publication is not qualification
+  or promotion; the negative listening outcomes remain unchanged.
 - The bridge engine pin is unchanged. Research worktrees and local runners
   are not automatically equivalent to the pinned production baseline.
 
