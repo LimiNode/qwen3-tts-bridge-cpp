@@ -55,9 +55,7 @@ def load_cases(path: Path) -> list[dict[str, Any]]:
             not isinstance(name, str)
             or not name
             or any(
-                char
-                not in string.ascii_letters + string.digits + "-_"
-                for char in name
+                char not in string.ascii_letters + string.digits + "-_" for char in name
             )
         ):
             raise ValueError(
@@ -126,8 +124,14 @@ def write_json(path: Path, value: Any) -> None:
 
 
 def run(args: argparse.Namespace) -> dict[str, Any]:
-    if sys.prefix == sys.base_prefix or site.ENABLE_USER_SITE:
-        raise RuntimeError("run in a dedicated venv with user site disabled (-s)")
+    if (
+        sys.prefix == sys.base_prefix
+        or site.ENABLE_USER_SITE
+        or not sys.flags.ignore_environment
+    ):
+        raise RuntimeError(
+            "run in a dedicated venv with -E -s (no user site/PYTHONPATH)"
+        )
     import numpy as np
     import soundfile as sf
     import torch
@@ -183,7 +187,29 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             device_map=args.device,
             dtype=getattr(torch, args.dtype),
             **flags,
+            local_files_only=True,
         )
+        if args.checkpoint_weights:
+            from research_qwen_checkpoint import load_exact_bf16
+
+            if not args.checkpoint_sha256 or args.dtype != "bfloat16":
+                raise ValueError("exact checkpoint load requires SHA-256 and BF16")
+            # The resident configuration/tokenizer must be the exact same Base
+            # metadata as the saved merge. Only checkpoint bytes may differ.
+            for name in (
+                "config.json",
+                "generation_config.json",
+                "merges.txt",
+                "tokenizer_config.json",
+                "vocab.json",
+            ):
+                if sha256(args.model_dir / name) != sha256(
+                    args.checkpoint_weights.parent / name
+                ):
+                    raise ValueError(f"checkpoint metadata mismatch: {name}")
+            receipt["exact_checkpoint_load"] = load_exact_bf16(
+                tts.model, args.checkpoint_weights, args.checkpoint_sha256
+            )
         receipt["load_seconds"] = time.perf_counter() - started
         prompt = tts.create_voice_clone_prompt(
             ref_audio=str(args.reference),
@@ -283,6 +309,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--checkpoint-weights", type=Path)
+    parser.add_argument("--checkpoint-sha256")
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--reference-text", type=Path)
     parser.add_argument("--cases", type=Path, required=True)
