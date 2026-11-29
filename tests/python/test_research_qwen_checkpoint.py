@@ -1,5 +1,9 @@
 """Exact checkpoint loading without a second model or monolithic mmap."""
 
+# The checkpoint fixture imports optional research-only packages that are not
+# installed by the worker CI environment.
+# pyright: reportMissingImports=false
+
 from __future__ import annotations
 
 import hashlib
