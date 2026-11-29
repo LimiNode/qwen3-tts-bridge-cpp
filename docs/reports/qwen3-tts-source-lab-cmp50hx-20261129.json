@@ -1,137 +1,184 @@
 {
   "schema_version": 1,
+  "report_kind": "research_receipt",
   "report_id": "qwen3-tts-source-lab-cmp50hx-20261129",
+  "lifecycle": "active",
   "scope": "research_only",
-  "release_acceptance": false,
+  "release_status": "not_applicable",
   "status": "mechanical_complete_listening_not_assessed",
-  "purpose": "Reproducible source-level EOS and loader diagnostics for Qwen3-TTS model families.",
+  "purpose": "Source-level EOS and loader-equivalence investigation for stages 0-2; this receipt does not change release acceptance.",
+  "source": {
+    "branch": "feat/source-loader-lab",
+    "commit": "7eba3e58",
+    "runner": "scripts/run-qwen-source-lab.py",
+    "runner_features": [
+      "pre-trim Talker EOS observation",
+      "class-level Talker sampler instrumentation",
+      "observe compare mode with exact PCM, complete-code, and selected-ID comparison",
+      "isolated bounded checkpoint loader"
+    ],
+    "qwen_source_tree_sha256": "16e657ee613248707215e0af67f95460f2dbeda4360c7c45d34e37b477a01d55",
+    "qwen_source_revision": "PyPI qwen-tts 0.0.4 wheel; no Git checkout revision asserted"
+  },
+  "environment": {
+    "manifest": {
+      "path": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/preparation/environment.json",
+      "bytes": 8027,
+      "sha256": "a5910fce5b915892c57f39397bad93d7472debe157f3392d1e78c39f930e3472"
+    },
+    "python": "3.11.9",
+    "python_executable_sha256": "21bb438c0d4a6f1f164b9a646f6ee000340185e5871180aec06db8d3f07c0082",
+    "platform": "Windows 10 build 26100",
+    "isolated_environment": true,
+    "user_site_enabled": false,
+    "packages": {
+      "torch": "2.10.0+cu128",
+      "transformers": "4.57.3",
+      "safetensors": "0.8.0",
+      "accelerate": "1.12.0",
+      "numpy": "2.4.6",
+      "qwen-tts": "0.0.4"
+    },
+    "cuda_runtime": "12.8",
+    "qwen_model_source_sha256": "9c5b54d9435604c6cbfda0fbbaeb77d4c959b0f95592b00f40c507f5364ede38",
+    "transformers_sampler_source_sha256": "a20024b1e82ed5361a524d238d2197be5407abc91297dd9888c57e8284d63fef"
+  },
   "hardware": {
     "gpu": "NVIDIA CMP 50HX",
     "compute_capability": "7.5",
     "bf16_supported_including_emulation": true,
     "bf16_native_support": false,
-    "bf16_note": "The device accepts BF16 tensors through emulation; this run is not evidence of native BF16 arithmetic."
+    "bf16_note": "Successful BF16 tensors do not establish native BF16 arithmetic."
   },
-  "environment": {
-    "python": "3.11.9",
-    "torch": "2.10.0+cu128",
-    "transformers": "4.57.3",
-    "safetensors": "0.8.0",
-    "accelerate": "1.12.0",
-    "numpy": "2.4.6",
-    "qwen_tts": "0.0.4",
-    "isolated_environment": true,
-    "user_site_enabled": false,
-    "qwen_source_tree_sha256": "16e657ee613248707215e0af67f95460f2dbeda4360c7c45d34e37b477a01d55",
-    "environment_manifest": {
-      "path": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/preparation/environment.json",
-      "sha256": "a5910fce5b915892c57f39397bad93d7472debe157f3392d1e78c39f930e3472"
-    }
+  "inputs": {
+    "cases": {
+      "path": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/cases.json",
+      "bytes": 614,
+      "sha256": "b900dbb03a110e0043b496cbabf6dfbaa1287073be29426a4a2a90e45d2728f2"
+    },
+    "reference_audio": {
+      "path": ".tmp/base-acceptance/native-r1-aa2770ec-20261120/voice/reference.wav",
+      "bytes": 844844,
+      "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1"
+    },
+    "seed": 64,
+    "cases": [
+      {"name": "ru-no", "max_new_tokens": 128},
+      {"name": "ru-mgu-long", "max_new_tokens": 256},
+      {"name": "cap-long", "max_new_tokens": 4}
+    ]
   },
-  "loader": {
-    "source_runner": "scripts/run-qwen-source-lab.py",
-    "checkpoint_loader": "scripts/research_qwen_checkpoint.py",
-    "dtype": "bfloat16",
-    "sharding": {
-      "max_shard_bytes": 268435456,
-      "tensor_count": 480,
-      "shard_count": 15,
-      "largest_tensor_bytes": 622329856,
-      "integrity": "all_tensors_byte_identical",
-      "receipts": [
-        ".tmp/base-acceptance/source-lab-cmp50hx-20261129/preparation/base-sharding.json",
-        ".tmp/base-acceptance/source-lab-cmp50hx-20261129/preparation/ru-stress-sharding.json",
-        ".tmp/base-acceptance/source-lab-cmp50hx-20261129/preparation/ru-stress-cf-sharding.json"
-      ]
-    },
-    "cf_tokenizer_correction": {
-      "status": "applied",
-      "details": "RU-stress-CF sharded directory was completed with immutable hardlinks to the official Base speech_tokenizer files; no model weights were copied or modified."
-    }
-  },
-  "checkpoints": {
-    "base": {
-      "path": "models/ru-stress-20261006/base/model.safetensors",
-      "bytes": 3857413744,
-      "sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c"
-    },
-    "ru_stress": {
-      "path": ".models/ru-stress-20261006/merged3/model.safetensors",
-      "bytes": 3857413776,
-      "sha256": "9742ba7f6ca86732875c4a910f8f60988183c525c84e99dd724f02424ee88fe0"
-    },
-    "ru_stress_cf": {
-      "path": "models/ru-stress-cf/merged/model.safetensors",
-      "bytes": 3857413776,
-      "sha256": "3bd0eb6fe97120d8039a138032f72d238f366f57392a6f99a849103c3839f51b"
-    }
+  "checkpoint_sharding": {
+    "method": "bounded safetensors sharding",
+    "tensor_count": 480,
+    "shard_count": 15,
+    "max_shard_bytes": 268435456,
+    "largest_tensor_bytes": 622329856,
+    "io_block_bytes": 8388608,
+    "identity": "all_tensors_byte_identical",
+    "receipts": [
+      {"model": "Base", "path": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/preparation/base-sharding.json", "bytes": 120373, "sha256": "032ba1ae00208d49ad2b3f3fe06b36a81947c9fd49847edab0da7aba06f613de"},
+      {"model": "RU-stress", "path": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/preparation/ru-stress-sharding.json", "bytes": 120373, "sha256": "5e9ff20f5ddff0055d8e1b0e91d7d7dbef774edc032ca4948ffdbab73ddf8dc8"},
+      {"model": "RU-stress-CF", "path": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/preparation/ru-stress-cf-sharding.json", "bytes": 120373, "sha256": "277f78131b88a214b40e4619f51edf3643d3366559f57c84a6a811ca1aeff0cb"}
+    ]
   },
   "runs": [
     {
-      "model": "Base",
-      "loader_flags": "lowmem",
-      "results": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-005/base-lowmem/results.json",
-      "peak_vram_gib_approx": 6.9,
-      "cases": {
-        "ru-no": {"complete_frames": 11, "stop": "EOS", "classification": "natural_eos_candidate"},
-        "ru-mgu-long": {"complete_frames": 92, "stop": "EOS", "classification": "natural_eos_candidate"},
-        "cap-long": {"complete_frames": 3, "stop": "MAX_TOKENS", "classification": "not_eos"}
-      }
+      "run_id": "run-005",
+      "window": {"path": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-005/window.json", "budget_seconds": 1800, "elapsed_seconds": 571.672},
+      "jobs": [
+        {
+          "model": "Base",
+          "loader_flags": "lowmem",
+          "result_path": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-005/base-lowmem/results.json",
+          "result_sha256": "ad53a68a966ef1e674b990e4605b0beb05d4d7bbd7cf1e3f78160573ada40434",
+          "peak_gpu_bytes": 6897532928,
+          "checkpoint_sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+          "cases": {"ru-no": {"complete_frames": 11, "stop": "EOS", "classification": "natural_eos_candidate"}, "ru-mgu-long": {"complete_frames": 92, "stop": "EOS", "classification": "natural_eos_candidate"}, "cap-long": {"complete_frames": 3, "stop": "MAX_TOKENS"}},
+          "observe_compare": {"pcm_exact": true, "complete_codes_exact": true, "selected_ids_exact": true}
+        },
+        {
+          "model": "Base",
+          "loader_flags": "default",
+          "result_path": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-005/base-default/results.json",
+          "result_sha256": "1abc02f56e1238797430bb26749f760711d0cf31710908b0b368ff72608d341a",
+          "peak_gpu_bytes": 6088032256,
+          "checkpoint_sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+          "cases": {"ru-no": {"complete_frames": 11, "stop": "EOS", "classification": "natural_eos_candidate"}},
+          "observe_compare": {"pcm_exact": true, "complete_codes_exact": true, "selected_ids_exact": true}
+        },
+        {
+          "model": "RU-stress",
+          "loader_flags": "lowmem",
+          "result_path": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-005/ru-stress/results.json",
+          "result_sha256": "e67e059383866581ca0c64e99dd65b9cf866f99eef975d5582ce8c93f08f49f9",
+          "peak_gpu_bytes": 6807355392,
+          "checkpoint_sha256": "9742ba7f6ca86732875c4a910f8f60988183c525c84e99dd724f02424ee88fe0",
+          "cases": {"ru-no": {"complete_frames": 2, "stop": "EOS", "classification": "early_eos"}, "ru-mgu-long": {"complete_frames": 68, "stop": "EOS", "classification": "natural_eos_candidate"}, "cap-long": {"complete_frames": 3, "stop": "MAX_TOKENS"}},
+          "observe_compare": {"pcm_exact": true, "complete_codes_exact": true, "selected_ids_exact": true}
+        },
+        {
+          "model": "RU-stress-CF",
+          "loader_flags": "lowmem",
+          "result_path": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-005/ru-stress-cf/results.json",
+          "result_sha256": null,
+          "peak_gpu_bytes": 4011851776,
+          "status": "failed_before_generation",
+          "failure": "model directory lacked tokenizer files"
+        }
+      ]
     },
     {
-      "model": "Base",
-      "loader_flags": "default",
-      "results": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-005/base-default/results.json",
-      "peak_vram_gib_approx": 5.7,
-      "cases": {
-        "ru-no": {"complete_frames": 11, "stop": "EOS", "classification": "natural_eos_candidate"}
-      }
-    },
-    {
-      "model": "RU-stress",
-      "loader_flags": "lowmem",
-      "results": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-005/ru-stress/results.json",
-      "peak_vram_gib_approx": 6.3,
-      "cases": {
-        "ru-no": {"complete_frames": 2, "stop": "EOS", "classification": "early_eos"},
-        "ru-mgu-long": {"complete_frames": 68, "stop": "EOS", "classification": "natural_eos_candidate"},
-        "cap-long": {"complete_frames": 3, "stop": "MAX_TOKENS", "classification": "not_eos"}
-      }
-    },
-    {
-      "model": "RU-stress-CF",
-      "loader_flags": "lowmem",
-      "results": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-007/ru-stress-cf/results.json",
-      "peak_vram_gib_approx": 5.6,
-      "cases": {
-        "ru-no": {"complete_frames": 2, "stop": "EOS", "classification": "early_eos"},
-        "ru-mgu-long": {"complete_frames": 2, "stop": "EOS", "classification": "early_eos"},
-        "cap-long": {"complete_frames": 2, "stop": "EOS", "classification": "early_eos"}
-      }
+      "run_id": "run-007",
+      "window": {"path": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-007/window.json", "budget_seconds": 900, "elapsed_seconds": 93.016},
+      "jobs": [
+        {
+          "model": "RU-stress-CF",
+          "loader_flags": "lowmem",
+          "result_path": ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-007/ru-stress-cf/results.json",
+          "result_sha256": "6aac7a0b30c43b7e902f6cc50bee9360f462eca442580b304d03ec8158332ee1",
+          "peak_gpu_bytes": 6031409152,
+          "checkpoint_sha256": "3bd0eb6fe97120d8039a138032f72d238f366f57392a6f99a849103c3839f51b",
+          "cases": {"ru-no": {"complete_frames": 2, "stop": "EOS", "classification": "early_eos"}, "ru-mgu-long": {"complete_frames": 2, "stop": "EOS", "classification": "early_eos"}, "cap-long": {"complete_frames": 2, "stop": "EOS", "classification": "early_eos"}},
+          "observe_compare": {"pcm_exact": true, "complete_codes_exact": true, "selected_ids_exact": true}
+        }
+      ]
     }
   ],
+  "correction": {
+    "model": "RU-stress-CF",
+    "issue": "Initial run could not load because the sharded directory did not contain tokenizer files.",
+    "resolution": "Added immutable hardlinks to the official Base tokenizer files (config.json, configuration.json, model.safetensors, preprocessor_config.json); no model-weight copy was made.",
+    "rerun": "run-007",
+    "evidence": "run-007 completed mechanically and produced the result receipt above."
+  },
   "observation_equivalence": {
-    "scope": "Base lowmem/default and RU-stress/RU-stress-CF observed-vs-unobserved paired cases",
+    "property": "The pre-trim EOS observer does not alter generation.",
+    "verified_for": ["Base lowmem", "Base default", "RU-stress lowmem", "RU-stress-CF lowmem"],
     "pcm_exact": true,
     "complete_codes_exact": true,
-    "selected_ids_exact": true,
-    "meaning": "Talker sampler observation records diagnostics without changing generation."
+    "selected_ids_exact": true
+  },
+  "human_listening": {
+    "status": "not_assessed",
+    "reason": "All source-lab WAV outputs remain explicitly unassessed; frame counts and EOS labels are not speech-quality verdicts."
   },
   "interpretation": {
-    "early_eos": "RU-stress emits EOS after two complete codec frames for ru-no; RU-stress-CF does so for all three cases. Base produces substantially longer EOS candidates for ru-no and ru-mgu-long.",
-    "semantic_quality": "not_assessed",
-    "listening": "not_assessed",
-    "limitations": [
-      "The generated WAV files are ignored local artifacts and were not listened to in this run.",
-      "Frame-count EOS classification is diagnostic only; it does not prove speech completeness.",
-      "This report does not change production defaults, release support, or acceptance status."
+    "confirmed": [
+      "The isolated source loader runs on CMP 50HX within the bounded research window.",
+      "The observation path is generation-equivalent for the recorded cases.",
+      "Base produces natural-EOS candidates for ru-no and ru-mgu-long; cap-long is intentionally limited by MAX_TOKENS.",
+      "RU-stress ru-no and all recorded RU-stress-CF cases stop after two complete frames with EOS (early-EOS diagnostic)."
+    ],
+    "not_established": [
+      "EOS timing is not a semantic or speech-quality verdict.",
+      "No release acceptance, voice-identity, pronunciation, or human-listening conclusion follows from this report.",
+      "BF16 arithmetic is not native on this CMP 50HX."
     ]
   },
-  "artifacts": {
-    "run_roots": [
-      ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-005",
-      ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-007"
-    ],
-    "all_audio_listening": "not_assessed"
+  "artifact_policy": {
+    "generated_payloads": "ignored .tmp/base-acceptance/source-lab-cmp50hx-20261129 and local model caches",
+    "tracked_in_this_receipt": true,
+    "weights_wav_and_virtual_environment_committed": false
   }
 }
