@@ -124,8 +124,12 @@ def write_json(path: Path, value: Any) -> None:
 
 
 def run(args: argparse.Namespace) -> dict[str, Any]:
-    if sys.prefix == sys.base_prefix or site.ENABLE_USER_SITE:
-        raise RuntimeError("run in a dedicated venv with user site disabled (-s)")
+    if (
+        sys.prefix == sys.base_prefix
+        or site.ENABLE_USER_SITE
+        or not sys.flags.ignore_environment
+    ):
+        raise RuntimeError("run in a dedicated venv with -E -s")
     import numpy as np
     import soundfile as sf
     import torch
@@ -180,6 +184,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             str(args.model_dir),
             device_map=args.device,
             dtype=getattr(torch, args.dtype),
+            local_files_only=True,
             **flags,
         )
         receipt["load_seconds"] = time.perf_counter() - started
