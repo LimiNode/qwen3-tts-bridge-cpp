@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "status": "mechanical_complete_listening_pending",
+  "scope": "Research-only LoRA interpolation sensitivity on CMP 50HX; no production model or default changed.",
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "device": "cuda:0"
+  },
+  "software": {
+    "python": "E:/_repoz/qwen3-tts-bridge-cpp/.tmp/tts-alternatives-20261125/envs/espeech/Scripts/python.exe",
+    "qwen_tts_source": "C:/Users/User/AppData/Roaming/Python/Python311/site-packages/qwen_tts",
+    "dtype": "bfloat16",
+    "seed": 64,
+    "generation": {
+      "do_sample": true,
+      "top_k": 50,
+      "top_p": 1.0,
+      "temperature": 0.9,
+      "subtalker_temperature": 0.9,
+      "repetition_penalty": 1.05,
+      "max_new_tokens": 512
+    },
+    "loader_workaround": {
+      "checkpoint_layout": "15 safetensors shards, approximately 256 MiB maximum normal shard",
+      "low_cpu_mem_usage": "true for β=0 and β=1 retries; false for the earlier β=.25/.5/.75 runs",
+      "offload_state_dict": "true for β=0 and β=1 retries; false for the earlier β=.25/.5/.75 runs",
+      "reason": "monolithic model.safetensors failed on Windows with OSError 1455; sharded loading completed, and endpoint retries additionally bounded CPU loading"
+    }
+  },
+  "inputs": {
+    "reference": ".tmp/base-acceptance/native-r1-aa2770ec-20261120/voice/reference.wav",
+    "base_checkpoint": ".models/ru-stress-20261006/base",
+    "full_merge_checkpoint": ".models/ru-stress-20261006/merged3",
+    "interpolated_checkpoints": {
+      "0.25": {"path": ".tmp/lora-strength-cmp50hx-20261129/beta-0_25", "model_sha256": "a13004125069ea2ec6b1dc7618f8173f56d5bde0e73c48ec86acf67837fb7d86"},
+      "0.5": {"path": ".tmp/lora-strength-cmp50hx-20261129/beta-0,5", "model_sha256": "41faf440dabacf442bc19c63c0e736fcd16c0c9940c88f74381c80f9a9ee6d21"},
+      "0.75": {"path": ".tmp/lora-strength-cmp50hx-20261129/beta-0,75", "model_sha256": "0bb8566f9a677dd0a06617cbcdff88ce04d5a08947175f82ae31958a15b45c18"}
+    }
+  },
+  "checkpoint_sha256": {
+    "0": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+    "1": "9742ba7f6ca86732875c4a910f8f60988183c525c84e99dd724f02424ee88fe0"
+  },
+  "cases": [
+    {"name": "ru-yes", "text": "Да."},
+    {"name": "ru-no", "text": "Нет."},
+    {"name": "ru-ladno", "text": "Ладно."},
+    {"name": "en-all-right", "text": "All right."},
+    {"name": "ru-mgu-long", "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор."},
+    {"name": "ru-stress", "text": "Он произнёс слово за́мок, а затем слово замо́к."}
+  ],
+  "runs": [
+    {
+      "beta": 0.0,
+      "receipt": ".tmp/lora-strength-cmp50hx-20261129/retry-beta-0-lowmem/results.json",
+      "loader_flags": {"low_cpu_mem_usage": true, "offload_state_dict": true},
+      "load_and_run_seconds": 199.4,
+      "first_codebook_eos": false,
+      "metrics": {
+        "ru-yes": {"frames": 3, "duration_seconds": 0.239708, "rms": 0.008131},
+        "ru-no": {"frames": 11, "duration_seconds": 0.878917, "rms": 0.022934},
+        "ru-ladno": {"frames": 22, "duration_seconds": 1.757917, "rms": 0.030423},
+        "en-all-right": {"frames": 15, "duration_seconds": 1.198542, "rms": 0.029481},
+        "ru-mgu-long": {"frames": 92, "duration_seconds": 7.346375, "rms": 0.046376},
+        "ru-stress": {"frames": 57, "duration_seconds": 4.55525, "rms": 0.045657}
+      }
+    },
+    {
+      "beta": 0.25,
+      "receipt": ".tmp/lora-strength-cmp50hx-20261129/retry-sharded-beta-0_25/results.json",
+      "loader_flags": {"low_cpu_mem_usage": false, "offload_state_dict": false},
+      "load_and_run_seconds": 196.1,
+      "first_codebook_eos": false,
+      "metrics": {
+        "ru-yes": {"frames": 11, "duration_seconds": 0.878917, "rms": 0.023477},
+        "ru-no": {"frames": 9, "duration_seconds": 0.719125, "rms": 0.031136},
+        "ru-ladno": {"frames": 11, "duration_seconds": 0.878917, "rms": 0.031985},
+        "en-all-right": {"frames": 17, "duration_seconds": 1.358375, "rms": 0.032815},
+        "ru-mgu-long": {"frames": 94, "duration_seconds": 7.506167, "rms": 0.049212},
+        "ru-stress": {"frames": 55, "duration_seconds": 4.395375, "rms": 0.038341}
+      }
+    },
+    {
+      "beta": 0.5,
+      "receipt": ".tmp/lora-strength-cmp50hx-20261129/retry-sharded-beta-0_5/results.json",
+      "loader_flags": {"low_cpu_mem_usage": false, "offload_state_dict": false},
+      "load_and_run_seconds": 193.3,
+      "first_codebook_eos": false,
+      "metrics": {
+        "ru-yes": {"frames": 3, "duration_seconds": 0.239708, "rms": 0.004881},
+        "ru-no": {"frames": 4, "duration_seconds": 0.319625, "rms": 0.004141},
+        "ru-ladno": {"frames": 16, "duration_seconds": 1.278458, "rms": 0.029525},
+        "en-all-right": {"frames": 18, "duration_seconds": 1.438292, "rms": 0.035392},
+        "ru-mgu-long": {"frames": 95, "duration_seconds": 7.586083, "rms": 0.048425},
+        "ru-stress": {"frames": 53, "duration_seconds": 4.235542, "rms": 0.04589}
+      }
+    },
+    {
+      "beta": 0.75,
+      "receipt": ".tmp/lora-strength-cmp50hx-20261129/retry-sharded-beta-0,75/results.json",
+      "loader_flags": {"low_cpu_mem_usage": false, "offload_state_dict": false},
+      "load_and_run_seconds": 179.8,
+      "first_codebook_eos": false,
+      "metrics": {
+        "ru-yes": {"frames": 5, "duration_seconds": 0.3995, "rms": 0.034941},
+        "ru-no": {"frames": 4, "duration_seconds": 0.319625, "rms": 0.003978},
+        "ru-ladno": {"frames": 2, "duration_seconds": 0.159792, "rms": 0.005212},
+        "en-all-right": {"frames": 13, "duration_seconds": 1.03875, "rms": 0.04736},
+        "ru-mgu-long": {"frames": 91, "duration_seconds": 7.2665, "rms": 0.048744},
+        "ru-stress": {"frames": 57, "duration_seconds": 4.55525, "rms": 0.047719}
+      }
+    },
+    {
+      "beta": 1.0,
+      "receipt": ".tmp/lora-strength-cmp50hx-20261129/retry-beta-1-lowmem/results.json",
+      "loader_flags": {"low_cpu_mem_usage": true, "offload_state_dict": true},
+      "load_and_run_seconds": 149.5,
+      "first_codebook_eos": false,
+      "metrics": {
+        "ru-yes": {"frames": 2, "duration_seconds": 0.159792, "rms": 0.002559},
+        "ru-no": {"frames": 2, "duration_seconds": 0.159792, "rms": 0.00212},
+        "ru-ladno": {"frames": 2, "duration_seconds": 0.159792, "rms": 0.002426},
+        "en-all-right": {"frames": 2, "duration_seconds": 0.159792, "rms": 0.002119},
+        "ru-mgu-long": {"frames": 68, "duration_seconds": 5.434542, "rms": 0.030743},
+        "ru-stress": {"frames": 66, "duration_seconds": 5.274667, "rms": 0.025771}
+      }
+    }
+  ],
+  "interpretation": {
+    "confirmed": [
+      "All five beta values can be loaded and run from sharded checkpoints; bounded CPU loading was required for the beta=0 and beta=1 endpoint retries.",
+      "The monolithic Windows load failure is a commit/mapping problem (OSError 1455), not a GPU-capacity or corrupted-checkpoint finding.",
+      "No run reported first-codebook EOS in the pilot trace."
+    ],
+    "not_yet_confirmed": [
+      "Numeric frame count and RMS do not establish that the short utterance is intelligible speech.",
+      "β=1 short outputs are near-silent by RMS and two frames; they require listening and must not be treated as a quality pass.",
+      "This is one seed and one reference; it is not a production-strength recommendation."
+    ]
+  },
+  "human_listening": {
+    "status": "partial_assessment",
+    "source": "User listening report, 2026-11-29",
+    "near_silent": [
+      "beta-0.00-ru-yes",
+      "beta-0.50-ru-no",
+      "beta-0.50-ru-yes",
+      "beta-0.75-ru-ladno",
+      "beta-0.75-ru-no",
+      "beta-1.00-en-all-right",
+      "beta-1.00-ru-ladno",
+      "beta-1.00-ru-yes"
+    ],
+    "voice_identity_change": [
+      "beta-1.00-ru-mgu-long",
+      "beta-1.00-ru-stress"
+    ],
+    "stress_or_pronunciation_anomalies": [
+      {
+        "case": "beta-0.00-ru-stress",
+        "observation": "Both explicitly stressed words are heard with distorted phonemes; the intended zámok/zamók contrast is not reliable."
+      },
+      {
+        "case": "beta-0.25-ru-stress",
+        "observation": "Both explicitly stressed words are heard with distorted phonemes; the intended zámok/zamók contrast is not reliable."
+      }
+    ],
+    "input_validation": {
+      "expected_first_word": "zámok",
+      "expected_second_word": "zamók",
+      "accent_codepoint": "U+0301 COMBINING ACUTE ACCENT",
+      "codepoint_positions": "after the first a in zámok and after the o in zamók",
+      "tokenizer_observation": "The tokenizer preserves the mark at the requested position as a separate token; input placement is not the observed defect."
+    },
+    "decision": "Do not select a beta from this one-seed matrix for production. The observations point to model/checkpoint sensitivity to combining-stress input, not a misplaced accent symbol."
+  }
+}
