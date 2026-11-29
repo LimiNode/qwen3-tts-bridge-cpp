@@ -107,7 +107,11 @@ class MergeRussianStressLoraTests(unittest.TestCase):
         self._temporary_directory.cleanup()
 
     def _merge(
-        self, strength: float, name: str = "candidate"
+        self,
+        strength: float,
+        name: str = "candidate",
+        *,
+        expected_pair_count: int = 1,
     ) -> tuple[dict[str, Any], Path]:
         output_dir = self.root / name
         receipt_path = self.root / f"{name}.json"
@@ -123,41 +127,103 @@ class MergeRussianStressLoraTests(unittest.TestCase):
             expected_adapter_sha256=self.merger.sha256_file(
                 self.adapter_dir / "adapter.safetensors"
             ),
-            expected_pair_count=1,
+            expected_pair_count=expected_pair_count,
             adapter_strength=strength,
         )
         return receipt, output_dir
 
     def test_strength_endpoints_and_intermediate_values(self) -> None:
-        raw_delta = torch.matmul(
-            self.adapter_tensors[self.adapter_b_key],
-            self.adapter_tensors[self.adapter_a_key],
-        ) * 2.0
+        for dtype in (torch.float32, torch.bfloat16):
+            base = {key: value.to(dtype) for key, value in self.base_tensors.items()}
+            adapter = {
+                key: value.to(dtype) for key, value in self.adapter_tensors.items()
+            }
+            save_file(base, str(self.base_dir / "model.safetensors"))
+            save_file(adapter, str(self.adapter_dir / "adapter.safetensors"))
+            raw_delta = (
+                torch.matmul(
+                    adapter[self.adapter_b_key].float(),
+                    adapter[self.adapter_a_key].float(),
+                )
+                * 2.0
+            )
+            for strength in (0.0, 0.25, 0.5, 0.75, 1.0):
+                with self.subTest(dtype=dtype, strength=strength):
+                    receipt, output_dir = self._merge(
+                        strength, f"candidate-{dtype}-{strength}"
+                    )
+                    output = load_file(str(output_dir / "model.safetensors"))
+                    expected_target = (
+                        base[self.target_key].float() + raw_delta * strength
+                    ).to(dtype)
+                    self.assertEqual(set(output), set(base))
+                    for key, tensor in base.items():
+                        self.assertEqual(output[key].dtype, dtype)
+                        expected = expected_target if key == self.target_key else tensor
+                        self.assertTrue(torch.equal(output[key], expected), key)
+                    self.assertEqual(receipt["target_tensor_count"], 1)
+                    modified = 0 if strength == 0 else 1
+                    self.assertEqual(receipt["modified_tensor_count"], modified)
+                    self.assertEqual(
+                        receipt["unchanged_after_cast_tensor_count"], 1 - modified
+                    )
+                    self.assertEqual(
+                        receipt["target_stats"][0]["changed_after_cast"], bool(modified)
+                    )
+                    self.assertEqual(
+                        receipt["target_stats"][0]["base_dtype"], str(dtype)
+                    )
+                    self.assertEqual(receipt["adapter_strength"], strength)
+                    self.assertEqual(receipt["effective_scale"], 2.0 * strength)
+
+    def test_bf16_changed_after_cast_counts_rounded_output_not_raw_delta(self) -> None:
+        second_target = "talker.model.layers.0.mlp.down_proj.weight"
+        second_a = "layers.0.mlp.down_proj.lora_A.weight"
+        second_b = "layers.0.mlp.down_proj.lora_B.weight"
+        base = {
+            key: value.to(torch.bfloat16) for key, value in self.base_tensors.items()
+        }
+        base[self.target_key] = torch.ones((2, 2), dtype=torch.bfloat16)
+        base[second_target] = torch.ones((2, 2), dtype=torch.bfloat16)
+        adapter = {
+            self.adapter_a_key: torch.eye(2, dtype=torch.bfloat16),
+            self.adapter_b_key: torch.eye(2, dtype=torch.bfloat16) / 256,
+            second_a: torch.eye(2, dtype=torch.bfloat16),
+            second_b: torch.eye(2, dtype=torch.bfloat16) / 1024,
+        }
+        save_file(base, str(self.base_dir / "model.safetensors"))
+        save_file(adapter, str(self.adapter_dir / "adapter.safetensors"))
+
+        # BF16 spacing above 1 is 1/128. The first delta crosses half an ULP
+        # only above beta=.5; the second stays below it even at beta=1.
         for strength in (0.0, 0.25, 0.5, 0.75, 1.0):
-            receipt, output_dir = self._merge(strength, f"candidate-{strength}")
-            output = load_file(str(output_dir / "model.safetensors"))
-            expected_target = (
-                self.base_tensors[self.target_key] + raw_delta * strength
-            )
-            torch.testing.assert_close(output[self.target_key], expected_target)
-            self.assertTrue(
-                torch.equal(
-                    output["talker.code_predictor.control.weight"],
-                    self.base_tensors["talker.code_predictor.control.weight"],
+            with self.subTest(strength=strength):
+                receipt, output_dir = self._merge(
+                    strength, f"rounded-{strength}", expected_pair_count=2
                 )
-            )
-            self.assertTrue(
-                torch.equal(
-                    output["speaker_encoder.control.weight"],
-                    self.base_tensors["speaker_encoder.control.weight"],
+                output = load_file(str(output_dir / "model.safetensors"))
+                changed = strength > 0.5
+                expected = base[self.target_key].clone()
+                if changed:
+                    expected[0, 0] = 1.0078125
+                    expected[1, 1] = 1.0078125
+                self.assertTrue(torch.equal(output[self.target_key], expected))
+                self.assertTrue(torch.equal(output[second_target], base[second_target]))
+                for key in base:
+                    self.assertEqual(output[key].dtype, torch.bfloat16)
+                    if key != self.target_key:
+                        self.assertTrue(torch.equal(output[key], base[key]), key)
+                stats = {item["tensor"]: item for item in receipt["target_stats"]}
+                self.assertEqual(stats[self.target_key]["changed_after_cast"], changed)
+                self.assertFalse(stats[second_target]["changed_after_cast"])
+                for item in stats.values():
+                    self.assertGreater(item["raw_max_abs_delta"], 0)
+                    self.assertEqual(item["max_abs_delta"] > 0, strength > 0)
+                self.assertEqual(receipt["target_tensor_count"], 2)
+                self.assertEqual(receipt["modified_tensor_count"], int(changed))
+                self.assertEqual(
+                    receipt["unchanged_after_cast_tensor_count"], 2 - int(changed)
                 )
-            )
-            self.assertEqual(receipt["target_tensor_count"], 1)
-            self.assertEqual(
-                receipt["modified_tensor_count"], 0 if strength == 0 else 1
-            )
-            self.assertEqual(receipt["adapter_strength"], strength)
-            self.assertEqual(receipt["effective_scale"], 2.0 * strength)
 
     def test_invalid_strength_and_nonfinite_adapter_are_rejected(self) -> None:
         for strength in (-0.1, 1.1, math.nan, math.inf, -math.inf):
