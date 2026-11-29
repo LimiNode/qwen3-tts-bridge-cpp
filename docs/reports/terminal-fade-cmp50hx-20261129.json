@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "acceptance_id": "terminal-fade-cmp50hx-20261129",
+  "status": "verified",
+  "scope": "offline CPU postprocessor invariant check",
+  "hardware": "Windows host; no GPU required",
+  "sample_rate_hz": 24000,
+  "channels": 1,
+  "fade_ms": 15,
+  "completion_silence_ms": 85,
+  "expected_silence_frames": 2040,
+  "command": "fade_wav_probe.exe <saved WAV>",
+  "cases": [
+    {
+      "artifact": ".tmp/base-acceptance/eos-control-cmp50hx-20261125/run-001/a-cf-baseline/probe/group-0-lane-0.wav",
+      "input_frames": 3840,
+      "output_frames": 5880,
+      "prefix_equal": true,
+      "timeline_contiguous": true,
+      "silence_zero": true
+    },
+    {
+      "artifact": ".tmp/base-acceptance/codec-tail-phase2-cmp50hx-20261126/run-001/cf18/fixed-t1.wav",
+      "input_frames": 165120,
+      "output_frames": 167160,
+      "prefix_equal": true,
+      "timeline_contiguous": true,
+      "silence_zero": true,
+      "semantic_role": "negative_control_missing_phoneme"
+    }
+  ],
+  "conclusion": "The existing terminal fade preserves the emitted PCM prefix and appends the configured silence. It can smooth a sharp complete tail but cannot restore a missing phoneme.",
+  "limitations": [
+    "The WAVs and probe executable remain ignored local artifacts.",
+    "This receipt does not establish speech quality or natural EOS."
+  ]
+}

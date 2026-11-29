@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "status": "mechanical_complete_partial_listening_eos_diagnostic_invalid",
+  "mechanical_status": "complete",
+  "release_status": "blocked",
+  "scope": "Research-only LoRA interpolation sensitivity on CMP 50HX; no production model or default changed.",
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "device": "cuda:0"
+  },
+  "software": {
+    "python": "E:/_repoz/qwen3-tts-bridge-cpp/.tmp/tts-alternatives-20261125/envs/espeech/Scripts/python.exe",
+    "qwen_tts_source": "C:/Users/User/AppData/Roaming/Python/Python311/site-packages/qwen_tts",
+    "dtype": "bfloat16",
+    "seed": 64,
+    "generation": {
+      "do_sample": true,
+      "top_k": 50,
+      "top_p": 1.0,
+      "temperature": 0.9,
+      "subtalker_temperature": 0.9,
+      "repetition_penalty": 1.05,
+      "max_new_tokens": 512
+    },
+    "loader_workaround": {
+      "checkpoint_layout": "15 safetensors shards, approximately 256 MiB maximum normal shard",
+      "low_cpu_mem_usage": "true for β=0 and β=1 retries; false for the earlier β=.25/.5/.75 runs",
+      "offload_state_dict": "true for β=0 and β=1 retries; false for the earlier β=.25/.5/.75 runs",
+      "reason": "monolithic model.safetensors failed on Windows with OSError 1455; sharded loading completed, and endpoint retries additionally bounded CPU loading"
+    }
+  },
+  "inputs": {
+    "reference": ".tmp/base-acceptance/native-r1-aa2770ec-20261120/voice/reference.wav",
+    "base_checkpoint": ".models/ru-stress-20261006/base",
+    "full_merge_checkpoint": ".models/ru-stress-20261006/merged3",
+    "interpolated_checkpoints": {
+      "0.25": {"path": ".tmp/lora-strength-cmp50hx-20261129/beta-0_25", "model_sha256": "a13004125069ea2ec6b1dc7618f8173f56d5bde0e73c48ec86acf67837fb7d86"},
+      "0.5": {"path": ".tmp/lora-strength-cmp50hx-20261129/beta-0,5", "model_sha256": "41faf440dabacf442bc19c63c0e736fcd16c0c9940c88f74381c80f9a9ee6d21"},
+      "0.75": {"path": ".tmp/lora-strength-cmp50hx-20261129/beta-0,75", "model_sha256": "0bb8566f9a677dd0a06617cbcdff88ce04d5a08947175f82ae31958a15b45c18"}
+    }
+  },
+  "checkpoint_sha256": {
+    "0": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+    "1": "9742ba7f6ca86732875c4a910f8f60988183c525c84e99dd724f02424ee88fe0"
+  },
+  "cases": [
+    {"name": "ru-yes", "text": "Да."},
+    {"name": "ru-no", "text": "Нет."},
+    {"name": "ru-ladno", "text": "Ладно."},
+    {"name": "en-all-right", "text": "All right."},
+    {"name": "ru-mgu-long", "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор."},
+    {"name": "ru-stress", "text": "Он произнёс слово за́мок, а затем слово замо́к."}
+  ],
+  "runs": [
+    {
+      "beta": 0.0,
+      "receipt": ".tmp/lora-strength-cmp50hx-20261129/retry-beta-0-lowmem/results.json",
+      "loader_flags": {"low_cpu_mem_usage": true, "offload_state_dict": true},
+      "load_and_run_seconds": 199.4,
+      "first_codebook_eos": false,
+      "metrics": {
+        "ru-yes": {"frames": 3, "duration_seconds": 0.239708, "rms": 0.008131},
+        "ru-no": {"frames": 11, "duration_seconds": 0.878917, "rms": 0.022934},
+        "ru-ladno": {"frames": 22, "duration_seconds": 1.757917, "rms": 0.030423},
+        "en-all-right": {"frames": 15, "duration_seconds": 1.198542, "rms": 0.029481},
+        "ru-mgu-long": {"frames": 92, "duration_seconds": 7.346375, "rms": 0.046376},
+        "ru-stress": {"frames": 57, "duration_seconds": 4.55525, "rms": 0.045657}
+      }
+    },
+    {
+      "beta": 0.25,
+      "receipt": ".tmp/lora-strength-cmp50hx-20261129/retry-sharded-beta-0_25/results.json",
+      "loader_flags": {"low_cpu_mem_usage": false, "offload_state_dict": false},
+      "load_and_run_seconds": 196.1,
+      "first_codebook_eos": false,
+      "metrics": {
+        "ru-yes": {"frames": 11, "duration_seconds": 0.878917, "rms": 0.023477},
+        "ru-no": {"frames": 9, "duration_seconds": 0.719125, "rms": 0.031136},
+        "ru-ladno": {"frames": 11, "duration_seconds": 0.878917, "rms": 0.031985},
+        "en-all-right": {"frames": 17, "duration_seconds": 1.358375, "rms": 0.032815},
+        "ru-mgu-long": {"frames": 94, "duration_seconds": 7.506167, "rms": 0.049212},
+        "ru-stress": {"frames": 55, "duration_seconds": 4.395375, "rms": 0.038341}
+      }
+    },
+    {
+      "beta": 0.5,
+      "receipt": ".tmp/lora-strength-cmp50hx-20261129/retry-sharded-beta-0_5/results.json",
+      "loader_flags": {"low_cpu_mem_usage": false, "offload_state_dict": false},
+      "load_and_run_seconds": 193.3,
+      "first_codebook_eos": false,
+      "metrics": {
+        "ru-yes": {"frames": 3, "duration_seconds": 0.239708, "rms": 0.004881},
+        "ru-no": {"frames": 4, "duration_seconds": 0.319625, "rms": 0.004141},
+        "ru-ladno": {"frames": 16, "duration_seconds": 1.278458, "rms": 0.029525},
+        "en-all-right": {"frames": 18, "duration_seconds": 1.438292, "rms": 0.035392},
+        "ru-mgu-long": {"frames": 95, "duration_seconds": 7.586083, "rms": 0.048425},
+        "ru-stress": {"frames": 53, "duration_seconds": 4.235542, "rms": 0.04589}
+      }
+    },
+    {
+      "beta": 0.75,
+      "receipt": ".tmp/lora-strength-cmp50hx-20261129/retry-sharded-beta-0,75/results.json",
+      "loader_flags": {"low_cpu_mem_usage": false, "offload_state_dict": false},
+      "load_and_run_seconds": 179.8,
+      "first_codebook_eos": false,
+      "metrics": {
+        "ru-yes": {"frames": 5, "duration_seconds": 0.3995, "rms": 0.034941},
+        "ru-no": {"frames": 4, "duration_seconds": 0.319625, "rms": 0.003978},
+        "ru-ladno": {"frames": 2, "duration_seconds": 0.159792, "rms": 0.005212},
+        "en-all-right": {"frames": 13, "duration_seconds": 1.03875, "rms": 0.04736},
+        "ru-mgu-long": {"frames": 91, "duration_seconds": 7.2665, "rms": 0.048744},
+        "ru-stress": {"frames": 57, "duration_seconds": 4.55525, "rms": 0.047719}
+      }
+    },
+    {
+      "beta": 1.0,
+      "receipt": ".tmp/lora-strength-cmp50hx-20261129/retry-beta-1-lowmem/results.json",
+      "loader_flags": {"low_cpu_mem_usage": true, "offload_state_dict": true},
+      "load_and_run_seconds": 149.5,
+      "first_codebook_eos": false,
+      "metrics": {
+        "ru-yes": {"frames": 2, "duration_seconds": 0.159792, "rms": 0.002559},
+        "ru-no": {"frames": 2, "duration_seconds": 0.159792, "rms": 0.00212},
+        "ru-ladno": {"frames": 2, "duration_seconds": 0.159792, "rms": 0.002426},
+        "en-all-right": {"frames": 2, "duration_seconds": 0.159792, "rms": 0.002119},
+        "ru-mgu-long": {"frames": 68, "duration_seconds": 5.434542, "rms": 0.030743},
+        "ru-stress": {"frames": 66, "duration_seconds": 5.274667, "rms": 0.025771}
+      }
+    }
+  ],
+  "eos_diagnostics": {
+    "status": "invalid",
+    "historical_field": "runs[].first_codebook_eos",
+    "reason": "The pilot runner searched the returned codec sequence after Qwen had trimmed the stop token. The preserved false values do not establish absence of EOS, natural EOS, early EOS, or the actual stop reason.",
+    "actual_stop_reason": "not_recorded",
+    "required_replacement": "Observe raw Talker logits, masks, effective sampler distribution and sampled token before Qwen removes service tokens. Distinguish EOS from generation cap."
+  },
+  "interpretation": {
+    "confirmed": [
+      "All five beta values can be loaded and run from sharded checkpoints; bounded CPU loading was required for the beta=0 and beta=1 endpoint retries.",
+      "The monolithic Windows load failure is a commit/mapping problem (OSError 1455), not a GPU-capacity or corrupted-checkpoint finding.",
+      "The user reported nine outputs without speech, two voice changes and two stress/pronunciation failures; the other 17 outputs have no explicit positive verdict.",
+      "All four β=1 short outputs were explicitly reported without speech; this does not by itself establish their actual stop reason."
+    ],
+    "not_yet_confirmed": [
+      "Numeric frame count and RMS do not establish that the short utterance is intelligible speech.",
+      "Tensor identity for all checkpoint tensors after sharding and numerical equivalence of the different loader flags are separate gates, not implied by completed inference.",
+      "This is one seed and one reference; it is not a production-strength recommendation."
+    ]
+  },
+  "human_listening": {
+    "status": "partial_assessment",
+    "artifact_root": ".tmp/lora-strength-cmp50hx-20261129/listening-beta-matrix",
+    "artifact_location_status": "historical_payload_outside_standard_base_acceptance_root",
+    "observer": "user",
+    "recorded_at": "2026-11-29",
+    "listening_scope": "Speech presence, voice identity and stress/pronunciation only where the user explicitly identified a failure; all other criteria remain not_assessed.",
+    "disposition_counts": {"pass": 0, "fail": 13, "not_assessed": 17},
+    "criteria_policy": "failed_criteria names only explicitly reported failures. Other criteria and all omitted positive judgements are not_assessed. Artifact hashes identify the exact WAV bytes; no verdict transfers to a new generation.",
+    "files": [
+      {"file":"beta-0.00-en-all-right.wav","bytes":57574,"sha256":"2ab056818357e15e1bf649b13d171f0cb6fd19f33d4dfe76725ec507de01b87c","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.00-ru-ladno.wav","bytes":84424,"sha256":"682a5d87d558c0633ff4d59118f54ca20da125119ed9f10efbb3bb9ade4d9678","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.00-ru-mgu-long.wav","bytes":352670,"sha256":"a379bd15e1f8f325c6383140f7e7631c79fd1c9b4b4f9cbd9b805e7f7b24b7f7","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.00-ru-no.wav","bytes":42232,"sha256":"a123b9e50d61d2bd274df245d2a11ad277fb397698e82850c07a10bdb8885cc5","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.00-ru-stress.wav","bytes":218696,"sha256":"29761ca6859f574c0faf4b78b3563db1dd8ee4d16cc873513c1b1c84772c5451","disposition":"fail","failed_criteria":["stress_or_pronunciation"],"reason":"User: explicitly stressed words have distorted pronunciation."},
+      {"file":"beta-0.00-ru-yes.wav","bytes":11550,"sha256":"de244f4263b32bbeee01592b1391264b31fff5274b56c7ab9d135a614cfbf81d","disposition":"fail","failed_criteria":["speech_present"],"reason":"User: no audible speech."},
+      {"file":"beta-0.25-en-all-right.wav","bytes":65246,"sha256":"f4232dcf797dbfedea5c76db86e6c49e6df1c71e63c4d533eafb74aa63a55779","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.25-ru-ladno.wav","bytes":42232,"sha256":"5a338a6ac9f24ac11cfd450ad645af3b40e427696572f018190e28a2744ec727","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.25-ru-mgu-long.wav","bytes":360340,"sha256":"a2edcfd7a5ede7d2f00a0a624856ad20dbb9e8ec48510f53e7814a79ddc1937f","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.25-ru-no.wav","bytes":34562,"sha256":"54389bda8b1782721f6b74666a9cb665295489caa64bfc9b1cc22c1088c4d53a","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.25-ru-stress.wav","bytes":211022,"sha256":"84404fe9fe10925a439feeb2123c53a3609fabb4cfbbc9dcd84964a36e923c31","disposition":"fail","failed_criteria":["stress_or_pronunciation"],"reason":"User: explicitly stressed words have distorted pronunciation."},
+      {"file":"beta-0.25-ru-yes.wav","bytes":42232,"sha256":"1819661771308ccf25c5233025425d5d1664eba1f9df3fd84ef35030f63a0f74","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.50-en-all-right.wav","bytes":69082,"sha256":"399da4b483c790f04bd39fc374cdb1a59ec8962c9f648008cd9e8fb3491791b5","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.50-ru-ladno.wav","bytes":61410,"sha256":"003366029a58ad1348364124e1ecf095b147590d6556d526573f85b58558b3eb","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.50-ru-mgu-long.wav","bytes":364176,"sha256":"a1fb8703b4dee37ea71bdf9083c839aace0db178f11a2958e630ec686095567a","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.50-ru-no.wav","bytes":15386,"sha256":"488a3ee209bf663c8a5128184bd99a90e1169839a79bb42cd7823007936e851f","disposition":"fail","failed_criteria":["speech_present"],"reason":"User: no audible speech."},
+      {"file":"beta-0.50-ru-stress.wav","bytes":203350,"sha256":"87d722cdb589aa1188831234b47b39aea33351dbb4124424a7750d3ee3cad13f","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.50-ru-yes.wav","bytes":11550,"sha256":"c87173ff8d878c0d2315658433e4c5b9faf9e3992d898db60252dbb54e438a78","disposition":"fail","failed_criteria":["speech_present"],"reason":"User: no audible speech."},
+      {"file":"beta-0.75-en-all-right.wav","bytes":49904,"sha256":"7ff4ee68f8ddcd7130cfd61cab0339751419b5814096936ee870b0c04f837814","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.75-ru-ladno.wav","bytes":7714,"sha256":"2fbef19d37fa29f24641844a47d9949eb61fb567d0d6f57968a969f2c4775b15","disposition":"fail","failed_criteria":["speech_present"],"reason":"User: no audible speech."},
+      {"file":"beta-0.75-ru-mgu-long.wav","bytes":348836,"sha256":"b6a2e395793c73e23cb36a57c8c920654ea60964bd7ba223c7911f5699662c2e","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.75-ru-no.wav","bytes":15386,"sha256":"c372eea8593882340fc5b87770c924c1a9cbe1120cc80f8e644f442ba9db30e6","disposition":"fail","failed_criteria":["speech_present"],"reason":"User: no audible speech."},
+      {"file":"beta-0.75-ru-stress.wav","bytes":218696,"sha256":"481b3048fda70c3b374af42f585c62f830e49b4c1fb7b6267f1e290b87a736c2","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-0.75-ru-yes.wav","bytes":19220,"sha256":"abe92e5296f73e88aadd2e0cbd3e63e434729a3ac607bbe201997d2c5234c2a4","disposition":"not_assessed","failed_criteria":[],"reason":"No explicit positive or negative user verdict recorded; omission is not a pass."},
+      {"file":"beta-1.00-en-all-right.wav","bytes":7714,"sha256":"62a9496fdafc69238e151627625898e19ddb2107c4e8fbf2e1b30e0d8769fec9","disposition":"fail","failed_criteria":["speech_present"],"reason":"User: no audible speech."},
+      {"file":"beta-1.00-ru-ladno.wav","bytes":7714,"sha256":"fbd8be7cd139161186fc00c3ac78f83b6a5a5d8ea0937974199b6814301d1652","disposition":"fail","failed_criteria":["speech_present"],"reason":"User: no audible speech."},
+      {"file":"beta-1.00-ru-mgu-long.wav","bytes":260902,"sha256":"813ebfb6529f62d43c2f7a970a692d876234324a7353046392b8619d24bb40c6","disposition":"fail","failed_criteria":["voice_identity"],"reason":"User: voice changes during the utterance."},
+      {"file":"beta-1.00-ru-no.wav","bytes":7714,"sha256":"f7bbc4d2fba0e519c2f667056e55991d1dfc20d22941ddb3dac7dc3547ff498a","disposition":"fail","failed_criteria":["speech_present"],"reason":"User: no audible speech."},
+      {"file":"beta-1.00-ru-stress.wav","bytes":253228,"sha256":"367d982092719c890c11ede1f6333351d03cdcff495aba2ab3966be4a65592a0","disposition":"fail","failed_criteria":["voice_identity"],"reason":"User: voice changes during the utterance."},
+      {"file":"beta-1.00-ru-yes.wav","bytes":7714,"sha256":"ef0d8c8a584f0390a5a7b5b3c766082a8ce19abfe615ddc376b356d597bb849d","disposition":"fail","failed_criteria":["speech_present"],"reason":"User: no audible speech."}
+    ],
+    "source": "User listening report, 2026-11-29",
+    "near_silent": [
+      "beta-0.00-ru-yes",
+      "beta-0.50-ru-no",
+      "beta-0.50-ru-yes",
+      "beta-0.75-ru-ladno",
+      "beta-0.75-ru-no",
+      "beta-1.00-en-all-right",
+      "beta-1.00-ru-ladno",
+      "beta-1.00-ru-no",
+      "beta-1.00-ru-yes"
+    ],
+    "voice_identity_change": [
+      "beta-1.00-ru-mgu-long",
+      "beta-1.00-ru-stress"
+    ],
+    "stress_or_pronunciation_anomalies": [
+      {
+        "case": "beta-0.00-ru-stress",
+        "observation": "Both explicitly stressed words are heard with distorted phonemes; the intended zámok/zamók contrast is not reliable."
+      },
+      {
+        "case": "beta-0.25-ru-stress",
+        "observation": "Both explicitly stressed words are heard with distorted phonemes; the intended zámok/zamók contrast is not reliable."
+      }
+    ],
+    "input_validation": {
+      "expected_first_word": "zámok",
+      "expected_second_word": "zamók",
+      "accent_codepoint": "U+0301 COMBINING ACUTE ACCENT",
+      "codepoint_positions": "after the first a in zámok and after the o in zamók",
+      "tokenizer_observation": "The tested input places U+0301 after the intended vowel and tokenization retains the mark. This rules out the proposed input-placement typo for these bytes, not all tokenizer or model causes."
+    },
+    "decision": "Do not select a beta from this one-seed matrix for production. Model/checkpoint sensitivity to combining-stress input is an investigation target, not an established root cause. Omitted files are not inferred to pass."
+  }
+}

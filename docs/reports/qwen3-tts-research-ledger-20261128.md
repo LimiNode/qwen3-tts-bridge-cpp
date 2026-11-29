@@ -119,8 +119,10 @@ Live rollback с буфером также прошёл кодовые пров�
 
 ## Reference/ICL и устойчивость голоса
 
-Full-text ICL не стал универсальным исправлением: в диагностической матрице
-он не устранял ранний EOS и увеличивал prefill. При этом для voice cloning ICL
+Экспериментальная full-text ICL геометрия не стала универсальным исправлением:
+в диагностической матрице она не устраняла ранний EOS и увеличивала prefill.
+Она не является требованием quality-профиля: требуется исходное aligned ICL
+клонирование. При этом для voice cloning ICL
 остаётся нужным — отказ от него не сохраняет голос автоматически.
 
 Прослушивание показало следующую границу:
@@ -158,6 +160,51 @@ Human-listening статус для `.tmp/listening-pending-20261128/` тепе�
 голос во второй половине. В B все CF18-варианты говорят только `проце`, а
 RU06-варианты нормальны. В A Base-контроли нормальны, но два исследовательских
 варианта остаются неуспешными по голосу/полноте текста.
+
+## LoRA sensitivity и Windows OSError 1455
+
+29 ноября 2026 завершён механический прогон силы смешивания LoRA
+`β=0/.25/.5/.75/1` на CMP 50HX. Для всех точек использованы один reference,
+seed `64` и одинаковые шесть коротких/длинных фраз. Полная матрица с
+длительностями, RMS, кадрами, SHA-256 и receipts находится в
+[`qwen3-tts-lora-sensitivity-cmp50hx-20261129.json`](qwen3-tts-lora-sensitivity-cmp50hx-20261129.json).
+
+Монолитный `model.safetensors` воспроизводимо завершался Windows `OSError
+1455` из-за давления commit/pagefile. Разбиение на 15 safetensors-файлов
+позволило прогнать все пять β; для β=0 и β=1 дополнительно потребовались
+`low_cpu_mem_usage=true` и `offload_state_dict=true`. Это исследовательский
+обход загрузки, production-профиль и pins не менялись.
+
+Слуховая оценка выявила беззвучные короткие варианты в β=0, .5, .75 и 1,
+смену голоса в β=1 на длинных фразах и искажение слов с явным ударением в
+β=0 и .25. Позиция `U+0301 COMBINING ACUTE ACCENT` в `за́мок`/`замо́к`
+проверена и правильна; токенизатор сохраняет её отдельным токеном. Поэтому
+это не ошибка позиции символа, а рабочая гипотеза о чувствительности
+чекпойнта/LoRA к комбинируемому ударению, а не установленная причина. Ни один
+β из этой матрицы не выбирается для production без дополнительного контроля.
+
+### Corrective review, 2026-11-29
+
+The tracked pilot report now identifies all 30 exact WAV artifacts by path,
+byte count and SHA-256. The user explicitly reported 13 failures: nine files
+without speech (including the clarified `beta-1.00-ru-no`), two voice changes
+and two pronunciation failures. The other 17 files remain `not_assessed`;
+absence from the user's negative list is not a positive listening verdict.
+
+The pilot's historical `first_codebook_eos: false` values are invalid as EOS
+evidence. The runner searched returned codec frames after Qwen had removed
+the stop token. The values are retained for provenance, but the actual stop
+reason was not captured. This invalidates the earlier no-EOS inference, not
+the listening observations. The replacement diagnostic must inspect raw
+Talker logits, masks, effective sampler distribution and the sampled token
+before trimming, with EOS and generation cap recorded separately. Older
+native raw-logit observations above have a different evidence lineage and
+are not reclassified from this defective Python pilot field.
+
+Successful sharded loading does not by itself prove all-tensor identity or
+equivalence of loader flags. Those remain explicit verification gates for the
+source-laboratory preparation. The mechanically complete pilot is not still
+resource-blocked, and it is not a complete quality qualification.
 
 ## Альтернативный backend
 
