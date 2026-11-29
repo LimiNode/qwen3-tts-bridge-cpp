@@ -34,10 +34,11 @@ automatically between CMP 50HX and RTX 4090. Receipts therefore name the
 backend, engine revision, model hashes and surface under test; this note does
 not merge the numbers into one aggregate benchmark.
 
-The same separation applies to voice quality: full-text ICL and normative
-U+0301 stress contrasts are required for the quality-cloning profile. Short
-references remain opt-in latency diagnostics and require their own voice-
-identity check.
+The same separation applies to voice quality: original aligned ICL cloning and
+normative U+0301 stress contrasts are required for the quality-cloning profile.
+The rejected experimental full-text ICL input geometry is not a requirement.
+Short references remain opt-in latency diagnostics and require their own
+voice-identity check.
 
 ## Corrected phase-2 listening result
 
@@ -52,13 +53,17 @@ negative results are preserved.
 | C — voice stability | pass | partial | The short RU case changes voice in the second half; the remaining tested short/medium/original cases are stable. |
 | F — Engine #51 batch | fail | fail | Six WAVs are clean; F07 (`n3-en-short-seed-5204`) reaches `MAX_TOKENS` without natural EOS or audible voice. |
 | EOS-hold | pass | partial | Base short/long controls are normal. RU/RU-CF short controls remain non-speech; long controls are mostly complete, with a small abrupt-tail defect in two CF cases. |
-| ESpeech smoke | pass as execution | fail | `ru-yes` is normal; `ru-ladno` is silent; `ru-medium` loses the final `а`; `ru-long` is complete but too fast. |
 
 Consequently, a mechanical completion result is not a speech-quality pass;
 F07 is explicitly a natural-EOS failure, not an early-EOS case.
 The canonical structured receipt records the semantic failure and keeps the
 release disposition blocked:
 [`native-eos-phase2-listening-cmp50hx-20261128.json`](native-eos-phase2-listening-cmp50hx-20261128.json).
+
+The separate ESpeech alternative-model smoke is not part of that native Qwen
+receipt: execution completed, but listening failed (`ru-yes` normal,
+`ru-ladno` silent, `ru-medium` missing the final `а`, `ru-long` complete but
+too fast). No ESpeech result is transferred to a Qwen backend or release gate.
 
 ### F07 technical audit
 
@@ -73,22 +78,24 @@ by batching: the matched solo artifact is also silent and hits the same
 from this model-quality failure; the next useful check is a clean-process
 repeat only if a maintainer needs reproducibility evidence.
 
-## Repository and publication state
+## Repository and publication state (checked 2026-11-29)
 
-- Bridge `main` is `2d6de73ab7844f0bf3e4f2b356f8fb4c4220e338`. It contains the
-  earlier ledger commit, which was pushed directly to `main`; no further
-  direct pushes are allowed.
-- Bridge #335 (`77f62556`) and #334 (`ce6b0f30`) are draft research PRs, not
-  production merges. Their descriptions must be refreshed separately from
-  this consolidation.
-- Engine #53 (`3a896743`) and #51 (`541f1f70`) are draft research PRs. The
-  unreferenced `1f7f799` EOS-hold commit was not found in the checked remote
-  refs and is not treated as published evidence.
-- GitHub has no workflow run for bridge `main` at `2d6de73a`; PR checks must
-  not be retroactively reported as `main` CI.
-- The research worktrees contain unique runners and instrumentation; they are
-  not automatically equivalent to the production baseline and must be
-  published through separate PRs if they are still needed.
+- Bridge #336 is merged; `main` is
+  `cf487b693f1e34d3e3e2139cd0f2874b1ab242f8`. The earlier direct ledger push
+  at `2d6de73a` is historical; further publication uses PRs, not direct pushes.
+- Bridge #337 (`9bdb71da` before this corrective update) is a draft follow-up.
+  The older #335 (`77f62556`) and #334 (`ce6b0f30`) research candidates are
+  historical lineages, not production pins or newly accepted quality evidence.
+- Engine #51 is merged at `91052c1ac79790532fb591da51a08bc78a2eb51a`.
+  The phase-2 receipt still identifies the actual tested `541f1f70` candidate;
+  it is not rewritten as a test of the merge commit.
+- Engine #53 remains a draft at `3a896743ada11cba6bfa7e6fd69c06ec39a10283`.
+  EOS-hold commit `1f7f799e84ce48eb120e76bb470e8d251e985341` exists locally
+  but GitHub returns HTTP 422 for that SHA and the remote research branch
+  still points at `3a896743`. Its publication is pending; the earlier claim
+  that it was published is withdrawn.
+- The bridge engine pin is unchanged. Research worktrees and local runners
+  are not automatically equivalent to the pinned production baseline.
 
 ## Durable conclusions
 
@@ -107,9 +114,10 @@ repeat only if a maintainer needs reproducibility evidence.
    cannot recreate a missing phoneme; CF18 is the negative control.
 5. Base is more stable on the tested short responses than RU-stress/RU-CF, but
    Base is not a replacement for the required model/profile behaviour of
-   controlled Russian stress. For clone-quality acceptance, full-text ICL and
-   normative U+0301 stress contrasts remain mandatory; short-reference latency
-   runs are opt-in diagnostics and cannot promote a profile. The old RU-stress
+   controlled Russian stress. For clone-quality acceptance, original aligned
+   ICL cloning and normative U+0301 stress contrasts remain mandatory;
+   short-reference latency runs are opt-in diagnostics and cannot promote a
+   profile. The old RU-stress
    acceptance receipt remains historical evidence and is not silently rewritten.
 6. Prefix-KV reuse produced a latency gain but failed numerical/audio parity;
    production reuse remains prohibited. ESpeech did not pass the smoke gate.
@@ -120,9 +128,9 @@ repeat only if a maintainer needs reproducibility evidence.
 ### P0 — finish evidence before new inference
 
 - Keep the corrected receipt and phase-2 listening table indexed.
-- Audit F07 with a matched solo run, repeated batch run and clean process;
-  compare complete codes, PCM, first mismatch and EOS against supported
-  `master`. Make the merge decision for Engine #51 separately.
+- The saved matched solo/N=3 audit above separates F07's model-quality failure
+  from batching. Engine #51 has since merged; its merge does not turn F07 into
+  a quality pass or promote the bridge engine pin.
 - The CPU-only fade check is now complete on the saved CF baseline, CF
   `eos-hold-2` and CF18 terminal WAVs. With the current 15 ms fade and 85 ms
   completion silence, all three preserve the emitted prefix byte-for-byte,
@@ -135,15 +143,19 @@ repeat only if a maintainer needs reproducibility evidence.
 
 ### P0 — model-level hypothesis
 
-Investigate RU-stress LoRA strength before adding another EOS heuristic. The
-existing merger uses rank 16 and alpha 32, so the research equation is
+The one-seed LoRA sensitivity pilot is mechanically complete and partially
+assessed by the user. Its 30-file table records 13 explicit failures and 17
+`not_assessed` outputs; omission from a negative listening list is not a pass.
+No global LoRA strength is selected. The existing merger uses rank 16 and
+alpha 32, so the research equation is
 
 \[
 W_{merged}=W_{base}+\beta\frac{\alpha}{r}BA,
 \qquad \beta\in\{0,0.25,0.5,0.75,1\}.
 \]
 
-Start with source-level logits and code diagnostics; do not mass-convert GGUF.
+Correct source-level EOS diagnostics before further model hypotheses; do not
+mass-convert GGUF.
 Keep reference, ICL, temperature, sampler and seed fixed. A candidate is useful
 only if it improves complete speech on held-out phrases while preserving the
 normative stress contrasts (`за́мок/замо́к`, `му́ка/мука́`,
@@ -172,21 +184,32 @@ Engine #51 is merged in `qwentts.cpp` at `91052c1ac79790532fb591da51a08bc78a2eb5
 The bridge engine pin remains unchanged by design; pin promotion is a separate
 compatibility decision.
 
-The EOS-hold and temperature-control source is published separately in
-`qwentts.cpp` on `research/eos-logit-control` at
-`1f7f799e84ce48eb120e76bb470e8d251e985341`. It remains research-only and is
-not part of the production engine pin; its runner and contract tests are the
-reproducible source for the negative EOS-hold result.
+The EOS-hold publication claim was incorrect; see the checked remote state
+above. The local commit and its tests remain research-only, not a production
+engine pin.
 
-The model-level LoRA sensitivity experiment is not complete. Streaming merges
-for β=`0.25`, `0.5` and `0.75` were created and each reports 196 targets and
-196 changed tensors. Loading β=`0.25` into the Python Qwen model failed in
-`safe_open` with Windows `OSError 1455` (paging-file/commit pressure); no WAV,
-logit, EOS, stress or voice result was produced. This is a resource-blocked
-investigation target, not evidence for or against an intermediate β. β=`0` is
-covered by model-free synthetic tests; β=`1` is covered against the legacy
-formula on synthetic tensors, but not yet byte/hash-compared with the existing
-full-strength checkpoint.
+The initial monolithic β=`0.25` load did fail with Windows `OSError 1455`
+(paging-file/commit pressure). That failed attempt is preserved, but its
+resource-blocked status is superseded by a mechanically complete 30-generation
+pilot using sharded checkpoints and bounded endpoint loader flags. The
+[tracked pilot report](qwen3-tts-lora-sensitivity-cmp50hx-20261129.json)
+records five β values, six texts, seed 64, one reference and the exact listening
+artifacts. The user reported nine outputs without speech, two voice changes
+and two stress/pronunciation failures. The remaining 17 outputs have no
+explicit positive verdict and remain `not_assessed`.
+
+An important diagnostic defect invalidates the pilot's historical
+`first_codebook_eos: false` field as stop evidence: its runner inspected codes
+after Qwen had already removed EOS. The historical values remain in the report,
+but the actual stop reason is unknown for those runs. Neither frame count nor
+RMS repairs that omission. Stage-1 instrumentation must observe raw Talker
+logits, masks, the effective sampling distribution and the selected token
+before trimming. This correction does not invalidate the WAV listening reports.
+
+Whole-checkpoint tensor identity after sharding and equivalence of the two
+loader-flag sets are separate verification gates, not established by the
+successful load alone. A reproducible isolated source laboratory is the next
+bounded preparation task, not a rerun of all 30 beta cases.
 
 The current CPU-only fade probe was rerun against the saved baseline and CF18
 terminal WAVs. At 24 kHz with a 15 ms fade and 85 ms completion silence it

@@ -67,8 +67,9 @@ findings keep R1 quality promotion conditional. Base's better behaviour on the
 tested short controls does not replace the requirement to support the declared
 RU-stress model and controlled Russian stress; the model families have separate
 acceptance obligations.
-For voice-cloning acceptance, those obligations include full-text ICL and
-normative U+0301 stress contrasts. Shortened references are opt-in latency
+For voice-cloning acceptance, those obligations include original aligned ICL
+cloning and normative U+0301 stress contrasts, not the rejected experimental
+full-text ICL input geometry. Shortened references are opt-in latency
 diagnostics and require an independent voice-identity check; they are not a
 replacement for the quality reference.
 

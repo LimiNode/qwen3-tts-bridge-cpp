@@ -67,7 +67,7 @@
     "status": "fail",
     "observer": "user",
     "recorded_at": "2026-11-28",
-    "scope": "Exact A/B/C/F selections from .tmp/listening-pending-20261128 plus the separately assessed ESpeech smoke set",
+    "scope": "Exact native Qwen A/B/C/F selections from .tmp/listening-pending-20261128 only; ESpeech is a separate alternative-model observation, not part of this native receipt",
     "criteria": {
       "intelligibility": "fail",
       "voice_or_instruction": "fail",
@@ -92,5 +92,5 @@
   },
   "supersedes": ["docs/reports/native-eos-phase2-cmp50hx-20261127.json"],
   "related_reports": ["docs/reports/qwen3-tts-research-consolidation-20261128.md"],
-  "notes": "Post-listening correction of the 2026-11-27 mechanical handoff. The original receipt remains historical. ESpeech is reported in the consolidation note and is not an alternative release candidate; MOSS-TTS remains not_run."
+  "notes": "Post-listening correction of the 2026-11-27 mechanical handoff. The original receipt remains historical. The native Qwen disposition is based only on A/B/C/F. ESpeech observations remain separate in the consolidation note and do not contribute to this receipt; MOSS-TTS remains not_run."
 }

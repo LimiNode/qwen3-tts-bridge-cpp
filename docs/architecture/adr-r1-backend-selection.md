@@ -26,8 +26,10 @@ backend-selection record. Native process-worker and in-process `qwen.dll`
 adapter acceptance are separate gates. Native gaps for CustomVoice or
 VoiceDesign do not invalidate Python acceptance for those families.
 
-For the declared voice-cloning quality profile, full-text ICL and normative
-combining-accent input (U+0301) remain acceptance requirements. A shortened
+For the declared voice-cloning quality profile, original aligned ICL voice
+cloning and normative combining-accent input (U+0301) remain acceptance
+requirements. This does not require the experimental full-text ICL input
+geometry, which did not fix early EOS and is not the quality baseline. A shortened
 reference is a latency diagnostic profile only: it may be enabled explicitly
 after a separate voice-identity check and must not silently replace the
 quality reference. A backend that produces complete text but does not preserve
