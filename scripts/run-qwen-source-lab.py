@@ -153,6 +153,15 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         else REFERENCE_TEXT,
         "results": [],
     }
+    if args.checkpoint_weights:
+        if not args.checkpoint_sha256:
+            raise ValueError(
+                "--checkpoint-sha256 is required with --checkpoint-weights"
+            )
+        checkpoint_hash = sha256(args.checkpoint_weights)
+        if checkpoint_hash != args.checkpoint_sha256:
+            raise ValueError("checkpoint SHA-256 differs from frozen identity")
+        receipt["checkpoint_identity"] = artifact(args.checkpoint_weights)
     if args.identity_manifest:
         receipt["identity_manifest"] = artifact(args.identity_manifest)
     if args.device.startswith("cuda"):
@@ -302,6 +311,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--checkpoint-weights", type=Path)
+    parser.add_argument("--checkpoint-sha256")
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--reference-text", type=Path)
     parser.add_argument("--cases", type=Path, required=True)
