@@ -282,7 +282,12 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 if observed:
                     result["sampler_scores"] = artifact(case_dir / "sampler-scores.npz")
                 receipt["results"].append(result)
-                outputs.append((wav, observation.codes.numpy(), trace))
+                codes = (
+                    observation.codes.numpy()
+                    if observation.codes is not None
+                    else np.empty((0, 0), dtype=np.int64)
+                )
+                outputs.append((wav, codes, trace))
                 write_json(args.output_dir / "results.json", receipt)
             if args.observe == "compare":
                 equivalence = {
