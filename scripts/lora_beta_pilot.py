@@ -1,0 +1,291 @@
+"""In-memory RU-stress LoRA strength pilot (research-only).
+
+This module never writes a checkpoint.  It validates the published Base and
+adapter provenance once, keeps one resident model, and applies each beta from
+an immutable BF16 snapshot using the exact FP32-then-BF16 rounding contract of
+``merge-russian-stress-lora.py``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import math
+from pathlib import Path
+from typing import Any, Iterable
+
+BETA_VALUES = (0.25, 0.30, 0.35, 0.40, 0.45, 0.50)
+
+
+def _load_merger() -> Any:
+    path = Path(__file__).with_name("merge-russian-stress-lora.py")
+    spec = importlib.util.spec_from_file_location("merge_russian_stress_lora", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot load merger helper: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _validate_beta_values(betas: Iterable[float]) -> tuple[float, ...]:
+    values = tuple(float(value) for value in betas)
+    if not values:
+        raise ValueError("at least one beta is required")
+    if any(not math.isfinite(value) or not 0.0 <= value <= 1.0 for value in values):
+        raise ValueError("beta must be finite and in [0, 1]")
+    if len(set(values)) != len(values):
+        raise ValueError("beta values must be unique")
+    return values
+
+
+def validate_provenance(
+    base_dir: Path,
+    adapter_dir: Path,
+    *,
+    expected_base_revision: str,
+    expected_base_sha256: str,
+    expected_adapter_sha256: str,
+    expected_pair_count: int,
+) -> dict[str, Any]:
+    """Validate immutable input identities without loading a second model."""
+    merger = _load_merger()
+    base_path = base_dir / "model.safetensors"
+    adapter_path = adapter_dir / "adapter.safetensors"
+    metadata_path = adapter_dir / "adapter.json"
+    if not all(path.is_file() for path in (base_path, adapter_path, metadata_path)):
+        raise FileNotFoundError("Base/adapter pilot inputs are incomplete")
+    base_sha = sha256_file(base_path)
+    adapter_sha = sha256_file(adapter_path)
+    if base_sha != expected_base_sha256:
+        raise ValueError(f"Base SHA-256 mismatch: {base_sha} != {expected_base_sha256}")
+    if adapter_sha != expected_adapter_sha256:
+        raise ValueError(
+            f"adapter SHA-256 mismatch: {adapter_sha} != {expected_adapter_sha256}"
+        )
+    missing_metadata = [
+        name
+        for name in merger.CONVERTER_METADATA_FILES
+        if not (base_dir / name).is_file()
+    ]
+    if missing_metadata:
+        raise FileNotFoundError(
+            "missing Base converter metadata: " + ", ".join(missing_metadata)
+        )
+    metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    if not isinstance(metadata, dict):
+        raise ValueError("adapter metadata must be an object")
+    rank, alpha = merger._validate_provenance(metadata, expected_base_revision)
+    pairs = merger._pair_lora_tensors(adapter_path, expected_pair_count)
+    return {
+        "base_dir": str(base_dir.resolve()),
+        "adapter_dir": str(adapter_dir.resolve()),
+        "base_sha256": base_sha,
+        "adapter_sha256": adapter_sha,
+        "base_revision": expected_base_revision,
+        "adapter_base_revision": metadata["base_revision"],
+        "adapter_applied_to": metadata["applied_to"],
+        "rank": rank,
+        "alpha": alpha,
+        "scale": alpha / rank,
+        "lora_pair_count": len(pairs),
+        "target_modules": metadata["target_modules"],
+        "converter_metadata": {
+            name: sha256_file(base_dir / name)
+            for name in merger.CONVERTER_METADATA_FILES
+        },
+        "pairs": pairs,
+    }
+
+
+class InMemoryLoRABetaPilot:
+    """Apply reversible LoRA deltas to one already loaded Talker model."""
+
+    def __init__(self, model: Any, adapter_path: Path, provenance: dict[str, Any]):
+        import torch
+        from safetensors import safe_open
+
+        self._torch = torch
+        self.model = model
+        self.provenance = provenance
+        self._state = model.state_dict()
+        self._originals: dict[str, torch.Tensor] = {}
+        self._deltas: dict[str, torch.Tensor] = {}
+        pairs = provenance["pairs"]
+        scale = float(provenance["scale"])
+        with safe_open(str(adapter_path), framework="pt") as adapter:
+            for stem, (a_key, b_key) in pairs.items():
+                target_key = "talker.model." + stem + ".weight"
+                if target_key not in self._state:
+                    raise ValueError(f"missing resident Base LoRA target: {target_key}")
+                target = self._state[target_key]
+                a_source = adapter.get_tensor(a_key)
+                b_source = adapter.get_tensor(b_key)
+                if target.dtype != torch.bfloat16:
+                    raise ValueError(f"resident target is not BF16: {target_key}")
+                if target.ndim != 2 or a_source.ndim != 2 or b_source.ndim != 2:
+                    raise ValueError(
+                        f"LoRA target tensors must be matrices: {target_key}"
+                    )
+                if (
+                    a_source.shape[1] != target.shape[1]
+                    or b_source.shape[0] != target.shape[0]
+                    or a_source.shape[0] != b_source.shape[1]
+                ):
+                    raise ValueError(f"LoRA shape mismatch for {target_key}")
+                if not torch.isfinite(a_source).all().item() or not torch.isfinite(
+                    b_source
+                ).all().item():
+                    raise ValueError(
+                        f"LoRA tensor contains non-finite values: {target_key}"
+                    )
+                self._originals[target_key] = target.detach().clone()
+                # Match merger: A/B FP32 matmul, alpha/rank scaling, then each
+                # beta is added to FP32 Base and cast back to resident BF16.
+                raw_delta = torch.matmul(b_source.float(), a_source.float()) * scale
+                if (
+                    not torch.isfinite(raw_delta).all().item()
+                    or raw_delta.abs().max().item() == 0
+                ):
+                    raise ValueError(f"invalid all-zero/non-finite delta: {target_key}")
+                self._deltas[target_key] = raw_delta.detach()
+        if len(self._deltas) != provenance["lora_pair_count"]:
+            raise ValueError("resident LoRA target count differs from provenance")
+        self.restore()
+
+    def restore(self) -> None:
+        """Restore the exact resident Base tensors captured at construction."""
+        with self._torch.inference_mode():
+            for key, original in self._originals.items():
+                self._state[key].copy_(original)
+
+    def apply(self, beta: float) -> dict[str, Any]:
+        beta = _validate_beta_values((beta,))[0]
+        torch = self._torch
+        target_stats: list[dict[str, Any]] = []
+        with torch.inference_mode():
+            for key, original in self._originals.items():
+                delta = self._deltas[key]
+                effective = delta * beta
+                resident = (original.float() + effective).to(dtype=original.dtype)
+                self._state[key].copy_(resident)
+                target_stats.append(
+                    {
+                        "tensor": key,
+                        "shape": list(original.shape),
+                        "beta": beta,
+                        "raw_max_abs_delta": float(delta.abs().max().item()),
+                        "effective_max_abs_delta": float(effective.abs().max().item()),
+                        "changed_after_cast": not torch.equal(original, resident),
+                    }
+                )
+        return {
+            "beta": beta,
+            "target_tensor_count": len(target_stats),
+            "modified_tensor_count": sum(
+                1 for stat in target_stats if stat["changed_after_cast"]
+            ),
+            "unchanged_after_cast_tensor_count": sum(
+                1 for stat in target_stats if not stat["changed_after_cast"]
+            ),
+            "target_stats": target_stats,
+        }
+
+    def run(self, betas: Iterable[float] = BETA_VALUES) -> dict[str, Any]:
+        values = _validate_beta_values(betas)
+        results = [self.apply(beta) for beta in values]
+        self.restore()
+        return {
+            "schema_version": 1,
+            "scope": "research_only_in_memory_lora_beta_pilot",
+            "betas": list(values),
+            "base_state_restored_after_pilot": True,
+            "checkpoint_writes": False,
+            "results": results,
+        }
+
+
+def write_manifest(
+    path: Path, provenance: dict[str, Any], pilot: dict[str, Any]
+) -> None:
+    """Write only a compact JSON receipt; reject model-like output paths."""
+    if path.suffix.lower() != ".json":
+        raise ValueError(
+            "beta pilot manifest must be JSON; checkpoint writes are forbidden"
+        )
+    if path.exists():
+        raise FileExistsError(path)
+    payload = {
+        **pilot,
+        "provenance": {
+            key: value for key, value in provenance.items() if key != "pairs"
+        },
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base-dir", type=Path, required=True)
+    parser.add_argument("--adapter-dir", type=Path, required=True)
+    parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--device", default="cuda:0")
+    parser.add_argument("--expected-base-revision", default=None)
+    parser.add_argument("--expected-base-sha256", default=None)
+    parser.add_argument("--expected-adapter-sha256", default=None)
+    parser.add_argument("--expected-lora-pairs", type=int, default=None)
+    args = parser.parse_args()
+    merger = _load_merger()
+    provenance = validate_provenance(
+        args.base_dir,
+        args.adapter_dir,
+        expected_base_revision=(
+            args.expected_base_revision or merger.EXPECTED_BASE_REVISION
+        ),
+        expected_base_sha256=args.expected_base_sha256 or merger.EXPECTED_BASE_SHA256,
+        expected_adapter_sha256=(
+            args.expected_adapter_sha256 or merger.EXPECTED_ADAPTER_SHA256
+        ),
+        expected_pair_count=args.expected_lora_pairs or merger.EXPECTED_LORA_PAIRS,
+    )
+    import torch
+    from qwen_tts import Qwen3TTSModel
+
+    model = Qwen3TTSModel.from_pretrained(
+        str(args.model_dir),
+        device_map=args.device,
+        dtype=torch.bfloat16,
+        local_files_only=True,
+        low_cpu_mem_usage=True,
+        offload_state_dict=True,
+    )
+    pilot = InMemoryLoRABetaPilot(
+        model.model, args.adapter_dir / "adapter.safetensors", provenance
+    )
+    result = pilot.run()
+    write_manifest(args.manifest, provenance, result)
+    print(
+        json.dumps(
+            {key: value for key, value in result.items() if key != "results"},
+            indent=2,
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+

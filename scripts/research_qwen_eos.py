@@ -154,10 +154,25 @@ class TalkerObservation:
     """
 
     def __init__(
-        self, talker: Any, *, enabled: bool = True, early_eos_max_frames: int = 2
+        self,
+        talker: Any,
+        *,
+        enabled: bool = True,
+        early_eos_max_frames: int = 2,
+        pristine: bool = False,
+        max_steps: int = 512,
+        max_score_bytes: int = 64 * 1024 * 1024,
     ):
         self.talker = talker
         self.enabled = enabled
+        self.pristine = pristine
+        if max_steps <= 0:
+            raise ValueError("max_steps must be positive")
+        if max_score_bytes <= 0:
+            raise ValueError("max_score_bytes must be positive")
+        self.max_steps = max_steps
+        self.max_score_bytes = max_score_bytes
+        self._score_bytes = 0
         self.early_eos_max_frames = early_eos_max_frames
         self.eos_id = int(talker.config.codec_eos_token_id)
         self.steps: list[dict[str, Any]] = []
@@ -173,6 +188,11 @@ class TalkerObservation:
         self._calls = 0
 
     def begin_step(self, input_ids: Any, scores: Any) -> None:
+        if len(self.steps) >= self.max_steps:
+            raise RuntimeError("activation/token trace step limit exceeded")
+        self._score_bytes += int(scores.numel() * scores.element_size())
+        if self._score_bytes > self.max_score_bytes:
+            raise RuntimeError("activation/token trace byte limit exceeded")
         row = scores[0].detach().clone()
         self.raw.append(row.cpu())
         eos = row[self.eos_id]
@@ -195,6 +215,13 @@ class TalkerObservation:
             raise ValueError(
                 "EOS observation is qualified only for Transformers 4.57.3"
             )
+        if self.pristine:
+            # A pristine baseline must not replace either the Talker sampler or
+            # the class method.  The caller can still use this object to record
+            # metadata, but no observation code runs in this mode.
+            self._patched = False
+            return self
+        self._patched = True
         self._had_instance_method = "_sample" in self.talker.__dict__
         self._instance_method = self.talker.__dict__.get("_sample")
         self._talker_type = type(self.talker)
@@ -209,7 +236,21 @@ class TalkerObservation:
             generation_config: Any,
             **kwargs: Any,
         ) -> Any:
-            del model
+            if model is not self.talker:
+                # The class-level seam is needed by GenerationMixin on some
+                # pinned runtimes, but it must never redirect another Talker
+                # instance into this observation.  Dispatch the saved class
+                # implementation for foreign instances.
+                if self._class_method is None:
+                    raise RuntimeError("foreign Talker instance reached observer")
+                foreign = MethodType(self._class_method, model)
+                return foreign(
+                    input_ids,
+                    logits_processor=logits_processor,
+                    stopping_criteria=stopping_criteria,
+                    generation_config=generation_config,
+                    **kwargs,
+                )
             self._calls += 1
             if self._calls != 1 or input_ids.shape[0] != 1:
                 raise ValueError(
@@ -302,7 +343,14 @@ class TalkerObservation:
             "code_groups": int(raw_codes.shape[1]),
             "eos_token_id": self.eos_id,
             "observation_enabled": self.enabled,
+            "pristine_baseline": self.pristine,
+            "activation_trace_limits": {
+                "max_steps": self.max_steps,
+                "max_score_bytes": self.max_score_bytes,
+                "score_bytes": self._score_bytes,
+            },
         }
+        self._record_frame_mapping()
         if self.enabled:
             observed = [step["selected_token_id"] for step in self.steps]
             if observed != self.selected_ids:
@@ -339,7 +387,52 @@ class TalkerObservation:
             raise ValueError("Talker returned no codec histories")
         self.raw_codes = torch.stack(frames, dim=1)[0].detach().cpu()
 
+    def _record_frame_mapping(self) -> None:
+        """Record the autoregressive token/frame offset explicitly.
+
+        Qwen's first selected Talker token is a prompt/transition token; the
+        first complete codec frame is therefore produced by selected token 1.
+        Keeping this mapping in the receipt prevents treating the final EOS or
+        MAX_TOKENS token as a complete audio frame.
+        """
+        frame_count = self.summary.get("complete_audio_frames")
+        if frame_count is None:
+            self.summary["selected_token_frame_map"] = []
+            self.summary["selected_final_token_id"] = (
+                self.selected_ids[-1] if self.selected_ids else None
+            )
+            self.summary["last_full_audio_frame_index"] = None
+            return
+        mapping = []
+        for index, token_id in enumerate(self.selected_ids):
+            frame_index = index - 1
+            mapping.append(
+                {
+                    "selected_index": index,
+                    "token_id": token_id,
+                    "frame_index": (
+                        frame_index if 0 <= frame_index < frame_count else None
+                    ),
+                    "complete_audio_frame": 0 <= frame_index < frame_count,
+                }
+            )
+        self.summary["selected_token_frame_map"] = mapping
+        self.summary["selected_final_token_id"] = (
+            self.selected_ids[-1] if self.selected_ids else None
+        )
+        self.summary["last_full_audio_frame_index"] = frame_count - 1
+        self.summary["last_full_audio_frame_token_id"] = next(
+            (
+                item["token_id"]
+                for item in reversed(mapping)
+                if item["complete_audio_frame"]
+            ),
+            None,
+        )
+
     def __exit__(self, *_: Any) -> None:
+        if not getattr(self, "_patched", False):
+            return
         if self._had_instance_method:
             self.talker._sample = self._instance_method
         else:

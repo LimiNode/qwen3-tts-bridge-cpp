@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from research_qwen_eos import TalkerObservation
+from source_lab_identity import ensure_read_only_inputs, validate_model_dir_identity
 
 REFERENCE_TEXT = (
     "Я твой слуга, я твой работник. Жёлтый луч мягко лёг на шестерёнки; "
@@ -123,6 +124,38 @@ def write_json(path: Path, value: Any) -> None:
     )
 
 
+def _enforce_process_limits(
+    args: argparse.Namespace, output_dir: Path, torch: Any, np: Any
+) -> None:
+    """Fail closed on bounded research dumps and process memory.
+
+    The outer window runner also enforces aggregate limits.  This inner guard
+    catches a single oversized activation dump before the next case starts.
+    """
+    import shutil
+
+    output_bytes = sum(
+        path.stat().st_size for path in output_dir.rglob("*") if path.is_file()
+    )
+    if output_bytes > args.max_output_bytes:
+        raise RuntimeError("source-lab output byte limit exceeded")
+    try:
+        import psutil
+
+        rss = psutil.Process().memory_info().rss
+    except ImportError:
+        rss = 0
+    if rss > args.max_rss_bytes:
+        raise RuntimeError("source-lab resident-memory limit exceeded")
+    if shutil.disk_usage(output_dir).free < 2 * 1024**3:
+        raise RuntimeError("source-lab disk reserve exhausted")
+    if torch.cuda.is_available() and args.device.startswith("cuda"):
+        index = torch.device(args.device).index or 0
+        used = int(torch.cuda.memory_reserved(index))
+        if used > args.max_vram_bytes:
+            raise RuntimeError("source-lab VRAM limit exceeded")
+
+
 def run(args: argparse.Namespace) -> dict[str, Any]:
     if (
         sys.prefix == sys.base_prefix
@@ -136,6 +169,13 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     from qwen_tts import Qwen3TTSModel
 
     cases = load_cases(args.cases)
+    model_identity = validate_model_dir_identity(
+        args.model_dir,
+        args.identity_manifest,
+        args.checkpoint_weights,
+        args.checkpoint_sha256,
+    )
+    input_protection = ensure_read_only_inputs(args.model_dir)
     if args.output_dir.exists():
         raise FileExistsError(f"refusing to overwrite {args.output_dir}")
     args.output_dir.mkdir(parents=True)
@@ -153,14 +193,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         else REFERENCE_TEXT,
         "results": [],
     }
+    receipt["model_identity"] = model_identity
+    receipt["model_input_protection"] = input_protection
     if args.checkpoint_weights:
-        if not args.checkpoint_sha256:
-            raise ValueError(
-                "--checkpoint-sha256 is required with --checkpoint-weights"
-            )
-        checkpoint_hash = sha256(args.checkpoint_weights)
-        if checkpoint_hash != args.checkpoint_sha256:
-            raise ValueError("checkpoint SHA-256 differs from frozen identity")
         receipt["checkpoint_identity"] = artifact(args.checkpoint_weights)
     if args.identity_manifest:
         receipt["identity_manifest"] = artifact(args.identity_manifest)
@@ -213,11 +248,26 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 
         tts.model.talker.generate = capture_talker_generate
         for case in cases:
-            variants = (
-                (False, True) if args.observe == "compare" else (args.observe == "on",)
-            )
+            variants: list[tuple[str, bool, bool]] = []
+            if args.pristine_baseline:
+                variants.append(("pristine", False, True))
+            if args.observe == "compare":
+                variants.extend((("off", False, False), ("on", True, False)))
+            else:
+                variants.append(
+                    (
+                        "on" if args.observe == "on" else "off",
+                        args.observe == "on",
+                        False,
+                    )
+                )
             outputs = []
-            for observed in variants:
+            for suffix, observed, pristine in variants:
+                # A pristine run must invoke both Talker.generate and
+                # Talker._sample without instance/class monkey patches.
+                tts.model.talker.generate = (
+                    original_talker_generate if pristine else capture_talker_generate
+                )
                 seed = case.get("seed", args.seed)
                 random.seed(seed)
                 np.random.seed(seed % (2**32))
@@ -226,9 +276,13 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                     torch.cuda.synchronize(args.device)
                 started = time.perf_counter()
                 with TalkerObservation(
-                    tts.model.talker, enabled=observed
+                    tts.model.talker,
+                    enabled=observed,
+                    pristine=pristine,
+                    max_steps=args.max_trace_steps,
+                    max_score_bytes=args.max_trace_bytes,
                 ) as observation:
-                    active_observation = observation
+                    active_observation = None if pristine else observation
                     try:
                         wavs, sample_rate = tts.generate_voice_clone(
                             text=case["text"],
@@ -253,7 +307,6 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                     torch.cuda.synchronize(args.device)
                 elapsed = time.perf_counter() - started
                 wav = np.asarray(wavs[0])
-                suffix = "observed" if observed else "unobserved"
                 case_dir = args.output_dir / f"{case['name']}-{suffix}"
                 trace = observation.save(case_dir)
                 np.save(case_dir / "pcm.npy", wav, allow_pickle=False)
@@ -267,6 +320,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                     "language": case["language"],
                     "seed": seed,
                     "observed": observed,
+                    "pristine_baseline": pristine,
                     "sample_rate": sample_rate,
                     "samples": int(wav.shape[0]),
                     "duration_seconds": float(wav.shape[0] / sample_rate),
@@ -289,15 +343,16 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 )
                 outputs.append((wav, codes, trace))
                 write_json(args.output_dir / "results.json", receipt)
+                _enforce_process_limits(args, args.output_dir, torch, np)
             if args.observe == "compare":
                 equivalence = {
-                    "pcm_exact": bool(np.array_equal(outputs[0][0], outputs[1][0])),
+                    "pcm_exact": bool(np.array_equal(outputs[-2][0], outputs[-1][0])),
                     "complete_codes_exact": bool(
-                        np.array_equal(outputs[0][1], outputs[1][1])
+                        np.array_equal(outputs[-2][1], outputs[-1][1])
                     ),
                     "selected_ids_exact": (
-                        outputs[0][2]["selected_token_ids"]
-                        == outputs[1][2]["selected_token_ids"]
+                        outputs[-2][2].get("selected_token_ids")
+                        == outputs[-1][2].get("selected_token_ids")
                     ),
                 }
                 receipt["results"][-1]["observation_equivalence"] = equivalence
@@ -309,6 +364,9 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         receipt["failure"] = traceback.format_exc()
         raise
     finally:
+        # Never leave a bound wrapper on the model object after the run.
+        if "tts" in locals() and "original_talker_generate" in locals():
+            tts.model.talker.generate = original_talker_generate
         write_json(args.output_dir / "results.json", receipt)
     return receipt
 
@@ -334,7 +392,32 @@ def main() -> None:
     parser.add_argument(
         "--observe", choices=("on", "off", "compare"), default="compare"
     )
+    parser.add_argument(
+        "--pristine-baseline",
+        action="store_true",
+        help="also run a no-monkey-patch baseline before observer variants",
+    )
     parser.add_argument("--seed", type=int, default=64)
+    parser.add_argument(
+        "--max-trace-steps", type=int, default=512,
+        help="bounded activation/token trace length",
+    )
+    parser.add_argument(
+        "--max-trace-bytes", type=int, default=64 * 1024 * 1024,
+        help="bounded sampler score dump size",
+    )
+    parser.add_argument(
+        "--max-rss-bytes", type=int, default=32 * 1024**3,
+        help="abort if this process exceeds the resident-memory cap",
+    )
+    parser.add_argument(
+        "--max-output-bytes", type=int, default=1024**3,
+        help="abort before diagnostic output exceeds this size",
+    )
+    parser.add_argument(
+        "--max-vram-bytes", type=int, default=18 * 1024**3,
+        help="abort if the current CUDA allocator reservation exceeds this size",
+    )
     parser.add_argument(
         "--max-new-tokens", type=int, choices=range(2, 513), default=512
     )
