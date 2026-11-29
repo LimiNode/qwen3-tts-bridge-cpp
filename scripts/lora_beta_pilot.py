@@ -13,6 +13,8 @@ import hashlib
 import importlib.util
 import json
 import math
+import random
+import time
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -236,12 +238,154 @@ def write_manifest(
     )
 
 
+def _artifact(path: Path) -> dict[str, Any]:
+    return {
+        "path": str(path),
+        "bytes": path.stat().st_size,
+        "sha256": sha256_file(path),
+    }
+
+
+def _load_cases(path: Path) -> list[dict[str, Any]]:
+    value = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(value, list) or not value:
+        raise ValueError("cases must be a non-empty JSON list")
+    names: set[str] = set()
+    for case in value:
+        if not isinstance(case, dict):
+            raise ValueError("every case must be an object")
+        name = case.get("name")
+        if not isinstance(name, str) or not name or name in names:
+            raise ValueError(f"invalid or duplicate case name: {name!r}")
+        names.add(name)
+        if not isinstance(case.get("text"), str) or not case["text"].strip():
+            raise ValueError(f"missing case text: {name}")
+        if not isinstance(case.get("language"), str) or not case["language"]:
+            raise ValueError(f"missing case language: {name}")
+    return value
+
+
+def _seed_everything(seed: int, torch: Any, np: Any) -> None:
+    random.seed(seed)
+    np.random.seed(seed % (2**32))
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
+def _generation_kwargs(case: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "text": case["text"],
+        "language": case["language"],
+        "do_sample": True,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 0.9,
+        "subtalker_dosample": True,
+        "subtalker_top_k": 50,
+        "subtalker_top_p": 1.0,
+        "subtalker_temperature": 0.9,
+        "repetition_penalty": 1.05,
+        "max_new_tokens": int(case.get("max_new_tokens", 256)),
+    }
+
+
+def run_generation_matrix(
+    tts: Any,
+    pilot: InMemoryLoRABetaPilot,
+    *,
+    reference: Path,
+    reference_text: str,
+    cases: list[dict[str, Any]],
+    output_dir: Path,
+    seed: int,
+    device: str,
+    betas: Iterable[float] = BETA_VALUES,
+    max_trace_steps: int = 512,
+    max_trace_bytes: int = 64 * 1024 * 1024,
+) -> list[dict[str, Any]]:
+    """Generate the compact β corpus from one resident model.
+
+    Every WAV is intentionally marked ``not_assessed``.  The observation hook
+    runs before codec trimming and records raw EOS logits, selected IDs,
+    complete frames, and the stop reason alongside PCM.
+    """
+    import numpy as np
+    import soundfile as sf
+    import torch
+    from research_qwen_eos import TalkerObservation
+
+    prompt = tts.create_voice_clone_prompt(
+        ref_audio=str(reference),
+        ref_text=reference_text,
+        x_vector_only_mode=False,
+    )
+    output_dir.mkdir(parents=True, exist_ok=False)
+    results: list[dict[str, Any]] = []
+    for beta in _validate_beta_values(betas):
+        delta = pilot.apply(beta)
+        for case in cases:
+            case_seed = int(case.get("seed", seed))
+            _seed_everything(case_seed, torch, np)
+            started = time.perf_counter()
+            with TalkerObservation(
+                tts.model.talker,
+                enabled=True,
+                max_steps=max_trace_steps,
+                max_score_bytes=max_trace_bytes,
+            ) as observation:
+                wavs, sample_rate = tts.generate_voice_clone(
+                    voice_clone_prompt=prompt,
+                    **_generation_kwargs(case),
+                )
+            if device.startswith("cuda"):
+                torch.cuda.synchronize(device)
+            wav = np.asarray(wavs[0])
+            case_dir = output_dir / f"beta-{beta:.2f}-{case['name']}"
+            case_dir.mkdir()
+            np.save(case_dir / "pcm.npy", wav, allow_pickle=False)
+            sf.write(case_dir / "audio.wav", wav, sample_rate)
+            observation.save(case_dir)
+            results.append(
+                {
+                    "beta": beta,
+                    "name": case["name"],
+                    "seed": case_seed,
+                    "sample_rate": sample_rate,
+                    "samples": int(wav.shape[0]),
+                    "duration_seconds": float(wav.shape[0] / sample_rate),
+                    "elapsed_seconds": time.perf_counter() - started,
+                    "delta": {
+                        key: value
+                        for key, value in delta.items()
+                        if key != "target_stats"
+                    },
+                    "stop": observation.summary,
+                    "trace": _artifact(case_dir / "trace.json"),
+                    "codes": _artifact(case_dir / "complete-codes.npy"),
+                    "sampler_scores": _artifact(case_dir / "sampler-scores.npz"),
+                    "pcm": _artifact(case_dir / "pcm.npy"),
+                    "wav": _artifact(case_dir / "audio.wav"),
+                    "listening": "not_assessed",
+                }
+            )
+    pilot.restore()
+    return results
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-dir", type=Path, required=True)
     parser.add_argument("--adapter-dir", type=Path, required=True)
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--reference", type=Path)
+    parser.add_argument("--reference-text", type=Path)
+    parser.add_argument("--cases", type=Path)
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--seed", type=int, default=64)
+    parser.add_argument("--max-trace-steps", type=int, default=512)
+    parser.add_argument("--max-trace-bytes", type=int, default=64 * 1024 * 1024)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--expected-base-revision", default=None)
     parser.add_argument("--expected-base-sha256", default=None)
@@ -276,6 +420,38 @@ def main() -> int:
         model.model, args.adapter_dir / "adapter.safetensors", provenance
     )
     result = pilot.run()
+    generation_arguments = (
+        args.reference,
+        args.reference_text,
+        args.cases,
+        args.output_dir,
+    )
+    if any(generation_arguments) and not all(generation_arguments):
+        raise ValueError(
+            "reference, reference-text, cases, and output-dir must be supplied together"
+        )
+    if args.reference:
+        cases = _load_cases(args.cases)
+        reference_text = args.reference_text.read_text(encoding="utf-8-sig")
+        result["generation"] = {
+            "reference": _artifact(args.reference),
+            "reference_text": reference_text,
+            "cases": cases,
+            "seed": args.seed,
+            "listening": "not_assessed",
+            "results": run_generation_matrix(
+                model,
+                pilot,
+                reference=args.reference,
+                reference_text=reference_text,
+                cases=cases,
+                output_dir=args.output_dir,
+                seed=args.seed,
+                device=args.device,
+                max_trace_steps=args.max_trace_steps,
+                max_trace_bytes=args.max_trace_bytes,
+            ),
+        }
     write_manifest(args.manifest, provenance, result)
     print(
         json.dumps(

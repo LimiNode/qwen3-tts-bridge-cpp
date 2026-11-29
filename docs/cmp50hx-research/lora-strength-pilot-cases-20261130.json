@@ -1,0 +1,44 @@
+[
+  {
+    "name": "ru-yes",
+    "text": "Да.",
+    "language": "Russian",
+    "seed": 64,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-no",
+    "text": "Нет.",
+    "language": "Russian",
+    "seed": 64,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-ladno",
+    "text": "Ладно.",
+    "language": "Russian",
+    "seed": 64,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "en-all-right",
+    "text": "All right.",
+    "language": "English",
+    "seed": 64,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-mgu-long",
+    "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.",
+    "language": "Russian",
+    "seed": 64,
+    "max_new_tokens": 256
+  },
+  {
+    "name": "ru-stress-contrast",
+    "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+    "language": "Russian",
+    "seed": 64,
+    "max_new_tokens": 192
+  }
+]
