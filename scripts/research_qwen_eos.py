@@ -346,9 +346,20 @@ class TalkerObservation:
         import numpy as np
 
         directory.mkdir(parents=True, exist_ok=False)
-        np.save(
-            directory / "complete-codes.npy", self.codes.numpy(), allow_pickle=False
-        )
+        if self.codes is None:
+            # A model/runtime that does not expose the Talker histories is a
+            # valid diagnostic failure, not permission to infer them from PCM.
+            # Keep the selected-token trace and mark complete-frame evidence
+            # unavailable instead of aborting the whole bounded run.
+            self.summary["complete_codec_frames_before_trim"] = None
+            self.summary["complete_audio_frames"] = None
+            self.summary["complete_codes_status"] = "not_exposed_by_runtime"
+            empty_codes = np.empty((0, 0), dtype=np.int64)
+            np.save(directory / "complete-codes.npy", empty_codes, allow_pickle=False)
+        else:
+            np.save(
+                directory / "complete-codes.npy", self.codes.numpy(), allow_pickle=False
+            )
         if self.enabled:
             np.savez_compressed(
                 directory / "sampler-scores.npz",
