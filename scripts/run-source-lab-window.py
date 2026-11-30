@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import ctypes
 import json
 import os
 import shutil
 import subprocess
 import time
+from ctypes import wintypes
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -58,15 +60,74 @@ def process_tree_rss(process: subprocess.Popen) -> int:
         return 0
 
 
-def host_memory_snapshot() -> dict[str, int]:
+class _PerformanceInformation(ctypes.Structure):
+    """Subset of Win32 PERFORMANCE_INFORMATION used by the commit guard."""
+
+    _fields_ = [
+        ("cb", wintypes.DWORD),
+        ("CommitTotal", ctypes.c_size_t),
+        ("CommitLimit", ctypes.c_size_t),
+        ("CommitPeak", ctypes.c_size_t),
+        ("PhysicalTotal", ctypes.c_size_t),
+        ("PhysicalAvailable", ctypes.c_size_t),
+        ("SystemCache", ctypes.c_size_t),
+        ("KernelTotal", ctypes.c_size_t),
+        ("KernelPaged", ctypes.c_size_t),
+        ("KernelNonpaged", ctypes.c_size_t),
+        ("PageSize", ctypes.c_size_t),
+        ("HandleCount", wintypes.DWORD),
+        ("ProcessCount", wintypes.DWORD),
+        ("ThreadCount", wintypes.DWORD),
+    ]
+
+
+def _windows_commit_snapshot() -> dict[str, int | str]:
+    """Read system commit from Win32, in bytes rather than pages."""
+    if os.name != "nt":
+        raise RuntimeError("Windows commit API requested on a non-Windows host")
+    psapi = ctypes.WinDLL("psapi", use_last_error=True)
+    get_performance_info = psapi.GetPerformanceInfo
+    get_performance_info.argtypes = [
+        ctypes.POINTER(_PerformanceInformation),
+        wintypes.DWORD,
+    ]
+    get_performance_info.restype = wintypes.BOOL
+    info = _PerformanceInformation()
+    info.cb = ctypes.sizeof(info)
+    if not get_performance_info(ctypes.byref(info), info.cb):
+        error = ctypes.get_last_error()
+        raise ctypes.WinError(error)
+    page_size = int(info.PageSize)
+    return {
+        "commit_used_bytes": int(info.CommitTotal) * page_size,
+        "commit_limit_bytes": int(info.CommitLimit) * page_size,
+        "commit_peak_bytes": int(info.CommitPeak) * page_size,
+        "commit_page_size_bytes": page_size,
+        "commit_source": "GetPerformanceInfo",
+    }
+
+
+def host_memory_snapshot() -> dict[str, int | str]:
     virtual = psutil.virtual_memory()
     swap = psutil.swap_memory()
+    if os.name == "nt":
+        commit = _windows_commit_snapshot()
+    else:
+        # psutil has no portable system-commit API.  Keep this fallback
+        # explicit: these values are physical-memory counters, not Windows
+        # commit accounting, and must not be presented as equivalent.
+        commit = {
+            "commit_used_bytes": int(virtual.used),
+            "commit_limit_bytes": int(virtual.total),
+            "commit_peak_bytes": 0,
+            "commit_page_size_bytes": 0,
+            "commit_source": "psutil_virtual_memory_fallback",
+        }
     return {
         "rss_available_bytes": int(virtual.available),
-        "commit_used_bytes": int(virtual.used),
-        "commit_limit_bytes": int(virtual.total),
         "pagefile_used_bytes": int(swap.used),
         "pagefile_total_bytes": int(swap.total),
+        **commit,
     }
 
 
@@ -120,6 +181,7 @@ def main() -> None:
         peak = 0
         peak_rss = 0
         peak_memory: dict[str, int] = {}
+        commit_measurement_source = None
         with (
             (output / (name + ".stdout.log")).open("xb") as stdout,
             (output / (name + ".stderr.log")).open("xb") as stderr,
@@ -136,9 +198,11 @@ def main() -> None:
                     peak = max(peak, used)
                     peak_rss = max(peak_rss, process_tree_rss(process))
                     memory = host_memory_snapshot()
+                    commit_measurement_source = str(memory["commit_source"])
                     peak_memory = {
                         key: max(peak_memory.get(key, 0), value)
                         for key, value in memory.items()
+                        if isinstance(value, int)
                     }
                     payload = sum(
                         p.stat().st_size for p in output.rglob("*") if p.is_file()
@@ -153,7 +217,11 @@ def main() -> None:
                         reason = "vram_cap"
                     elif max_rss and peak_rss > max_rss:
                         reason = "rss_cap"
-                    elif max_commit and memory["commit_used_bytes"] > max_commit:
+                    elif (
+                        max_commit
+                        and memory["commit_source"] == "GetPerformanceInfo"
+                        and memory["commit_used_bytes"] > max_commit
+                    ):
                         reason = "commit_cap"
                     elif max_pagefile and memory["pagefile_used_bytes"] > max_pagefile:
                         reason = "pagefile_cap"
@@ -172,6 +240,7 @@ def main() -> None:
                 "peak_gpu_bytes": peak,
                 "peak_rss_bytes": peak_rss,
                 "peak_memory": peak_memory,
+                "commit_measurement_source": commit_measurement_source,
             }
         )
         result["elapsed_seconds"] = time.monotonic() - started

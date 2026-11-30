@@ -438,6 +438,13 @@ def main() -> int:
     parser.add_argument("--cases", type=Path)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--seed", type=int, default=64)
+    parser.add_argument(
+        "--betas",
+        type=float,
+        nargs="+",
+        default=list(BETA_VALUES),
+        help="LoRA strengths to apply; defaults to the full pilot matrix",
+    )
     parser.add_argument("--max-trace-steps", type=int, default=512)
     parser.add_argument("--max-trace-bytes", type=int, default=64 * 1024 * 1024)
     parser.add_argument("--device", default="cuda:0")
@@ -483,7 +490,8 @@ def main() -> int:
     resident_identity = validate_resident_base_identity(
         pilot, args.base_dir / "model.safetensors"
     )
-    result = pilot.run()
+    betas = _validate_beta_values(args.betas)
+    result = pilot.run(betas)
     result["model_dir_identity"] = model_identity
     result["resident_base_identity"] = resident_identity
     generation_arguments = (
@@ -514,6 +522,7 @@ def main() -> int:
                 output_dir=args.output_dir,
                 seed=args.seed,
                 device=args.device,
+                betas=betas,
                 max_trace_steps=args.max_trace_steps,
                 max_trace_bytes=args.max_trace_bytes,
             ),
