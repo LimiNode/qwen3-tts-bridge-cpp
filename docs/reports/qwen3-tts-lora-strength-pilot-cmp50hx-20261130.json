@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "scope": "research_only_not_release_acceptance",
+  "status": "mechanically_complete_listening_not_assessed",
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "compute_capability": "7.5",
+    "gpu_window_seconds": 1800,
+    "single_process": true,
+    "max_vram_bytes": 19327352832,
+    "max_output_bytes": 1073741824
+  },
+  "inputs": {
+    "base_sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+    "adapter_sha256": "702338d0e81ef8d04715ebd19ebe5eaf43b83446c04ee37f1a9108a9235f2b99",
+    "reference_sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+    "seed": 64,
+    "adapter_pairs": 196,
+    "checkpoint_writes": false,
+    "base_state_restored_after_pilot": true
+  },
+  "betas": [0.25, 0.30, 0.35, 0.40, 0.45, 0.50],
+  "corpus": [
+    "ru-yes",
+    "ru-no",
+    "ru-ladno",
+    "en-all-right",
+    "ru-mgu-long",
+    "ru-stress-contrast"
+  ],
+  "results": {
+    "cases": 36,
+    "all_stop_reason": "EOS",
+    "complete_audio_frames_by_beta": {
+      "0.25": [11, 11, 11, 18, 97, 57],
+      "0.30": [11, 11, 11, 16, 95, 56],
+      "0.35": [16, 14, 16, 17, 93, 56],
+      "0.40": [14, 11, 16, 16, 98, 52],
+      "0.45": [8, 14, 16, 18, 98, 57],
+      "0.50": [4, 13, 15, 18, 99, 50]
+    },
+    "semantic_completeness": "not_assessed",
+    "listening": "not_assessed"
+  },
+  "artifacts": {
+    "manifest": {
+      "path": ".tmp/lora-strength-pilot-20261130/beta-manifest.json",
+      "sha256": "a3335787dbee37d246152cf24733609b1107de5c7c28fa5a7012a59c9ecac149"
+    },
+    "listening_directory": ".tmp/lora-strength-pilot-20261130/listening-beta-matrix",
+    "listening_bytes": 96205817,
+    "weight_inventory_with_cf": {
+      "path": ".tmp/lora-strength-pilot-20261130/weight-inventory-with-cf.json",
+      "sha256": "f9723e464c6c6abc145cb982575f63b2fd0a2e3a4eeab1cbc8daafd781dfa2eb"
+    }
+  },
+  "superseded_attempts": [
+    "The first harness attempt exposed CPU/GPU delta placement and was discarded before model output.",
+    "The second attempt exposed excessive resident full-delta storage and was discarded after five beta-0.25 WAVs."
+  ],
+  "disposition": "R1 remains NO-GO; no beta is promoted and no model checkpoint is published."
+}

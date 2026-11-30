@@ -43,6 +43,59 @@ def artifact(path: Path) -> dict[str, Any]:
     return {"path": str(path), "bytes": path.stat().st_size, "sha256": sha256(path)}
 
 
+def compare_loader_receipts(
+    current: dict[str, Any], reference_path: Path
+) -> dict[str, Any]:
+    """Compare artifacts from two explicitly requested loader modes."""
+    reference = json.loads(reference_path.read_text(encoding="utf-8"))
+    current_results = {
+        (item["name"], item.get("variant", "observed")): item
+        for item in current.get("results", [])
+    }
+    reference_results = {
+        (item["name"], item.get("variant", "observed")): item
+        for item in reference.get("results", [])
+    }
+    if set(current_results) != set(reference_results):
+        raise ValueError("loader receipts contain different case variants")
+    cases: list[dict[str, Any]] = []
+    for key in sorted(current_results):
+        left = current_results[key]
+        right = reference_results[key]
+        left_trace = json.loads(
+            Path(left["trace"]["path"]).read_text(encoding="utf-8")
+        )
+        right_trace = json.loads(
+            Path(right["trace"]["path"]).read_text(encoding="utf-8")
+        )
+        cases.append(
+            {
+                "name": key[0],
+                "variant": key[1],
+                "pcm_exact": left["pcm"]["sha256"] == right["pcm"]["sha256"],
+                "complete_codes_exact": left["codes"]["sha256"]
+                == right["codes"]["sha256"],
+                "selected_ids_exact": left_trace.get("selected_token_ids")
+                == right_trace.get("selected_token_ids"),
+            }
+        )
+    weights_exact = current.get("model_identity") == reference.get("model_identity")
+    return {
+        "reference": artifact(reference_path),
+        "weights_identity_exact": weights_exact,
+        "cases": cases,
+        "all_exact": weights_exact
+        and all(
+            all(
+                value
+                for field, value in item.items()
+                if field not in {"name", "variant"}
+            )
+            for item in cases
+        ),
+    }
+
+
 def load_cases(path: Path) -> list[dict[str, Any]]:
     cases = json.loads(path.read_text(encoding="utf-8-sig"))
     if not isinstance(cases, list) or not cases:
@@ -313,6 +366,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 sf.write(case_dir / "audio.wav", wav, sample_rate)
                 result = {
                     "name": case["name"],
+                    "variant": suffix,
                     "text": case["text"],
                     "text_utf8_sha256": hashlib.sha256(
                         case["text"].encode()
@@ -358,6 +412,12 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 receipt["results"][-1]["observation_equivalence"] = equivalence
                 if not all(equivalence.values()):
                     raise RuntimeError(f"observation changed case: {case['name']}")
+        if args.loader_equivalence_against:
+            receipt["loader_equivalence"] = compare_loader_receipts(
+                receipt, args.loader_equivalence_against
+            )
+            if not receipt["loader_equivalence"]["all_exact"]:
+                raise RuntimeError("default/lowmem loader outputs differ")
         receipt["status"] = "mechanical_complete_listening_not_assessed"
     except Exception:
         receipt["status"] = "failed"
@@ -388,6 +448,11 @@ def main() -> None:
     )
     parser.add_argument(
         "--loader-flags", choices=("default", "lowmem"), default="lowmem"
+    )
+    parser.add_argument(
+        "--loader-equivalence-against",
+        type=Path,
+        help="compare this run with a prior source-lab results.json",
     )
     parser.add_argument(
         "--observe", choices=("on", "off", "compare"), default="compare"

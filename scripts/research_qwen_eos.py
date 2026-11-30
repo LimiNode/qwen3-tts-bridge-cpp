@@ -401,7 +401,12 @@ class TalkerObservation:
             self.summary["selected_final_token_id"] = (
                 self.selected_ids[-1] if self.selected_ids else None
             )
+            self.summary["last_selected_talker_token_id"] = (
+                self.selected_ids[-1] if self.selected_ids else None
+            )
             self.summary["last_full_audio_frame_index"] = None
+            self.summary["last_complete_codec_frame_index"] = None
+            self.summary["last_complete_codec_frame"] = None
             return
         mapping = []
         for index, token_id in enumerate(self.selected_ids):
@@ -420,7 +425,14 @@ class TalkerObservation:
         self.summary["selected_final_token_id"] = (
             self.selected_ids[-1] if self.selected_ids else None
         )
+        self.summary["last_selected_talker_token_id"] = (
+            self.selected_ids[-1] if self.selected_ids else None
+        )
         self.summary["last_full_audio_frame_index"] = frame_count - 1
+        self.summary["last_complete_codec_frame_index"] = frame_count - 1
+        self.summary["last_complete_codec_frame"] = (
+            self.codes[-1].tolist() if frame_count and self.codes is not None else None
+        )
         self.summary["last_full_audio_frame_token_id"] = next(
             (
                 item["token_id"]

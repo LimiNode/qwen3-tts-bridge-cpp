@@ -121,9 +121,8 @@ class InMemoryLoRABetaPilot:
         self.provenance = provenance
         self._state = model.state_dict()
         self._originals: dict[str, torch.Tensor] = {}
-        self._deltas: dict[str, torch.Tensor] = {}
+        self._factors: dict[str, tuple[torch.Tensor, torch.Tensor]] = {}
         pairs = provenance["pairs"]
-        scale = float(provenance["scale"])
         with safe_open(str(adapter_path), framework="pt") as adapter:
             for stem, (a_key, b_key) in pairs.items():
                 target_key = "talker.model." + stem + ".weight"
@@ -150,17 +149,11 @@ class InMemoryLoRABetaPilot:
                     raise ValueError(
                         f"LoRA tensor contains non-finite values: {target_key}"
                     )
-                self._originals[target_key] = target.detach().clone()
-                # Match merger: A/B FP32 matmul, alpha/rank scaling, then each
-                # beta is added to FP32 Base and cast back to resident BF16.
-                raw_delta = torch.matmul(b_source.float(), a_source.float()) * scale
-                if (
-                    not torch.isfinite(raw_delta).all().item()
-                    or raw_delta.abs().max().item() == 0
-                ):
-                    raise ValueError(f"invalid all-zero/non-finite delta: {target_key}")
-                self._deltas[target_key] = raw_delta.detach()
-        if len(self._deltas) != provenance["lora_pair_count"]:
+                # Keep the immutable Base snapshot on CPU. Materialise one
+                # full delta at a time from compact rank factors.
+                self._originals[target_key] = target.detach().cpu().clone()
+                self._factors[target_key] = (b_source.float(), a_source.float())
+        if len(self._factors) != provenance["lora_pair_count"]:
             raise ValueError("resident LoRA target count differs from provenance")
         self.restore()
 
@@ -174,12 +167,19 @@ class InMemoryLoRABetaPilot:
         beta = _validate_beta_values((beta,))[0]
         torch = self._torch
         target_stats: list[dict[str, Any]] = []
+        scale = float(self.provenance["scale"])
         with torch.inference_mode():
             for key, original in self._originals.items():
-                delta = self._deltas[key]
+                b, a = self._factors[key]
+                delta = torch.matmul(b, a) * scale
+                if (
+                    not torch.isfinite(delta).all().item()
+                    or delta.abs().max().item() == 0
+                ):
+                    raise ValueError(f"invalid all-zero/non-finite delta: {key}")
                 effective = delta * beta
                 resident = (original.float() + effective).to(dtype=original.dtype)
-                self._state[key].copy_(resident)
+                self._state[key].copy_(resident.to(device=self._state[key].device))
                 target_stats.append(
                     {
                         "tensor": key,
@@ -315,8 +315,11 @@ def run_generation_matrix(
     import torch
     from research_qwen_eos import TalkerObservation
 
+    reference_audio, reference_rate = sf.read(
+        str(reference), dtype="float32", always_2d=False
+    )
     prompt = tts.create_voice_clone_prompt(
-        ref_audio=str(reference),
+        ref_audio=(reference_audio, reference_rate),
         ref_text=reference_text,
         x_vector_only_mode=False,
     )
@@ -342,10 +345,9 @@ def run_generation_matrix(
                 torch.cuda.synchronize(device)
             wav = np.asarray(wavs[0])
             case_dir = output_dir / f"beta-{beta:.2f}-{case['name']}"
-            case_dir.mkdir()
+            observation.save(case_dir)
             np.save(case_dir / "pcm.npy", wav, allow_pickle=False)
             sf.write(case_dir / "audio.wav", wav, sample_rate)
-            observation.save(case_dir)
             results.append(
                 {
                     "beta": beta,
