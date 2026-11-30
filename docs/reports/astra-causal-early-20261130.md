@@ -41,8 +41,9 @@ Windows commit headroom 51.23 GiB. The final Base trajectory after all edits
 matched the initial trajectory exactly; the GPU is idle. The canonical receipt
 is [astra-causal-early-cmp50hx-20261130.json](astra-causal-early-cmp50hx-20261130.json).
 
-The full matrix is in [compact measurements](astra-causal-early-measurements-20261130.json)
-and the raw campaign remains local under
+The complete 162-row compact matrix, including self, donor and random controls,
+is in [compact measurements](astra-causal-early-measurements-20261130.json).
+The raw campaign remains local under
 `.tmp/base-acceptance/astra-causal-early-cmp50hx-20261130/`.
 
 ### Fixed-history residual swaps
@@ -58,12 +59,15 @@ follows when all positions of the named residual output were replaced:
 | RU → Base, «Нет.» | 0.0205 | 0.665 | 0.616 | 0.463 | 0.568 | 0.599 |
 | RU → Base, «Ладно.» | 0.0264 | 0.907 | 0.929 | 0.922 | 0.877 | 0.859 |
 
-The corresponding self controls are exact and random controls remain close to
-the recipient states. Layer0 itself is a zero-delta negative control: its
-residual input is identical across these weight states. Layers 1–5 therefore
-show a strong, repeatable *transported fixed-history effect*, not proof that a
-particular layer creates the signal. No posthoc layer selection or correction
-was made.
+The corresponding self controls are exact. Most random controls stay near the
+recipient state, but they are exploratory rather than a null distribution: one
+Base → RU «Нет.» layer-2 random control changed raw P(EOS) from 0.999683 to
+0.647388 (margin change −7.5), so it must not be omitted from interpretation.
+Layer0 itself is a zero-delta negative control: its residual input is identical
+across these weight states. Layers 1–5 therefore show a strong bidirectional
+*transported fixed-history effect* within these two frozen cases; an all-position
+swap does not identify the layer where the signal was created. No posthoc layer
+selection or correction was made.
 
 ### Timing slices at layer 5
 
@@ -71,10 +75,12 @@ For Base → RU, raw P(EOS) after «Нет.» was 0.993 with only prefill replac
 0.119 with decode calls replaced, and 0.406 with only the terminal call
 replaced. For «Ладно.» the values were 0.996, 0.477 and 0.545. The reverse
 direction also changed the score, with terminal-only Base values 0.0115 and
-0.00642. This establishes that the effect is accumulated across the trajectory,
-not a single terminal call. It does **not** isolate independent cache mediation:
-decode and residual patches can affect downstream cached state, while same-layer
-K/V already computed before a post-layer patch is unchanged.
+0.00642. All tested timing scopes changed the logits, consistent with a
+distributed, path-dependent influence rather than a single-terminal-only
+explanation. The scopes are not additive or independent cache measurements:
+decode and residual patches can affect downstream cached state, terminal-only is
+a subset of the decode calls, and same-layer K/V already computed before a
+post-layer patch is unchanged.
 
 ### Late natural-EOS control
 

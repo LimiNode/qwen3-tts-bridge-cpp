@@ -18,7 +18,7 @@
   },
   "input_identity": {
     "status": "recorded",
-    "source": "docs/cmp50hx-research/astra-causal-early-plan-20261130.json; full saved RU histories and stage1 LF-containing conditioning",
+    "source": "stage2 plan docs/cmp50hx-research/astra-causal-early-plan-20261130.json (SHA-256 dbe7e00b969cf6e17e1249b01c8c8932aa648f6de8e4587bd7654a5b4454ae1a); frozen stage1 LF-containing conditioning manifest (SHA-256 5db3566d3d7be68336347513a85e3c54050525added4afd5d4bf0874e06a503f)",
     "corpus_sha256": "5db3566d3d7be68336347513a85e3c54050525added4afd5d4bf0874e06a503f"
   },
   "hardware": {
