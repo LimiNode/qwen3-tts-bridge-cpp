@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "acceptance_id": "astra-lora-hybrids-cmp50hx-20261130",
+  "recorded_at": "2026-11-30",
+  "model_family": "other",
+  "backend": "upstream",
+  "bridge_commit": "47840992e27716a23227b09f2e9dc748dadc6d0a",
+  "model_revision": "Base 38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c; RU-stress 9742ba7f6ca86732875c4a910f8f60988183c525c84e99dd724f02424ee88fe0",
+  "runtime_revision": {
+    "python": "3.11.9",
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "qwen_tts": "0.0.4",
+    "interpreter": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\source-lab-20261129\\venv\\Scripts\\python.exe",
+    "qwen_source_tree_sha256": "16e657ee613248707215e0af67f95460f2dbeda4360c7c45d34e37b477a01d55",
+    "transformers_sampler_sha256": "a20024b1e82ed5361a524d238d2197be5407abc91297dd9888c57e8284d63fef",
+    "scope": "Selective early/late LoRA weight screen; research only"
+  },
+  "input_identity": {
+    "status": "recorded",
+    "source": "Frozen hybrid plan and stage1 reference text; preparation commit 47840992e27716a23227b09f2e9dc748dadc6d0a",
+    "corpus_sha256": "ab343837528d82ce81c18fbd3f8ac852ed8531e5f89375b63b67973466bbd685"
+  },
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "compute_capability": "SM75; BF16 emulated, native BF16 unavailable",
+    "driver": "581.94",
+    "cuda": "12.8 runtime; isolated CUDA operation passed",
+    "gpu_uuid": "GPU-40361931-6cb5-ac58-a059-5ba3e70986fb",
+    "gpu_uuid_status": "recorded"
+  },
+  "artifact_root": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130",
+  "artifacts": [
+    {"path":".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/postflight-audit.json","kind":"manifest","bytes":193,"sha256":"d327370cd5135872b55ee507b282e08a59f498149d78f780613e16dd71bdbfcd","availability":{"status":"local","reason":"Verified postflight audit, frozen supervisor plan or complete local payload inventory."}},
+    {"path":".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/artifact-manifest-001.json","kind":"manifest","bytes":28931,"sha256":"9abd49a07c7c20a24b4d2e3c9e0bf56ae17d277fa352f3aac85f0570f9778c2c","availability":{"status":"local","reason":"Verified postflight audit, frozen supervisor plan or complete local payload inventory."}},
+    {"path":".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/window-plan-001.json","kind":"manifest","bytes":1788,"sha256":"d30f1c6928a846119e63c5e2d45ea111c72ee40ef85e06691d69b50fc94df0a5","availability":{"status":"local","reason":"Verified postflight audit, frozen supervisor plan or complete local payload inventory."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/authorization.json", "kind": "json", "bytes": 753, "sha256": "f5649e048b02e2454531a031d784d7f72195d71e0555d824fed112169349b966", "availability": {"status": "local", "reason": "User authorization and resource bounds for this window."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/window.json", "kind": "json", "bytes": 1937, "sha256": "e4c6e6825348f8f0cfac1ba4faf5ce392023389027241dba7a9d557eb4a6abf9", "availability": {"status": "local", "reason": "Supervisor receipt; both jobs returned zero."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/preflight-cuda.json", "kind": "json", "bytes": 4027, "sha256": "889eab7be42d9946aca5cb43377721bc0f4dec0477021386576ce7de0e7b0548", "availability": {"status": "local", "reason": "Locked research runtime and CUDA preflight."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/results.json", "kind": "json", "bytes": 862236, "sha256": "f4d4e8bcebfbdfae9f7caae78dade1abf35f6697055a25a2c456cae645a9cf33", "availability": {"status": "local", "reason": "Full 8-free plus 16-forced campaign receipt; raw payloads remain local."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/manifest.json", "kind": "manifest", "bytes": 4930, "sha256": "22e340e7a51ffbde1ea624ee913294e84093ce859fbc067c263d183495bcac44", "availability": {"status": "local", "reason": "Byte-verified listening packet manifest."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/00-reference.wav", "kind": "wav", "bytes": 844844, "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1", "availability": {"status": "local", "reason": "Reference copied byte-for-byte."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/01-hybrid-a-net.wav", "kind": "wav", "bytes": 23056, "sha256": "a0f157b4c8175e6f1b149a0f4370235d2e240879034c9c56c5a421784fd117bf", "availability": {"status": "local", "reason": "Free Hybrid A output; not yet assessed."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/02-hybrid-a-ladno.wav", "kind": "wav", "bytes": 49904, "sha256": "c009cd6ffd2b3569b47a11b35d6b6aa51f2dd0a9ec1561a3924d6c13e4eaccbd", "availability": {"status": "local", "reason": "Free Hybrid A output; not yet assessed."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/03-hybrid-b-net.wav", "kind": "wav", "bytes": 34562, "sha256": "a1361799ce7b3664d8201c21daf5b7d0ace30e213be70dea38d0314fafbfd80a", "availability": {"status": "local", "reason": "Free Hybrid B output; not yet assessed."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/04-hybrid-b-ladno.wav", "kind": "wav", "bytes": 7714, "sha256": "e579b95a523d5d6dcf4cefd34fe720f7af6e97f1cecc659a25dc41a7a507367d", "availability": {"status": "local", "reason": "Free Hybrid B output; not yet assessed."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/05-base-net.wav", "kind": "wav", "bytes": 42232, "sha256": "056828653413cbff46e655fff6a86368a2443538d9b4bfb90b451b25070c58ed", "availability": {"status": "local", "reason": "Free Base comparison output; not yet assessed in this packet."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/06-base-ladno.wav", "kind": "wav", "bytes": 46068, "sha256": "02ea5d52a56f602d43764c4e0df59b77873c7f6f4dc971ff4735f39b79a38086", "availability": {"status": "local", "reason": "Free Base comparison output; not yet assessed in this packet."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/07-ru-stress-net.wav", "kind": "wav", "bytes": 11550, "sha256": "a7b44c10aa6ef306ca23af6448a586bb46442dac92b3ed0acd3ca15c2bd5ed6a", "availability": {"status": "local", "reason": "Free RU-stress comparison output; not yet assessed in this packet."}},
+    {"path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/08-ru-stress-ladno.wav", "kind": "wav", "bytes": 7714, "sha256": "76b044581722e34237db2e2dab66534f704aa2a3f9e07de3b281828b080ee1a7", "availability": {"status": "local", "reason": "Free RU-stress comparison output; not yet assessed in this packet."}}
+  ],
+  "mechanical": {"model_load": "pass", "pcm": "pass", "natural_eos": "pass", "persistent_repeat": "pass", "restart": "pass"},
+  "human_listening": {
+    "status": "not_run",
+    "observer": "none",
+    "recorded_at": "2026-11-30",
+    "scope": "No human assessment yet of the eight free outputs in this hybrid packet; forced-history outputs are not in the listening packet.",
+    "criteria": {"intelligibility": "not_assessed", "voice_or_instruction": "not_assessed", "artifacts": "not_assessed", "final_tail": "not_assessed", "sequential_contamination": "not_assessed"},
+    "notes": "The listening folder contains four hybrid WAVs and matched Base/RU-stress controls. Frame count, PCM existence and EOS probabilities do not establish audible speech, word completeness, stress, voice identity or final-tail quality. No verdict transfers from earlier recordings or beta=.35."
+  },
+  "release_status": "blocked",
+  "case_result": {"status": "pass", "reason": "The bounded experiment completed all eight free and sixteen forced trajectories. Exact saved Base/RU controls, selected 21/175 resident target identities, exception-safe restoration and final Base repeat passed; no checkpoint or production files were changed."},
+  "listening_result": {"status": "not_assessed", "reason": "The exact free-generation WAVs are awaiting human listening."},
+  "release_disposition": {"status": "blocked", "reason": "Research-only weight screen; no corrected model, speech-quality acceptance, held-out evaluation or production promotion."},
+  "related_reports": ["docs/reports/astra-lora-hybrids-cmp50hx-20261130.md", "docs/reports/astra-lora-hybrids-measurements-20261130.json", "docs/cmp50hx-research/astra-lora-hybrids-20261130.md", "docs/cmp50hx-research/astra-lora-hybrids-plan-20261130.json", "docs/cmp50hx-research/ASTRA-HANDOFF-20261130.md", "docs/reports/astra-causal-early-cmp50hx-20261130.json"],
+  "notes": "Eight free outputs: Base 11/12 frames, RU-stress 3/2, Hybrid A 6/13, Hybrid B 9/2. At the final saved RU-history decision, Hybrid A raw EOS probabilities were 0.000939 (Нет.) and 0.013959 (Ладно.), while Hybrid B yielded 0.615894 and 0.929076; these are fixed-history diagnostics, not speech-quality or causal sufficiency claims. On free generation both hybrids stopped naturally by the instrumented EOS path, but their speech remains unassessed. Peak VRAM 7289700352 bytes, process-tree RSS 5107302400 bytes, minimum sampled Windows commit headroom 53801033728 bytes, shared elapsed 597.297 seconds."
+}

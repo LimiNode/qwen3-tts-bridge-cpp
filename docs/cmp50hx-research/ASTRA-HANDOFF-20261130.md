@@ -15,13 +15,17 @@ No corrective model or held-out success is claimed. Subsequent control listening
 is limited to audibility, as recorded below. This is
 qualification of the exercised paths, not an unrestricted ASTRA-READY verdict.
 
-The next weight experiment is prepared in the
-[selective LoRA hybrid protocol](astra-lora-hybrids-20261130.md): complementary
-21/175-target groups, eight free WAVs before sixteen saved-history diagnostics,
-and exact restoration controls. Its frozen plan is published before execution;
-no hybrid GPU result, audibility or repair verdict is claimed at preparation.
-The development quality comparison follows human-confirmed audibility; the
-held-out corpus remains sealed for final validation.
+The [selective LoRA hybrid screen](../reports/astra-lora-hybrids-cmp50hx-20261130.md)
+is now mechanically complete: complementary 21/175-target groups, eight free
+WAVs before sixteen saved-history diagnostics, and exact restoration controls.
+The frozen plan was published at `47840992` before its 597.297-second window.
+Hybrid A produced 6/13 frames and Hybrid B 9/2 for the two short cases. At the
+complete RU-history endpoint A substantially lowers EOS preference; B retains
+higher preference. These are direct weight-intervention measurements, not
+audibility, word-completeness or stress-retention verdicts. Human listening
+of the four hybrids is the next gate. The development quality comparison
+follows human-confirmed audibility; the held-out corpus remains sealed for
+final validation. This GPU authorization is completed, not a reusable budget.
 
 ## Frozen evidence
 
