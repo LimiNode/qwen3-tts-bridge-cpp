@@ -75,6 +75,16 @@ replacement for the quality reference.
 
 ## Verified milestones
 
+### Research-only causal EOS campaign (2026-11-30)
+
+The [first bounded causal campaign](reports/astra-causal-stage1-20261130.md)
+qualified matched 16-codebook replay on the trained source model and obtained
+bidirectional hidden-state effects with exact Base restoration. A separate
+history-by-weight comparison shows strong interaction between adapted weights
+and generated codec history. This is narrower than an EOS fix: component
+localization, corrective free speech, stress/prosody, new listening and held-out
+acceptance remain open. No production pin or release gate is promoted.
+
 ### Native qwentts.cpp runtime and DLL
 
 The repository contains a working native candidate based on the pinned

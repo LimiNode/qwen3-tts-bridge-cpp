@@ -6,9 +6,13 @@ QTB protocol, or release disposition are changed by this handoff.
 Follow-up research is isolated on `research/astra-causal-lab`, starting from
 `6a000575`. See [stage-1 evidence and commands](../reports/astra-causal-stage1-20261130.md).
 The replay offset/sampler defects are corrected and selective coefficients now
-apply real LoRA factors. CPU fixtures and checkpoint identity preflight pass;
-trained-model CUDA qualification and causal effects are still **not run**.
-Do not read the implemented-tool list below as a real-model READY verdict.
+apply real LoRA factors. Trained-model CUDA qualification, coarse bidirectional
+patching and a 24-cell history-by-weight follow-up are now complete within one
+24m52s campaign. Own-history replay and restored Base are exact. EOS preference
+depends strongly on weights and generated history; preliminary branch tests
+point to information inherited before layer 6, not an identified EOS neuron.
+No corrective model, new listening or held-out success is claimed. This is
+qualification of the exercised paths, not an unrestricted ASTRA-READY verdict.
 
 ## Frozen evidence
 
@@ -31,7 +35,7 @@ index separately.  The first complete frame is materialised on forward pass
 is kept separate from `last_complete_codec_frame` so a terminal token is never
 presented as audio evidence.
 
-The fixed source-lab controls remain:
+The historical source-lab controls remain preserved:
 
 | model | «Нет.» | MGU long |
 | --- | ---: | ---: |
@@ -41,6 +45,11 @@ The fixed source-lab controls remain:
 
 These are mechanical EOS observations.  WAV files are not human-assessed by
 the runner.  They do not establish a release-quality speech verdict.
+The new causal campaign includes a terminal LF in its frozen reference text
+(171 versus historical 170 characters). It is not an exact reproduction:
+Base MGU has 88 frames, and RU/CF «Нет.» have 3 frames before EOS. The new
+comparisons are internally matched; LF alone was not tested as the cause of
+the difference. Do not transfer historical counts or listening verdicts.
 
 ## Weight-space inventory
 
@@ -117,17 +126,37 @@ RMSNorm plus codec-head Logit Lens, activation patching, neuron and direction
 ablation, selective LoRA strength resolution, and exception-safe reversible
 weight edits.  Synthetic tests cover no-op parity, target isolation, exact
 restore, hook cleanup, non-empty evidence, and cache reset.  These tools are
-research-only; no real-model causal intervention result is claimed yet.
+research-only. The new real-model campaign verifies complete-history replay,
+nonempty observation evidence, final norm/head reconstruction, no-op parity,
+coarse self/donor/random patches, β=1 serialized target equivalence and exact
+restoration. Arbitrary neuron/direction corrections are not real-model-qualified
+merely because their CPU fixture passed.
 
 ## Mechanistic next step
 
-The next experiment should use matched-history executions: hold the selected
-audio-code history fixed while comparing hidden states and EOS logits across
-β, then separately inspect free trajectories.  First collect prefill and the
-first two complete audio frames, with bounded layer/position activation dumps.
-Use reversible synthetic interventions only after the observation baseline is
-verified.  Do not rank layers or neurons by delta magnitude alone and do not
-perform a broad sweep before a matched-history causal contrast is available.
+For «Ладно.» after two frames, full RU weights yield raw P(EOS)=0.006490 on
+Base history and 0.996885 on RU history; β=.35 reaches 0.682530 on that forced
+RU history. This is a counterfactual vulnerability, not a new free β=.35
+listening failure. All four free RU/CF own-prefix replays were audited exactly.
+
+Layer-6 input replacement gives a much larger bidirectional effect than its
+isolated Attention/MLP outputs. This exploratory branch comparison lacks
+same-site self/random controls; coarse residual controls cannot substitute.
+Next, under a new frozen plan and resource authorization, test layers 0–5 with
+these controls, separate prefill/decode effects, and include the complete
+three-frame «Нет.» history. The two-frame prefix is not its final EOS decision.
+Do not rank heads/neurons by correlation or delta norm alone. No broad β sweep.
+
+One late-history test shows the layer-6 donor effect is not uniformly
+EOS-suppressing, but natural termination frequency remains untested. A promising
+selective weight edit still needs free-generation RU/EN, stress/phoneme/prosody,
+new listening and the untouched frozen held-out corpus before acceptance.
+
+See the [canonical receipt](../reports/astra-causal-stage1-cmp50hx-20261130.json),
+[history matrix](../reports/astra-causal-history-measurements-20261130.json) and
+[layer diagnostics](../reports/astra-causal-layer-diagnostics-20261130.json).
+Original GPU deadline was 2026-11-30 07:28:59.577880 UTC; the campaign finished
+07:23:52.036560 UTC. That authorization is not an ongoing GPU permit.
 
 ## Boundaries and disposition
 

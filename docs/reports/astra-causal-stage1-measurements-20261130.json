@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "scope": "trained_model_causal_stage1_not_speech_acceptance",
+  "result_sha256": "108d969c29a8fc001fee0c7d5eab22c5571f15572e36553f6ab0ee0de28a0ac5",
+  "window_sha256": "739ff05270270cf35e0397e80eba08a93fe9b138a953cbc185c21f75ddff3459",
+  "window": {
+    "started_utc": "2026-11-30T06:58:59.577880+00:00",
+    "budget_seconds": 1800,
+    "jobs": [
+      {
+        "name": "cuda-preflight",
+        "returncode": 0,
+        "stopped_by": null,
+        "peak_gpu_bytes": 205520896,
+        "peak_rss_bytes": 869785600,
+        "peak_memory": {
+          "rss_available_bytes": 45905088512,
+          "pagefile_used_bytes": 5757677568,
+          "pagefile_total_bytes": 108474490880,
+          "commit_used_bytes": 172776390656,
+          "commit_limit_bytes": 245746745344,
+          "commit_peak_bytes": 262159224832,
+          "commit_page_size_bytes": 4096
+        },
+        "commit_measurement_source": "GetPerformanceInfo",
+        "minimum_commit_headroom_bytes": 72970354688,
+        "monitor_error": null
+      },
+      {
+        "name": "causal-stage1",
+        "returncode": 0,
+        "stopped_by": null,
+        "peak_gpu_bytes": 7495221248,
+        "peak_rss_bytes": 5217435648,
+        "peak_memory": {
+          "rss_available_bytes": 46397730816,
+          "pagefile_used_bytes": 5816344576,
+          "pagefile_total_bytes": 108474490880,
+          "commit_used_bytes": 191535804416,
+          "commit_limit_bytes": 245746745344,
+          "commit_peak_bytes": 262159224832,
+          "commit_page_size_bytes": 4096
+        },
+        "commit_measurement_source": "GetPerformanceInfo",
+        "minimum_commit_headroom_bytes": 54210940928,
+        "monitor_error": null
+      }
+    ],
+    "scope": "research_only",
+    "minimum_commit_headroom_bytes": 54210940928,
+    "preflight_memory": {
+      "rss_available_bytes": 45261078528,
+      "pagefile_used_bytes": 5757677568,
+      "pagefile_total_bytes": 108474490880,
+      "commit_used_bytes": 169239109632,
+      "commit_limit_bytes": 245746745344,
+      "commit_peak_bytes": 262159224832,
+      "commit_page_size_bytes": 4096,
+      "commit_source": "GetPerformanceInfo"
+    },
+    "preflight_commit_headroom_bytes": 76507635712,
+    "elapsed_seconds": 1077.9530000002123
+  },
+  "qualification": {
+    "status": "pass",
+    "pristine_pcm_exact": true,
+    "off_on_codes_logits_inputs_pcm_exact": true,
+    "own_replay_codes_logits_inputs_pcm_exact": true,
+    "noop_and_restored_baseline_exact": true,
+    "history": {
+      "frames": 11,
+      "codebooks": 16,
+      "dtype": "torch.int64",
+      "sha256": "5fa03710dfd1d6072f08ff3968c74538283a9f62906ad08fe3fbee8f273ae1b5"
+    }
+  },
+  "merge_equivalence": {
+    "beta": 1,
+    "target_tensor_count": 196,
+    "modified_tensor_count": 196,
+    "equivalence_scope": "serialized_checkpoint_lora_targets",
+    "target_manifest_sha256": "47a2edfb291244ac9f5881b30b8794ff9a350bf9ce5707e70dababc580452eee",
+    "verified": true,
+    "checkpoint_writes": false,
+    "base_state_restored": true
+  },
+  "coarse_patch_count": 72,
+  "self_patches_unchanged": true,
+  "baseline_after_all_interventions_exact": true,
+  "base_restored": true,
+  "screen": [
+    {
+      "state_case": "base/ru-no",
+      "raw_eos_logits": [
+        1.359375,
+        0.0830078125,
+        0.8046875
+      ],
+      "raw_eos_margins": [
+        -17.640625,
+        -18.2919921875,
+        -18.5703125
+      ],
+      "effective_eos_probabilities": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "state_case": "base/ru-ladno",
+      "raw_eos_logits": [
+        -0.44921875,
+        -1.484375,
+        -0.408203125
+      ],
+      "raw_eos_margins": [
+        -19.82421875,
+        -20.234375,
+        -20.158203125
+      ],
+      "effective_eos_probabilities": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "state_case": "base/ru-mgu-long",
+      "raw_eos_logits": [
+        0.1806640625,
+        -0.76171875,
+        0.0498046875
+      ],
+      "raw_eos_margins": [
+        -20.1943359375,
+        -18.76171875,
+        -18.2001953125
+      ],
+      "effective_eos_probabilities": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "state_case": "beta035/ru-no",
+      "raw_eos_logits": [
+        9.25,
+        7.0625,
+        6.84375
+      ],
+      "raw_eos_margins": [
+        -8.125,
+        -10.4375,
+        -12.03125
+      ],
+      "effective_eos_probabilities": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "state_case": "beta035/ru-ladno",
+      "raw_eos_logits": [
+        5.03125,
+        2.828125,
+        3.40625
+      ],
+      "raw_eos_margins": [
+        -12.84375,
+        -15.296875,
+        -15.46875
+      ],
+      "effective_eos_probabilities": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "state_case": "beta035/ru-mgu-long",
+      "raw_eos_logits": [
+        1.96875,
+        1.3671875,
+        1.515625
+      ],
+      "raw_eos_margins": [
+        -16.65625,
+        -16.1328125,
+        -15.484375
+      ],
+      "effective_eos_probabilities": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "state_case": "ru-stress/ru-no",
+      "raw_eos_logits": [
+        11.3125,
+        9,
+        9.75
+      ],
+      "raw_eos_margins": [
+        -2.75,
+        -4.875,
+        -6.25
+      ],
+      "effective_eos_probabilities": [
+        0,
+        0,
+        0.0007844212232157588
+      ]
+    },
+    {
+      "state_case": "ru-stress/ru-ladno",
+      "raw_eos_logits": [
+        11.3125,
+        8.75,
+        10.125
+      ],
+      "raw_eos_margins": [
+        -2.9375,
+        -4.875,
+        -4.0625
+      ],
+      "effective_eos_probabilities": [
+        0,
+        0,
+        0.004976673051714897
+      ]
+    },
+    {
+      "state_case": "ru-stress/ru-mgu-long",
+      "raw_eos_logits": [
+        10.875,
+        8.125,
+        7.4375
+      ],
+      "raw_eos_margins": [
+        -2.875,
+        -5.5625,
+        -5.625
+      ],
+      "effective_eos_probabilities": [
+        0,
+        0,
+        0.0007642370765097439
+      ]
+    },
+    {
+      "state_case": "cf/ru-no",
+      "raw_eos_logits": [
+        14.75,
+        10.625,
+        11.5625
+      ],
+      "raw_eos_margins": [
+        -3.125,
+        -4.125,
+        -4.9375
+      ],
+      "effective_eos_probabilities": [
+        0,
+        0,
+        0.0032286562491208315
+      ]
+    },
+    {
+      "state_case": "cf/ru-ladno",
+      "raw_eos_logits": [
+        14.8125,
+        10.625,
+        11.5625
+      ],
+      "raw_eos_margins": [
+        -3.0625,
+        -4.375,
+        -4.125
+      ],
+      "effective_eos_probabilities": [
+        0,
+        0,
+        0.006718168035149574
+      ]
+    },
+    {
+      "state_case": "cf/ru-mgu-long",
+      "raw_eos_logits": [
+        11.9375,
+        8.1875,
+        7.96875
+      ],
+      "raw_eos_margins": [
+        -4.1875,
+        -6.0625,
+        -6.03125
+      ],
+      "effective_eos_probabilities": [
+        0,
+        0,
+        0.0006768422317691147
+      ]
+    }
+  ],
+  "contrasts": [
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 6,
+      "before_margin": -6.25,
+      "donor_after_margin": -12.21875,
+      "donor_margin_change": -5.96875,
+      "random_margin_change": 0.1875
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 13,
+      "before_margin": -6.25,
+      "donor_after_margin": -13.1875,
+      "donor_margin_change": -6.9375,
+      "random_margin_change": 0.75
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 20,
+      "before_margin": -6.25,
+      "donor_after_margin": -15.640625,
+      "donor_margin_change": -9.390625,
+      "random_margin_change": 0
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 27,
+      "before_margin": -6.25,
+      "donor_after_margin": -18.5703125,
+      "donor_margin_change": -12.3203125,
+      "random_margin_change": 0.59375
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 6,
+      "before_margin": -4.0625,
+      "donor_after_margin": -11.640625,
+      "donor_margin_change": -7.578125,
+      "random_margin_change": -0.0625
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 13,
+      "before_margin": -4.0625,
+      "donor_after_margin": -13.625,
+      "donor_margin_change": -9.5625,
+      "random_margin_change": 0.875
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 20,
+      "before_margin": -4.0625,
+      "donor_after_margin": -16.71875,
+      "donor_margin_change": -12.65625,
+      "random_margin_change": -0.3125
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 27,
+      "before_margin": -4.0625,
+      "donor_after_margin": -20.158203125,
+      "donor_margin_change": -16.095703125,
+      "random_margin_change": -1.71875
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-mgu-long",
+      "layer": 6,
+      "before_margin": -5.625,
+      "donor_after_margin": -10.5,
+      "donor_margin_change": -4.875,
+      "random_margin_change": 0.03125
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-mgu-long",
+      "layer": 13,
+      "before_margin": -5.625,
+      "donor_after_margin": -11.609375,
+      "donor_margin_change": -5.984375,
+      "random_margin_change": 0.09375
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-mgu-long",
+      "layer": 20,
+      "before_margin": -5.625,
+      "donor_after_margin": -15.125,
+      "donor_margin_change": -9.5,
+      "random_margin_change": -0.03125
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-mgu-long",
+      "layer": 27,
+      "before_margin": -5.625,
+      "donor_after_margin": -18.2001953125,
+      "donor_margin_change": -12.5751953125,
+      "random_margin_change": -3.71875
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 6,
+      "before_margin": -18.5703125,
+      "donor_after_margin": -6.75,
+      "donor_margin_change": 11.8203125,
+      "random_margin_change": -0.357421875
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 13,
+      "before_margin": -18.5703125,
+      "donor_after_margin": -7.625,
+      "donor_margin_change": 10.9453125,
+      "random_margin_change": 0.7109375
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 20,
+      "before_margin": -18.5703125,
+      "donor_after_margin": -8.1875,
+      "donor_margin_change": 10.3828125,
+      "random_margin_change": 0.5234375
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 27,
+      "before_margin": -18.5703125,
+      "donor_after_margin": -6.25,
+      "donor_margin_change": 12.3203125,
+      "random_margin_change": 1.62890625
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 6,
+      "before_margin": -20.158203125,
+      "donor_after_margin": -6.625,
+      "donor_margin_change": 13.533203125,
+      "random_margin_change": -0.361328125
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 13,
+      "before_margin": -20.158203125,
+      "donor_after_margin": -7.1875,
+      "donor_margin_change": 12.970703125,
+      "random_margin_change": 0.2945556640625
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 20,
+      "before_margin": -20.158203125,
+      "donor_after_margin": -6.5625,
+      "donor_margin_change": 13.595703125,
+      "random_margin_change": 0.810546875
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 27,
+      "before_margin": -20.158203125,
+      "donor_after_margin": -4.0625,
+      "donor_margin_change": 16.095703125,
+      "random_margin_change": 0.126953125
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-mgu-long",
+      "layer": 6,
+      "before_margin": -18.2001953125,
+      "donor_after_margin": -6.875,
+      "donor_margin_change": 11.3251953125,
+      "random_margin_change": -0.3583984375
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-mgu-long",
+      "layer": 13,
+      "before_margin": -18.2001953125,
+      "donor_after_margin": -7.875,
+      "donor_margin_change": 10.3251953125,
+      "random_margin_change": -0.0458984375
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-mgu-long",
+      "layer": 20,
+      "before_margin": -18.2001953125,
+      "donor_after_margin": -8.34375,
+      "donor_margin_change": 9.8564453125,
+      "random_margin_change": 0.8720703125
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-mgu-long",
+      "layer": 27,
+      "before_margin": -18.2001953125,
+      "donor_after_margin": -5.625,
+      "donor_margin_change": 12.5751953125,
+      "random_margin_change": -3.1201171875
+    }
+  ],
+  "late_base_history_controls": {
+    "base": {
+      "raw_eos_logit": 17,
+      "raw_eos_rank": 3,
+      "raw_eos_probability": 0.04362395033240318,
+      "raw_eos_margin": -2.625,
+      "best_continuation_id": 268,
+      "continuation_token_count": 2048,
+      "effective_eos_probability": 0.03597346320748329
+    },
+    "ru-stress": {
+      "raw_eos_logit": 13.625,
+      "raw_eos_rank": 5,
+      "raw_eos_probability": 0.07157669961452484,
+      "raw_eos_margin": -1.5,
+      "best_continuation_id": 444,
+      "continuation_token_count": 2048,
+      "effective_eos_probability": 0.07016617059707642
+    }
+  },
+  "late_base_history_patches": [
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "layer": 6,
+      "after": {
+        "raw_eos_logit": 15.125,
+        "raw_eos_rank": 3,
+        "raw_eos_probability": 0.19104032218456268,
+        "raw_eos_margin": -0.375,
+        "best_continuation_id": 444,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.20376737415790558
+      }
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "layer": 13,
+      "after": {
+        "raw_eos_logit": 15.125,
+        "raw_eos_rank": 3,
+        "raw_eos_probability": 0.12008965760469437,
+        "raw_eos_margin": -0.875,
+        "best_continuation_id": 444,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.12305837124586105
+      }
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "layer": 20,
+      "after": {
+        "raw_eos_logit": 16.25,
+        "raw_eos_rank": 3,
+        "raw_eos_probability": 0.08854269981384277,
+        "raw_eos_margin": -1.5,
+        "best_continuation_id": 268,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.08474218845367432
+      }
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "layer": 27,
+      "after": {
+        "raw_eos_logit": 17,
+        "raw_eos_rank": 3,
+        "raw_eos_probability": 0.04362395033240318,
+        "raw_eos_margin": -2.625,
+        "best_continuation_id": 268,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.03597346320748329
+      }
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "layer": 6,
+      "after": {
+        "raw_eos_logit": 16.5,
+        "raw_eos_rank": 3,
+        "raw_eos_probability": 0.03300245478749275,
+        "raw_eos_margin": -3,
+        "best_continuation_id": 268,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.025764496996998787
+      }
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "layer": 13,
+      "after": {
+        "raw_eos_logit": 15.4375,
+        "raw_eos_rank": 5,
+        "raw_eos_probability": 0.018887780606746674,
+        "raw_eos_margin": -3.5625,
+        "best_continuation_id": 268,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.013926655054092407
+      }
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "layer": 20,
+      "after": {
+        "raw_eos_logit": 13.75,
+        "raw_eos_rank": 9,
+        "raw_eos_probability": 0.018587343394756317,
+        "raw_eos_margin": -3.125,
+        "best_continuation_id": 268,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.014524457044899464
+      }
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "layer": 27,
+      "after": {
+        "raw_eos_logit": 13.625,
+        "raw_eos_rank": 5,
+        "raw_eos_probability": 0.07157669961452484,
+        "raw_eos_margin": -1.5,
+        "best_continuation_id": 444,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.07016617059707642
+      }
+    }
+  ],
+  "interpretation_boundaries": [
+    "all positions and prefill patched; layer output is cumulative, not creation-site localization",
+    "layer27 is expected positive control",
+    "late Base history under other weights is counterfactual",
+    "new reference text includes terminal LF unlike historical source-lab run",
+    "no new speech-quality or corrected-weight claim"
+  ]
+}

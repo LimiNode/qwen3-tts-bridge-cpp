@@ -50,6 +50,8 @@ not the historical experiment branches, define current runtime policy.
 
 ## Thematic reports
 
+- [Causal EOS stage 1: trained-model qualification, history mediation and patching](../reports/astra-causal-stage1-20261130.md)
+- [Current mechanistic handoff and unresolved correction gates](ASTRA-HANDOFF-20261130.md)
 - [Playback and ETW](playback-and-etw.md)
 - [Codec decoder experiments](codec-decoder.md)
 - [Startup and prefill](startup-and-prefill.md)
