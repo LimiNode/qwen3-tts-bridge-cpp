@@ -2,7 +2,8 @@
 
 Status: frozen protocol executed at `47840992`; see the
 [completed experiment](../reports/astra-lora-hybrids-cmp50hx-20261130.md).
-Human listening and the contingent development-quality comparison remain open.
+Short-case human listening is recorded: neither hybrid passes both cases.
+The development-quality/reliability comparison remains open.
 Scope: research only, following the early activation campaign. R1 remains
 NO-GO; production pins, ABI, QTB and frozen release artifacts are unchanged.
 

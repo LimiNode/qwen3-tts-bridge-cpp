@@ -1,0 +1,170 @@
+{
+  "report_kind": "scoped_human_listening_observations",
+  "recorded_at": "2026-11-30",
+  "observer": "user",
+  "generation_commit": "47840992e27716a23227b09f2e9dc748dadc6d0a",
+  "listening_folder": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids",
+  "scope": "Eight unprocessed free-generation outputs, tracks 01-08. The user named defective tracks and explicitly said all other tracks were good. Track00 reference is not assigned a new listening verdict here.",
+  "summary": {
+    "generated_tracks": 8,
+    "reported_normal": [
+      2,
+      3,
+      5,
+      6
+    ],
+    "audible_with_defects": [
+      1
+    ],
+    "no_voice": [
+      4,
+      7,
+      8
+    ],
+    "hybrid_tracks": {
+      "reported_normal": [
+        2,
+        3
+      ],
+      "audible_with_defects": [
+        1
+      ],
+      "no_voice": [
+        4
+      ]
+    }
+  },
+  "normal_rating_scope": "Subjective smoke assessment within the requested audibility, whole-word, extraneous-sound and reference-voice scope. Not a phonetic transcription, quantitative speaker metric, stress-control test or reliability qualification.",
+  "artifact_verification": "All nine listening copies and source files rechecked by byte count and SHA-256. No WAV, frozen generation manifest or numerical campaign result was modified.",
+  "files": [
+    {
+      "file": "01-hybrid-a-net.wav",
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/01-hybrid-a-net.wav",
+      "source": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-hybrid-a-ru-no/audio.wav",
+      "expected_text": "Нет.",
+      "bytes": 23056,
+      "sha256": "a0f157b4c8175e6f1b149a0f4370235d2e240879034c9c56c5a421784fd117bf",
+      "audibility": "audible_speech",
+      "subjective_result": "fail_pace_and_voice",
+      "text_fidelity": "uncertain_possible_extra_word",
+      "voice_identity": "slightly_different_from_reference",
+      "pace": "very_fast",
+      "final_tail": "not_assessed",
+      "notes": "Audible voice, very fast, slightly different from reference, sounds like 'да нет' rather than requested 'Нет.'. Possible extra word is the user's uncertain perception, not a confirmed transcription."
+    },
+    {
+      "file": "02-hybrid-a-ladno.wav",
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/02-hybrid-a-ladno.wav",
+      "source": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-hybrid-a-ru-ladno/audio.wav",
+      "expected_text": "Ладно.",
+      "bytes": 49904,
+      "sha256": "c009cd6ffd2b3569b47a11b35d6b6aa51f2dd0a9ec1561a3924d6c13e4eaccbd",
+      "audibility": "audible_speech",
+      "subjective_result": "normal",
+      "text_fidelity": "normal_by_user",
+      "voice_identity": "normal_by_user",
+      "pace": "normal_by_user",
+      "final_tail": "no_problem_reported_in_scoped_smoke",
+      "notes": "User: all other tracks are good."
+    },
+    {
+      "file": "03-hybrid-b-net.wav",
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/03-hybrid-b-net.wav",
+      "source": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-hybrid-b-ru-no/audio.wav",
+      "expected_text": "Нет.",
+      "bytes": 34562,
+      "sha256": "a1361799ce7b3664d8201c21daf5b7d0ace30e213be70dea38d0314fafbfd80a",
+      "audibility": "audible_speech",
+      "subjective_result": "normal",
+      "text_fidelity": "normal_by_user",
+      "voice_identity": "normal_by_user",
+      "pace": "normal_by_user",
+      "final_tail": "no_problem_reported_in_scoped_smoke",
+      "notes": "User: all other tracks are good."
+    },
+    {
+      "file": "04-hybrid-b-ladno.wav",
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/04-hybrid-b-ladno.wav",
+      "source": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-hybrid-b-ru-ladno/audio.wav",
+      "expected_text": "Ладно.",
+      "bytes": 7714,
+      "sha256": "e579b95a523d5d6dcf4cefd34fe720f7af6e97f1cecc659a25dc41a7a507367d",
+      "audibility": "no_audible_voice_reported",
+      "subjective_result": "fail_no_voice",
+      "text_fidelity": "fail_no_voice",
+      "voice_identity": "not_assessed",
+      "pace": "not_assessed",
+      "final_tail": "not_assessed",
+      "notes": "User reports no voice; not a claim of numerically zero PCM."
+    },
+    {
+      "file": "05-base-net.wav",
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/05-base-net.wav",
+      "source": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-base-ru-no/audio.wav",
+      "expected_text": "Нет.",
+      "bytes": 42232,
+      "sha256": "056828653413cbff46e655fff6a86368a2443538d9b4bfb90b451b25070c58ed",
+      "audibility": "audible_speech",
+      "subjective_result": "normal",
+      "text_fidelity": "normal_by_user",
+      "voice_identity": "normal_by_user",
+      "pace": "normal_by_user",
+      "final_tail": "no_problem_reported_in_scoped_smoke",
+      "notes": "User: all other tracks are good."
+    },
+    {
+      "file": "06-base-ladno.wav",
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/06-base-ladno.wav",
+      "source": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-base-ru-ladno/audio.wav",
+      "expected_text": "Ладно.",
+      "bytes": 46068,
+      "sha256": "02ea5d52a56f602d43764c4e0df59b77873c7f6f4dc971ff4735f39b79a38086",
+      "audibility": "audible_speech",
+      "subjective_result": "normal",
+      "text_fidelity": "normal_by_user",
+      "voice_identity": "normal_by_user",
+      "pace": "normal_by_user",
+      "final_tail": "no_problem_reported_in_scoped_smoke",
+      "notes": "User: all other tracks are good."
+    },
+    {
+      "file": "07-ru-stress-net.wav",
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/07-ru-stress-net.wav",
+      "source": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-ru-stress-ru-no/audio.wav",
+      "expected_text": "Нет.",
+      "bytes": 11550,
+      "sha256": "a7b44c10aa6ef306ca23af6448a586bb46442dac92b3ed0acd3ca15c2bd5ed6a",
+      "audibility": "no_audible_voice_reported",
+      "subjective_result": "fail_no_voice",
+      "text_fidelity": "fail_no_voice",
+      "voice_identity": "not_assessed",
+      "pace": "not_assessed",
+      "final_tail": "not_assessed",
+      "notes": "User reports no voice; not a claim of numerically zero PCM."
+    },
+    {
+      "file": "08-ru-stress-ladno.wav",
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/listening-hybrids/08-ru-stress-ladno.wav",
+      "source": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-ru-stress-ru-ladno/audio.wav",
+      "expected_text": "Ладно.",
+      "bytes": 7714,
+      "sha256": "76b044581722e34237db2e2dab66534f704aa2a3f9e07de3b281828b080ee1a7",
+      "audibility": "no_audible_voice_reported",
+      "subjective_result": "fail_no_voice",
+      "text_fidelity": "fail_no_voice",
+      "voice_identity": "not_assessed",
+      "pace": "not_assessed",
+      "final_tail": "not_assessed",
+      "notes": "User reports no voice; not a claim of numerically zero PCM."
+    }
+  ],
+  "unassessed": [
+    "stress_control",
+    "vowel_stretching_as_separate_criterion",
+    "sequential_contamination",
+    "independent_seed_reliability",
+    "heldout_generalization"
+  ],
+  "interpretation": "Hybrid A has audible output on both cases, but fails the requested-quality screen on Нет.; Hybrid B is normal on Нет. but has no voice on Ладно. No hybrid passes both short cases. For Ладно. only, these observations support the early-group hypothesis in this seed/reference context; Нет. does not follow the same binary pattern. Neither group is established as the universal cause; learned stress retention and comparison with beta0.35 remain open.",
+  "new_gpu_work": "none"
+}

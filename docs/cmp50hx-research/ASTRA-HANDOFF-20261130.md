@@ -21,11 +21,15 @@ WAVs before sixteen saved-history diagnostics, and exact restoration controls.
 The frozen plan was published at `47840992` before its 597.297-second window.
 Hybrid A produced 6/13 frames and Hybrid B 9/2 for the two short cases. At the
 complete RU-history endpoint A substantially lowers EOS preference; B retains
-higher preference. These are direct weight-intervention measurements, not
-audibility, word-completeness or stress-retention verdicts. Human listening
-of the four hybrids is the next gate. The development quality comparison
-follows human-confirmed audibility; the held-out corpus remains sealed for
-final validation. This GPU authorization is completed, not a reusable budget.
+higher preference. Subsequent human listening found A «Ладно.» and B «Нет.»
+normal; A «Нет.» is audible but very fast, with a slight voice change and
+possible extra «да»; B «Ладно.» has no voice. Base controls are normal; full
+RU controls have no voice. Neither hybrid passes both cases. See the
+[exact listening observations](../reports/astra-lora-hybrids-listening-20261130.json).
+The outcome is phrase-specific and does not establish a universal early-group
+cause or qualified correction. Stress retention, independent-seed reliability
+and the development comparison with beta=.35 remain open; the held-out corpus
+remains sealed. This GPU authorization is completed, not a reusable budget.
 
 ## Frozen evidence
 
