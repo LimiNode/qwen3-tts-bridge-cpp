@@ -335,6 +335,11 @@ class TalkerObservation:
         stop_rows = (raw_codes[:, 0] == self.eos_id).nonzero().flatten()
         length = int(stop_rows[0]) if stop_rows.numel() else int(raw_codes.shape[0])
         self.codes = raw_codes[:length].clone()
+        frame_token_ids = self.codes[:, 0].tolist()
+        selected_frame_prefix = self.selected_ids[:length]
+        token_frame_alignment = (
+            "verified" if frame_token_ids == selected_frame_prefix else "mismatch"
+        )
         self.summary = {
             "selected_token_ids": self.selected_ids,
             "selected_talker_tokens": len(self.selected_ids),
@@ -342,6 +347,8 @@ class TalkerObservation:
             "complete_audio_frames": length,
             "code_groups": int(raw_codes.shape[1]),
             "eos_token_id": self.eos_id,
+            "codec_frame_token_ids": frame_token_ids,
+            "token_frame_alignment": token_frame_alignment,
             "observation_enabled": self.enabled,
             "pristine_baseline": self.pristine,
             "activation_trace_limits": {
@@ -350,6 +357,11 @@ class TalkerObservation:
                 "score_bytes": self._score_bytes,
             },
         }
+        if token_frame_alignment != "verified":
+            raise ValueError(
+                "selected token IDs do not align with codec frame first codebook: "
+                f"selected={selected_frame_prefix!r}, frames={frame_token_ids!r}"
+            )
         self._record_frame_mapping()
         if self.enabled:
             observed = [step["selected_token_id"] for step in self.steps]
@@ -390,10 +402,12 @@ class TalkerObservation:
     def _record_frame_mapping(self) -> None:
         """Record the autoregressive token/frame offset explicitly.
 
-        Qwen's first selected Talker token is a prompt/transition token; the
-        first complete codec frame is therefore produced by selected token 1.
-        Keeping this mapping in the receipt prevents treating the final EOS or
-        MAX_TOKENS token as a complete audio frame.
+        The Talker output stores the codec frame produced by the *following*
+        forward pass together with the token that was fed to that pass.  Thus
+        the first selected token owns frame zero even though that frame is
+        materialised by the next forward call.  Keeping this mapping explicit
+        prevents treating the final EOS or MAX_TOKENS token as a complete
+        audio frame and avoids the old off-by-one assumption.
         """
         frame_count = self.summary.get("complete_audio_frames")
         if frame_count is None:
@@ -407,21 +421,45 @@ class TalkerObservation:
             self.summary["last_full_audio_frame_index"] = None
             self.summary["last_complete_codec_frame_index"] = None
             self.summary["last_complete_codec_frame"] = None
+            self.summary["first_full_codec_frame"] = None
             return
         mapping = []
-        for index, token_id in enumerate(self.selected_ids):
-            frame_index = index - 1
+        for selected_token_index, token_id in enumerate(self.selected_ids):
+            # The first forward pass selects the first Talker token but has no
+            # codec group yet.  The next forward pass materialises the first
+            # complete frame for that token.  The returned ``raw_codes`` array
+            # contains only those materialised frames, so its frame index is
+            # positional with the selected token index, while its forward-pass
+            # index is one greater.  An EOS/MAX token at the end has no
+            # following pass and therefore maps to no complete frame.
+            forward_pass_index = selected_token_index + 1
+            frame_index = selected_token_index
+            has_frame = 0 <= frame_index < frame_count
             mapping.append(
                 {
-                    "selected_index": index,
+                    "selected_index": selected_token_index,
+                    "selected_token_index": selected_token_index,
                     "token_id": token_id,
+                    "forward_pass_index": forward_pass_index,
                     "frame_index": (
                         frame_index if 0 <= frame_index < frame_count else None
                     ),
-                    "complete_audio_frame": 0 <= frame_index < frame_count,
+                    "codec_frame_index": frame_index if has_frame else None,
+                    "complete_audio_frame": has_frame,
                 }
             )
         self.summary["selected_token_frame_map"] = mapping
+        complete_mapping = [item for item in mapping if item["complete_audio_frame"]]
+        self.summary["first_full_codec_frame"] = (
+            {
+                "codec_frame_index": complete_mapping[0]["codec_frame_index"],
+                "selected_token_index": complete_mapping[0]["selected_token_index"],
+                "forward_pass_index": complete_mapping[0]["forward_pass_index"],
+                "token_id": complete_mapping[0]["token_id"],
+            }
+            if complete_mapping
+            else None
+        )
         self.summary["selected_final_token_id"] = (
             self.selected_ids[-1] if self.selected_ids else None
         )

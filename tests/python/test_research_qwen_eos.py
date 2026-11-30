@@ -69,7 +69,7 @@ class StopClassificationTests(unittest.TestCase):
     "source EOS observation requires research torch/Transformers 4.57.3",
 )
 class TalkerObservationTests(unittest.TestCase):
-    def make_talker(self, desired_tokens):
+    def make_talker(self, desired_tokens, frame_tokens=None):
         # The fixture follows the pinned _sample boundaries, not model math.
         # Real HF processor/criteria lists and Torch token selection execute.
         class Talker:
@@ -91,9 +91,15 @@ class TalkerObservationTests(unittest.TestCase):
                     logits[0, token] = 10
                     scores = logits_processor(input_ids, logits)
                     selected = scores.argmax(dim=-1)
-                    complete = (
-                        None if previous is None else torch.tensor([[previous, 2]])
-                    )
+                    if previous is None:
+                        complete = None
+                    else:
+                        frame_token = (
+                            frame_tokens[len(hidden_states) - 1]
+                            if frame_tokens is not None
+                            else previous
+                        )
+                        complete = torch.tensor([[frame_token, 2]])
                     hidden_states.append((None, complete))
                     input_ids = torch.cat((input_ids, selected[:, None]), dim=-1)
                     previous = int(selected[0])
@@ -136,6 +142,35 @@ class TalkerObservationTests(unittest.TestCase):
                 self.assertEqual(observation.summary["eos_timing"], timing)
                 self.assertEqual(observation.summary["complete_audio_frames"], frames)
                 self.assertNotIn(3, observation.codes[:, 0].tolist())
+                self.assertEqual(observation.summary["token_frame_alignment"], "verified")
+                self.assertEqual(
+                    observation.summary["codec_frame_token_ids"],
+                    tokens[:frames],
+                )
+                mapping = observation.summary["selected_token_frame_map"]
+                self.assertEqual(
+                    [item["frame_index"] for item in mapping],
+                    [
+                        index if index < frames else None
+                        for index in range(len(mapping))
+                    ],
+                )
+                self.assertEqual(
+                    [item["selected_token_index"] for item in mapping],
+                    list(range(len(mapping))),
+                )
+                self.assertEqual(
+                    [item["forward_pass_index"] for item in mapping],
+                    list(range(1, len(mapping) + 1)),
+                )
+                first = observation.summary["first_full_codec_frame"]
+                self.assertEqual(first["codec_frame_index"], 0)
+                self.assertEqual(first["selected_token_index"], 0)
+                self.assertEqual(first["forward_pass_index"], 1)
+                self.assertEqual(
+                    observation.summary["last_full_audio_frame_token_id"],
+                    tokens[frames - 1],
+                )
                 self.assertEqual(
                     observation.steps[0]["processors"][0]["newly_masked_token_ids"], [3]
                 )
@@ -157,6 +192,12 @@ class TalkerObservationTests(unittest.TestCase):
         self.assertTrue(torch.isneginf(observed.effective[0][3]))
         self.assertEqual(float(observed.probabilities[0][3]), 0.0)
         self.assertEqual(observed.selected_ids[-1], 3)
+
+    def test_rejects_unverified_token_frame_alignment(self):
+        talker = self.make_talker([0, 1, 3], frame_tokens=[9, 8])
+        with observer.TalkerObservation(talker):
+            with self.assertRaisesRegex(ValueError, "do not align"):
+                self.sample(talker, 10)
 
     def test_restores_preexisting_instance_method_even_on_failure(self):
         talker = self.make_talker([0, 1, 3])
