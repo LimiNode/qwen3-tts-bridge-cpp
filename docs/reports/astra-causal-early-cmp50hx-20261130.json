@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "acceptance_id": "astra-causal-early-cmp50hx-20261130",
+  "recorded_at": "2026-11-30",
+  "model_family": "other",
+  "backend": "upstream",
+  "bridge_commit": "3bab738df87faf60c2df4904bd4bf26f446c8fe8",
+  "model_revision": "Base 38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c; RU-stress 9742ba7f6ca86732875c4a910f8f60988183c525c84e99dd724f02424ee88fe0; CF 3bd0eb6fe97120d8039a138032f72d238f366f57392a6f99a849103c3839f51b",
+  "runtime_revision": {
+    "python": "3.11.9",
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "qwen_tts": "0.0.4",
+    "qwen_source_tree_sha256": "16e657ee613248707215e0af67f95460f2dbeda4360c7c45d34e37b477a01d55",
+    "interpreter": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\source-lab-20261129\\venv\\Scripts\\python.exe",
+    "transformers_sampler_sha256": "a20024b1e82ed5361a524d238d2197be5407abc91297dd9888c57e8284d63fef",
+    "scope": "Controlled trained-model early-layer causal campaign; not production or speech acceptance"
+  },
+  "input_identity": {
+    "status": "recorded",
+    "source": "docs/cmp50hx-research/astra-causal-early-plan-20261130.json; full saved RU histories and stage1 LF-containing conditioning",
+    "corpus_sha256": "5db3566d3d7be68336347513a85e3c54050525added4afd5d4bf0874e06a503f"
+  },
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "compute_capability": "SM75; BF16 emulated, native BF16 unavailable",
+    "driver": "581.94",
+    "cuda": "12.8 runtime; isolated CUDA operation passed",
+    "gpu_uuid": "GPU-40361931-6cb5-ac58-a059-5ba3e70986fb",
+    "gpu_uuid_status": "recorded"
+  },
+  "artifact_root": ".tmp/base-acceptance/astra-causal-early-cmp50hx-20261130",
+  "artifacts": [
+    {
+      "path": ".tmp/base-acceptance/astra-causal-early-cmp50hx-20261130/window-plan-001.json",
+      "kind": "json",
+      "bytes": 1864,
+      "sha256": "50dd1781dcaf17140a4741dfe6208fc2dd06c656c131dfbeee17b66e46af2a8a",
+      "availability": {
+        "status": "local",
+        "reason": "Frozen plan and authorization for the completed bounded campaign."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-early-cmp50hx-20261130/run-001/authorization.json",
+      "kind": "json",
+      "bytes": 528,
+      "sha256": "f2fd029dc8fddfb095295de98fa11419a18d2b275b7c3d81f4f52cffa8299b3a",
+      "availability": {
+        "status": "local",
+        "reason": "User-authorized window record."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-early-cmp50hx-20261130/run-001/window.json",
+      "kind": "json",
+      "bytes": 1937,
+      "sha256": "bf8095da750e2ee7d5d61b7bf4666b0cdb0f2d606ae45870d9594be2e3caeaf3",
+      "availability": {
+        "status": "local",
+        "reason": "Completed supervisor receipt with resource peaks and no stop reason."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-early-cmp50hx-20261130/run-001/preflight-cuda.json",
+      "kind": "json",
+      "bytes": 4027,
+      "sha256": "889eab7be42d9946aca5cb43377721bc0f4dec0477021386576ce7de0e7b0548",
+      "availability": {
+        "status": "local",
+        "reason": "Locked research runtime and CUDA preflight."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-early-cmp50hx-20261130/run-001/campaign/results.json",
+      "kind": "json",
+      "bytes": 292196,
+      "sha256": "1bfa57fb8aa299f1164212271c60ec815fbcce8a81169fcb161ff3e4226bf3f3",
+      "availability": {
+        "status": "local",
+        "reason": "Full 162-intervention campaign result; raw trajectory payloads remain local."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-early-cmp50hx-20261130/run-001/early-audit.json",
+      "kind": "json",
+      "bytes": 294,
+      "sha256": "b19feb78d129ea8cdbc19bd5ea25d8cfd8b2108dcbb6b075bbf33aefb7fa94cc",
+      "availability": {
+        "status": "local",
+        "reason": "CPU-only posthoc integrity audit."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-early-cmp50hx-20261130/artifact-manifest-001.json",
+      "kind": "manifest",
+      "bytes": 187795,
+      "sha256": "f2206d41179096c341af83cb150b05f445db0241db0d30eeb4e033c3a8b8342f",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight SHA-256 inventory of all 871 pre-existing campaign files; manifest excludes itself."
+      }
+    }
+  ],
+  "mechanical": {
+    "model_load": "pass",
+    "pcm": "pass",
+    "natural_eos": "pass",
+    "persistent_repeat": "pass",
+    "restart": "pass"
+  },
+  "human_listening": {
+    "status": "not_run",
+    "observer": "none",
+    "recorded_at": "2026-11-30",
+    "scope": "New intervention WAVs exist but no human-listening verdict was collected.",
+    "criteria": {
+      "intelligibility": "not_assessed",
+      "voice_or_instruction": "not_assessed",
+      "artifacts": "not_assessed",
+      "final_tail": "not_assessed",
+      "sequential_contamination": "not_assessed"
+    },
+    "notes": "This campaign is fixed-history causal diagnostics, not speech acceptance. The separate control packet is also not_assessed."
+  },
+  "release_status": "blocked",
+  "case_result": {
+    "status": "pass",
+    "reason": "Controlled early-layer campaign completed: 162 interventions, exact cold Base and full RU histories, 62 exact self/negative controls, 12 terminal-prefix checks, 8 layer5/layer6 boundary pairs and exact restoration. This verifies experiment integrity and fixed-history effects, not a speech correction."
+  },
+  "listening_result": {
+    "status": "not_assessed",
+    "reason": "No new human speech-quality assessment was performed."
+  },
+  "release_disposition": {
+    "status": "blocked",
+    "reason": "Research only; no corrected weights, free-generation qualification, held-out evaluation, listening or Q8 conversion. R1 remains NO-GO."
+  },
+  "related_reports": [
+    "docs/reports/astra-causal-early-20261130.md",
+    "docs/reports/astra-causal-early-measurements-20261130.json",
+    "docs/reports/astra-causal-stage1-20261130.md",
+    "docs/cmp50hx-research/ASTRA-HANDOFF-20261130.md"
+  ],
+  "notes": "The full saved RU-stress histories were used without regeneration: «Нет.» 3 frames and «Ладно.» 2 frames. Layer0 residual_input is a zero-delta negative control. Layer1-5 residual swaps produce large bidirectional effects on both fixed histories; these are cumulative information-flow results, not creation-site identification. Prefill/decode/terminal are timing slices that may affect downstream cache state. The single random direction per condition is exploratory. Peak VRAM 6085935104 bytes, RSS 5172719616 bytes, minimum sampled commit headroom 54978736128 bytes, controller elapsed 1121.469 seconds, no resource stop. All 162 interventions completed; no checkpoint writes or production changes. Current reference retains terminal LF; historical reproduction boundaries remain documented in stage1 report."
+}

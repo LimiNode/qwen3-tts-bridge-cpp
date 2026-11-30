@@ -40,7 +40,9 @@ class HistoryAuditTests(unittest.TestCase):
         }
         self.write(self.free, self.codes, self.inputs, self.scores)
         self.write(
-            self.replay, self.codes[:2], self.inputs[:3],
+            self.replay,
+            self.codes[:2],
+            self.inputs[:3],
             {key: value[:3] for key, value in self.scores.items()},
         )
 
@@ -67,7 +69,9 @@ class HistoryAuditTests(unittest.TestCase):
         changed = self.codes[:2].copy()
         changed[1, 15] += 1
         for codes in (
-            changed, self.codes[:0], self.codes[:2, :15],
+            changed,
+            self.codes[:0],
+            self.codes[:2, :15],
             self.codes[:2].astype(np.float64),
         ):
             with self.subTest(shape=codes.shape):
@@ -96,7 +100,7 @@ class HistoryAuditTests(unittest.TestCase):
                     elif mode == "dtype":
                         scores[key] = scores[key].astype(np.float64)
                     else:
-                        scores[key] = scores[key][:0 if mode == "empty" else 2]
+                        scores[key] = scores[key][: 0 if mode == "empty" else 2]
                     np.savez(self.replay / "scores.npz", **scores)
                     with self.assertRaisesRegex(ValueError, key):
                         self.module.audit_pair(self.free, self.replay)
@@ -106,6 +110,70 @@ class HistoryAuditTests(unittest.TestCase):
             (path / "trace.json").write_text('{"inputs": []}', encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "decoder inputs"):
             self.module.audit_pair(self.free, self.replay)
+
+    def early_module(self) -> Any:
+        path = Path(__file__).parents[2] / "scripts/audit-qwen-causal-early.py"
+        spec = importlib.util.spec_from_file_location("audit_causal_early", path)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_early_score_prefix_checks_scope_and_dtype(self) -> None:
+        module = self.early_module()
+        module.exact_scores(self.free, self.replay, prefix=3)
+        with self.assertRaises(ValueError):
+            module.exact_scores(self.free, self.replay)
+        for prefix in (0, 4):
+            with self.assertRaises(ValueError):
+                module.exact_scores(self.free, self.replay, prefix=prefix)
+        scores = {key: value[:3].copy() for key, value in self.scores.items()}
+        scores["normalized_hidden"][-1, -1] += 1
+        np.savez(self.replay / "scores.npz", **scores)
+        with self.assertRaisesRegex(ValueError, "normalized_hidden"):
+            module.exact_scores(self.free, self.replay, prefix=3)
+
+    def test_early_audit_rejects_partial_and_empty_completion(self) -> None:
+        module = self.early_module()
+        for status in (
+            "running",
+            "partial_soft_deadline",
+            "completed_controlled_early_layer_campaign",
+        ):
+            (self.free / "results.json").write_text(
+                json.dumps({"status": status, "patches": []}), encoding="utf-8"
+            )
+            with self.assertRaises(ValueError):
+                module.audit(self.free)
+
+    def test_early_audit_rejects_duplicate_or_corrupt_trace(self) -> None:
+        module = self.early_module()
+        row = {
+            "label": "early",
+            "source": "base",
+            "recipient": "ru-stress",
+            "case": "ru-no",
+            "layer": 0,
+            "component": "residual",
+            "phase": "all",
+            "kind": "donor",
+            "trace": self.module.artifact(self.free / "trace.json"),
+        }
+        for rows, error in (
+            ([row, row], "duplicate"),
+            ([{**row, "trace": {**row["trace"], "sha256": "0" * 64}}], "digest"),
+        ):
+            (self.free / "results.json").write_text(
+                json.dumps(
+                    {
+                        "status": "completed_controlled_early_layer_campaign",
+                        "patches": rows,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, error):
+                module.audit(self.free)
 
 
 if __name__ == "__main__":

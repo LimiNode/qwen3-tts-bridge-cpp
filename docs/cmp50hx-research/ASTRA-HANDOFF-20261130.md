@@ -158,6 +158,14 @@ See the [canonical receipt](../reports/astra-causal-stage1-cmp50hx-20261130.json
 Original GPU deadline was 2026-11-30 07:28:59.577880 UTC; the campaign finished
 07:23:52.036560 UTC. That authorization is not an ongoing GPU permit.
 
+The subsequent controlled early-layer campaign was separately authorized and
+completed at 09:51:43 UTC. Its [receipt](../reports/astra-causal-early-cmp50hx-20261130.json)
+and [measurements](../reports/astra-causal-early-measurements-20261130.json)
+cover 162 interventions on full saved RU histories. Layers 1–5 show a strong
+bidirectional fixed-history effect; layer0 input is an exact negative control.
+Timing slices show accumulation across decode calls, but do not isolate cache
+mediation. No correction or speech-quality conclusion follows.
+
 ## Boundaries and disposition
 
 The source-lab and β tools are not production inference paths.  R1 remains

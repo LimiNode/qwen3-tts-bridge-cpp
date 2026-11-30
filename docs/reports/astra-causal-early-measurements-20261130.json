@@ -1,0 +1,763 @@
+{
+  "schema_version": 1,
+  "scope": "completed_controlled_early_layer_localization_not_speech_acceptance",
+  "plan": {
+    "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.worktrees\\astra-causal-lab\\docs\\cmp50hx-research\\astra-causal-early-plan-20261130.json",
+    "bytes": 3514,
+    "sha256": "dbe7e00b969cf6e17e1249b01c8c8932aa648f6de8e4587bd7654a5b4454ae1a"
+  },
+  "window": {
+    "started_utc": "2026-11-30T09:33:01.891096+00:00",
+    "elapsed_seconds": 1121.469000000041,
+    "peak_gpu_bytes": 6085935104,
+    "peak_rss_bytes": 5172719616,
+    "minimum_commit_headroom_bytes": 54978736128,
+    "returncode": 0,
+    "stopped_by": null
+  },
+  "qualification": {
+    "restart_baseline_exact": true,
+    "own_full_ru_histories_exact": true,
+    "baseline_after_restore_exact": true,
+    "base_restored": true
+  },
+  "audit": {
+    "path": ".tmp/base-acceptance/astra-causal-early-cmp50hx-20261130/run-001/early-audit.json",
+    "sha256": "b19feb78d129ea8cdbc19bd5ea25d8cfd8b2108dcbb6b075bbf33aefb7fa94cc",
+    "status": "pass",
+    "distinct_interventions": 162,
+    "exact_self_or_negative_controls": 62,
+    "unchanged_preterminal_prefixes": 12,
+    "equivalent_layer5_output_layer6_input_pairs": 8
+  },
+  "counts": {
+    "all_position_interventions": 120,
+    "phase_interventions": 36,
+    "late_interventions": 6,
+    "total": 162
+  },
+  "all_position_donor_contrasts": [
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 0,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.999683141708374,
+      "after_raw_eos_p": 0.9665087461471558,
+      "margin_change": -4.75,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 1,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.999683141708374,
+      "after_raw_eos_p": 0.014678198844194412,
+      "margin_change": -12.3125,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 2,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.999683141708374,
+      "after_raw_eos_p": 0.0009391732746735215,
+      "margin_change": -15.0625,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 3,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.999683141708374,
+      "after_raw_eos_p": 0.00007108417776180431,
+      "margin_change": -17.625,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 4,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.999683141708374,
+      "after_raw_eos_p": 0.00003904304685420357,
+      "margin_change": -18.25,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 5,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.999683141708374,
+      "after_raw_eos_p": 0.00001436935690435348,
+      "margin_change": -19.25,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 0,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.9968845248222351,
+      "after_raw_eos_p": 0.9595453143119812,
+      "margin_change": -2.625,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 1,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.9968845248222351,
+      "after_raw_eos_p": 0.28822609782218933,
+      "margin_change": -6.625,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 2,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.9968845248222351,
+      "after_raw_eos_p": 0.013958987779915333,
+      "margin_change": -9.9375,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 3,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.9968845248222351,
+      "after_raw_eos_p": 0.0015881527215242386,
+      "margin_change": -12.125,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 4,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.9968845248222351,
+      "after_raw_eos_p": 0.001914836699143052,
+      "margin_change": -11.9375,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 5,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.9968845248222351,
+      "after_raw_eos_p": 0.0011842045933008194,
+      "margin_change": -12.4375,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 0,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.0000014287711564975325,
+      "after_raw_eos_p": 0.02054331637918949,
+      "margin_change": 9.53125,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 1,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.0000014287711564975325,
+      "after_raw_eos_p": 0.6645923256874084,
+      "margin_change": 14.59375,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 2,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.0000014287711564975325,
+      "after_raw_eos_p": 0.6158944368362427,
+      "margin_change": 14.46875,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 3,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.0000014287711564975325,
+      "after_raw_eos_p": 0.4633472263813019,
+      "margin_change": 13.84375,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 4,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.0000014287711564975325,
+      "after_raw_eos_p": 0.5675647258758545,
+      "margin_change": 14.34375,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 5,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.0000014287711564975325,
+      "after_raw_eos_p": 0.5985347628593445,
+      "margin_change": 14.46875,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 0,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.000004276074378140038,
+      "after_raw_eos_p": 0.026414459571242332,
+      "margin_change": 8.8125,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 1,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.000004276074378140038,
+      "after_raw_eos_p": 0.9073256850242615,
+      "margin_change": 13.6875,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 2,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.000004276074378140038,
+      "after_raw_eos_p": 0.9290760159492493,
+      "margin_change": 14,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 3,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.000004276074378140038,
+      "after_raw_eos_p": 0.921734631061554,
+      "margin_change": 13.875,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 4,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.000004276074378140038,
+      "after_raw_eos_p": 0.8767087459564209,
+      "margin_change": 13.375,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 5,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.000004276074378140038,
+      "after_raw_eos_p": 0.8585087060928345,
+      "margin_change": 13.1875,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "phase_donor_contrasts": [
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 5,
+      "component": "residual",
+      "phase": "prefill",
+      "kind": "donor",
+      "before_raw_eos_p": 0.999683141708374,
+      "after_raw_eos_p": 0.9931051135063171,
+      "margin_change": -3.125,
+      "control_exact": false,
+      "calls": [
+        0
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 5,
+      "component": "residual",
+      "phase": "decode",
+      "kind": "donor",
+      "before_raw_eos_p": 0.999683141708374,
+      "after_raw_eos_p": 0.11860162019729614,
+      "margin_change": -10.125,
+      "control_exact": false,
+      "calls": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 5,
+      "component": "residual",
+      "phase": "terminal",
+      "kind": "donor",
+      "before_raw_eos_p": 0.999683141708374,
+      "after_raw_eos_p": 0.4060918092727661,
+      "margin_change": -8.5,
+      "control_exact": false,
+      "calls": [
+        3
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 5,
+      "component": "residual",
+      "phase": "prefill",
+      "kind": "donor",
+      "before_raw_eos_p": 0.9968845248222351,
+      "after_raw_eos_p": 0.9960089921951294,
+      "margin_change": -0.25,
+      "control_exact": false,
+      "calls": [
+        0
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 5,
+      "component": "residual",
+      "phase": "decode",
+      "kind": "donor",
+      "before_raw_eos_p": 0.9968845248222351,
+      "after_raw_eos_p": 0.477297306060791,
+      "margin_change": -5.875,
+      "control_exact": false,
+      "calls": [
+        1,
+        2
+      ]
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 5,
+      "component": "residual",
+      "phase": "terminal",
+      "kind": "donor",
+      "before_raw_eos_p": 0.9968845248222351,
+      "after_raw_eos_p": 0.5448487997055054,
+      "margin_change": -5.625,
+      "control_exact": false,
+      "calls": [
+        2
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 5,
+      "component": "residual",
+      "phase": "prefill",
+      "kind": "donor",
+      "before_raw_eos_p": 0.0000014287711564975325,
+      "after_raw_eos_p": 0.009475469589233398,
+      "margin_change": 8.71875,
+      "control_exact": false,
+      "calls": [
+        0
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 5,
+      "component": "residual",
+      "phase": "decode",
+      "kind": "donor",
+      "before_raw_eos_p": 0.0000014287711564975325,
+      "after_raw_eos_p": 0.05235646292567253,
+      "margin_change": 11.21875,
+      "control_exact": false,
+      "calls": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 5,
+      "component": "residual",
+      "phase": "terminal",
+      "kind": "donor",
+      "before_raw_eos_p": 0.0000014287711564975325,
+      "after_raw_eos_p": 0.011519192717969418,
+      "margin_change": 9.40625,
+      "control_exact": false,
+      "calls": [
+        3
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 5,
+      "component": "residual",
+      "phase": "prefill",
+      "kind": "donor",
+      "before_raw_eos_p": 0.000004276074378140038,
+      "after_raw_eos_p": 0.15066759288311005,
+      "margin_change": 10.4375,
+      "control_exact": false,
+      "calls": [
+        0
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 5,
+      "component": "residual",
+      "phase": "decode",
+      "kind": "donor",
+      "before_raw_eos_p": 0.000004276074378140038,
+      "after_raw_eos_p": 0.025022678077220917,
+      "margin_change": 8.25,
+      "control_exact": false,
+      "calls": [
+        1,
+        2
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 5,
+      "component": "residual",
+      "phase": "terminal",
+      "kind": "donor",
+      "before_raw_eos_p": 0.000004276074378140038,
+      "after_raw_eos_p": 0.0064183007925748825,
+      "margin_change": 7.125,
+      "control_exact": false,
+      "calls": [
+        2
+      ]
+    }
+  ],
+  "late_donor_contrasts": [
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 5,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.07157669961452484,
+      "after_raw_eos_p": 0.18665193021297455,
+      "margin_change": 1.125,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 5,
+      "component": "residual",
+      "phase": "all",
+      "kind": "donor",
+      "before_raw_eos_p": 0.04362395033240318,
+      "after_raw_eos_p": 0.036048319190740585,
+      "margin_change": -0.25,
+      "control_exact": false,
+      "calls": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "interpretation_boundaries": [
+    "Layer0 residual_input donor delta was zero and exact; it is a negative control, not a localization result.",
+    "Layer1-5 residual swaps produce large bidirectional fixed-history EOS effects on both texts; cumulative state is transported through the network, not necessarily created at the named layer.",
+    "Prefill/decode/terminal are timing slices. Decode and residual patches can alter downstream cache state; terminal-only is not a pure current-token intervention.",
+    "One random direction per condition is exploratory, not a null distribution.",
+    "No free corrected generation, neuron/head identification, stress/prosody qualification, human listening or held-out evaluation.",
+    "No checkpoint write; production and R1 disposition unchanged."
+  ],
+  "raw_artifacts": [
+    {
+      "path": ".tmp/base-acceptance/astra-causal-early-cmp50hx-20261130/run-001/window.json",
+      "sha256": "bf8095da750e2ee7d5d61b7bf4666b0cdb0f2d606ae45870d9594be2e3caeaf3"
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-early-cmp50hx-20261130/run-001/campaign/results.json",
+      "sha256": "1bfa57fb8aa299f1164212271c60ec815fbcce8a81169fcb161ff3e4226bf3f3"
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-early-cmp50hx-20261130/artifact-manifest-001.json",
+      "sha256": "f2206d41179096c341af83cb150b05f445db0241db0d30eeb4e033c3a8b8342f"
+    }
+  ]
+}

@@ -85,6 +85,11 @@ and generated codec history. This is narrower than an EOS fix: component
 localization, corrective free speech, stress/prosody, new listening and held-out
 acceptance remain open. No production pin or release gate is promoted.
 
+The follow-up [early-layer campaign](reports/astra-causal-early-20261130.md)
+completed 162 fixed-history interventions with exact restoration and saved
+artifact audit. It narrows the transported signal to layers 1–5 relative to a
+layer0 negative control, but does not identify a correction or qualify speech.
+
 ### Native qwentts.cpp runtime and DLL
 
 The repository contains a working native candidate based on the pinned
