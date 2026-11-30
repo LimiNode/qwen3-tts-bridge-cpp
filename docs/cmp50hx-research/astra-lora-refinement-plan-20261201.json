@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "scope": "research_only_selective_lora_refinement_not_release_acceptance",
+  "hypothesis": "Intermediate early/late strengths or Attention/MLP separation may restore short speech without losing stress control. Test free generation first; EOS changes are not quality.",
+  "stage1_directory": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/campaign",
+  "stage1_results_sha256": "108d969c29a8fc001fee0c7d5eab22c5571f15572e36553f6ab0ee0de28a0ac5",
+  "history_directory": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign",
+  "history_results_sha256": "88f53ade274c2c2552908ee93dde3812306040318bf904fc5538fe5d332b216c",
+  "artifact_manifest": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/artifact-manifest-001.json",
+  "artifact_manifest_sha256": "d3f73e86b4585a123b8c6dae3b57250c8ed71db8422146f0c9b49500e9b19e3e",
+  "model_identities_sha256": "7a960e9647910ce4d848f871646ed5496dada8de28bb450c7cdabcb04b6520c1",
+  "cases": [
+    "ru-no",
+    "ru-ladno"
+  ],
+  "case_seeds": {
+    "ru-no": 64,
+    "ru-ladno": 2027
+  },
+  "frames": {
+    "ru-no": 3,
+    "ru-ladno": 2
+  },
+  "base_frames": {
+    "ru-no": 11,
+    "ru-ladno": 12
+  },
+  "states": [
+    "hybrid-c",
+    "hybrid-d",
+    "hybrid-e",
+    "hybrid-f",
+    "beta035"
+  ],
+  "active_targets": {
+    "hybrid-c": 196,
+    "hybrid-d": 175,
+    "hybrid-e": 184,
+    "hybrid-f": 187,
+    "beta035": 196
+  },
+  "weight_split": {
+    "hybrid-c": "layers0-2 beta0.35; layers3-27 beta1",
+    "hybrid-d": "layers0-2 beta0; layers3-27 beta0.35",
+    "hybrid-e": "12 early Attention targets beta0; remaining184 beta1",
+    "hybrid-f": "9 early MLP targets beta0; remaining187 beta1",
+    "beta035": "all196 beta0.35",
+    "non_targets": "Exact Base identity. Fractional targets independently recomputed one CPU matrix at a time using FP32-then-BF16 materialization."
+  },
+  "history_semantics": "Existing full16-codebook histories remain frozen as evidence. This campaign generates fresh histories without forcing; each frame/token alignment is checked by the qualified observer.",
+  "execution_order": "10 short free trajectories C/D/E/F/beta035 (Нет. seed64, Ладно. seed2027), then20 development trajectories A/beta035 seed65. Final exact Base repeat. Stop admitting work at1620s. No forced-history matrix.",
+  "frozen_conditioning": "Use source stage1 reference WAV and exact reference_text including terminal LF, original sampler, seeds and short-case max_new_tokens=128. Fresh KV cache for every trajectory; no EOS hold, penalty changes, fade, padding, or audio postprocessing.",
+  "measurements": [
+    "raw EOS logit",
+    "best audio-token logit and ID",
+    "raw EOS margin",
+    "raw EOS probability",
+    "effective EOS probability",
+    "effective EOS margin or suppression",
+    "all codec frames",
+    "PCM",
+    "WAV",
+    "natural EOS versus max-token limit",
+    "exact conditioning signatures",
+    "resident tensor identities",
+    "restore verification"
+  ],
+  "qualification": [
+    "existing source-bound evidence rehashed",
+    "same exact reference and terminal-LF ICL transcript",
+    "resident fractional identity and unchanged non-targets",
+    "fresh cache and finite raw EOS/frame mapping",
+    "Base restored between scopes and exactly repeated at end"
+  ],
+  "limits": {
+    "seconds": 1800,
+    "soft_stop_seconds": 1620,
+    "gpu": "CMP 50HX",
+    "resident_model_processes": 1,
+    "max_vram_bytes": 19327352832,
+    "max_rss_bytes": 25769803776,
+    "max_output_bytes": 1073741824,
+    "min_free_disk_bytes": 2147483648,
+    "min_commit_headroom_bytes": 8589934592
+  },
+  "stop_conditions": [
+    "qualification mismatch",
+    "resource breach",
+    "nonfinite raw scores",
+    "soft deadline: stop new trajectories and restore",
+    "hard shared deadline",
+    "restore failure"
+  ],
+  "listening": "All new WAVs not_assessed. Frame count, EOS scores, PCM amplitude and duration do not establish audibility, complete words, correct stress or voice identity.",
+  "followup": "Human assess all10 short replies and20 A/beta035 development files. Only then freeze a new development comparison for promising C-F. Do not select by PCM amplitude/EOS/frame counts. Gradient GPU work requires a separate authorized window.",
+  "heldout": "not_used; reserve astra-heldout-v1-20261130.json for final validation",
+  "production": "unchanged; no checkpoint export; R1 NO-GO",
+  "campaign": "selective-refinement-v1",
+  "development_manifest": "docs/cmp50hx-research/astra-lora-refinement-development-20261201.json",
+  "development_manifest_sha256": "ea99ba0df37886460723587d66069eaa2bcebb90929c5a47c2c8b1839ae2b485",
+  "development_cases": [
+    {
+      "name": "ru-stress-contrast",
+      "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 192
+    },
+    {
+      "name": "ru-muka-acute",
+      "text": "Он произнёс слово му́ка.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-muka-final",
+      "text": "Он произнёс слово мука́.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-atlas-acute",
+      "text": "Он открыл географический а́тлас.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-atlas-final",
+      "text": "Она выбрала шёлковый атла́с.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-plachu-acute",
+      "text": "Я пла́чу от боли.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-plachu-final",
+      "text": "Я плачу́ по счёту.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-mgu-long",
+      "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 256
+    },
+    {
+      "name": "en-all-right",
+      "text": "All right.",
+      "language": "English",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-natural-ending",
+      "text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 256
+    }
+  ]
+}

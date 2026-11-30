@@ -87,6 +87,12 @@ def validate_plan(plan: dict[str, Any], original: dict[str, Any]) -> list[dict]:
         raise ValueError("frozen configuration/case order differs")
     if plan["active_targets"] != ACTIVE_TARGETS:
         raise ValueError("frozen active target counts differ")
+    if plan.get("case_seeds", {k: v[1] for k, v in CASES.items()}) != {
+        k: v[1] for k, v in CASES.items()
+    } or plan.get("base_frames", {"ru-no": 11, "ru-ladno": 12}) != {
+        "ru-no": 11, "ru-ladno": 12
+    }:
+        raise ValueError("frozen seed/Base history metadata differs")
     if plan["frames"] != {name: value[2] for name, value in CASES.items()}:
         raise ValueError("RU histories must contain 3/2 full codec frames")
     cases = [c for c in original["discovery_cases"] if c["name"] in CASES]
@@ -145,18 +151,22 @@ def trajectory_schedule(cases: list[dict]) -> list[tuple[str, str, dict, str | N
 
 def in_configuration(pilot: Any, config: dict, operation: Callable[[dict], Any]) -> Any:
     """Restore Base even if the scoped generation or evidence validation fails."""
-    with pilot.selective(
-        default=config["default"], layer_strengths=config["layer_strengths"]
-    ) as applied:
+    kwargs = {
+        "default": config["default"], "layer_strengths": config["layer_strengths"]
+    }
+    if config.get("target_strengths"):
+        kwargs["target_strengths"] = config["target_strengths"]
+    with pilot.selective(**kwargs) as applied:
         return operation(applied)
 
 
 def completion_status(result: dict[str, Any]) -> str:
     if result.get("soft_deadline_reached"):
         return "partial_soft_deadline"
+    counts = result.get("expected_counts", {"free": 8, "forced": 16})
     if (
-        len(result.get("free", [])) != 8
-        or len(result.get("forced", [])) != 16
+        not counts
+        or any(len(result.get(phase, [])) != count for phase, count in counts.items())
         or not result.get("baseline_after_restore_exact")
         or not result.get("base_restored")
     ):
@@ -165,7 +175,7 @@ def completion_status(result: dict[str, Any]) -> str:
 
 
 def verify_weight_state(pilot: Any, config: dict, identities: dict) -> dict[str, int]:
-    """Bind every resident tensor to Base or the exact materialized RU target.
+    """Bind every resident tensor to its exact materialized weight state.
 
     Hash bounded CPU chunks, never a second monolithic checkpoint or full
     resident state copy. Non-target weights must always retain Base identity.
@@ -177,21 +187,40 @@ def verify_weight_state(pilot: Any, config: dict, identities: dict) -> dict[str,
     if set(pilot._state) != set(base) or set(ru) != set(base):
         raise ValueError("resident/checkpoint tensor inventory differs")
     selected = 0
+    fractional = 0
     for key, tensor in pilot._state.items():
-        active = key in pilot._originals and bool(
-            config["layer_strengths"][int(key.split(".")[3])]
-        )
-        expected = ru[key] if active else base[key]
+        beta = 0.0
+        if key in pilot._originals:
+            beta = config.get("target_strengths", {}).get(
+                key, config["layer_strengths"].get(
+                    int(key.split(".")[3]), config["default"]
+                )
+            )
+        expected = ru[key] if beta == 1.0 else base[key]
+        if beta not in (0.0, 1.0):
+            # One CPU matrix at a time; no monolithic checkpoint mapping.
+            with pilot._torch.inference_mode():
+                b, a = pilot._factors[key]
+                original = pilot._originals[key]
+                merged = (original.float() + (
+                    (b @ a) * float(pilot.provenance["scale"])
+                ) * beta).to(original.dtype)
+                expected = resident_tensor_identity(merged)
+                del merged
+            fractional += 1
         if resident_tensor_identity(tensor) != expected:
             raise ValueError(f"resident hybrid tensor identity differs: {key}")
-        selected += int(active)
+        selected += int(beta != 0.0)
     if selected != config["active_target_count"]:
         raise ValueError("actual selected target count differs")
-    return {
+    result = {
         "selected_targets_exact": selected,
         "base_targets_exact": 196 - selected,
         "non_targets_exact": len(base) - 196,
     }
+    if fractional:
+        result["fractional_targets_exact"] = fractional
+    return result
 
 
 def validate_evidence(plan: dict, root: Path, sha256_file: Callable) -> tuple:
@@ -276,6 +305,7 @@ def main() -> None:
         "plan": runner.artifact(args.plan),
         "free": [],
         "forced": [],
+        "development": [],
         "weight_checks": [],
         "listening": "not_assessed",
         "checkpoint_writes": False,
@@ -299,7 +329,21 @@ def main() -> None:
         stage, history_dir, previous, original, identities = validate_evidence(
             plan, root, sha256_file
         )
-        cases = validate_plan(plan, original)
+        refinement = (
+            load_script("qwen_lora_refinement.py")
+            if plan.get("campaign") == "selective-refinement-v1" else None
+        )
+        cases = (
+            refinement.validate_plan(plan, original, sys.modules[__name__])
+            if refinement else validate_plan(plan, original)
+        )
+        if refinement:
+            result["scripts"].append(runner.artifact(
+                Path(__file__).with_name("qwen_lora_refinement.py")
+            ))
+            result["development_manifest"] = runner.artifact(
+                Path(__file__).parents[1] / plan["development_manifest"]
+            )
         base_manifest = output / "base-identity.json"
         runner.write_json(base_manifest, identities["base"])
         identity = validate_model_dir_identity(
@@ -360,6 +404,11 @@ def main() -> None:
         pilot = InMemoryLoRABetaPilot(tts.model, adapter, provenance)
         result["resident_base"] = validate_resident_base_identity(pilot, identity)
         configs = configurations(pilot._originals)
+        if refinement:
+            configs.update(refinement.configurations(
+                pilot._originals, configs["base"]["groups"]
+            ))
+            result["expected_counts"] = {"free": 10, "development": 20}
         result["configurations"] = configs
         result["initial_state"] = verify_weight_state(
             pilot, configs["base"], identities
@@ -370,9 +419,14 @@ def main() -> None:
             ref_text=previous["reference_text"],
             x_vector_only_mode=False,
         )
-        schedule = trajectory_schedule(cases)
-        for phase in ("free", "forced"):
-            for state in STATES:
+        schedule = (
+            refinement.trajectory_schedule(cases, plan["development_cases"])
+            if refinement else trajectory_schedule(cases)
+        )
+        phases = ("free", "development") if refinement else ("free", "forced")
+        for phase in phases:
+            states = list(dict.fromkeys(s[1] for s in schedule if s[0] == phase))
+            for state in states:
                 if time.monotonic() - started >= plan["limits"]["soft_stop_seconds"]:
                     result["soft_deadline_reached"] = True
                     break
