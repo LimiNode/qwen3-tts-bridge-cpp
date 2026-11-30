@@ -6,13 +6,17 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
-import numpy as np
+try:
+    import numpy as numpy_module  # type: ignore[import-not-found]
+except ModuleNotFoundError:
+    numpy_module = None
 
 try:
-    import torch as torch_module
-except ImportError:
+    import torch as torch_module  # type: ignore[import-not-found]
+except ModuleNotFoundError:
     torch_module = None
 
+np: Any = numpy_module
 torch: Any = torch_module
 
 
@@ -25,7 +29,7 @@ def load_module() -> Any:
     return module
 
 
-@unittest.skipIf(torch is None, "requires optional research PyTorch")
+@unittest.skipIf(torch is None or np is None, "requires optional research PyTorch/NumPy")
 class CausalEvidenceTests(unittest.TestCase):
     def setUp(self) -> None:
         self.module = load_module()
