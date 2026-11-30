@@ -225,8 +225,14 @@ prefix. Such a prefix is counterfactual for β=.35, not a newly observed natural
 
 For «Нет.», own-model P(EOS) at the **two-frame prefix** is only 0.048247 (RU)
 or 0.027759 (CF); that prefix is not the three-frame terminal position. CF on
-RU history already gives 0.962599 after two frames. All new WAVs remain
-`not_assessed`; short duration is not a listening verdict.
+RU history already gives 0.962599 after two frames. Duration is not a listening
+verdict. Subsequent [audibility observations](astra-controls-listening-20261130.json)
+cover six exact free-control WAVs copied to `.tmp/listening-astra-controls-20261130`:
+the latest user report hears sound in 00 reference and 01/04 Base, and silence in
+02/03/05/06 RU-stress/CF. The initial report marked 01 silent; the user confirmed
+both reports concern the same folder. The record preserves both reports and
+byte-verified source/copy hashes. Base intelligibility, whole words, voice and
+final tails were not separately assessed. Other campaign WAVs remain unassessed.
 
 ### 4. Exploratory separation of layer-6 components
 
@@ -256,7 +262,7 @@ It does not prove correct natural termination in free corrected speech. This
 is one stochastic endpoint, and forcing it into RU does not show that RU would
 naturally reach it. No corrective weights, free corrective generation, stress
 or prosody separation, neuron/head localization, low-rank direction correction,
-new listening, held-out qualification or Q8 conversion were completed. No model
+corrective-model listening, held-out qualification or Q8 conversion were completed. No model
 was published or original checkpoint modified.
 
 ## Decision and next discriminating experiment

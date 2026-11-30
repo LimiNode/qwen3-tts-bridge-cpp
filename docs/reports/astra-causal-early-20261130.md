@@ -115,7 +115,7 @@ The result supports a transported, history-dependent early residual-state effect
 upstream of the previous layer-6 observation. It does not identify an EOS neuron, head,
 LoRA direction or corrective weight edit. One random direction per condition is
 exploratory, not a statistical null distribution. New intervention WAVs remain
-`not_assessed`; the separate free-control packet was assessed separately.
+`not_assessed`; the stage1 free-control packet has separate audibility observations.
 
 Next, if pursued under a new plan, use selective targets only after a frozen
 criterion across both cases and directions, then test free generation, natural
@@ -127,11 +127,17 @@ Do not convert these fixed-history logits directly into a production model.
 Local folder: `E:/_repoz/qwen3-tts-bridge-cpp/.tmp/listening-astra-controls-20261130`.
 It contains 00 reference; 01–03 Base/RU/CF «Нет.»; 04–06 Base/RU/CF «Ладно.».
 All WAVs are byte-exact copies of the previous campaign, with source/output
-SHA-256 in `manifest.json`; no processing or regeneration. The user heard
-speech in 01 Base «Нет.» and 04 Base «Ладно.», while 02/03 (RU-stress/CF
-«Нет.») and 05/06 (RU-stress/CF «Ладно.») were silent. These are original-state
-controls, not corrected speech; the packet listening result is a scoped failure,
-while the mechanical causal audit remains passed.
+SHA-256 in `manifest.json`; no processing or regeneration. The latest user report
+confirms audible sound in 00 reference, 01 Base «Нет.» and 04 Base «Ладно.»;
+02/03 (RU-stress/CF «Нет.») and 05/06 (RU-stress/CF «Ладно.») were silent to
+the listener. The first report marked 01 silent; the user confirmed both reports
+concern the same folder. Base word completeness, intelligibility, voice identity
+and final tails were not separately assessed. Exact hashes and both observations
+are retained in [the per-file record](astra-controls-listening-20261130.json).
+These are original stage1 source WAVs, not corrected speech or this campaign's
+intervention WAVs. Their scoped audibility failure belongs to the stage1 receipt;
+the early-layer intervention listening remains unassessed and its mechanical
+causal audit remains passed.
 
 The prior PR #339 HEAD `a3de50d9d3c441b80683f4f26d9f5577c11f22d4` completed
 8/8 CI jobs successfully. This does not transfer to subsequent commits.

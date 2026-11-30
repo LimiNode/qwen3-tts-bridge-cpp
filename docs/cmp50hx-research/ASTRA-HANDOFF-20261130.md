@@ -11,7 +11,8 @@ patching and a 24-cell history-by-weight follow-up are now complete within one
 24m52s campaign. Own-history replay and restored Base are exact. EOS preference
 depends strongly on weights and generated history; preliminary branch tests
 point to information inherited before layer 6, not an identified EOS neuron.
-No corrective model, new listening or held-out success is claimed. This is
+No corrective model or held-out success is claimed. Subsequent control listening
+is limited to audibility, as recorded below. This is
 qualification of the exercised paths, not an unrestricted ASTRA-READY verdict.
 
 ## Frozen evidence
@@ -173,10 +174,15 @@ establish a null distribution. This second GPU authorization is also complete.
 
 The byte-exact free-control packet is at
 `.tmp/listening-astra-controls-20261130`: 00 reference; 01–03 Base/RU/CF
-«Нет.»; 04–06 Base/RU/CF «Ладно.». User listening found speech only in 01 and
-04 Base; 02/03/05/06 were silent. There was no fade, normalization or
-regeneration. These are original states, not corrected models; this is a
-scoped listening failure, not a failure of the fixed-history audit.
+«Нет.»; 04–06 Base/RU/CF «Ладно.». The latest user report confirms audible
+sound in 00 reference and 01/04 Base; 02/03/05/06 were silent to the listener.
+The first report marked 01 silent; the user confirmed that both reports concern
+the same folder. Neither report separately assesses Base word completeness,
+voice identity or final tails. The [per-file record](../reports/astra-controls-listening-20261130.json)
+preserves both observations and byte-verified source/copy hashes. There was no
+fade, normalization or regeneration. These are stage1 original-state controls,
+not corrected models or early-layer intervention WAVs; their scoped audibility
+failure does not change the passed fixed-history audit.
 
 Next, freeze a selective-target hypothesis and its controls before any new
 GPU work. No adaptive target was selected in this campaign. A candidate weight
