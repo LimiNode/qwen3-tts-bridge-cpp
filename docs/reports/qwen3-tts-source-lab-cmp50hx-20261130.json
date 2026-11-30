@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "scope": "research_only_source_lab_corrective_status",
+  "status": "tooling_corrected_historical_gpu_evidence_preserved",
+  "source_branch": "feat/source-loader-lab",
+  "base_revision": "4282ee3c4d70c957125f547b3d9b246af915e7ff",
+  "gpu_evidence": {
+    "hardware": "NVIDIA CMP 50HX",
+    "historical_runs": [
+      ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-005",
+      ".tmp/base-acceptance/source-lab-cmp50hx-20261129/run-007"
+    ],
+    "new_gpu_run_in_this_receipt": false,
+    "listening": "not_assessed"
+  },
+  "corrective_contract": {
+    "actual_model_dir_identity_verified": true,
+    "pristine_baseline_available": true,
+    "observer_restoration_exception_safe": true,
+    "foreign_talker_instance_scoped": true,
+    "selected_token_separated_from_complete_frame": true,
+    "default_lowmem_equivalence_comparator": true,
+    "resource_guards": [
+      "disk reserve",
+      "output bytes",
+      "resident memory",
+      "Windows commit/pagefile",
+      "CUDA allocator reservation"
+    ],
+    "checkpoint_inputs_read_only": true
+  },
+  "historical_observations": {
+    "base_ru_no_frames": 11,
+    "base_mgu_long_frames": 92,
+    "ru_stress_ru_no_frames": 2,
+    "ru_stress_mgu_long_frames": 68,
+    "ru_stress_cf_ru_no_frames": 2,
+    "ru_stress_cf_mgu_long_frames": 2
+  },
+  "validation": {
+    "focused_unittest_passed": 22,
+    "optional_unittest_skipped": 1,
+    "ruff": "pass",
+    "diff_check": "pass",
+    "acceptance_receipt_validator": "pass"
+  },
+  "disposition": "R1 remains NO-GO; this receipt does not claim release support or causal attribution."
+}
