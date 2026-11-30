@@ -49,7 +49,9 @@ class CommitGuardTests(unittest.TestCase):
 
         with (
             patch.object(module.os, "name", "nt"),
-            patch.object(module.ctypes, "WinDLL", return_value=FakePsapi()),
+            patch.object(
+                module.ctypes, "WinDLL", return_value=FakePsapi(), create=True
+            ),
         ):
             snapshot = module._windows_commit_snapshot()
 
