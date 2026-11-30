@@ -110,18 +110,18 @@
     "restart": "pass"
   },
   "human_listening": {
-    "status": "not_run",
-    "observer": "none",
+    "status": "fail",
+    "observer": "user",
     "recorded_at": "2026-11-30",
-    "scope": "New intervention WAVs exist but no human-listening verdict was collected.",
+    "scope": "User listened to the six free-control WAVs in .tmp/listening-astra-controls-20261130; intervention WAVs remain unassessed.",
     "criteria": {
-      "intelligibility": "not_assessed",
+      "intelligibility": "fail",
       "voice_or_instruction": "not_assessed",
       "artifacts": "not_assessed",
-      "final_tail": "not_assessed",
+      "final_tail": "fail",
       "sequential_contamination": "not_assessed"
     },
-    "notes": "This campaign is fixed-history causal diagnostics, not speech acceptance. The separate control packet is also not_assessed."
+    "notes": "01-base-net.wav and 04-base-ladno.wav contain speech. 02-ru-stress-net.wav, 03-cf-net.wav, 05-ru-stress-ladno.wav and 06-cf-ladno.wav are silent. This is a scoped listening failure of the free-control packet, not a failure of fixed-history experiment integrity."
   },
   "release_status": "blocked",
   "case_result": {
@@ -129,8 +129,8 @@
     "reason": "Controlled early-layer campaign completed: 162 interventions, exact cold Base and full RU histories, 62 exact self/negative controls, 12 terminal-prefix checks, 8 layer5/layer6 boundary pairs and exact restoration. This verifies experiment integrity and fixed-history effects, not a speech correction."
   },
   "listening_result": {
-    "status": "not_assessed",
-    "reason": "No new human speech-quality assessment was performed."
+    "status": "fail",
+    "reason": "Human listening found speech only in the two Base controls; both RU-stress and both CF controls were silent."
   },
   "release_disposition": {
     "status": "blocked",

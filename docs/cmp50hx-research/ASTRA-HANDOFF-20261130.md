@@ -171,6 +171,13 @@ control. The Base → RU «Нет.» layer-2 random control is not negligible:
 P(EOS) 0.999683 → 0.647388, margin change −7.5; one random direction cannot
 establish a null distribution. This second GPU authorization is also complete.
 
+The byte-exact free-control packet is at
+`.tmp/listening-astra-controls-20261130`: 00 reference; 01–03 Base/RU/CF
+«Нет.»; 04–06 Base/RU/CF «Ладно.». User listening found speech only in 01 and
+04 Base; 02/03/05/06 were silent. There was no fade, normalization or
+regeneration. These are original states, not corrected models; this is a
+scoped listening failure, not a failure of the fixed-history audit.
+
 Next, freeze a selective-target hypothesis and its controls before any new
 GPU work. No adaptive target was selected in this campaign. A candidate weight
 edit must be tested in free generation and on natural endings, stress, phonemes,
