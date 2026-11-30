@@ -7,11 +7,14 @@ import sys
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from typing import Any
 
 try:
-    import torch
+    import torch as torch_module  # type: ignore[import-not-found]
 except ImportError:  # pragma: no cover - the project runner may omit Torch
-    torch = None  # type: ignore[assignment]
+    torch_module = None
+
+torch: Any = torch_module
 
 
 def load_module():
@@ -54,8 +57,8 @@ class MatchedHistoryTests(unittest.TestCase):
     def test_qualification_runs_pristine_off_and_on_with_all_codebooks(self):
         class Adapter:
             def __init__(self):
-                self.resets = 0
-                self.current = None
+                self.resets: int = 0
+                self.current: int = 0
 
             def reset(self):
                 self.resets += 1
