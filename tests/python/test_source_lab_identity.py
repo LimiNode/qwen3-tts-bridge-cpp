@@ -2,13 +2,22 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
+import shutil
 import struct
 import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+
+try:
+    import torch as torch_module
+except ModuleNotFoundError:  # pragma: no cover
+    torch_module = None
+
+torch: Any = torch_module
 
 
 def load_module() -> Any:
@@ -78,6 +87,72 @@ class SourceLabIdentityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "tensors"):
             self.module.validate_model_dir_identity(self.model, manifest)
 
+    def test_exact_base_auxiliary_identity_allows_only_index_difference(self) -> None:
+        source = self.root / "source"
+        shutil.copytree(self.model, source)
+        (source / "model.safetensors.index.json").unlink()
+        checkpoint = source / "model.safetensors"
+        (source / "model-00001-of-00001.safetensors").rename(checkpoint)
+        identity = self.module.validate_model_dir_identity(
+            self.model,
+            checkpoint_weights=checkpoint,
+            checkpoint_sha256=self.module.sha256(checkpoint),
+        )
+        self.assertTrue(identity["auxiliary_reference"]["verified"])
+        self.assertEqual(identity["auxiliary_reference"]["file_count"], 2)
+
+    def test_exact_base_auxiliary_identity_rejects_tampered_missing_and_extra(
+        self,
+    ) -> None:
+        source = self.root / "source"
+        shutil.copytree(self.model, source)
+        for relative in ("config.json", "speech_tokenizer/model.safetensors"):
+            with self.subTest(relative=relative):
+                target = self.model / relative
+                original = target.read_bytes()
+                target.write_bytes(b"tampered")
+                with self.assertRaisesRegex(ValueError, "exact Base auxiliary"):
+                    self.module.validate_model_dir_identity(
+                        self.model, checkpoint_model_dir=source
+                    )
+                target.unlink()
+                with self.assertRaisesRegex(ValueError, "exact Base auxiliary"):
+                    self.module.validate_model_dir_identity(
+                        self.model, checkpoint_model_dir=source
+                    )
+                target.write_bytes(original)
+        (self.model / "tokenizer.json").write_text("{}", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "exact Base auxiliary"):
+            self.module.validate_model_dir_identity(
+                self.model, checkpoint_model_dir=source
+            )
+
+    @unittest.skipIf(torch is None, "research PyTorch is unavailable")
+    def test_resident_bf16_hash_uses_raw_bytes_in_bounded_chunks(self) -> None:
+        tensor = torch.tensor([1.0, 2.0], dtype=torch.bfloat16)
+        identity = self.module.resident_tensor_identity(tensor, chunk_bytes=1)
+        self.assertEqual(
+            identity,
+            {
+                "dtype": "BF16",
+                "shape": [2],
+                "bytes": 4,
+                "sha256": hashlib.sha256(
+                    struct.pack("<2H", 0x3F80, 0x4000)
+                ).hexdigest(),
+            },
+        )
+        disk_identity = self.module.build_model_dir_identity(self.model)
+        self.assertEqual(identity, disk_identity["tensors"]["weight"])
+
+    @unittest.skipIf(torch is None, "research PyTorch is unavailable")
+    def test_resident_hash_rejects_implicit_full_tensor_copy(self) -> None:
+        tensor = torch.zeros((2, 3), dtype=torch.bfloat16).T
+        with self.assertRaisesRegex(ValueError, "contiguous"):
+            self.module.resident_tensor_identity(tensor)
+        with self.assertRaisesRegex(ValueError, "chunk_bytes"):
+            self.module.resident_tensor_identity(tensor, chunk_bytes=0)
+
     def test_symlink_is_rejected(self) -> None:
         link = self.model / "tokenizer.json"
         try:
@@ -90,4 +165,3 @@ class SourceLabIdentityTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

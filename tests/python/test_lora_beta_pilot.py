@@ -5,10 +5,12 @@ from __future__ import annotations
 import importlib.util
 import json
 import math
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 try:
     import torch as torch_module  # type: ignore[import-not-found]
@@ -134,15 +136,125 @@ class InMemoryLoRABetaPilotTests(unittest.TestCase):
         self.assertTrue(pilot.verify_restored())
         self.assertTrue(torch.equal(target, torch.ones_like(target)))
 
-    def test_resident_targets_match_frozen_base_checkpoint(self) -> None:
+    def test_resident_targets_match_validated_manifest_without_checkpoint_reopen(
+        self,
+    ) -> None:
         pilot = self.module.InMemoryLoRABetaPilot(
             self.model, self.adapter, self.provenance
         )
-        identity = self.module.validate_resident_base_identity(
-            pilot, self.base_dir / "model.safetensors"
+        model_identity = self.module._load_identity().build_model_dir_identity(
+            self.base_dir
         )
+        with patch(
+            "safetensors.safe_open", side_effect=AssertionError("checkpoint mmap")
+        ):
+            identity = self.module.validate_resident_base_identity(
+                pilot, model_identity
+            )
         self.assertTrue(identity["verified"])
         self.assertEqual(identity["target_tensor_count"], 1)
+
+    def test_resident_identity_rejects_corruption_dtype_shape_and_missing_target(
+        self,
+    ) -> None:
+        pilot = self.module.InMemoryLoRABetaPilot(
+            self.model, self.adapter, self.provenance
+        )
+        model_identity = self.module._load_identity().build_model_dir_identity(
+            self.base_dir
+        )
+        key = next(iter(self.model.parameters))
+        for field, value in (("sha256", "0" * 64), ("dtype", "F32"), ("shape", [4])):
+            with self.subTest(field=field):
+                invalid = json.loads(json.dumps(model_identity))
+                invalid["tensors"][key][field] = value
+                with self.assertRaisesRegex(ValueError, "resident tensor differs"):
+                    self.module.validate_resident_base_identity(pilot, invalid)
+        model_identity["tensors"].pop(key)
+        with self.assertRaisesRegex(ValueError, "missing resident tensor"):
+            self.module.validate_resident_base_identity(pilot, model_identity)
+
+    def test_resident_identity_checks_the_restore_snapshot_too(self) -> None:
+        pilot = self.module.InMemoryLoRABetaPilot(
+            self.model, self.adapter, self.provenance
+        )
+        model_identity = self.module._load_identity().build_model_dir_identity(
+            self.base_dir
+        )
+        pilot._originals[next(iter(pilot._originals))].add_(1)
+        with self.assertRaisesRegex(ValueError, "restore tensor differs"):
+            self.module.validate_resident_base_identity(pilot, model_identity)
+
+    def test_merge_equivalence_matches_a_real_serialized_merger_and_restores(
+        self,
+    ) -> None:
+        save_file(
+            {self.a_key: torch.eye(2), self.b_key: torch.eye(2) * 0.5},
+            str(self.adapter),
+        )
+        pilot = self.module.InMemoryLoRABetaPilot(
+            self.model, self.adapter, self.provenance
+        )
+        merger = self.module._load_merger()
+        output = self.root / "merged"
+        adapter_inputs = self.root / "adapter-inputs"
+        adapter_inputs.mkdir()
+        shutil.copy2(self.adapter, adapter_inputs / self.adapter.name)
+        shutil.copy2(self.root / "adapter.json", adapter_inputs / "adapter.json")
+        merger.merge_checkpoint(
+            self.base_dir,
+            adapter_inputs,
+            output,
+            "test-revision",
+            self.root / "merged-receipt.json",
+            expected_base_sha256=self.module.sha256_file(
+                self.base_dir / "model.safetensors"
+            ),
+            expected_adapter_sha256=self.module.sha256_file(self.adapter),
+            expected_pair_count=1,
+            adapter_strength=0.35,
+        )
+        materialized = self.module._load_identity().build_model_dir_identity(output)
+        result = self.module.validate_materialized_merge_equivalence(
+            pilot, 0.35, self.adapter, materialized_identity=materialized
+        )
+        self.assertTrue(result["verified"])
+        self.assertEqual(result["modified_tensor_count"], 1)
+        self.assertEqual(
+            result["equivalence_scope"], "serialized_checkpoint_lora_targets"
+        )
+        self.assertTrue(pilot.verify_restored())
+
+    def test_merge_equivalence_mismatch_restores_on_exception(self) -> None:
+        pilot = self.module.InMemoryLoRABetaPilot(
+            self.model, self.adapter, self.provenance
+        )
+        original_apply = pilot.apply
+        target = self.model.parameters[next(iter(self.model.parameters))]
+
+        def corrupt_apply(beta: float) -> dict[str, Any]:
+            result = original_apply(beta)
+            target.add_(1)
+            return result
+
+        pilot.apply = corrupt_apply
+        with self.assertRaisesRegex(ValueError, "resident/materialized merge differs"):
+            self.module.validate_materialized_merge_equivalence(
+                pilot, 0.35, self.adapter
+            )
+        self.assertTrue(pilot.verify_restored())
+
+    def test_serialized_merge_mismatch_restores_on_exception(self) -> None:
+        pilot = self.module.InMemoryLoRABetaPilot(
+            self.model, self.adapter, self.provenance
+        )
+        with self.assertRaisesRegex(
+            ValueError, "serialized/materialized merge differs"
+        ):
+            self.module.validate_materialized_merge_equivalence(
+                pilot, 0.35, self.adapter, materialized_identity={"tensors": {}}
+            )
+        self.assertTrue(pilot.verify_restored())
 
     def test_provenance_hashes_and_metadata_are_required(self) -> None:
         merger = self.module._load_merger()
@@ -189,4 +301,3 @@ class InMemoryLoRABetaPilotTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

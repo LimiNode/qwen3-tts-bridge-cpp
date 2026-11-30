@@ -12,6 +12,7 @@ import hashlib
 import json
 import math
 import struct
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -115,6 +116,78 @@ def _is_weight_file(path: Path) -> bool:
     )
 
 
+def build_auxiliary_identity(model_dir: Path) -> dict[str, dict[str, Any]]:
+    """Hash tokenizer/codec/config inputs without opening model weights."""
+    auxiliary: dict[str, dict[str, Any]] = {}
+    for path in sorted(model_dir.rglob("*")):
+        if path.is_symlink():
+            raise ValueError(f"symlink in model directory is not accepted: {path}")
+        if not path.is_file():
+            continue
+        relative = path.relative_to(model_dir)
+        if relative.parent == Path(".") and _is_weight_file(path):
+            continue
+        if path.suffix.lower() in {
+            ".json",
+            ".txt",
+            ".model",
+            ".vocab",
+            ".merges",
+            ".safetensors",
+        }:
+            auxiliary[relative.as_posix()] = {
+                "bytes": path.stat().st_size,
+                "sha256": sha256(path),
+            }
+    return auxiliary
+
+
+def resident_tensor_identity(
+    tensor: Any, *, chunk_bytes: int = 1024 * 1024
+) -> dict[str, Any]:
+    """Hash raw tensor bytes using bounded CPU transfers, including BF16.
+
+    Non-contiguous inputs fail closed instead of silently allocating a complete
+    contiguous copy. Model state tensors are expected to be contiguous. The
+    uint8 view preserves BF16 bits and avoids NumPy's unsupported BF16 dtype.
+    """
+    import torch
+
+    if type(chunk_bytes) is not int or chunk_bytes <= 0:
+        raise ValueError("tensor hash chunk_bytes must be positive")
+    if sys.byteorder != "little":
+        raise ValueError("safetensors raw identity requires little-endian tensors")
+    dtype_names = {
+        "torch.bool": "BOOL",
+        "torch.uint8": "U8",
+        "torch.int8": "I8",
+        "torch.int16": "I16",
+        "torch.uint16": "U16",
+        "torch.bfloat16": "BF16",
+        "torch.float16": "F16",
+        "torch.int32": "I32",
+        "torch.uint32": "U32",
+        "torch.float32": "F32",
+        "torch.int64": "I64",
+        "torch.uint64": "U64",
+        "torch.float64": "F64",
+    }
+    dtype = dtype_names.get(str(tensor.dtype))
+    if dtype is None or tensor.layout != torch.strided or not tensor.is_contiguous():
+        raise ValueError("raw tensor identity requires a supported contiguous tensor")
+    raw = tensor.detach().reshape(-1).view(torch.uint8)
+    digest = hashlib.sha256()
+    for offset in range(0, raw.numel(), chunk_bytes):
+        chunk = raw[offset : offset + chunk_bytes].to(device="cpu")
+        digest.update(memoryview(chunk.numpy()))
+    return {
+        "dtype": dtype,
+        "shape": list(tensor.shape),
+        "bytes": raw.numel(),
+        "sha256": digest.hexdigest(),
+    }
+
+
 def build_model_dir_identity(model_dir: Path) -> dict[str, Any]:
     """Hash the exact indexed tensors and auxiliary model inputs."""
     model_dir = model_dir.resolve(strict=True)
@@ -150,36 +223,13 @@ def build_model_dir_identity(model_dir: Path) -> dict[str, Any]:
         if name not in shard_manifests[shard]:
             raise ValueError(f"weight index points to missing tensor: {name}")
 
-    auxiliary: dict[str, dict[str, Any]] = {}
-    for path in sorted(model_dir.rglob("*")):
-        if not path.is_file():
-            continue
-        relative = path.relative_to(model_dir)
-        if path.is_symlink():
-            raise ValueError(f"symlink in model directory is not accepted: {relative}")
-        if relative.parent == Path(".") and _is_weight_file(path):
-            continue
-        # These are exactly the non-weight inputs that can change tokenizer,
-        # codec, config, or generation semantics.
-        if path.suffix.lower() in {
-            ".json",
-            ".txt",
-            ".model",
-            ".vocab",
-            ".merges",
-            ".safetensors",
-        }:
-            auxiliary[str(relative).replace("\\", "/")] = {
-                "bytes": path.stat().st_size,
-                "sha256": sha256(path),
-            }
     return {
         "model_dir": str(model_dir),
         "index_sha256": sha256(index_path) if index_path.exists() else None,
         "weight_map": weight_map,
         "tensor_count": len(tensors),
         "tensors": tensors,
-        "auxiliary": auxiliary,
+        "auxiliary": build_auxiliary_identity(model_dir),
     }
 
 
@@ -188,13 +238,16 @@ def validate_model_dir_identity(
     identity_manifest: Path | None = None,
     checkpoint_weights: Path | None = None,
     checkpoint_sha256: str | None = None,
+    checkpoint_model_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Validate the directory actually passed to ``from_pretrained``.
 
     ``identity_manifest`` may be a sharder receipt (``tensors``), a full
     ``build_model_dir_identity`` result, or a wrapper with ``identity``.
     ``checkpoint_weights`` is compared tensor-by-tensor, not merely by hashing
-    an unrelated file.
+    an unrelated file. Its source directory also supplies the exact auxiliary
+    identity, unless ``checkpoint_model_dir`` is explicitly supplied. Only the
+    root sharding index is excluded from that cross-layout comparison.
     """
     actual = build_model_dir_identity(model_dir)
     expected: dict[str, Any] | None = None
@@ -218,6 +271,27 @@ def validate_model_dir_identity(
         monolith = _tensor_manifest(checkpoint_weights)
         if monolith != actual["tensors"]:
             raise ValueError("checkpoint tensors differ from loaded model_dir")
+        actual["checkpoint_reference"] = {
+            "path": str(checkpoint_weights.resolve()),
+            "sha256": checkpoint_sha256,
+            "verified": True,
+        }
+        if checkpoint_model_dir is None:
+            checkpoint_model_dir = checkpoint_weights.parent
+    if checkpoint_model_dir is not None:
+        source = checkpoint_model_dir.resolve(strict=True)
+        expected_auxiliary = build_auxiliary_identity(source)
+        actual_auxiliary = dict(actual["auxiliary"])
+        for auxiliary in (expected_auxiliary, actual_auxiliary):
+            auxiliary.pop("model.safetensors.index.json", None)
+        if expected_auxiliary != actual_auxiliary:
+            raise ValueError("exact Base auxiliary files differ from loaded model_dir")
+        actual["auxiliary_reference"] = {
+            "model_dir": str(source),
+            "file_count": len(expected_auxiliary),
+            "verified": True,
+            "excluded_layout_metadata": ["model.safetensors.index.json"],
+        }
     return actual
 
 
@@ -242,4 +316,3 @@ def ensure_read_only_inputs(model_dir: Path) -> dict[str, int]:
         "writable_files": writable,
         "hardlink_write_policy": "no_writes",
     }
-

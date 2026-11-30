@@ -31,6 +31,16 @@ def _load_merger() -> Any:
     return module
 
 
+def _load_identity() -> Any:
+    path = Path(__file__).with_name("source_lab_identity.py")
+    spec = importlib.util.spec_from_file_location("source_lab_identity", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot load identity helper: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -143,9 +153,10 @@ class InMemoryLoRABetaPilot:
                     or a_source.shape[0] != b_source.shape[1]
                 ):
                     raise ValueError(f"LoRA shape mismatch for {target_key}")
-                if not torch.isfinite(a_source).all().item() or not torch.isfinite(
-                    b_source
-                ).all().item():
+                if (
+                    not torch.isfinite(a_source).all().item()
+                    or not torch.isfinite(b_source).all().item()
+                ):
                     raise ValueError(
                         f"LoRA tensor contains non-finite values: {target_key}"
                     )
@@ -271,27 +282,111 @@ def _artifact(path: Path) -> dict[str, Any]:
 
 
 def validate_resident_base_identity(
-    pilot: InMemoryLoRABetaPilot, checkpoint_weights: Path
+    pilot: InMemoryLoRABetaPilot, model_identity: dict[str, Any]
 ) -> dict[str, Any]:
-    """Compare loaded LoRA targets with the frozen Base checkpoint tensors."""
-    from safetensors import safe_open
+    """Compare resident targets to an already validated raw tensor manifest.
 
+    This must not mmap or reload the original monolithic checkpoint after the
+    model is resident: that defeated the Windows low-commit sharded loader.
+    """
+    identity = _load_identity()
+    expected_tensors = model_identity.get("tensors")
+    if not isinstance(expected_tensors, dict):
+        raise ValueError("validated Base tensor manifest is required")
     checked = 0
-    with safe_open(str(checkpoint_weights), framework="pt") as checkpoint:
-        for key in pilot._originals:
-            if key not in checkpoint.keys():
-                raise ValueError(f"Base checkpoint is missing resident tensor: {key}")
-            expected = checkpoint.get_tensor(key)
-            actual = pilot._state[key].detach().to(device="cpu")
-            if not pilot._torch.equal(actual, expected):
-                raise ValueError(f"resident tensor differs from Base checkpoint: {key}")
-            checked += 1
+    for key, original in pilot._originals.items():
+        if key not in expected_tensors:
+            raise ValueError(f"Base tensor manifest is missing resident tensor: {key}")
+        expected = expected_tensors[key]
+        if identity.resident_tensor_identity(pilot._state[key]) != expected:
+            raise ValueError(
+                f"resident tensor differs from Base tensor manifest: {key}"
+            )
+        if identity.resident_tensor_identity(original) != expected:
+            raise ValueError(f"restore tensor differs from Base tensor manifest: {key}")
+        checked += 1
+    if checked != pilot.provenance["lora_pair_count"]:
+        raise ValueError("resident identity target count differs from provenance")
     return {
-        "checkpoint": str(checkpoint_weights.resolve()),
-        "checkpoint_sha256": sha256_file(checkpoint_weights),
+        "identity_basis": "validated_model_dir_raw_tensor_manifest",
+        "model_dir": model_identity.get("model_dir"),
+        "checkpoint_reference": model_identity.get("checkpoint_reference"),
         "target_tensor_count": checked,
+        "hash_chunk_bytes": 1024 * 1024,
         "verified": True,
     }
+
+
+def validate_materialized_merge_equivalence(
+    pilot: InMemoryLoRABetaPilot,
+    beta: float,
+    adapter_path: Path,
+    *,
+    materialized_identity: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Check all resident LoRA targets against independent merger arithmetic.
+
+    Only one reference target is materialized at a time, from the immutable
+    Base snapshot and freshly read adapter factors (not the pilot's factors).
+    An optional validated, serialized checkpoint manifest additionally proves
+    byte identity to those checkpoint targets. This is a target-level check,
+    not a claim that a complete checkpoint was written or generation matched.
+    Base is restored and checked even if any comparison fails.
+    """
+    from safetensors import safe_open
+
+    beta = _validate_beta_values((beta,))[0]
+    identity = _load_identity()
+    torch = pilot._torch
+    serialized = None
+    if materialized_identity is not None:
+        serialized = materialized_identity.get("tensors")
+        if not isinstance(serialized, dict):
+            raise ValueError("materialized checkpoint tensor manifest is required")
+    target_identities: dict[str, Any] = {}
+    pilot.restore_and_verify()
+    try:
+        applied = pilot.apply(beta)
+        with safe_open(str(adapter_path), framework="pt") as adapter:
+            for stem, (a_key, b_key) in pilot.provenance["pairs"].items():
+                key = "talker.model." + stem + ".weight"
+                original = pilot._originals[key]
+                # Preserve the merger's separate FP32 roundings, including
+                # scale before beta. Folding them together is not equivalent.
+                a = adapter.get_tensor(a_key).float()
+                b = adapter.get_tensor(b_key).float()
+                raw_delta = torch.matmul(b, a) * float(pilot.provenance["scale"])
+                effective_delta = raw_delta * beta
+                expected = (original.float() + effective_delta).to(original.dtype)
+                expected_identity = identity.resident_tensor_identity(expected)
+                if (
+                    identity.resident_tensor_identity(pilot._state[key])
+                    != expected_identity
+                ):
+                    raise ValueError(f"resident/materialized merge differs: {key}")
+                if serialized is not None and serialized.get(key) != expected_identity:
+                    raise ValueError(f"serialized/materialized merge differs: {key}")
+                target_identities[key] = expected_identity
+        if len(target_identities) != pilot.provenance["lora_pair_count"]:
+            raise ValueError("merge equivalence target count differs from provenance")
+        return {
+            "beta": beta,
+            "target_tensor_count": len(target_identities),
+            "modified_tensor_count": applied["modified_tensor_count"],
+            "equivalence_scope": (
+                "serialized_checkpoint_lora_targets"
+                if serialized is not None
+                else "independent_materialized_reference_lora_targets"
+            ),
+            "target_manifest_sha256": hashlib.sha256(
+                json.dumps(target_identities, sort_keys=True).encode("utf-8")
+            ).hexdigest(),
+            "verified": True,
+            "checkpoint_writes": False,
+            "base_state_restored": True,
+        }
+    finally:
+        pilot.restore_and_verify()
 
 
 def _load_cases(path: Path) -> list[dict[str, Any]]:
@@ -487,9 +582,7 @@ def main() -> int:
     pilot = InMemoryLoRABetaPilot(
         model.model, args.adapter_dir / "adapter.safetensors", provenance
     )
-    resident_identity = validate_resident_base_identity(
-        pilot, args.base_dir / "model.safetensors"
-    )
+    resident_identity = validate_resident_base_identity(pilot, model_identity)
     betas = _validate_beta_values(args.betas)
     result = pilot.run(betas)
     result["model_dir_identity"] = model_identity
@@ -539,4 +632,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
