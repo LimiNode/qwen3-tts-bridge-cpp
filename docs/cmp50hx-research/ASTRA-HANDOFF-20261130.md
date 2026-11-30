@@ -3,6 +3,13 @@
 Status: research-only preparation; no production defaults, model pins, ABI,
 QTB protocol, or release disposition are changed by this handoff.
 
+Follow-up research is isolated on `research/astra-causal-lab`, starting from
+`6a000575`. See [stage-1 evidence and commands](../reports/astra-causal-stage1-20261130.md).
+The replay offset/sampler defects are corrected and selective coefficients now
+apply real LoRA factors. CPU fixtures and checkpoint identity preflight pass;
+trained-model CUDA qualification and causal effects are still **not run**.
+Do not read the implemented-tool list below as a real-model READY verdict.
+
 ## Frozen evidence
 
 The source-lab runner now binds an experiment to the actual loaded model
