@@ -164,11 +164,15 @@ class ReplayTrace:
         def signature(value: Any) -> Any:
             if torch.is_tensor(value):
                 data = value.detach().to(device="cpu", copy=False).contiguous()
+                # ``Tensor.numpy`` cannot represent BF16 on some Torch/NumPy
+                # combinations.  Hash the raw storage view instead; this is
+                # also the exact representation used by the model output.
+                raw = data.view(torch.uint8).numpy().tobytes()
                 return (
                     "tensor",
                     str(data.dtype),
                     tuple(data.shape),
-                    hashlib.sha256(data.numpy().tobytes()).hexdigest(),
+                    hashlib.sha256(raw).hexdigest(),
                 )
             if isinstance(value, Mapping):
                 return (
@@ -434,6 +438,22 @@ class ForcedCodecHistory:
         finally:
             self._restore()
         return False
+
+
+def generate_with_forced_history(
+    talker: Any, history: MatchedHistory, **generation_kwargs: Any
+) -> Any:
+    """Run the pinned Talker ``generate`` with every codec book fixed.
+
+    This is the executable bridge for the source-lab runner.  It returns the
+    original Transformers generation object; the context validates that all
+    frames were consumed and restores both patched seams before returning.
+    """
+    generate = getattr(talker, "generate", None)
+    if not callable(generate):
+        raise TypeError("talker must provide generate()")
+    with ForcedCodecHistory(talker, history):
+        return generate(**generation_kwargs)
 
 
 def load_history(path: Path) -> MatchedHistory:
