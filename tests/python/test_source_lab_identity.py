@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 try:
-    import torch as torch_module
+    import torch as torch_module  # type: ignore[import-not-found]
 except ModuleNotFoundError:  # pragma: no cover
     torch_module = None
 
