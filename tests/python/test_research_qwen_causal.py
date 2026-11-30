@@ -29,7 +29,9 @@ def load_module() -> Any:
     return module
 
 
-@unittest.skipIf(torch is None or np is None, "requires optional research PyTorch/NumPy")
+@unittest.skipIf(
+    torch is None or np is None, "requires optional research PyTorch/NumPy"
+)
 class CausalEvidenceTests(unittest.TestCase):
     def setUp(self) -> None:
         self.module = load_module()
