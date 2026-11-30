@@ -15,9 +15,14 @@ and CUDA allocator reservation.
 
 The observer records pre-trim Talker decisions, raw/effective sampler scores,
 selected token IDs, complete codec frames, EOS timing, and the explicit
-selected-token to complete-frame offset.  `last_selected_talker_token_id` is
-kept separate from `last_complete_codec_frame` so a terminal EOS or
-`MAX_TOKENS` token is never presented as audio evidence.
+selected-token to complete-frame offset.  The receipt now records the selected
+token index, the forward pass that materialised its frame, and the codec frame
+index separately.  The first complete frame is materialised on forward pass
+`selected_token_index + 1`; a terminal EOS or `MAX_TOKENS` token has no frame.
+`token_frame_alignment=verified` means that the first codec codebook equals
+`selected_token_ids[:complete_audio_frames]`.  `last_selected_talker_token_id`
+is kept separate from `last_complete_codec_frame` so a terminal token is never
+presented as audio evidence.
 
 The fixed source-lab controls remain:
 
@@ -59,6 +64,27 @@ The frozen corpus is
 stress contrast.  All generated audio is `not_assessed` until listened to.
 One successful seed is insufficient to select a beta; promising values must be
 retested with independent seeds and held-out stress contexts.
+
+## Corrective review status (2026-11-30)
+
+The review corrections are implemented on `feat/source-loader-lab`:
+
+* `66c9eb53` verifies the selected-token/codec-frame alignment and records the
+  three indices described above.
+* `1db5642b` binds the β pilot's `--model-dir` to the frozen Base identity,
+  verifies resident tensors after LoRA restoration, and restores them in a
+  `finally` path.
+* `ee69840c` adds an explicit `--betas` selector for bounded validation and
+  measures Windows system commit with `GetPerformanceInfo`; the non-Windows
+  fallback is labelled and does not enforce a Windows commit cap.
+
+The independent β=0.35 validation matrix for seeds 65, 72, and 75 is prepared
+but not yet run.  The current Python 3.11 environment exposes
+`torch 2.8.0+cpu` (`torch.version.cuda=null`, `torch.cuda.is_available=false`),
+while `nvidia-smi` sees the idle CMP 50HX.  Therefore no GPU result or WAV is
+claimed until a CUDA-enabled research environment is restored.  The bounded
+cases and held-out stress corpus remain under `.tmp/` and are marked
+`not_assessed`.
 
 ## Mechanistic next step
 

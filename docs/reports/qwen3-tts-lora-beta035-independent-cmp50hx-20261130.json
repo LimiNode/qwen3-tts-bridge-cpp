@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "not_run",
+  "scope": "research_only_independent_beta035_validation",
+  "candidate": {
+    "beta": 0.35,
+    "seeds": [65, 72, 75],
+    "case_count": 36,
+    "held_out_stress_pairs": [
+      "му́ка/мука́",
+      "а́тлас/атла́с",
+      "пла́чу/плачу́"
+    ],
+    "listening": "not_assessed"
+  },
+  "limits": {
+    "gpu": "CMP 50HX only",
+    "budget_seconds": 1800,
+    "max_vram_bytes": 19327352832,
+    "max_output_bytes": 1073741824,
+    "min_free_disk_bytes": 2147483648
+  },
+  "preflight": {
+    "nvidia_smi_gpu_seen": "NVIDIA CMP 50HX",
+    "nvidia_smi_memory_used_bytes": 11534336,
+    "python": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "torch": "2.8.0+cpu",
+    "torch_cuda": null,
+    "cuda_available": false,
+    "free_disk_bytes": 35835260928
+  },
+  "reason": "not_run_cuda_enabled_research_environment_missing",
+  "implementation_revision": {
+    "token_frame_mapping": "66c9eb53",
+    "beta_safety": "1db5642b",
+    "window_commit_guard": "ee69840c"
+  },
+  "inputs": {
+    "base_sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+    "adapter_sha256": "702338d0e81ef8d04715ebd19ebe5eaf43b83446c04ee37f1a9108a9235f2b99",
+    "reference": ".tmp/base-acceptance/native-r1-aa2770ec-20261120/voice/reference.wav",
+    "cases": ".tmp/lora-strength-pilot-20261130/independent-beta-035-cases.json"
+  },
+  "production_disposition": "unchanged_no_beta_promoted_no_checkpoint_published"
+}
