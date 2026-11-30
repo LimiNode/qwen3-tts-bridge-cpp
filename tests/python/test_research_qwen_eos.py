@@ -142,7 +142,9 @@ class TalkerObservationTests(unittest.TestCase):
                 self.assertEqual(observation.summary["eos_timing"], timing)
                 self.assertEqual(observation.summary["complete_audio_frames"], frames)
                 self.assertNotIn(3, observation.codes[:, 0].tolist())
-                self.assertEqual(observation.summary["token_frame_alignment"], "verified")
+                self.assertEqual(
+                    observation.summary["token_frame_alignment"], "verified"
+                )
                 self.assertEqual(
                     observation.summary["codec_frame_token_ids"],
                     tokens[:frames],
