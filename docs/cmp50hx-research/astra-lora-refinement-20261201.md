@@ -152,3 +152,13 @@ All 14 new focused CPU tests also passed in the locked CUDA-enabled research
 interpreter with CUDA devices hidden; no GPU tensor execution was requested.
 The actual-decoder GPU gradient path remains unqualified regardless of these
 CPU results. Exact-head CI is not inherited from the preceding successful HEAD.
+
+The first preparation CI failed only the frozen development corpus byte hash:
+Windows `core.autocrlf=true` exported CRLF bytes (SHA-256
+`5765905d633b181894a74dbf61398be89820d85f533da7f4b8f2b7917aa761c8`)
+instead of the frozen LF bytes
+(`ea99ba0df37886460723587d66069eaa2bcebb90929c5a47c2c8b1839ae2b485`).
+An explicit file-scoped `.gitattributes` LF rule fixes this without relaxing
+the hash check. `git -c core.autocrlf=true checkout-index` reproduced the
+failure and then the exact frozen hash after the fix. Running experiment code,
+weights and local corpus bytes were not modified by this checkout correction.

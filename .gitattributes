@@ -1,0 +1,2 @@
+# Frozen corpus byte identity must survive Windows autocrlf checkout.
+docs/cmp50hx-research/astra-lora-refinement-development-20261201.json text eol=lf
