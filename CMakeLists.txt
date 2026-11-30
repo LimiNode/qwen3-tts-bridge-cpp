@@ -452,12 +452,17 @@ if(QWEN_TTS_BRIDGE_BUILD_SPEECH_ANIMATION AND
     # Build-tree-only acceptance harness; it is intentionally not installed.
     add_executable(qwen_tts_speech_animation_probe
         examples/qwen_tts_speech_animation_probe.cpp
+        examples/common/atomic_wav_output.cpp
     )
     target_link_libraries(qwen_tts_speech_animation_probe
         PRIVATE
             QwenTTSBridge::qwen_tts_bridge_speech_animation
             nlohmann_json::nlohmann_json
     )
+    if(QWEN_TTS_BRIDGE_BUILD_TTS_FRONT)
+        target_link_libraries(qwen_tts_speech_animation_probe PRIVATE QwenTTSBridge::qwen_tts_bridge_tts_front)
+        target_compile_definitions(qwen_tts_speech_animation_probe PRIVATE QWEN_TTS_BRIDGE_HAS_TTS_FRONT)
+    endif()
 endif()
 
 if(QWEN_TTS_BRIDGE_BUILD_EXAMPLES)
@@ -1232,6 +1237,10 @@ if(QWEN_TTS_BRIDGE_BUILD_TESTS)
         )
 
         if(TARGET qwen_tts_speech_animation_probe)
+            set(_probe_prediction_arg)
+            if(QWEN_TTS_BRIDGE_BUILD_TTS_FRONT)
+                set(_probe_prediction_arg --expect-predictions)
+            endif()
             add_test(
                 NAME qwen_tts_speech_animation_probe_mock
                 COMMAND "${Python3_EXECUTABLE}"
@@ -1239,9 +1248,12 @@ if(QWEN_TTS_BRIDGE_BUILD_TESTS)
                     --probe "$<TARGET_FILE:qwen_tts_speech_animation_probe>"
                     --python "${Python3_EXECUTABLE}"
                     --worker-dir "${QWEN_TTS_BRIDGE_WORKER_DIR}"
+                    ${_probe_prediction_arg}
             )
             set_tests_properties(qwen_tts_speech_animation_probe_mock
-                PROPERTIES TIMEOUT 60)
+                PROPERTIES
+                    TIMEOUT 60
+                    ENVIRONMENT "PYTHONPATH=${QWEN_TTS_BRIDGE_WORKER_DIR}")
         endif()
 
         if(QWEN_TTS_BRIDGE_BUILD_EXAMPLES)

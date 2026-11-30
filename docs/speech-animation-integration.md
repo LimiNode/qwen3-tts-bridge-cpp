@@ -114,10 +114,12 @@ tts-front-cpp / pronunciation provider
     -> presentation adapter (future)
 ```
 
-The current pin establishes the contract and deterministic planner only. It
+The current pin establishes the contract, deterministic planner and acoustic
+timing hints. It
 does not add a Russian phonemizer, forced alignment, playback look-ahead,
-Qwen-specific codec mapping, or Unity/Godot/VRM integration. PCM-assisted
-prediction correction remains a later stage.
+Qwen-specific codec mapping, or Unity/Godot/VRM integration. The optional
+[warm session probe](#warm-local-playback-session) composes a pronunciation
+approximation with the PCM-assisted planner when the selected core supports it.
 
 ## Bridge-only playback receipt probe
 
@@ -133,7 +135,7 @@ PCM or cue ranges, bounds cue history, and selects a cue only from the measured
 cursor position. `PlaybackReceipt` and `PlaybackCueSelection` provide small
 dependency-free JSON summaries for machine-readable receipts. This is a clock
 and lifecycle check, not a viseme generator: cue values are opaque test or
-downstream evidence until `speech-animation` supplies predictive planning.
+downstream evidence and may come from the optional speech-animation planner.
 
 The focused `playback_receipt_probe_test` covers contiguous PCM/cue ranges,
 cursor selection, bounded history, cancellation/restart invalidation, and stale
@@ -173,6 +175,13 @@ prefer a known UTF-8 file via `-TextFile`; the probe reads its bytes directly
 and records `text_source=utf8_file`, avoiding PowerShell/console transcoding
 ambiguity.
 
+For playback in a separate presentation harness, add
+`--output-wav <path>` to an adapter-ON probe invocation. The WAV contains exactly
+the PCM delivered to the probe's downstream callback in that request, with
+terminal fade recorded only in the JSON. Capture buffers up to 64 MiB of PCM
+and writes the file after a successful request. Leave capture disabled for
+paired timing measurements.
+
 The ON receipt is accepted only when PCM and animation sample ranges are
 contiguous, the last audio span ends at the real PCM end, terminal fade is
 anchored there, and `queue_full_count` is zero. Compare
@@ -184,3 +193,60 @@ captured request remains a separate quality gate.
 
 The first three-utterance native-Qwen CMP 50HX receipt is archived in
 [`reports/speech-animation-qwen-e2e-cmp50hx-20261009/`](reports/speech-animation-qwen-e2e-cmp50hx-20261009/README.md).
+### Local live playback probe
+
+`qwen_tts_speech_animation_probe --stream-jsonl --adapter on` uses the
+usual worker and synthesis arguments and writes version-1 JSONL to stdout.
+The stream starts with `begin`, followed by mono PCM16 `pcm` records
+(`pcm_s16le_base64`, sample rate and sample range) and sample-addressed
+`audio_span` records. The separate `terminal_fade` covers zero PCM samples.
+Read through the final `end` record and check its `state` and the exit code.
+Send `cancel\n` to the probe's stdin pipe to cancel the active request.
+Worker diagnostics go to stderr. This mode runs one request per process.
+
+The PCM callback publishes into a 32-slot queue with a 256 KiB limit per
+chunk. Its consumer writes stdout outside the callback. Overflow or invalid
+PCM fails the stream. Playback can consume each PCM record independently
+of cue availability. The stdout mode takes the place of the file options.
+
+### Warm local playback session
+
+Use `--session-jsonl --adapter on` with the same worker and voice options.
+Pass text as UTF-8 JSONL on the probe's stdin pipe. The probe sends one
+`ready` record (schema version 1) after the worker loads and warms up.
+
+```jsonl
+{"kind":"speak","text":"Read this sentence."}
+{"kind":"cancel"}
+{"kind":"shutdown"}
+```
+
+Send one `speak` at a time and wait for its `end` record before the next.
+Each request gets its own ID and starts at sample zero. `cancel` ends the
+active request and leaves the worker loaded. `shutdown` or closing stdin
+ends the session. File capture and launch-time text belong to the one-shot
+probe modes.
+
+A build with `QWEN_TTS_BRIDGE_BUILD_TTS_FRONT=ON` prepares each request once.
+The probe maps its prepared pronunciation spelling to approximate English
+and Russian visemes through the online speech-animation planner. Each
+`viseme` record carries the request and sample range, a shape, confidence,
+and `predicted_pronunciation` evidence. Check `prediction_timing` on `ready`:
+
+- `acoustic_hops`: use the activity and original PCM RMS of each analyzer hop.
+  No predicted time is spent on silent hops. Long pauses and peaks of the speech
+  envelope guide the timing of upcoming expected vowels; published records never
+  move. This is not phoneme recognition or acoustic alignment. PCM is streamed
+  before the predictions that refer to it; playback must not wait for either.
+- `duration_priors`: compatibility with an older speech-animation dependency;
+  nominal text timing starts at sample zero and does not track pauses.
+- `none`: no frontend was compiled in.
+
+The speech-animation dependency is pinned to `0d124a1` (PR
+[speech-animation#11](https://github.com/LimiNode/speech-animation/pull/11))
+for the absolute activity gate, raw hop RMS and acoustic timing API. This
+enables `acoustic_hops` by default when tts-front is built. To test a different
+core, set `QWEN_TTS_BRIDGE_SPEECH_ANIMATION_DIR` explicitly and rebuild;
+older cores without `SPEECH_ANIMATION_HAS_ACOUSTIC_HOPS` retain duration priors.
+Audio and `audio_span` records are available for the audio-reactive fallback,
+including ranges that have no prediction and builds without tts-front.
