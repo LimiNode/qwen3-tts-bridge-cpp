@@ -22,13 +22,12 @@ CPU fixtures use a deterministic adapter with the same contract.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
 import hashlib
 import json
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
-
 
 CODEBOOK_COUNT = 16
 
@@ -172,7 +171,10 @@ class ReplayTrace:
                     hashlib.sha256(data.numpy().tobytes()).hexdigest(),
                 )
             if isinstance(value, Mapping):
-                return ("mapping", tuple(sorted((str(k), signature(v)) for k, v in value.items())))
+                return (
+                    "mapping",
+                    tuple(sorted((str(k), signature(v)) for k, v in value.items())),
+                )
             if isinstance(value, (list, tuple)):
                 return (type(value).__name__, tuple(signature(v) for v in value))
             return (type(value).__name__, repr(value))
@@ -269,7 +271,11 @@ class MatchedHistoryReplay:
             raise RuntimeError("matched replay qualification produced empty evidence")
         if len(collector.records) != history.frames:
             raise RuntimeError("observer did not record every matched frame")
-        if not signatures["pristine"] == signatures["observer_off"] == signatures["observer_on"]:
+        if not (
+            signatures["pristine"]
+            == signatures["observer_off"]
+            == signatures["observer_on"]
+        ):
             raise RuntimeError("observer changed matched-history trajectory")
         return {
             "status": "qualified",
@@ -283,6 +289,151 @@ class MatchedHistoryReplay:
             "trajectory_equivalence": "exact",
             "kv_cache_isolation": "adapter_reset_before_and_after_each_run",
         }
+
+
+class _FixedFirstCodebookProcessor:
+    """Transformers logits processor that selects the recorded first book."""
+
+    def __init__(self, history: MatchedHistory):
+        self.history = history
+        self.calls = 0
+
+    def __call__(self, input_ids: Any, scores: Any) -> Any:
+        if input_ids.shape[0] != 1 or scores.shape[0] != 1:
+            raise ValueError("matched history currently supports one generation lane")
+        if self.calls >= self.history.frames:
+            raise RuntimeError(
+                "Talker requested more first-codebook frames than history"
+            )
+        token = int(self.history.frame(self.calls, device=scores.device)[0].item())
+        if token < 0 or token >= scores.shape[-1]:
+            raise ValueError(
+                f"history first-codebook token {token} is outside vocabulary"
+            )
+        result = scores.clone()
+        result.fill_(float("-inf"))
+        result[:, token] = 0.0
+        self.calls += 1
+        return result
+
+
+class ForcedCodecHistory:
+    """Temporarily force a real pinned Talker through a complete history.
+
+    Qwen's Talker normally samples codebook 0 and then invokes
+    ``code_predictor.generate`` for codebooks 1..15.  This context patches both
+    seams: the Transformers logits processor receives the recorded codebook-0
+    token, while the predictor returns the corresponding recorded 15 residual
+    tokens.  The model's own ``forward`` still builds hidden states and KV
+    caches, so activation hooks observe the real path.  All monkey patches are
+    removed on normal and exceptional exit.
+
+    The caller must start a fresh generation/cache inside this context and use
+    one batch lane.  A mismatch between first-book and predictor calls fails
+    closed instead of silently producing a partial matched history.
+    """
+
+    def __init__(self, talker: Any, history: MatchedHistory):
+        self.talker = talker
+        self.history = history
+        self.first_processor: _FixedFirstCodebookProcessor | None = None
+        self.predictor_calls = 0
+        self._original_get = None
+        self._had_get_instance = False
+        self._original_generate = None
+        self._entered = False
+
+    def __enter__(self) -> "ForcedCodecHistory":
+        if self._entered:
+            raise RuntimeError("forced history context is already active")
+        predictor = getattr(self.talker, "code_predictor", None)
+        if predictor is None or not callable(getattr(predictor, "generate", None)):
+            raise TypeError("talker must expose code_predictor.generate")
+        get_processor = getattr(self.talker, "_get_logits_processor", None)
+        if not callable(get_processor):
+            raise TypeError("talker must expose Transformers _get_logits_processor")
+        self._entered = True
+        self._had_get_instance = "_get_logits_processor" in self.talker.__dict__
+        self._original_get = self.talker.__dict__.get("_get_logits_processor")
+        self._original_generate = predictor.generate
+        self.first_processor = _FixedFirstCodebookProcessor(self.history)
+        try:
+            processor = self.first_processor
+
+            def patched_get(*args: Any, **kwargs: Any) -> Any:
+                processors = get_processor(*args, **kwargs)
+                # LogitsProcessorList is list-like on the pinned Transformers
+                # version; fail closed for an incompatible generation API.
+                if not hasattr(processors, "insert"):
+                    raise TypeError("unsupported Transformers logits processor list")
+                processors.insert(0, processor)
+                return processors
+
+            self.talker._get_logits_processor = patched_get
+
+            def patched_predictor(*args: Any, **kwargs: Any) -> Any:
+                del args
+                if self.predictor_calls >= self.history.frames:
+                    raise RuntimeError(
+                        "code predictor requested more frames than history"
+                    )
+                # ``input_ids`` is the first codebook token and determines the
+                # device.  The predictor's normal output shape is [1, 15].
+                input_ids = kwargs.get("input_ids")
+                embeddings = kwargs.get("inputs_embeds")
+                if input_ids is not None:
+                    device = input_ids.device
+                elif embeddings is not None:
+                    device = embeddings.device
+                else:
+                    device = self.history.values.device
+                residual = self.history.frame(self.predictor_calls, device=device)[1:]
+                if (
+                    int(kwargs.get("max_new_tokens", CODEBOOK_COUNT - 1))
+                    != CODEBOOK_COUNT - 1
+                ):
+                    raise ValueError(
+                        "matched history requires 15 residual codebook tokens"
+                    )
+                self.predictor_calls += 1
+                return type(
+                    "MatchedPredictorResult",
+                    (),
+                    {"sequences": residual.unsqueeze(0)},
+                )()
+
+            predictor.generate = patched_predictor
+        except BaseException:
+            self._restore()
+            raise
+        return self
+
+    def _restore(self) -> None:
+        predictor = getattr(self.talker, "code_predictor", None)
+        if predictor is not None and self._original_generate is not None:
+            predictor.generate = self._original_generate
+        if self._had_get_instance:
+            self.talker._get_logits_processor = self._original_get
+        else:
+            self.talker.__dict__.pop("_get_logits_processor", None)
+        self._entered = False
+
+    def __exit__(self, exc_type: Any, exc: Any, traceback: Any) -> bool:
+        try:
+            if exc_type is None:
+                if self.first_processor is None:
+                    raise RuntimeError("matched history processor was not installed")
+                if self.first_processor.calls != self.predictor_calls:
+                    raise RuntimeError(
+                        "first-codebook and residual-codebook history lengths differ"
+                    )
+                if self.first_processor.calls != self.history.frames:
+                    raise RuntimeError(
+                        "generation did not consume the complete matched history"
+                    )
+        finally:
+            self._restore()
+        return False
 
 
 def load_history(path: Path) -> MatchedHistory:

@@ -93,22 +93,32 @@ def main() -> None:
         "transformers_sampler_sha256": sampler_hash,
         "cuda_runtime": torch.version.cuda,
         "cuda_probe": "not_requested",
-        "note": "Installed versions and selected sources verified; wheel archive hashes are install provenance, not a full installed-file audit.",
+        "note": (
+            "Installed versions and selected sources verified; wheel archive hashes "
+            "are install provenance, not a full installed-file audit."
+        ),
     }
     if args.cuda:
         if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
-            raise RuntimeError("expose only the approved CMP 50HX via CUDA_VISIBLE_DEVICES")
+            raise RuntimeError(
+                "expose only the approved CMP 50HX via CUDA_VISIBLE_DEVICES"
+            )
         name = torch.cuda.get_device_name(0)
         if name != args.expected_device_name:
             raise ValueError(f"unexpected CUDA device: {name}")
         with torch.inference_mode():
-            matrix = torch.arange(16, device="cuda:0", dtype=torch.float32).reshape(4, 4)
+            matrix = torch.arange(
+                16, device="cuda:0", dtype=torch.float32
+            ).reshape(4, 4)
             actual = (matrix @ matrix.T).cpu()
             reference = torch.arange(16, dtype=torch.float32).reshape(4, 4)
             if not torch.equal(actual, reference @ reference.T):
                 raise RuntimeError("CUDA FP32 tensor operation differs")
             bf16 = torch.ones((4, 4), device="cuda:0", dtype=torch.bfloat16)
-            if not torch.equal((bf16 @ bf16).cpu(), torch.full((4, 4), 4, dtype=torch.bfloat16)):
+            if not torch.equal(
+                (bf16 @ bf16).cpu(),
+                torch.full((4, 4), 4, dtype=torch.bfloat16),
+            ):
                 raise RuntimeError("CUDA BF16 tensor operation differs")
             torch.cuda.synchronize()
         result.update(

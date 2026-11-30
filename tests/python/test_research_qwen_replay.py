@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import importlib.util
-from pathlib import Path
 import sys
-from types import SimpleNamespace
 import unittest
+from pathlib import Path
+from types import SimpleNamespace
 
 try:
     import torch
@@ -118,6 +118,63 @@ class MatchedHistoryTests(unittest.TestCase):
         runner = replay.MatchedHistoryReplay(Adapter())
         with self.assertRaisesRegex(ValueError, "requires an observer"):
             runner.replay(self.history(), mode="observer_on")
+
+    def test_forced_history_patches_both_first_and_residual_codebooks(self):
+        class Predictor:
+            def generate(self, **kwargs):
+                del kwargs
+                return SimpleNamespace(
+                    sequences=torch.zeros((1, 15), dtype=torch.int64)
+                )
+
+        class Talker:
+            def __init__(self):
+                self.code_predictor = Predictor()
+
+            def _get_logits_processor(self, *args, **kwargs):
+                del args, kwargs
+                return []
+
+        talker = Talker()
+        history = self.history()
+        original = talker.code_predictor.generate
+        with replay.ForcedCodecHistory(talker, history) as forced:
+            processor = talker._get_logits_processor()
+            scores = torch.zeros((1, 100), dtype=torch.float32)
+            first = processor[0](torch.zeros((1, 1), dtype=torch.int64), scores)
+            self.assertEqual(first.argmax(dim=-1).item(), history.frame(0)[0].item())
+            result = talker.code_predictor.generate(
+                inputs_embeds=torch.zeros((1, 2, 3)), max_new_tokens=15
+            )
+            self.assertTrue(torch.equal(result.sequences[0], history.frame(0)[1:]))
+            # Complete the context's call-count contract for this fixture.
+            forced.first_processor.calls = history.frames
+            forced.predictor_calls = history.frames
+        self.assertEqual(talker.code_predictor.generate.__func__, original.__func__)
+
+    def test_forced_history_restores_patches_on_exception(self):
+        class Predictor:
+            def generate(self, **kwargs):
+                del kwargs
+                return SimpleNamespace(
+                    sequences=torch.zeros((1, 15), dtype=torch.int64)
+                )
+
+        class Talker:
+            def __init__(self):
+                self.code_predictor = Predictor()
+
+            def _get_logits_processor(self, *args, **kwargs):
+                del args, kwargs
+                return []
+
+        talker = Talker()
+        original = talker.code_predictor.generate
+        with self.assertRaisesRegex(RuntimeError, "fixture failure"):
+            with replay.ForcedCodecHistory(talker, self.history()):
+                raise RuntimeError("fixture failure")
+        self.assertEqual(talker.code_predictor.generate.__func__, original.__func__)
+        self.assertNotIn("_get_logits_processor", talker.__dict__)
 
 
 if __name__ == "__main__":

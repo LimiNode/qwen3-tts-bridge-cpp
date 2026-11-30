@@ -78,13 +78,32 @@ The review corrections are implemented on `feat/source-loader-lab`:
   measures Windows system commit with `GetPerformanceInfo`; the non-Windows
   fallback is labelled and does not enforce a Windows commit cap.
 
-The independent β=0.35 validation matrix for seeds 65, 72, and 75 is prepared
-but not yet run.  The current Python 3.11 environment exposes
-`torch 2.8.0+cpu` (`torch.version.cuda=null`, `torch.cuda.is_available=false`),
-while `nvidia-smi` sees the idle CMP 50HX.  Therefore no GPU result or WAV is
-claimed until a CUDA-enabled research environment is restored.  The bounded
-cases and held-out stress corpus remain under `.tmp/` and are marked
-`not_assessed`.
+The CUDA research environment was found at
+`.tmp/source-lab-20261129/venv/Scripts/python.exe`; no reinstall was needed.
+Its Python 3.11.9, `torch 2.10.0+cu128`, CUDA 12.8, Transformers 4.57.3,
+Qwen-TTS 0.0.4, source hashes, and lock versions were verified.  A real CUDA
+tensor smoke passed on CMP 50HX (compute capability 7.5); BF16 is available
+through emulation and native BF16 is not claimed.
+
+The independent β=0.35 matrix is now mechanically complete: 36 cases across
+seeds 65, 72, and 75, with full codec histories, raw sampler/EOS traces, PCM
+and WAV artifacts.  Peak usage was approximately 7.58 GiB VRAM and 4.78 GiB
+RSS; the 30-minute window completed normally.  The tracked receipt is
+`docs/reports/qwen3-tts-lora-beta035-independent-cmp50hx-20261130.json`; the
+local listening folder is marked `not_assessed`, and no speech-quality or
+production β verdict is inferred.
+
+## Mechanistic laboratory implemented
+
+The CPU-qualified research tools now live in `scripts/research_qwen_replay.py`
+and `scripts/research_qwen_interventions.py`.  They provide bounded
+matched-history replay over all 16 codebooks, observer OFF/ON/pristine
+qualification, residual/attention/MLP activation collection, actual final
+RMSNorm plus codec-head Logit Lens, activation patching, neuron and direction
+ablation, selective LoRA strength resolution, and exception-safe reversible
+weight edits.  Synthetic tests cover no-op parity, target isolation, exact
+restore, hook cleanup, non-empty evidence, and cache reset.  These tools are
+research-only; no real-model causal intervention result is claimed yet.
 
 ## Mechanistic next step
 
