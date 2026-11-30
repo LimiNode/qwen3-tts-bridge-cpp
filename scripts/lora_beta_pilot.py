@@ -161,7 +161,27 @@ class InMemoryLoRABetaPilot:
         """Restore the exact resident Base tensors captured at construction."""
         with self._torch.inference_mode():
             for key, original in self._originals.items():
-                self._state[key].copy_(original)
+                self._state[key].copy_(original.to(device=self._state[key].device))
+
+    def verify_restored(self) -> bool:
+        """Return whether every resident target equals its immutable Base copy.
+
+        The check deliberately compares CPU values instead of relying on a
+        receipt flag.  This catches a failed or partial restore, including a
+        restore that copied to the wrong device.
+        """
+        torch = self._torch
+        for key, original in self._originals.items():
+            resident = self._state[key].detach().to(device="cpu")
+            if not torch.equal(resident, original):
+                return False
+        return True
+
+    def restore_and_verify(self) -> None:
+        """Restore resident Base tensors and fail closed if they differ."""
+        self.restore()
+        if not self.verify_restored():
+            raise RuntimeError("resident Base tensors were not restored exactly")
 
     def apply(self, beta: float) -> dict[str, Any]:
         beta = _validate_beta_values((beta,))[0]
@@ -204,8 +224,12 @@ class InMemoryLoRABetaPilot:
 
     def run(self, betas: Iterable[float] = BETA_VALUES) -> dict[str, Any]:
         values = _validate_beta_values(betas)
-        results = [self.apply(beta) for beta in values]
-        self.restore()
+        try:
+            results = [self.apply(beta) for beta in values]
+        finally:
+            # A generation/apply failure must never leave a modified resident
+            # model behind for a later request or diagnostic.
+            self.restore_and_verify()
         return {
             "schema_version": 1,
             "scope": "research_only_in_memory_lora_beta_pilot",
@@ -243,6 +267,30 @@ def _artifact(path: Path) -> dict[str, Any]:
         "path": str(path),
         "bytes": path.stat().st_size,
         "sha256": sha256_file(path),
+    }
+
+
+def validate_resident_base_identity(
+    pilot: InMemoryLoRABetaPilot, checkpoint_weights: Path
+) -> dict[str, Any]:
+    """Compare loaded LoRA targets with the frozen Base checkpoint tensors."""
+    from safetensors import safe_open
+
+    checked = 0
+    with safe_open(str(checkpoint_weights), framework="pt") as checkpoint:
+        for key in pilot._originals:
+            if key not in checkpoint.keys():
+                raise ValueError(f"Base checkpoint is missing resident tensor: {key}")
+            expected = checkpoint.get_tensor(key)
+            actual = pilot._state[key].detach().to(device="cpu")
+            if not pilot._torch.equal(actual, expected):
+                raise ValueError(f"resident tensor differs from Base checkpoint: {key}")
+            checked += 1
+    return {
+        "checkpoint": str(checkpoint_weights.resolve()),
+        "checkpoint_sha256": sha256_file(checkpoint_weights),
+        "target_tensor_count": checked,
+        "verified": True,
     }
 
 
@@ -325,53 +373,57 @@ def run_generation_matrix(
     )
     output_dir.mkdir(parents=True, exist_ok=False)
     results: list[dict[str, Any]] = []
-    for beta in _validate_beta_values(betas):
-        delta = pilot.apply(beta)
-        for case in cases:
-            case_seed = int(case.get("seed", seed))
-            _seed_everything(case_seed, torch, np)
-            started = time.perf_counter()
-            with TalkerObservation(
-                tts.model.talker,
-                enabled=True,
-                max_steps=max_trace_steps,
-                max_score_bytes=max_trace_bytes,
-            ) as observation:
-                wavs, sample_rate = tts.generate_voice_clone(
-                    voice_clone_prompt=prompt,
-                    **_generation_kwargs(case),
+    try:
+        for beta in _validate_beta_values(betas):
+            delta = pilot.apply(beta)
+            for case in cases:
+                case_seed = int(case.get("seed", seed))
+                _seed_everything(case_seed, torch, np)
+                started = time.perf_counter()
+                with TalkerObservation(
+                    tts.model.talker,
+                    enabled=True,
+                    max_steps=max_trace_steps,
+                    max_score_bytes=max_trace_bytes,
+                ) as observation:
+                    wavs, sample_rate = tts.generate_voice_clone(
+                        voice_clone_prompt=prompt,
+                        **_generation_kwargs(case),
+                    )
+                if device.startswith("cuda"):
+                    torch.cuda.synchronize(device)
+                wav = np.asarray(wavs[0])
+                case_dir = output_dir / f"beta-{beta:.2f}-{case['name']}"
+                observation.save(case_dir)
+                np.save(case_dir / "pcm.npy", wav, allow_pickle=False)
+                sf.write(case_dir / "audio.wav", wav, sample_rate)
+                results.append(
+                    {
+                        "beta": beta,
+                        "name": case["name"],
+                        "seed": case_seed,
+                        "sample_rate": sample_rate,
+                        "samples": int(wav.shape[0]),
+                        "duration_seconds": float(wav.shape[0] / sample_rate),
+                        "elapsed_seconds": time.perf_counter() - started,
+                        "delta": {
+                            key: value
+                            for key, value in delta.items()
+                            if key != "target_stats"
+                        },
+                        "stop": observation.summary,
+                        "trace": _artifact(case_dir / "trace.json"),
+                        "codes": _artifact(case_dir / "complete-codes.npy"),
+                        "sampler_scores": _artifact(case_dir / "sampler-scores.npz"),
+                        "pcm": _artifact(case_dir / "pcm.npy"),
+                        "wav": _artifact(case_dir / "audio.wav"),
+                        "listening": "not_assessed",
+                    }
                 )
-            if device.startswith("cuda"):
-                torch.cuda.synchronize(device)
-            wav = np.asarray(wavs[0])
-            case_dir = output_dir / f"beta-{beta:.2f}-{case['name']}"
-            observation.save(case_dir)
-            np.save(case_dir / "pcm.npy", wav, allow_pickle=False)
-            sf.write(case_dir / "audio.wav", wav, sample_rate)
-            results.append(
-                {
-                    "beta": beta,
-                    "name": case["name"],
-                    "seed": case_seed,
-                    "sample_rate": sample_rate,
-                    "samples": int(wav.shape[0]),
-                    "duration_seconds": float(wav.shape[0] / sample_rate),
-                    "elapsed_seconds": time.perf_counter() - started,
-                    "delta": {
-                        key: value
-                        for key, value in delta.items()
-                        if key != "target_stats"
-                    },
-                    "stop": observation.summary,
-                    "trace": _artifact(case_dir / "trace.json"),
-                    "codes": _artifact(case_dir / "complete-codes.npy"),
-                    "sampler_scores": _artifact(case_dir / "sampler-scores.npz"),
-                    "pcm": _artifact(case_dir / "pcm.npy"),
-                    "wav": _artifact(case_dir / "audio.wav"),
-                    "listening": "not_assessed",
-                }
-            )
-    pilot.restore()
+    finally:
+        # Keep this guard around the complete matrix, including observation
+        # and file-writing failures, not just the normal success path.
+        pilot.restore_and_verify()
     return results
 
 
@@ -407,6 +459,13 @@ def main() -> int:
         ),
         expected_pair_count=args.expected_lora_pairs or merger.EXPECTED_LORA_PAIRS,
     )
+    from source_lab_identity import validate_model_dir_identity
+
+    model_identity = validate_model_dir_identity(
+        args.model_dir,
+        checkpoint_weights=args.base_dir / "model.safetensors",
+        checkpoint_sha256=provenance["base_sha256"],
+    )
     import torch
     from qwen_tts import Qwen3TTSModel
 
@@ -421,7 +480,12 @@ def main() -> int:
     pilot = InMemoryLoRABetaPilot(
         model.model, args.adapter_dir / "adapter.safetensors", provenance
     )
+    resident_identity = validate_resident_base_identity(
+        pilot, args.base_dir / "model.safetensors"
+    )
     result = pilot.run()
+    result["model_dir_identity"] = model_identity
+    result["resident_base_identity"] = resident_identity
     generation_arguments = (
         args.reference,
         args.reference_text,

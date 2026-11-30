@@ -116,6 +116,34 @@ class InMemoryLoRABetaPilotTests(unittest.TestCase):
         self.assertEqual(stats[0]["modified_tensor_count"], 0)
         self.assertEqual(stats[1]["modified_tensor_count"], 0)
 
+    def test_restore_is_verified_after_apply_failure(self) -> None:
+        pilot = self.module.InMemoryLoRABetaPilot(
+            self.model, self.adapter, self.provenance
+        )
+        target = self.model.parameters[next(iter(self.model.parameters))]
+
+        def fail_after_mutation(beta: float) -> dict[str, Any]:
+            del beta
+            with torch.no_grad():
+                target.add_(1)
+            raise RuntimeError("synthetic generation failure")
+
+        pilot.apply = fail_after_mutation  # type: ignore[method-assign]
+        with self.assertRaisesRegex(RuntimeError, "synthetic generation failure"):
+            pilot.run((0.35,))
+        self.assertTrue(pilot.verify_restored())
+        self.assertTrue(torch.equal(target, torch.ones_like(target)))
+
+    def test_resident_targets_match_frozen_base_checkpoint(self) -> None:
+        pilot = self.module.InMemoryLoRABetaPilot(
+            self.model, self.adapter, self.provenance
+        )
+        identity = self.module.validate_resident_base_identity(
+            pilot, self.base_dir / "model.safetensors"
+        )
+        self.assertTrue(identity["verified"])
+        self.assertEqual(identity["target_tensor_count"], 1)
+
     def test_provenance_hashes_and_metadata_are_required(self) -> None:
         merger = self.module._load_merger()
         provenance = self.module.validate_provenance(
