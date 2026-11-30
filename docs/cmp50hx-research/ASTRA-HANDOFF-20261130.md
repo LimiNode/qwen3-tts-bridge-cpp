@@ -95,8 +95,10 @@ The user listened to all 36 files: 30 were reported normal and six had scoped
 defects.  The defects are concentrated in held-out `а́тлас/атла́с` cases,
 one `процессор` stress realization, and two `пла́чу` vowel-length cases.  The
 listening result is therefore `partial_pass`; no speech-quality or production
-β verdict is inferred, and the observations are not transferred to unlisted
-seeds or cases.
+β verdict is inferred, and the observations are not transferred to untested
+seeds or cases.  No silence or missing endings were reported in this matrix;
+that is a scoped positive result for these seeds and texts, not a universal EOS
+fix.  Stress and phoneme/prosody reliability remain incomplete even at β=0.35.
 
 ## Mechanistic laboratory implemented
 

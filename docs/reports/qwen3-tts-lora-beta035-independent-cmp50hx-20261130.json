@@ -22,7 +22,7 @@
       "assessed_cases": 36,
       "normal_cases": 30,
       "problematic_cases": 6,
-      "notes": "The observer reported the remaining 30 tracks as normal. The six listed cases have pronunciation, stress, or voice-quality defects and are not silently transferred to other seeds or cases."
+      "notes": "The observer explicitly reported the remaining 30 tracks as normal. The six listed cases have pronunciation, stress, or vowel-length issues, including two nearly acceptable cases. Findings are scoped to these exact artifacts, not untested seeds or cases."
     }
   },
   "limits": {
@@ -72,29 +72,42 @@
       "observer": "user",
       "date": "2026-11-30",
       "normal_cases": 30,
+      "artifact_identity": "All 36 WAV hashes were verified against the frozen run manifest; the manifest binds unlisted positive cases as well as the six observations below.",
       "problematic_cases": [
         {
           "case": "beta-0.35-ru-atlas-acute-seed-75",
+          "wav_bytes": 145802,
+          "wav_sha256": "693ba770d1de12552193f959160ba569d44b790b720c75f7a1572ad7e977a3e1",
           "observation": "Final атлас sounds like «айтлас»."
         },
         {
           "case": "beta-0.35-ru-atlas-final-seed-65",
+          "wav_bytes": 122784,
+          "wav_sha256": "45db5451c2316c5f3f44458aa110250ebfd903fc9ccd4bd89e8cd9a69cfc8135",
           "observation": "«Она выбрала шолковый айтлас»; атлас pronunciation/stress is defective and final а sounds poor in «она»/«выбрала»."
         },
         {
           "case": "beta-0.35-ru-atlas-final-seed-72",
+          "wav_bytes": 122784,
+          "wav_sha256": "80f3e9f9123203910f1ea8cf49a6192f30527cb893cb91f5e315570d023eff21",
           "observation": "Nearly correct, but «она» is heard closer to «он» because of stress on the first О; «шокловый атлас» is also reported."
         },
         {
           "case": "beta-0.35-ru-mgu-long-seed-65",
+          "wav_bytes": 368010,
+          "wav_sha256": "2ede684c524852c79f117f364d8775315a4269195342c945a011eabbe5f4bb6c",
           "observation": "Stress in процессор falls on the final О."
         },
         {
           "case": "beta-0.35-ru-plachu-acute-seed-72",
+          "wav_bytes": 95932,
+          "wav_sha256": "345c3de9fcfc30d8f963bab59aa61f42765bab253638316037bff7c5b09e95d0",
           "observation": "The stressed а is excessively lengthened («плаааучу»), reducing clarity."
         },
         {
           "case": "beta-0.35-ru-plachu-acute-seed-75",
+          "wav_bytes": 126620,
+          "wav_sha256": "f14c4d61244cba7f103734aceef9a8b653f6fa47914fc51d21adcaf6ff022dfa",
           "observation": "The same а-lengthening is present but milder and nearly acceptable."
         }
       ],
