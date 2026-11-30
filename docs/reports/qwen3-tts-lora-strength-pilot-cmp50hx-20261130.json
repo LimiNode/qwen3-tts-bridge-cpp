@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "research_only_not_release_acceptance",
-  "status": "mechanically_complete_listening_not_assessed",
+  "status": "mechanically_complete_human_listening_partial",
   "hardware": {
     "gpu": "NVIDIA CMP 50HX",
     "compute_capability": "7.5",
@@ -39,8 +39,44 @@
       "0.45": [8, 14, 16, 18, 98, 57],
       "0.50": [4, 13, 15, 18, 99, 50]
     },
-    "semantic_completeness": "not_assessed",
-    "listening": "not_assessed"
+    "semantic_completeness": "human_assessed_by_exception_list",
+    "listening": "human_assessed_by_exception_list",
+    "human_assessment": {
+      "rule": "Only reported exceptions are listed; all other tracks were reported as acceptable.",
+      "beta_0.25": {
+        "exceptions": {
+          "ru-mgu-long": "процессо́р (stress on O)",
+          "ru-stress-contrast": "mispronounced/stress-distorted замок/замок contrast"
+        }
+      },
+      "beta_0.30": {
+        "exceptions": {
+          "ru-mgu-long": "процессо́р (stress on O)",
+          "ru-stress-contrast": "first contrast improved, second word still distorted"
+        }
+      },
+      "beta_0.35": {
+        "exceptions": {},
+        "note": "All six tracks reported good, including the stress contrast; this is one seed only."
+      },
+      "beta_0.40": {
+        "exceptions": {
+          "ru-no": "User path/name says ru-no, but observation refers to процессо́р; identity mismatch retained verbatim.",
+          "ru-stress-contrast": "second word distorted (замо́к not reliably realized)"
+        }
+      },
+      "beta_0.45": {
+        "exceptions": {
+          "ru-stress-contrast": "second word distorted (замо́к not reliably realized)"
+        }
+      },
+      "beta_0.50": {
+        "exceptions": {
+          "ru-mgu-long": "voice becomes louder in the second half; weaker процессо́р stress defect",
+          "ru-yes": "no audible speech"
+        }
+      }
+    }
   },
   "artifacts": {
     "manifest": {
@@ -58,5 +94,5 @@
     "The first harness attempt exposed CPU/GPU delta placement and was discarded before model output.",
     "The second attempt exposed excessive resident full-delta storage and was discarded after five beta-0.25 WAVs."
   ],
-  "disposition": "R1 remains NO-GO; no beta is promoted and no model checkpoint is published."
+  "disposition": "R1 remains NO-GO; beta=0.50 is rejected as a candidate because one short control is silent and the long case changes loudness. Beta=0.35 is promising but not selected: its positive stress result is a single seed and neighboring beta values are inconsistent. Repeat beta=0.35 with independent seeds and held-out stress contexts before any promotion. No model checkpoint is published."
 }
