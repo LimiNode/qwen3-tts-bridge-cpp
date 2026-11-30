@@ -156,3 +156,45 @@ def norm_matched_control(recipient: Any, donor: Any, *, seed: int) -> Any:
         dim=-1, keepdim=True
     ).clamp_min(1e-30)
     return (original + random).to(recipient.dtype)
+
+
+def phase_patch(
+    recipient: dict[int, Any],
+    donor: dict[int, Any],
+    *,
+    phase: str,
+    kind: str,
+    seed: int,
+) -> tuple[dict[int, Any], dict[str, Any]]:
+    """Select exact hook calls and construct a donor, self or matched control.
+
+    Prefill is call zero; decode includes calls 1..N, terminal only N. These
+    are intervention timings, not claims of independent cache mediation.
+    """
+    calls = sorted(recipient)
+    if calls != list(range(len(calls))) or len(calls) < 2 or calls != sorted(donor):
+        raise ValueError("matched contiguous prefill/decode calls required")
+    if phase not in {"all", "prefill", "decode", "terminal"}:
+        raise ValueError("unknown patch phase")
+    if kind not in {"donor", "self", "random"}:
+        raise ValueError("unknown patch kind")
+    selected = {
+        "all": calls,
+        "prefill": [0],
+        "decode": calls[1:],
+        "terminal": calls[-1:],
+    }[phase]
+    patches, norms = {}, {}
+    for call in selected:
+        original, other = recipient[call], donor[call]
+        if original.shape != other.shape or original.dtype != other.dtype:
+            raise ValueError("donor and recipient shape/dtype differ")
+        value = original if kind == "self" else other
+        if kind == "random":
+            value = norm_matched_control(original, other, seed=seed + call)
+        patches[call] = value.detach().clone()
+        norms[str(call)] = {
+            "donor_delta_l2": float((other.float() - original.float()).norm()),
+            "realized_delta_l2": float((value.float() - original.float()).norm()),
+        }
+    return patches, {"calls": selected, "kind": kind, "phase": phase, "norms": norms}

@@ -84,6 +84,50 @@ class CausalEvidenceTests(unittest.TestCase):
         value[0, 0, 0] = 2
         self.assertNotEqual(original, self.module.tensor_signature(value))
 
+    def test_phase_patch_calls_controls_and_no_aliasing(self) -> None:
+        recipient = {i: torch.zeros(1, 3 if i == 0 else 1, 8) for i in range(4)}
+        donor = {i: value + 1 for i, value in recipient.items()}
+        rng = torch.random.get_rng_state()
+        for phase, expected in (
+            ("all", [0, 1, 2, 3]),
+            ("prefill", [0]),
+            ("decode", [1, 2, 3]),
+            ("terminal", [3]),
+        ):
+            for kind in ("self", "donor", "random"):
+                patches, summary = self.module.phase_patch(
+                    recipient, donor, phase=phase, kind=kind, seed=100
+                )
+                self.assertEqual(list(patches), expected)
+                self.assertEqual(summary["calls"], expected)
+                for call, value in patches.items():
+                    if kind == "self":
+                        self.assertTrue(torch.equal(value, recipient[call]))
+                    elif kind == "donor":
+                        self.assertTrue(torch.equal(value, donor[call]))
+                    else:
+                        self.assertTrue(
+                            torch.allclose(value.norm(dim=-1), donor[call].norm(dim=-1))
+                        )
+                    value.zero_()
+        self.assertTrue(torch.equal(rng, torch.random.get_rng_state()))
+        self.assertTrue(all(bool(value.eq(1).all()) for value in donor.values()))
+        with self.assertRaises(ValueError):
+            self.module.phase_patch(
+                {1: recipient[1]}, donor, phase="all", kind="self", seed=1
+            )
+
+    def test_equal_donors_yield_exact_negative_controls(self) -> None:
+        values = {i: torch.ones(1, 1, 8) for i in range(3)}
+        for kind in ("self", "donor", "random"):
+            patches, summary = self.module.phase_patch(
+                values, values, phase="all", kind=kind, seed=123
+            )
+            self.assertTrue(all(torch.equal(patches[i], values[i]) for i in values))
+            self.assertTrue(
+                all(n["realized_delta_l2"] == 0 for n in summary["norms"].values())
+            )
+
     def test_audit_observes_real_inputs_and_removes_hooks_on_exception(self) -> None:
         class Decoder(torch.nn.Module):
             def forward(self, **kwargs: Any) -> Any:
