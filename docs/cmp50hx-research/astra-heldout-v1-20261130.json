@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "frozen_final_validation_not_discovery",
+  "status": "not_run",
+  "selection_rule": "Do not use these outputs to select a correction. Any correction changed after this corpus is evaluated requires a new held-out corpus.",
+  "seeds": [1049, 2053, 4099],
+  "cases": [
+    {"name": "ru-short-stop", "text": "Стоп.", "language": "Russian"},
+    {"name": "ru-short-ponyatno", "text": "Понятно.", "language": "Russian"},
+    {"name": "en-short-sure", "text": "Sure.", "language": "English"},
+    {"name": "en-long", "text": "The engineer checked the connection and saved the report. Everything is ready for the next test.", "language": "English"},
+    {"name": "ru-zamok-contrast", "text": "На холме стоял за́мок. Мастер заменил дверной замо́к.", "language": "Russian"},
+    {"name": "ru-muka-contrast", "text": "Эта му́ка длилась долго. На столе лежала мука́.", "language": "Russian"},
+    {"name": "ru-atlas-contrast", "text": "Ученик открыл а́тлас. Портной разгладил атла́с.", "language": "Russian"},
+    {"name": "ru-plachu-contrast", "text": "Я пла́чу от радости, но за билет плачу́ сам.", "language": "Russian"},
+    {"name": "ru-processor", "text": "Специалист установил новый процессор и подготовил документы для проверки.", "language": "Russian"},
+    {"name": "ru-long-natural-end", "text": "Сначала мы проверили питание, затем записали результаты измерений. После короткого перерыва инженер выключил прибор и спокойно завершил работу.", "language": "Russian"}
+  ],
+  "listening_criteria": ["speech_present", "complete_text", "normative_stress", "phonemes", "prosody", "voice_identity", "natural_ending"],
+  "mechanical_criteria": ["EOS_vs_MAX_TOKENS", "complete_16_codebook_history", "resource_limits", "restore_identity"],
+  "production_claim": false
+}
