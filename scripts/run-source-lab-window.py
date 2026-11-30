@@ -131,6 +131,24 @@ def host_memory_snapshot() -> dict[str, int | str]:
     }
 
 
+def commit_headroom_bytes(memory: dict[str, int | str]) -> int:
+    """Return available system commit, validating Win32 measurements."""
+    source = memory.get("commit_source")
+    if source != "GetPerformanceInfo":
+        raise RuntimeError(
+            "Windows commit headroom requires a GetPerformanceInfo measurement"
+        )
+    used = memory.get("commit_used_bytes")
+    limit = memory.get("commit_limit_bytes")
+    if type(used) is not int or type(limit) is not int:
+        raise RuntimeError("commit measurement omitted used/limit bytes")
+    if used < 0 or limit <= 0 or used > limit:
+        raise RuntimeError(
+            f"invalid commit measurement: used={used!r}, limit={limit!r}"
+        )
+    return limit - used
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
@@ -151,8 +169,9 @@ def main() -> None:
     max_rss = int(limits.get("max_rss_bytes", 0))
     max_commit = int(limits.get("max_commit_bytes", 0))
     max_pagefile = int(limits.get("max_pagefile_bytes", 0))
-    if gpu_used(uuid) > 512 * 1024**2:
-        raise RuntimeError("GPU is not idle; no model process launched")
+    min_commit_headroom = int(limits.get("min_commit_headroom_bytes", 0))
+    if min_commit_headroom < 0:
+        raise ValueError("min_commit_headroom_bytes must be non-negative")
     started = time.monotonic()
     deadline = started + args.seconds
     result = {
@@ -160,6 +179,7 @@ def main() -> None:
         "budget_seconds": args.seconds,
         "jobs": [],
         "scope": "research_only",
+        "minimum_commit_headroom_bytes": None,
     }
     env = dict(os.environ)
     env.update(
@@ -178,27 +198,45 @@ def main() -> None:
             raise ValueError("invalid job name")
         process = None
         reason = None
+        monitor_error = None
         peak = 0
         peak_rss = 0
         peak_memory: dict[str, int] = {}
         commit_measurement_source = None
+        minimum_commit_headroom = None
         with (
             (output / (name + ".stdout.log")).open("xb") as stdout,
             (output / (name + ".stderr.log")).open("xb") as stderr,
         ):
             try:
-                if time.monotonic() >= deadline:
-                    reason = "shared_deadline_before_launch"
-                else:
-                    process = subprocess.Popen(
-                        job["command"], cwd=root, env=env, stdout=stdout, stderr=stderr
-                    )
-                while process is not None and process.poll() is None:
+                # The first sample is a prelaunch gate; subsequent samples use
+                # the same limits. A second sequential job must pass it again.
+                while process is None or process.poll() is None:
                     used = gpu_used(uuid)
                     peak = max(peak, used)
-                    peak_rss = max(peak_rss, process_tree_rss(process))
+                    if process is not None:
+                        peak_rss = max(peak_rss, process_tree_rss(process))
                     memory = host_memory_snapshot()
+                    headroom = (
+                        commit_headroom_bytes(memory)
+                        if os.name == "nt" or min_commit_headroom
+                        or memory["commit_source"] == "GetPerformanceInfo"
+                        else None
+                    )
                     commit_measurement_source = str(memory["commit_source"])
+                    if "preflight_memory" not in result:
+                        result["preflight_memory"] = memory
+                        result["preflight_commit_headroom_bytes"] = headroom
+                    if headroom is not None:
+                        minimum_commit_headroom = (
+                            headroom
+                            if minimum_commit_headroom is None
+                            else min(minimum_commit_headroom, headroom)
+                        )
+                        previous = result["minimum_commit_headroom_bytes"]
+                        result["minimum_commit_headroom_bytes"] = (
+                            headroom if previous is None else min(previous, headroom)
+                        )
                     peak_memory = {
                         key: max(peak_memory.get(key, 0), value)
                         for key, value in memory.items()
@@ -208,7 +246,12 @@ def main() -> None:
                         p.stat().st_size for p in output.rglob("*") if p.is_file()
                     )
                     if time.monotonic() >= deadline:
-                        reason = "shared_deadline"
+                        reason = (
+                            "shared_deadline_before_launch"
+                            if process is None else "shared_deadline"
+                        )
+                    elif process is None and used > 512 * 1024**2:
+                        reason = "gpu_not_idle_before_launch"
                     elif shutil.disk_usage(root).free < 2 * 1024**3:
                         reason = "disk_reserve"
                     elif payload > 1024**3:
@@ -220,15 +263,32 @@ def main() -> None:
                     elif (
                         max_commit
                         and memory["commit_source"] == "GetPerformanceInfo"
-                        and memory["commit_used_bytes"] > max_commit
+                        and int(memory["commit_used_bytes"]) > max_commit
                     ):
                         reason = "commit_cap"
-                    elif max_pagefile and memory["pagefile_used_bytes"] > max_pagefile:
+                    elif (
+                        min_commit_headroom
+                        and headroom is not None
+                        and headroom < min_commit_headroom
+                    ):
+                        reason = "commit_headroom_cap"
+                    elif (
+                        max_pagefile
+                        and int(memory["pagefile_used_bytes"]) > max_pagefile
+                    ):
                         reason = "pagefile_cap"
                     if reason:
-                        stop_owned_tree(process)
                         break
-                    time.sleep(2)
+                    if process is None:
+                        process = subprocess.Popen(
+                            job["command"], cwd=root, env=env, stdout=stdout,
+                            stderr=stderr,
+                        )
+                    else:
+                        time.sleep(2)
+            except Exception as exc:
+                reason = "monitor_or_launch_error"
+                monitor_error = f"{type(exc).__name__}: {exc}"
             finally:
                 if process is not None and process.poll() is None:
                     stop_owned_tree(process)
@@ -241,6 +301,8 @@ def main() -> None:
                 "peak_rss_bytes": peak_rss,
                 "peak_memory": peak_memory,
                 "commit_measurement_source": commit_measurement_source,
+                "minimum_commit_headroom_bytes": minimum_commit_headroom,
+                "monitor_error": monitor_error,
             }
         )
         result["elapsed_seconds"] = time.monotonic() - started
