@@ -100,6 +100,109 @@ class InMemoryLoRABetaPilotTests(unittest.TestCase):
 
         self.model = Model()
 
+    def make_selective_pilot(self) -> Any:
+        """Use two layers and an untargeted head to exercise actual factor edits."""
+        stems = (
+            "layers.0.self_attn.q_proj", "layers.0.mlp.down_proj",
+            "layers.1.mlp.up_proj",
+        )
+        factors = {}
+        pairs = {}
+        for index, stem in enumerate(stems):
+            a_key, b_key = stem + ".lora_A.weight", stem + ".lora_B.weight"
+            factors[a_key] = torch.tensor([[0.7, 0.3], [-0.2, 0.9]])
+            factors[b_key] = torch.tensor([[0.2, -0.8], [0.5, 0.1]]) * (index + 1)
+            pairs[stem] = (a_key, b_key)
+            self.model.parameters["talker.model." + stem + ".weight"] = torch.ones(
+                (2, 2), dtype=torch.bfloat16
+            )
+        self.model.parameters["talker.codec_head.weight"] = torch.ones(
+            (2, 2), dtype=torch.bfloat16
+        )
+        save_file(factors, str(self.adapter))
+        provenance = {**self.provenance, "pairs": pairs, "lora_pair_count": 3}
+        return self.module.InMemoryLoRABetaPilot(self.model, self.adapter, provenance)
+
+    def test_selective_strengths_apply_factors_with_exact_rounding_and_precedence(
+        self,
+    ) -> None:
+        pilot = self.make_selective_pilot()
+        names = tuple(pilot._originals)
+        with pilot.selective(
+            default=0.25, layer_strengths={0: 0.35},
+            target_strengths={names[0]: 0.5},
+        ) as receipt:
+            self.assertEqual(receipt["modified_tensor_count"], 3)
+            for key, strength in zip(names, (0.5, 0.35, 0.25), strict=True):
+                b, a = pilot._factors[key]
+                expected = (torch.ones((2, 2)) + ((b @ a) * 2.0) * strength).to(
+                    torch.bfloat16
+                )
+                self.assertTrue(torch.equal(self.model.parameters[key], expected))
+            head = self.model.parameters["talker.codec_head.weight"]
+            self.assertTrue(torch.equal(head, torch.ones_like(head)))
+        self.assertTrue(pilot.verify_restored())
+
+    def test_selective_reapplication_is_from_base_and_clears_unselected_targets(
+        self,
+    ) -> None:
+        pilot = self.make_selective_pilot()
+        names = tuple(pilot._originals)
+        pilot.apply(1.0)
+        receipt = pilot.apply_selective(target_strengths={names[0]: 0.35})
+        first = self.model.parameters[names[0]].clone()
+        self.assertEqual(receipt["modified_tensor_count"], 1)
+        for key in names[1:]:
+            self.assertTrue(
+                torch.equal(self.model.parameters[key], pilot._originals[key])
+            )
+        pilot.apply_selective(target_strengths={names[0]: 0.35})
+        self.assertTrue(torch.equal(first, self.model.parameters[names[0]]))
+        pilot.restore_and_verify()
+
+    def test_selective_scope_no_op_and_body_exception_restore_base(self) -> None:
+        pilot = self.make_selective_pilot()
+        with pilot.selective() as receipt:
+            self.assertEqual(receipt["modified_tensor_count"], 0)
+            self.assertTrue(pilot.verify_restored())
+            with self.assertRaisesRegex(RuntimeError, "already active"):
+                with pilot.selective():
+                    self.fail("nested scope should not run")
+        with self.assertRaisesRegex(RuntimeError, "generation failed"):
+            with pilot.selective(layer_strengths={1: 1.0}):
+                self.assertFalse(pilot.verify_restored())
+                raise RuntimeError("generation failed")
+        self.assertTrue(pilot.verify_restored())
+        with pilot.selective() as receipt:
+            self.assertEqual(receipt["modified_tensor_count"], 0)
+
+    def test_selective_mid_apply_failure_restores_modified_prefix(self) -> None:
+        pilot = self.make_selective_pilot()
+        names = tuple(pilot._factors)
+        pilot._factors[names[1]][0].fill_(float("nan"))
+        with self.assertRaisesRegex(ValueError, "non-finite delta"):
+            pilot.apply_selective(default=1.0)
+        self.assertTrue(pilot.verify_restored())
+        with self.assertRaisesRegex(ValueError, "non-finite delta"):
+            with pilot.selective(default=1.0):
+                self.fail("invalid application should not enter body")
+        self.assertTrue(pilot.verify_restored())
+
+    def test_selective_rejects_unknown_configuration_before_mutation(self) -> None:
+        pilot = self.make_selective_pilot()
+        for options in (
+            {"default": math.nan}, {"layer_strengths": {5: 0.35}},
+            {"target_strengths": {"talker.codec_head.weight": 0.35}},
+        ):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                pilot.apply_selective(**options)
+            self.assertTrue(pilot.verify_restored())
+        pilot.apply(0.35)
+        with self.assertRaisesRegex(RuntimeError, "requires restored Base"):
+            with pilot.selective():
+                self.fail("entry from an edited state should be rejected")
+        pilot.restore_and_verify()
+
     def test_rounding_and_restore(self) -> None:
         pilot = self.module.InMemoryLoRABetaPilot(
             self.model, self.adapter, self.provenance

@@ -15,6 +15,8 @@ import json
 import math
 import random
 import time
+from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -36,6 +38,16 @@ def _load_identity() -> Any:
     spec = importlib.util.spec_from_file_location("source_lab_identity", path)
     if spec is None or spec.loader is None:
         raise RuntimeError(f"cannot load identity helper: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _load_interventions() -> Any:
+    path = Path(__file__).with_name("research_qwen_interventions.py")
+    spec = importlib.util.spec_from_file_location("research_qwen_interventions", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"cannot load intervention helper: {path}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -132,6 +144,7 @@ class InMemoryLoRABetaPilot:
         self._state = model.state_dict()
         self._originals: dict[str, torch.Tensor] = {}
         self._factors: dict[str, tuple[torch.Tensor, torch.Tensor]] = {}
+        self._selective_active = False
         pairs = provenance["pairs"]
         with safe_open(str(adapter_path), framework="pt") as adapter:
             for stem, (a_key, b_key) in pairs.items():
@@ -196,33 +209,99 @@ class InMemoryLoRABetaPilot:
 
     def apply(self, beta: float) -> dict[str, Any]:
         beta = _validate_beta_values((beta,))[0]
+        return {
+            "beta": beta,
+            **self._apply_strengths(dict.fromkeys(self._originals, beta)),
+        }
+
+    def apply_selective(
+        self, *, default: float = 0.0,
+        layer_strengths: Mapping[int, float] | None = None,
+        target_strengths: Mapping[str, float] | None = None,
+    ) -> dict[str, Any]:
+        """Apply target > layer > default LoRA strengths from immutable Base.
+
+        Each tensor uses exactly ``BF16(Base.float() + ((B @ A) * scale) * beta)``.
+        Only compact FP32 factors and one full target delta are resident on CPU.
+        Unselected targets return to Base, rather than retaining a previous edit.
+        Any application failure restores and verifies all Base LoRA targets.
+        The caller must discard KV caches before using changed weights.
+        """
+        layers = dict(layer_strengths or {})
+        targets = dict(target_strengths or {})
+        strengths = _load_interventions().resolve_lora_strengths(
+            tuple(self._originals), default=default,
+            layer_strengths=layers, target_strengths=targets,
+        )
+        return {
+            "default_beta": default,
+            "layer_strengths": layers,
+            "target_strengths": targets,
+            **self._apply_strengths(strengths),
+        }
+
+    @contextmanager
+    def selective(
+        self, *, default: float = 0.0,
+        layer_strengths: Mapping[int, float] | None = None,
+        target_strengths: Mapping[str, float] | None = None,
+    ) -> Iterator[dict[str, Any]]:
+        """Scope a selective edit between verified Base states, including errors.
+
+        Nested scopes and entry from edited weights are rejected: restoration is
+        to immutable Base, not to an arbitrary previous intervention. This scope
+        does not manage inference caches; each trajectory requires a fresh cache.
+        """
+        if self._selective_active:
+            raise RuntimeError("selective LoRA scope is already active")
+        if not self.verify_restored():
+            raise RuntimeError("selective LoRA scope requires restored Base")
+        self._selective_active = True
+        try:
+            yield self.apply_selective(
+                default=default, layer_strengths=layer_strengths,
+                target_strengths=target_strengths,
+            )
+        finally:
+            try:
+                self.restore_and_verify()
+            finally:
+                self._selective_active = False
+
+    def _apply_strengths(self, strengths: Mapping[str, float]) -> dict[str, Any]:
         torch = self._torch
         target_stats: list[dict[str, Any]] = []
         scale = float(self.provenance["scale"])
-        with torch.inference_mode():
-            for key, original in self._originals.items():
-                b, a = self._factors[key]
-                delta = torch.matmul(b, a) * scale
-                if (
-                    not torch.isfinite(delta).all().item()
-                    or delta.abs().max().item() == 0
-                ):
-                    raise ValueError(f"invalid all-zero/non-finite delta: {key}")
-                effective = delta * beta
-                resident = (original.float() + effective).to(dtype=original.dtype)
-                self._state[key].copy_(resident.to(device=self._state[key].device))
-                target_stats.append(
-                    {
-                        "tensor": key,
-                        "shape": list(original.shape),
-                        "beta": beta,
-                        "raw_max_abs_delta": float(delta.abs().max().item()),
-                        "effective_max_abs_delta": float(effective.abs().max().item()),
-                        "changed_after_cast": not torch.equal(original, resident),
-                    }
-                )
+        try:
+            with torch.inference_mode():
+                for key, original in self._originals.items():
+                    beta = strengths[key]
+                    b, a = self._factors[key]
+                    delta = torch.matmul(b, a) * scale
+                    if (
+                        not torch.isfinite(delta).all().item()
+                        or delta.abs().max().item() == 0
+                    ):
+                        raise ValueError(f"invalid all-zero/non-finite delta: {key}")
+                    effective = delta * beta
+                    resident = (original.float() + effective).to(dtype=original.dtype)
+                    self._state[key].copy_(resident.to(device=self._state[key].device))
+                    target_stats.append(
+                        {
+                            "tensor": key,
+                            "shape": list(original.shape),
+                            "beta": beta,
+                            "raw_max_abs_delta": float(delta.abs().max().item()),
+                            "effective_max_abs_delta": float(
+                                effective.abs().max().item()
+                            ),
+                            "changed_after_cast": not torch.equal(original, resident),
+                        }
+                    )
+        except BaseException:
+            self.restore_and_verify()
+            raise
         return {
-            "beta": beta,
             "target_tensor_count": len(target_stats),
             "modified_tensor_count": sum(
                 1 for stat in target_stats if stat["changed_after_cast"]
