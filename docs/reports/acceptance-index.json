@@ -1,7 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30",
+  "generated_at": "2026-12-01",
   "canonical_receipts": [
+    {
+      "acceptance_id": "astra-lora-refinement-cmp50hx-20261201",
+      "receipt": "docs/reports/astra-lora-refinement-cmp50hx-20261201.json",
+      "model_family": "other",
+      "backend": "upstream",
+      "human_listening": "not_run",
+      "release_status": "blocked"
+    },
     {
       "acceptance_id": "astra-lora-hybrids-cmp50hx-20261130",
       "receipt": "docs/reports/astra-lora-hybrids-cmp50hx-20261130.json",

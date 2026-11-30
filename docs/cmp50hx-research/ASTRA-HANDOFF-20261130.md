@@ -3,10 +3,14 @@
 Status: research-only preparation; no production defaults, model pins, ABI,
 QTB protocol, or release disposition are changed by this handoff.
 
-December 1 follow-up: [selective refinement preparation and CPU divergence
+December 1 follow-up: [selective refinement and CPU divergence
 analysis](astra-lora-refinement-20261201.md). C--F plus a matched beta=.35
-control and A/.35 development speech are frozen but **not run**; a new GPU
-window is authorized after preparation/publication. Scalar-gate/input-tape/
+control and A/.35 development speech completed all 30 candidates in a
+21m25.765s authorized CMP window, with seven resident checks and exact restored
+Base. See the [new canonical report](../reports/astra-lora-refinement-cmp50hx-20261201.md)
+and its two byte-verified listening packets. **All new speech is unassessed**;
+no C--F development selection or held-out evaluation has occurred. That window
+is finished and excluded gradient GPU work. Scalar-gate/input-tape/
 MLP-gradient/IG seams have
 synthetic CPU tests only, not real-model forward qualification or rankings.
 Saved free histories already show first-frame Predictor differences before
@@ -38,7 +42,7 @@ RU controls have no voice. Neither hybrid passes both cases. See the
 [exact listening observations](../reports/astra-lora-hybrids-listening-20261130.json).
 The outcome is phrase-specific and does not establish a universal early-group
 cause or qualified correction. Stress retention, independent-seed reliability
-and the development comparison with beta=.35 remain open; the held-out corpus
+and human assessment of the new development comparison with beta=.35 remain open; the held-out corpus
 remains sealed. This GPU authorization is completed, not a reusable budget.
 
 ## Frozen evidence

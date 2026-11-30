@@ -1,8 +1,10 @@
 # Selective LoRA refinement and gradient preparation
 
-Status: CPU preparation and saved-trajectory analysis completed; a new GPU
-window is authorized after preparation/publication. No C--F WAV or real-model
-gradient ranking exists yet.
+Status: CPU preparation, saved-trajectory analysis and the authorized
+free-generation window are complete. All 30 new candidate WAVs await human
+listening. See the [canonical executed report](../reports/astra-lora-refinement-cmp50hx-20261201.md)
+for the exact window, resource measurements, complete matrix and listening
+packet layout. No real-model gradient ranking exists yet.
 Research only; R1 remains NO-GO. Production pins, ABI and QTB are unchanged.
 
 ## Free-generation experiment
@@ -38,23 +40,25 @@ codebooks, raw/effective EOS scores, PCM and untouched WAVs. Restore Base
 between scopes, reserve the final exact Base repeat, and keep partial results
 distinct from a completed campaign. Existing A/B execution remains supported.
 
-### Prepared execution (not yet run)
+### Execution (completed)
 
-From `.worktrees/astra-causal-lab`, after publication and new authorization:
+From `.worktrees/astra-causal-lab`, after publication and authorization:
 
 ```powershell
 $ResearchPython = 'E:/_repoz/qwen3-tts-bridge-cpp/.tmp/source-lab-20261129/venv/Scripts/python.exe'
 & $ResearchPython -E -s scripts/run-source-lab-window.py --plan E:/_repoz/qwen3-tts-bridge-cpp/.tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/window-plan-001.json --seconds 1800
 ```
 
-The prepared local supervisor plan runs the CUDA identity probe and
+The local supervisor plan ran the CUDA identity probe and
 `run-qwen-lora-hybrids.py --workspace E:/_repoz/qwen3-tts-bridge-cpp --plan
 docs/cmp50hx-research/astra-lora-refinement-plan-20261201.json --output
 E:/_repoz/qwen3-tts-bridge-cpp/.tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign`.
-Both jobs share the 30-minute deadline. CMP 50HX UUID
+Both jobs shared the 30-minute deadline and exited zero in 1285.765 seconds.
+CMP 50HX UUID
 `GPU-40361931-6cb5-ac58-a059-5ba3e70986fb`, one model process, 18 GiB VRAM,
 1 GiB outputs, 2 GiB disk reserve, 8 GiB Windows commit reserve. Gradient work is
-not included in this window. The supervisor must recheck resources at launch.
+not included in this completed window. The supervisor rechecked resources at
+launch and monitored them during execution; this authorization is not reusable.
 
 The existing isolated interpreter was verified again **without CUDA execution**:
 Python 3.11.9, torch 2.10.0+cu128, Transformers 4.57.3, Qwen-TTS 0.0.4 and all
@@ -65,6 +69,8 @@ under the new standard artifact root. `cuda_probe=not_requested` is not a new
 CUDA qualification. Preparation observed 29.62 GiB free disk, CMP 11 MiB idle,
 and 59,241,742,336 bytes Windows commit headroom measured by GetPerformanceInfo.
 These are preparation snapshots, not a reservation or a run's peak usage.
+The subsequent real CUDA probe passed; actual resource peaks and all new raw
+WAV/PCM/full-codebook results are bound by the executed receipt.
 
 ## Existing free trajectories: what changed first?
 
@@ -152,6 +158,15 @@ All 14 new focused CPU tests also passed in the locked CUDA-enabled research
 interpreter with CUDA devices hidden; no GPU tensor execution was requested.
 The actual-decoder GPU gradient path remains unqualified regardless of these
 CPU results. Exact-head CI is not inherited from the preceding successful HEAD.
+
+The final pre-publication suite completed 640 tests, eight skipped, in
+118.057 seconds. Seventeen new focused tests (including three postflight-audit
+contracts) also passed in the locked research interpreter with CUDA hidden.
+The real CPU postflight then checked all 30 candidate traces, 966 raw score
+rows, 128 trajectory payload bindings and exact restored Base. Seven canonical
+receipts now include this experiment; listening remains not_run. A controlled
+worker restart lifecycle was not tested, so this receipt does not turn research
+completion into aggregate release-case PASS.
 
 The first preparation CI failed only the frozen development corpus byte hash:
 Windows `core.autocrlf=true` exported CRLF bytes (SHA-256
