@@ -32,12 +32,20 @@ Ruff and targeted Pyright passed. The post-run saved-artifact audit passed:
 preterminal prefixes and eight exact layer5-output/layer6-input boundary pairs.
 No global environment reinstall, production edits or checkpoint writes.
 
+Post-publication checks: 50 focused causal/replay/intervention/audit CPU tests
+passed in the locked research interpreter. Targeted Ruff (existing development
+venv) and Pyright passed; all five canonical receipt schemas validate. The new
+receipt's seven local payload hashes validate against the primary checkout's
+artifact root, not the research worktree's separate `.tmp`. Independent review
+matched all 162 published rows to the raw campaign and checked the resource
+limits. These checks do not assess speech quality.
+
 ## Result
 
 The supervisor interval was **09:33:01.891096–09:51:43.360096 UTC**,
 1121.469 seconds. Both jobs returned zero; no resource guard stopped the run.
 Peak VRAM was 5.67 GiB, peak process-tree RSS 4.82 GiB, and minimum sampled
-Windows commit headroom 51.23 GiB. The final Base trajectory after all edits
+Windows commit headroom 51.20 GiB. The final Base trajectory after all edits
 matched the initial trajectory exactly; the GPU is idle. The canonical receipt
 is [astra-causal-early-cmp50hx-20261130.json](astra-causal-early-cmp50hx-20261130.json).
 
@@ -63,11 +71,23 @@ The corresponding self controls are exact. Most random controls stay near the
 recipient state, but they are exploratory rather than a null distribution: one
 Base → RU «Нет.» layer-2 random control changed raw P(EOS) from 0.999683 to
 0.647388 (margin change −7.5), so it must not be omitted from interpretation.
-Layer0 itself is a zero-delta negative control: its residual input is identical
-across these weight states. Layers 1–5 therefore show a strong bidirectional
+Only the layer0 residual **input** is a zero-delta negative control; the layer0
+output values in the table do change. Layers 1–5 show a strong bidirectional
 *transported fixed-history effect* within these two frozen cases; an all-position
 swap does not identify the layer where the signal was created. No posthoc layer
 selection or correction was made.
+
+### Layer-6 component controls
+
+The complete matrix includes same-site self/donor/random tests at layer-6
+residual input, Attention output and MLP output. For Base → RU, input replacement
+gives raw P(EOS) 0.0000144 / 0.001184 («Нет.» / «Ладно.»), compared with
+0.999717 / 0.997679 for Attention and 0.957096 / 0.979607 for MLP. In reverse,
+the input gives 0.598535 / 0.858509, Attention 0.00000270 / 0.00000338 and
+MLP 0.001162 / 0.007626. Input replacement has the larger bidirectional effect
+in these cases. This is consistent with inherited pre-layer-6 residual state,
+not proof that Attention is uninvolved or that the input is the sole mechanism;
+branch-output swaps remain interaction-sensitive counterfactuals.
 
 ### Timing slices at layer 5
 
@@ -91,8 +111,8 @@ prove that a corrected free model would terminate naturally.
 
 ## What this does and does not establish
 
-The result supports an early, history-mediated mechanism upstream of the
-previous layer-6 branch observation. It does not identify an EOS neuron, head,
+The result supports a transported, history-dependent early residual-state effect
+upstream of the previous layer-6 observation. It does not identify an EOS neuron, head,
 LoRA direction or corrective weight edit. One random direction per condition is
 exploratory, not a statistical null distribution. New intervention WAVs remain
 `not_assessed`; the separate free-control packet is also unassessed.

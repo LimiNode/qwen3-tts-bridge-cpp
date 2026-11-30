@@ -87,8 +87,10 @@ acceptance remain open. No production pin or release gate is promoted.
 
 The follow-up [early-layer campaign](reports/astra-causal-early-20261130.md)
 completed 162 fixed-history interventions with exact restoration and saved
-artifact audit. It narrows the transported signal to layers 1–5 relative to a
-layer0 negative control, but does not identify a correction or qualify speech.
+artifact audit. Residual-output swaps at layers 1–5 show strong bidirectional
+effects on two fixed histories; the layer0 input is an exact negative control.
+These are cumulative state effects, not identification of their origin or a
+correction. Random controls are not uniformly negligible; speech is unqualified.
 
 ### Native qwentts.cpp runtime and DLL
 

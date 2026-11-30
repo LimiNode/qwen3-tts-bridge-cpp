@@ -139,12 +139,13 @@ Base history and 0.996885 on RU history; β=.35 reaches 0.682530 on that forced
 RU history. This is a counterfactual vulnerability, not a new free β=.35
 listening failure. All four free RU/CF own-prefix replays were audited exactly.
 
-Layer-6 input replacement gives a much larger bidirectional effect than its
-isolated Attention/MLP outputs. This exploratory branch comparison lacks
-same-site self/random controls; coarse residual controls cannot substitute.
-Next, under a new frozen plan and resource authorization, test layers 0–5 with
-these controls, separate prefill/decode effects, and include the complete
-three-frame «Нет.» history. The two-frame prefix is not its final EOS decision.
+The first exploratory layer-6 branch comparison lacked same-site self/random
+controls. The subsequent separately authorized campaign below added them,
+tested layers 0–5, split prefill/decode/terminal timing, and used complete
+three-frame «Нет.» histories. The earlier two-frame prefix is not its final EOS
+decision. Input replacement still has a larger bidirectional effect than the
+isolated Attention/MLP output swaps on these fixed histories; this does not prove
+that Attention is uninvolved or identify where the signal is created.
 Do not rank heads/neurons by correlation or delta norm alone. No broad β sweep.
 
 One late-history test shows the layer-6 donor effect is not uniformly
@@ -163,8 +164,17 @@ completed at 09:51:43 UTC. Its [receipt](../reports/astra-causal-early-cmp50hx-2
 and [measurements](../reports/astra-causal-early-measurements-20261130.json)
 cover 162 interventions on full saved RU histories. Layers 1–5 show a strong
 bidirectional fixed-history effect; layer0 input is an exact negative control.
-Timing slices show accumulation across decode calls, but do not isolate cache
-mediation. No correction or speech-quality conclusion follows.
+Timing slices change logits and are consistent with distributed, path-dependent
+influence; they do not isolate cache mediation. No correction or speech-quality
+conclusion follows. The full 162-row matrix includes every self/donor/random
+control. The Base → RU «Нет.» layer-2 random control is not negligible:
+P(EOS) 0.999683 → 0.647388, margin change −7.5; one random direction cannot
+establish a null distribution. This second GPU authorization is also complete.
+
+Next, freeze a selective-target hypothesis and its controls before any new
+GPU work. No adaptive target was selected in this campaign. A candidate weight
+edit must be tested in free generation and on natural endings, stress, phonemes,
+prosody, voice identity and the untouched held-out set before acceptance.
 
 ## Boundaries and disposition
 
