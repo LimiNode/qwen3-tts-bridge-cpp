@@ -32,6 +32,8 @@
     "cf": {"path": "models/ru-stress-cf/merged/model.safetensors", "sha256": "3bd0eb6fe97120d8039a138032f72d238f366f57392a6f99a849103c3839f51b"}
   },
   "adapter_dir": ".models/ru-stress-20261006/lora",
+  "auxiliary_model_dir": ".models/ru-stress-20261006/base",
+  "auxiliary_provenance": "All states must match official Base tokenizer/config/codec bytes. CF's source weight-only merged directory lacks speech_tokenizer; its sharded directory uses the Base hardlinks documented in source-lab receipt correction dated 2026-11-29.",
   "qualification": [
     "pristine PCM equals observer OFF and ON PCM",
     "observer OFF/ON actual nonempty codes, raw head logits and conditioning agree",
