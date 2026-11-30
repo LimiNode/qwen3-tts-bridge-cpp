@@ -5,10 +5,11 @@ from __future__ import annotations
 import importlib.util
 import unittest
 from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 
 try:
-    import psutil  # noqa: F401
+    import psutil  # type: ignore[import-not-found]  # noqa: F401
 except ModuleNotFoundError:  # pragma: no cover - environment-specific
     psutil = None  # type: ignore[assignment]
 
@@ -23,7 +24,7 @@ def load_module():
     return module
 
 
-module = load_module() if psutil is not None else None
+module: Any = load_module() if psutil is not None else None
 
 
 @unittest.skipUnless(psutil is not None, "source-lab window guard requires psutil")
