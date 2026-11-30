@@ -1,0 +1,254 @@
+[
+  {
+    "name": "ru-yes-seed-65",
+    "text": "Да.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-no-seed-65",
+    "text": "Нет.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-ladno-seed-65",
+    "text": "Ладно.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "en-all-right-seed-65",
+    "text": "All right.",
+    "language": "English",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-mgu-long-seed-65",
+    "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 256
+  },
+  {
+    "name": "ru-stress-contrast-seed-65",
+    "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 192
+  },
+  {
+    "name": "ru-muka-acute-seed-65",
+    "text": "Он произнёс слово му́ка.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-muka-final-seed-65",
+    "text": "Он произнёс слово мука́.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-atlas-acute-seed-65",
+    "text": "Он открыл географический а́тлас.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-atlas-final-seed-65",
+    "text": "Она выбрала шёлковый атла́с.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-plachu-acute-seed-65",
+    "text": "Я пла́чу от боли.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-plachu-final-seed-65",
+    "text": "Я плачу́ по счёту.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-yes-seed-72",
+    "text": "Да.",
+    "language": "Russian",
+    "seed": 72,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-no-seed-72",
+    "text": "Нет.",
+    "language": "Russian",
+    "seed": 72,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-ladno-seed-72",
+    "text": "Ладно.",
+    "language": "Russian",
+    "seed": 72,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "en-all-right-seed-72",
+    "text": "All right.",
+    "language": "English",
+    "seed": 72,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-mgu-long-seed-72",
+    "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.",
+    "language": "Russian",
+    "seed": 72,
+    "max_new_tokens": 256
+  },
+  {
+    "name": "ru-stress-contrast-seed-72",
+    "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+    "language": "Russian",
+    "seed": 72,
+    "max_new_tokens": 192
+  },
+  {
+    "name": "ru-muka-acute-seed-72",
+    "text": "Он произнёс слово му́ка.",
+    "language": "Russian",
+    "seed": 72,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-muka-final-seed-72",
+    "text": "Он произнёс слово мука́.",
+    "language": "Russian",
+    "seed": 72,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-atlas-acute-seed-72",
+    "text": "Он открыл географический а́тлас.",
+    "language": "Russian",
+    "seed": 72,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-atlas-final-seed-72",
+    "text": "Она выбрала шёлковый атла́с.",
+    "language": "Russian",
+    "seed": 72,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-plachu-acute-seed-72",
+    "text": "Я пла́чу от боли.",
+    "language": "Russian",
+    "seed": 72,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-plachu-final-seed-72",
+    "text": "Я плачу́ по счёту.",
+    "language": "Russian",
+    "seed": 72,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-yes-seed-75",
+    "text": "Да.",
+    "language": "Russian",
+    "seed": 75,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-no-seed-75",
+    "text": "Нет.",
+    "language": "Russian",
+    "seed": 75,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-ladno-seed-75",
+    "text": "Ладно.",
+    "language": "Russian",
+    "seed": 75,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "en-all-right-seed-75",
+    "text": "All right.",
+    "language": "English",
+    "seed": 75,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-mgu-long-seed-75",
+    "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.",
+    "language": "Russian",
+    "seed": 75,
+    "max_new_tokens": 256
+  },
+  {
+    "name": "ru-stress-contrast-seed-75",
+    "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+    "language": "Russian",
+    "seed": 75,
+    "max_new_tokens": 192
+  },
+  {
+    "name": "ru-muka-acute-seed-75",
+    "text": "Он произнёс слово му́ка.",
+    "language": "Russian",
+    "seed": 75,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-muka-final-seed-75",
+    "text": "Он произнёс слово мука́.",
+    "language": "Russian",
+    "seed": 75,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-atlas-acute-seed-75",
+    "text": "Он открыл географический а́тлас.",
+    "language": "Russian",
+    "seed": 75,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-atlas-final-seed-75",
+    "text": "Она выбрала шёлковый атла́с.",
+    "language": "Russian",
+    "seed": 75,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-plachu-acute-seed-75",
+    "text": "Я пла́чу от боли.",
+    "language": "Russian",
+    "seed": 75,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-plachu-final-seed-75",
+    "text": "Я плачу́ по счёту.",
+    "language": "Russian",
+    "seed": 75,
+    "max_new_tokens": 128
+  }
+]

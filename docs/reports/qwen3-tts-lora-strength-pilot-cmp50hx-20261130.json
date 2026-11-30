@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "scope": "research_only_not_release_acceptance",
+  "status": "mechanically_complete_human_listening_partial",
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "compute_capability": "7.5",
+    "gpu_window_seconds": 1800,
+    "single_process": true,
+    "max_vram_bytes": 19327352832,
+    "max_output_bytes": 1073741824
+  },
+  "inputs": {
+    "base_sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+    "adapter_sha256": "702338d0e81ef8d04715ebd19ebe5eaf43b83446c04ee37f1a9108a9235f2b99",
+    "reference_sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+    "seed": 64,
+    "adapter_pairs": 196,
+    "checkpoint_writes": false,
+    "base_state_restored_after_pilot": true
+  },
+  "betas": [0.25, 0.30, 0.35, 0.40, 0.45, 0.50],
+  "corpus": [
+    "ru-yes",
+    "ru-no",
+    "ru-ladno",
+    "en-all-right",
+    "ru-mgu-long",
+    "ru-stress-contrast"
+  ],
+  "results": {
+    "cases": 36,
+    "all_stop_reason": "EOS",
+    "complete_audio_frames_by_beta": {
+      "0.25": [11, 11, 11, 18, 97, 57],
+      "0.30": [11, 11, 11, 16, 95, 56],
+      "0.35": [16, 14, 16, 17, 93, 56],
+      "0.40": [14, 11, 16, 16, 98, 52],
+      "0.45": [8, 14, 16, 18, 98, 57],
+      "0.50": [4, 13, 15, 18, 99, 50]
+    },
+    "semantic_completeness": "human_assessed_by_exception_list",
+    "listening": "human_assessed_by_exception_list",
+    "human_assessment": {
+      "rule": "Only reported exceptions are listed; all other tracks were reported as acceptable.",
+      "beta_0.25": {
+        "exceptions": {
+          "ru-mgu-long": "процессо́р (stress on O)",
+          "ru-stress-contrast": "mispronounced/stress-distorted замок/замок contrast"
+        }
+      },
+      "beta_0.30": {
+        "exceptions": {
+          "ru-mgu-long": "процессо́р (stress on O)",
+          "ru-stress-contrast": "first contrast improved, second word still distorted"
+        }
+      },
+      "beta_0.35": {
+        "exceptions": {},
+        "note": "All six tracks reported good, including the stress contrast; this is one seed only."
+      },
+      "beta_0.40": {
+        "exceptions": {
+          "ru-no": "User path/name says ru-no, but observation refers to процессо́р; identity mismatch retained verbatim.",
+          "ru-stress-contrast": "second word distorted (замо́к not reliably realized)"
+        }
+      },
+      "beta_0.45": {
+        "exceptions": {
+          "ru-stress-contrast": "second word distorted (замо́к not reliably realized)"
+        }
+      },
+      "beta_0.50": {
+        "exceptions": {
+          "ru-mgu-long": "voice becomes louder in the second half; weaker процессо́р stress defect",
+          "ru-yes": "no audible speech"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "manifest": {
+      "path": ".tmp/lora-strength-pilot-20261130/beta-manifest.json",
+      "sha256": "a3335787dbee37d246152cf24733609b1107de5c7c28fa5a7012a59c9ecac149"
+    },
+    "listening_directory": ".tmp/lora-strength-pilot-20261130/listening-beta-matrix",
+    "listening_bytes": 96205817,
+    "weight_inventory_with_cf": {
+      "path": ".tmp/lora-strength-pilot-20261130/weight-inventory-with-cf.json",
+      "sha256": "f9723e464c6c6abc145cb982575f63b2fd0a2e3a4eeab1cbc8daafd781dfa2eb"
+    }
+  },
+  "superseded_attempts": [
+    "The first harness attempt exposed CPU/GPU delta placement and was discarded before model output.",
+    "The second attempt exposed excessive resident full-delta storage and was discarded after five beta-0.25 WAVs."
+  ],
+  "disposition": "R1 remains NO-GO; beta=0.50 is rejected as a candidate because one short control is silent and the long case changes loudness. Beta=0.35 is promising but not selected: its positive stress result is a single seed and neighboring beta values are inconsistent. Repeat beta=0.35 with independent seeds and held-out stress contexts before any promotion. No model checkpoint is published."
+}
