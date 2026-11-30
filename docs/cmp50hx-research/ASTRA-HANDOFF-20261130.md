@@ -15,6 +15,14 @@ No corrective model or held-out success is claimed. Subsequent control listening
 is limited to audibility, as recorded below. This is
 qualification of the exercised paths, not an unrestricted ASTRA-READY verdict.
 
+The next weight experiment is prepared in the
+[selective LoRA hybrid protocol](astra-lora-hybrids-20261130.md): complementary
+21/175-target groups, eight free WAVs before sixteen saved-history diagnostics,
+and exact restoration controls. Its frozen plan is published before execution;
+no hybrid GPU result, audibility or repair verdict is claimed at preparation.
+The development quality comparison follows human-confirmed audibility; the
+held-out corpus remains sealed for final validation.
+
 ## Frozen evidence
 
 The source-lab runner now binds an experiment to the actual loaded model

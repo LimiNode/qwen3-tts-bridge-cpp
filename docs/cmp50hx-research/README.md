@@ -50,6 +50,7 @@ not the historical experiment branches, define current runtime policy.
 
 ## Thematic reports
 
+- [Selective early/late LoRA hybrid screen: frozen protocol](astra-lora-hybrids-20261130.md)
 - [Causal EOS stage 1: trained-model qualification, history mediation and patching](../reports/astra-causal-stage1-20261130.md)
 - [Current mechanistic handoff and unresolved correction gates](ASTRA-HANDOFF-20261130.md)
 - [Playback and ETW](playback-and-etw.md)
