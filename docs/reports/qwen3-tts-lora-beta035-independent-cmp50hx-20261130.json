@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "mechanical_complete_listening_not_assessed",
+  "status": "mechanical_complete_listening_partial_pass",
   "scope": "research_only_independent_beta035_validation",
   "candidate": {
     "beta": 0.35,
@@ -11,9 +11,19 @@
       "а́тлас/атла́с",
       "пла́чу/плачу́"
     ],
-    "listening": "not_assessed",
+    "listening": "partial_pass",
     "case_result": "pass",
-    "case_result_reason": "All 36 requested cases completed on the approved CMP 50HX window; speech quality was not assessed automatically."
+    "case_result_reason": "All 36 requested cases completed on the approved CMP 50HX window.",
+    "listening_result": {
+      "status": "partial_pass",
+      "observer": "user",
+      "date": "2026-11-30",
+      "scope": "all 36 beta-0.35 WAV files",
+      "assessed_cases": 36,
+      "normal_cases": 30,
+      "problematic_cases": 6,
+      "notes": "The observer reported the remaining 30 tracks as normal. The six listed cases have pronunciation, stress, or voice-quality defects and are not silently transferred to other seeds or cases."
+    }
   },
   "limits": {
     "gpu": "CMP 50HX only",
@@ -57,9 +67,41 @@
     "base_state_restored": true,
     "token_frame_alignment": "verified_for_all_cases",
     "audio": ".tmp/base-acceptance/lora-beta035-independent-cmp50hx-20261130/run-002/listening-beta035",
-    "audio_listening": "not_assessed"
+    "audio_listening": "partial_pass",
+    "human_listening": {
+      "observer": "user",
+      "date": "2026-11-30",
+      "normal_cases": 30,
+      "problematic_cases": [
+        {
+          "case": "beta-0.35-ru-atlas-acute-seed-75",
+          "observation": "Final атлас sounds like «айтлас»."
+        },
+        {
+          "case": "beta-0.35-ru-atlas-final-seed-65",
+          "observation": "«Она выбрала шолковый айтлас»; атлас pronunciation/stress is defective and final а sounds poor in «она»/«выбрала»."
+        },
+        {
+          "case": "beta-0.35-ru-atlas-final-seed-72",
+          "observation": "Nearly correct, but «она» is heard closer to «он» because of stress on the first О; «шокловый атлас» is also reported."
+        },
+        {
+          "case": "beta-0.35-ru-mgu-long-seed-65",
+          "observation": "Stress in процессор falls on the final О."
+        },
+        {
+          "case": "beta-0.35-ru-plachu-acute-seed-72",
+          "observation": "The stressed а is excessively lengthened («плаааучу»), reducing clarity."
+        },
+        {
+          "case": "beta-0.35-ru-plachu-acute-seed-75",
+          "observation": "The same а-lengthening is present but milder and nearly acceptable."
+        }
+      ],
+      "unlisted_cases": "reported normal by the observer"
+    }
   },
-  "reason": "mechanical_qualification_complete; human_listening_pending",
+  "reason": "mechanical_qualification_complete; human_listening_partial_pass_with_six_observed_defects",
   "implementation_revision": {
     "token_frame_mapping": "66c9eb53",
     "beta_safety": "1db5642b",

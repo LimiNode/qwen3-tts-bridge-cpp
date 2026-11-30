@@ -89,9 +89,14 @@ The independent β=0.35 matrix is now mechanically complete: 36 cases across
 seeds 65, 72, and 75, with full codec histories, raw sampler/EOS traces, PCM
 and WAV artifacts.  Peak usage was approximately 7.58 GiB VRAM and 4.78 GiB
 RSS; the 30-minute window completed normally.  The tracked receipt is
-`docs/reports/qwen3-tts-lora-beta035-independent-cmp50hx-20261130.json`; the
-local listening folder is marked `not_assessed`, and no speech-quality or
-production β verdict is inferred.
+`docs/reports/qwen3-tts-lora-beta035-independent-cmp50hx-20261130.json`.
+
+The user listened to all 36 files: 30 were reported normal and six had scoped
+defects.  The defects are concentrated in held-out `а́тлас/атла́с` cases,
+one `процессор` stress realization, and two `пла́чу` vowel-length cases.  The
+listening result is therefore `partial_pass`; no speech-quality or production
+β verdict is inferred, and the observations are not transferred to unlisted
+seeds or cases.
 
 ## Mechanistic laboratory implemented
 
