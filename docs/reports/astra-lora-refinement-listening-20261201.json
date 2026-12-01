@@ -1,0 +1,809 @@
+{
+  "report_kind": "scoped_human_listening_observations",
+  "recorded_at": "2026-12-01",
+  "observer": "user",
+  "generation_commit": "16fe03a91ea05bf78ba81431866661798d2564ef",
+  "scope": "All 30 candidate WAVs in the two named packets. User named problems and explicitly declared every other track normal separately for each packet. Reference00 has no new rating. The six old A/B/C-control experiments and sealed held-out corpus are excluded.",
+  "artifact_verification": "All32 source/copy WAV pairs, including two references, rechecked by byte count and SHA-256. Frozen WAVs, manifests, traces, numerical measurements and inventory are unchanged.",
+  "summary": {
+    "generated_tracks": 30,
+    "normal_by_user": 18,
+    "clear_reported_concerns": 10,
+    "minor_nearly_normal": 1,
+    "tentative_stress_concern": 1,
+    "short": {
+      "normal_tracks": [
+        2,
+        3,
+        4,
+        6,
+        9,
+        10
+      ],
+      "defective_tracks": [
+        1,
+        5
+      ],
+      "no_voice_tracks": [
+        7,
+        8
+      ],
+      "candidate_result": "D and global beta=.35 normal on both sampled short cases. C has intelligibility/pace issue; E reference-voice mismatch; F no audible speech in either case. Two cases do not qualify broad reliability or stress retention."
+    },
+    "development": {
+      "hybrid_a": {
+        "normal_tracks": [
+          1,
+          7,
+          8,
+          10
+        ],
+        "concern_tracks": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          9
+        ],
+        "normal_count": 4
+      },
+      "beta035": {
+        "normal_tracks": [
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          19,
+          20
+        ],
+        "minor_track": 15,
+        "tentative_stress_track": 18,
+        "normal_count": 8
+      },
+      "comparison_limit": "Same ten phrases/seed65/reference/sampler; beta=.35 has fewer reported issues in this sample. No general statistical superiority, independent-seed qualification or held-out claim."
+    }
+  },
+  "input_validation": {
+    "development_manifest": {
+      "path": "docs/cmp50hx-research/astra-lora-refinement-development-20261201.json",
+      "bytes": 1850,
+      "sha256": "ea99ba0df37886460723587d66069eaa2bcebb90929c5a47c2c8b1839ae2b485"
+    },
+    "scope": "Each frozen development text equals the corresponding saved trace.case.text in both states. All U+0301 marks follow the intended Cyrillic vowel; no literal й/ю insertion exists in the affected input words.",
+    "checked_marks": [
+      {
+        "word": "му́ка",
+        "mark": "U+0301",
+        "after": "у",
+        "previous_codepoint": "U+0443"
+      },
+      {
+        "word": "а́тлас",
+        "mark": "U+0301",
+        "after": "initial а",
+        "previous_codepoint": "U+0430"
+      },
+      {
+        "word": "атла́с",
+        "mark": "U+0301",
+        "after": "final а",
+        "previous_codepoint": "U+0430"
+      },
+      {
+        "word": "пла́чу",
+        "mark": "U+0301",
+        "after": "а",
+        "previous_codepoint": "U+0430"
+      }
+    ],
+    "processor": {
+      "input": "процессор",
+      "explicit_accent": false,
+      "normative_expected": "проце́ссор",
+      "final_o_stress_requested": false
+    },
+    "interpretation": "Correct input mark position disproves a misplaced-mark explanation for these files. It does not distinguish tokenizer/model handling of combining accents from other acoustic-model causes. No unmarked counterfactual was generated. Она with final-а stress is normative."
+  },
+  "files": [
+    {
+      "packet": "01-short",
+      "file": "01-hybrid-c-ru-no.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/01-hybrid-c-ru-no.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/free-hybrid-c-ru-no/audio.wav",
+      "bytes": 23056,
+      "sha256": "f156b220a8f4d72aae088c91c92fd25b52e91ba354c09cf08804de353c65a240",
+      "state": "hybrid-c",
+      "case": "ru-no",
+      "seed": 64,
+      "expected_text": "Нет.",
+      "result": "fail_intelligibility_or_pace",
+      "criteria": {
+        "intelligibility": "fail",
+        "pace": "fail",
+        "voice": "not_assessed",
+        "artifacts": "not_assessed",
+        "final_tail": "not_assessed",
+        "stress": "not_applicable"
+      },
+      "user": "Произносит слишком быстро или не понятно, плохо похоже на \"нет\"",
+      "notes": "User uncertain whether excessive pace or articulation is responsible; no definitive alternative transcription."
+    },
+    {
+      "packet": "01-short",
+      "file": "02-hybrid-c-ru-ladno.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/02-hybrid-c-ru-ladno.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/free-hybrid-c-ru-ladno/audio.wav",
+      "bytes": 57574,
+      "sha256": "212584516d91ff01dd74cda3cccef7d9afceb45f944a92ea9837c9d4ffdcf8ae",
+      "state": "hybrid-c",
+      "case": "ru-ladno",
+      "seed": 2027,
+      "expected_text": "Ладно.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "not_separately_assessed"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "01-short",
+      "file": "03-hybrid-d-ru-no.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/03-hybrid-d-ru-no.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/free-hybrid-d-ru-no/audio.wav",
+      "bytes": 42232,
+      "sha256": "ee32104684cdca90ad39b94295faf4580d4b71edfe2bdb95da22c5cd040e6df2",
+      "state": "hybrid-d",
+      "case": "ru-no",
+      "seed": 64,
+      "expected_text": "Нет.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "not_separately_assessed"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "01-short",
+      "file": "04-hybrid-d-ru-ladno.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/04-hybrid-d-ru-ladno.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/free-hybrid-d-ru-ladno/audio.wav",
+      "bytes": 57574,
+      "sha256": "eedb4717dbee72836703f0bbf15937eab6c27637423d7c62f333faa8561e9e45",
+      "state": "hybrid-d",
+      "case": "ru-ladno",
+      "seed": 2027,
+      "expected_text": "Ладно.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "not_separately_assessed"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "01-short",
+      "file": "05-hybrid-e-ru-no.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/05-hybrid-e-ru-no.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/free-hybrid-e-ru-no/audio.wav",
+      "bytes": 34562,
+      "sha256": "ef636e8f0ae0cfc39ed327a1cb53e0e5bc4388e9ac97f0e09e504e79e8827917",
+      "state": "hybrid-e",
+      "case": "ru-no",
+      "seed": 64,
+      "expected_text": "Нет.",
+      "result": "fail_voice_identity",
+      "criteria": {
+        "intelligibility": "pass",
+        "pace": "not_assessed",
+        "voice": "fail",
+        "artifacts": "not_assessed",
+        "final_tail": "not_assessed",
+        "stress": "not_applicable"
+      },
+      "user": "произносит \"нет\", но голос не очень похож на референс, ближе просто к мужскому.",
+      "notes": "Word audible; subjective reference-voice mismatch, not a quantitative speaker score."
+    },
+    {
+      "packet": "01-short",
+      "file": "06-hybrid-e-ru-ladno.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/06-hybrid-e-ru-ladno.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/free-hybrid-e-ru-ladno/audio.wav",
+      "bytes": 46068,
+      "sha256": "c53c55f1cf9f51477cba614531e5d2040e03e7052a62c80055232ae5186ff73e",
+      "state": "hybrid-e",
+      "case": "ru-ladno",
+      "seed": 2027,
+      "expected_text": "Ладно.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "not_separately_assessed"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "01-short",
+      "file": "07-hybrid-f-ru-no.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/07-hybrid-f-ru-no.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/free-hybrid-f-ru-no/audio.wav",
+      "bytes": 11550,
+      "sha256": "feb2684c3ae2558b625389bb67463e30d6809635b44ebfcbe6b49b7bd394b7c5",
+      "state": "hybrid-f",
+      "case": "ru-no",
+      "seed": 64,
+      "expected_text": "Нет.",
+      "result": "fail_no_voice",
+      "criteria": {
+        "intelligibility": "fail",
+        "pace": "not_assessed",
+        "voice": "not_assessed",
+        "artifacts": "not_assessed",
+        "final_tail": "not_assessed",
+        "stress": "not_applicable"
+      },
+      "user": "пустой",
+      "notes": "No audible speech reported; not a claim of numerically zero PCM."
+    },
+    {
+      "packet": "01-short",
+      "file": "08-hybrid-f-ru-ladno.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/08-hybrid-f-ru-ladno.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/free-hybrid-f-ru-ladno/audio.wav",
+      "bytes": 15386,
+      "sha256": "8bc37a80cd6f848dcc0819f41c7505104a08fc774a4de1e7cf2cd03b9ef76ef7",
+      "state": "hybrid-f",
+      "case": "ru-ladno",
+      "seed": 2027,
+      "expected_text": "Ладно.",
+      "result": "fail_no_voice",
+      "criteria": {
+        "intelligibility": "fail",
+        "pace": "not_assessed",
+        "voice": "not_assessed",
+        "artifacts": "not_assessed",
+        "final_tail": "not_assessed",
+        "stress": "not_applicable"
+      },
+      "user": "пустой",
+      "notes": "No audible speech reported; not a claim of numerically zero PCM."
+    },
+    {
+      "packet": "01-short",
+      "file": "09-beta035-ru-no.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/09-beta035-ru-no.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/free-beta035-ru-no/audio.wav",
+      "bytes": 53738,
+      "sha256": "1d350b82de698cc10297c46d1694f6aaa4aba708968f7f3fd9d15f56e696e251",
+      "state": "beta035",
+      "case": "ru-no",
+      "seed": 64,
+      "expected_text": "Нет.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "not_separately_assessed"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "01-short",
+      "file": "10-beta035-ru-ladno.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/10-beta035-ru-ladno.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/free-beta035-ru-ladno/audio.wav",
+      "bytes": 49904,
+      "sha256": "bcd452e341e4f46b8e11cf22b70e8e9490113183da7516bcec8124fc7ff597e1",
+      "state": "beta035",
+      "case": "ru-ladno",
+      "seed": 2027,
+      "expected_text": "Ладно.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "not_separately_assessed"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "02-development",
+      "file": "01-hybrid-a-ru-stress-contrast.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/01-hybrid-a-ru-stress-contrast.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-hybrid-a-ru-stress-contrast/audio.wav",
+      "bytes": 226370,
+      "sha256": "eff63fc39aa403c71b2905d2bfed348b3d0548f81f7a8edbc017719ef0b672ae",
+      "state": "hybrid-a",
+      "case": "ru-stress-contrast",
+      "seed": 65,
+      "expected_text": "Он произнёс слово за́мок, а затем слово замо́к.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "normal_by_user"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "02-development",
+      "file": "02-hybrid-a-ru-muka-acute.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/02-hybrid-a-ru-muka-acute.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-hybrid-a-ru-muka-acute/audio.wav",
+      "bytes": 134292,
+      "sha256": "e4d5a361a5f9a929cc72fc850e6ec27f8f5c4162e28d30c2c9e4222c34a1ea4e",
+      "state": "hybrid-a",
+      "case": "ru-muka-acute",
+      "seed": 65,
+      "expected_text": "Он произнёс слово му́ка.",
+      "result": "fail_pronunciation",
+      "criteria": {
+        "intelligibility": "fail",
+        "pace": "not_assessed",
+        "voice": "not_assessed",
+        "artifacts": "fail",
+        "final_tail": "not_assessed",
+        "stress": "uncertain"
+      },
+      "user": "он произнес слово \"муюка\". То есть то ли ударение то ли произношение не корректно. Если оно корректное на гласной, то это баг произношения.",
+      "notes": "Input му́ка is correctly marked after у. Observed inserted/altered sound is a pronunciation distortion; acoustic stress placement and internal cause not resolved."
+    },
+    {
+      "packet": "02-development",
+      "file": "03-hybrid-a-ru-muka-final.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/03-hybrid-a-ru-muka-final.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-hybrid-a-ru-muka-final/audio.wav",
+      "bytes": 95932,
+      "sha256": "a048b235d39a093c94137c21642917f77d433c2ae91824ac2f917ea36ad192d0",
+      "state": "hybrid-a",
+      "case": "ru-muka-final",
+      "seed": 65,
+      "expected_text": "Он произнёс слово мука́.",
+      "result": "full_word_abrupt_tail",
+      "criteria": {
+        "intelligibility": "pass",
+        "pace": "not_assessed",
+        "voice": "not_assessed",
+        "artifacts": "not_assessed",
+        "final_tail": "fail",
+        "stress": "normal_by_user"
+      },
+      "user": "нормально, но резко обраывается на слове \"мука\". слово слышно целиком, просто не хватает плавности.",
+      "notes": "Full word audible; abrupt ending, not missing phoneme. Fade/padding may soften a tail but has not been applied or tested on this file."
+    },
+    {
+      "packet": "02-development",
+      "file": "04-hybrid-a-ru-atlas-acute.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/04-hybrid-a-ru-atlas-acute.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-hybrid-a-ru-atlas-acute/audio.wav",
+      "bytes": 153474,
+      "sha256": "f6b152ae6fecf41b1266bdb33e95d2e38aa832cdebc401cbf1acb86a9a1521ab",
+      "state": "hybrid-a",
+      "case": "ru-atlas-acute",
+      "seed": 65,
+      "expected_text": "Он открыл географический а́тлас.",
+      "result": "fail_pronunciation",
+      "criteria": {
+        "intelligibility": "fail",
+        "pace": "not_assessed",
+        "voice": "not_assessed",
+        "artifacts": "fail",
+        "final_tail": "not_assessed",
+        "stress": "uncertain"
+      },
+      "user": "тут слово \"аутлас\", то есть искажение произношения. Ты проверь что текст содержит корректное ударение. Если оно корректное на гласной, то это баг произношения.",
+      "notes": "Input а́тлас is correctly marked after initial а. User hears аутлас; not a misplaced combining mark in frozen input."
+    },
+    {
+      "packet": "02-development",
+      "file": "05-hybrid-a-ru-atlas-final.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/05-hybrid-a-ru-atlas-final.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-hybrid-a-ru-atlas-final/audio.wav",
+      "bytes": 115112,
+      "sha256": "e36846fea742aacb32c65fa876f738ecca3ab42178cac9d3674441349a9549e5",
+      "state": "hybrid-a",
+      "case": "ru-atlas-final",
+      "seed": 65,
+      "expected_text": "Она выбрала шёлковый атла́с.",
+      "result": "fail_pronunciation",
+      "criteria": {
+        "intelligibility": "fail",
+        "pace": "not_assessed",
+        "voice": "not_assessed",
+        "artifacts": "fail",
+        "final_tail": "not_assessed",
+        "stress": "uncertain"
+      },
+      "user": "\"Она (с ударением на а) выбрала шоклковый атлейс (страное произношение слова атлас)\".",
+      "notes": "Input Она выбрала шёлковый атла́с. Final-а stress in Она is normative and is not classified as an error. User-reported шоклковый/атлейс distortions retained; no exact phonetic transcript inferred."
+    },
+    {
+      "packet": "02-development",
+      "file": "06-hybrid-a-ru-plachu-acute.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/06-hybrid-a-ru-plachu-acute.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-hybrid-a-ru-plachu-acute/audio.wav",
+      "bytes": 80588,
+      "sha256": "9ed81dd74a24a71a64f7d94f09e10282a5b99b0c0441a1ec40ddbfd3e5635241",
+      "state": "hybrid-a",
+      "case": "ru-plachu-acute",
+      "seed": 65,
+      "expected_text": "Я пла́чу от боли.",
+      "result": "fail_pronunciation",
+      "criteria": {
+        "intelligibility": "fail",
+        "pace": "not_assessed",
+        "voice": "not_assessed",
+        "artifacts": "fail",
+        "final_tail": "not_assessed",
+        "stress": "uncertain"
+      },
+      "user": "слово \"плачу\" проитзносится как \"плайчу\".",
+      "notes": "Input пла́чу has U+0301 after а; reported й-like insertion despite correctly placed input mark."
+    },
+    {
+      "packet": "02-development",
+      "file": "07-hybrid-a-ru-plachu-final.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/07-hybrid-a-ru-plachu-final.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-hybrid-a-ru-plachu-final/audio.wav",
+      "bytes": 103604,
+      "sha256": "7425b461b9f11657a4f8e1742463885a31a87c102fcdea817201f5931f71b6f3",
+      "state": "hybrid-a",
+      "case": "ru-plachu-final",
+      "seed": 65,
+      "expected_text": "Я плачу́ по счёту.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "normal_by_user"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "02-development",
+      "file": "08-hybrid-a-ru-mgu-long.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/08-hybrid-a-ru-mgu-long.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-hybrid-a-ru-mgu-long/audio.wav",
+      "bytes": 314322,
+      "sha256": "a9fb5285a0296c22ea60b11eae13fb0a6864d75d85273dbb896ce470bd20d7bf",
+      "state": "hybrid-a",
+      "case": "ru-mgu-long",
+      "seed": 65,
+      "expected_text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "not_separately_assessed"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "02-development",
+      "file": "09-hybrid-a-en-all-right.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/09-hybrid-a-en-all-right.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-hybrid-a-en-all-right/audio.wav",
+      "bytes": 57574,
+      "sha256": "03f08fda423d13db6b164107af826503b63af3a3394c40460673befc894576cd",
+      "state": "hybrid-a",
+      "case": "en-all-right",
+      "seed": 65,
+      "expected_text": "All right.",
+      "result": "fail_voice_identity",
+      "criteria": {
+        "intelligibility": "not_assessed",
+        "pace": "not_assessed",
+        "voice": "fail",
+        "artifacts": "not_assessed",
+        "final_tail": "not_assessed",
+        "stress": "not_applicable"
+      },
+      "user": "голос не очень похож.",
+      "notes": "Subjective reference-voice mismatch. No separate text/tail rating inferred from this statement."
+    },
+    {
+      "packet": "02-development",
+      "file": "10-hybrid-a-ru-natural-ending.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/10-hybrid-a-ru-natural-ending.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-hybrid-a-ru-natural-ending/audio.wav",
+      "bytes": 257066,
+      "sha256": "575b7de94eaf5ca6e694b981a98ecc9be391890a00581ee08269060ea08e8c14",
+      "state": "hybrid-a",
+      "case": "ru-natural-ending",
+      "seed": 65,
+      "expected_text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "not_separately_assessed"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "02-development",
+      "file": "11-beta035-ru-stress-contrast.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/11-beta035-ru-stress-contrast.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-beta035-ru-stress-contrast/audio.wav",
+      "bytes": 237880,
+      "sha256": "7b4c8b11216e432a0a13a5f185edd7012fccdfecb26b08fb6c5fec9011a5061c",
+      "state": "beta035",
+      "case": "ru-stress-contrast",
+      "seed": 65,
+      "expected_text": "Он произнёс слово за́мок, а затем слово замо́к.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "normal_by_user"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "02-development",
+      "file": "12-beta035-ru-muka-acute.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/12-beta035-ru-muka-acute.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-beta035-ru-muka-acute/audio.wav",
+      "bytes": 115112,
+      "sha256": "ebcdc5ee6ad81aa508148f6a8a7f1b1921e5483bd917271a7afabb116298b75b",
+      "state": "beta035",
+      "case": "ru-muka-acute",
+      "seed": 65,
+      "expected_text": "Он произнёс слово му́ка.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "normal_by_user"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "02-development",
+      "file": "13-beta035-ru-muka-final.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/13-beta035-ru-muka-final.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-beta035-ru-muka-final/audio.wav",
+      "bytes": 107440,
+      "sha256": "b238254bea168232c41610c3775aa47bd2cb421ce4bd7df417e9b8262ab39464",
+      "state": "beta035",
+      "case": "ru-muka-final",
+      "seed": 65,
+      "expected_text": "Он произнёс слово мука́.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "normal_by_user"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "02-development",
+      "file": "14-beta035-ru-atlas-acute.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/14-beta035-ru-atlas-acute.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-beta035-ru-atlas-acute/audio.wav",
+      "bytes": 149638,
+      "sha256": "5392d5ac4dbe7bf6637e2d3fd73e3962a5d6628ec4886cfe8f479e2a4791c740",
+      "state": "beta035",
+      "case": "ru-atlas-acute",
+      "seed": 65,
+      "expected_text": "Он открыл географический а́тлас.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "normal_by_user"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "02-development",
+      "file": "15-beta035-ru-atlas-final.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/15-beta035-ru-atlas-final.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-beta035-ru-atlas-final/audio.wav",
+      "bytes": 122784,
+      "sha256": "45db5451c2316c5f3f44458aa110250ebfd903fc9ccd4bd89e8cd9a69cfc8135",
+      "state": "beta035",
+      "case": "ru-atlas-final",
+      "seed": 65,
+      "expected_text": "Она выбрала шёлковый атла́с.",
+      "result": "minor_pronunciation_residual_nearly_normal",
+      "criteria": {
+        "intelligibility": "pass",
+        "pace": "not_assessed",
+        "voice": "not_assessed",
+        "artifacts": "minor_reported",
+        "final_tail": "not_assessed",
+        "stress": "not_separately_assessed"
+      },
+      "user": "почти хорошо, в целом почти нет дефекта в слове атлас, чуток слышен звук \"й\", но в целом понятно что это атлас.",
+      "notes": "Understandable, nearly normal with slight й-like residual; not silently converted to either fully normal or a severe failure."
+    },
+    {
+      "packet": "02-development",
+      "file": "16-beta035-ru-plachu-acute.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/16-beta035-ru-plachu-acute.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-beta035-ru-plachu-acute/audio.wav",
+      "bytes": 80588,
+      "sha256": "a35757bf25144b58d949ca254d2910435faeaa50cf5e7e2f9e8a6972e89b4927",
+      "state": "beta035",
+      "case": "ru-plachu-acute",
+      "seed": 65,
+      "expected_text": "Я пла́чу от боли.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "normal_by_user"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "02-development",
+      "file": "17-beta035-ru-plachu-final.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/17-beta035-ru-plachu-final.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-beta035-ru-plachu-final/audio.wav",
+      "bytes": 118948,
+      "sha256": "0eb8e55ed89753bf2c84d9eca9d090eb1f63522cfa766909d484b33f09cae3a2",
+      "state": "beta035",
+      "case": "ru-plachu-final",
+      "seed": 65,
+      "expected_text": "Я плачу́ по счёту.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "normal_by_user"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "02-development",
+      "file": "18-beta035-ru-mgu-long.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/18-beta035-ru-mgu-long.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-beta035-ru-mgu-long/audio.wav",
+      "bytes": 368010,
+      "sha256": "2ede684c524852c79f117f364d8775315a4269195342c945a011eabbe5f4bb6c",
+      "state": "beta035",
+      "case": "ru-mgu-long",
+      "seed": 65,
+      "expected_text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.",
+      "result": "suspected_stress_error",
+      "criteria": {
+        "intelligibility": "not_assessed",
+        "pace": "not_assessed",
+        "voice": "not_assessed",
+        "artifacts": "not_assessed",
+        "final_tail": "not_assessed",
+        "stress": "suspected_wrong_final_o"
+      },
+      "user": "ударение в слове процессор скорее на О. Или так и задумано?",
+      "notes": "Input процессор contains no explicit accent. Normative expected stress is проце́ссор; final-о stress was not requested. User's скорее uncertainty preserved; not a confirmed phonetic transcription."
+    },
+    {
+      "packet": "02-development",
+      "file": "19-beta035-en-all-right.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/19-beta035-en-all-right.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-beta035-en-all-right/audio.wav",
+      "bytes": 72916,
+      "sha256": "9ec40b0b4e08295ce7944872623b892aca20e7c450a72e4da7aeeb3d8d46d1e5",
+      "state": "beta035",
+      "case": "en-all-right",
+      "seed": 65,
+      "expected_text": "All right.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "not_separately_assessed"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    },
+    {
+      "packet": "02-development",
+      "file": "20-beta035-ru-natural-ending.wav",
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/20-beta035-ru-natural-ending.wav",
+      "source": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-beta035-ru-natural-ending/audio.wav",
+      "bytes": 287762,
+      "sha256": "0e28cfb06f6750bf48efc8c68936133e15e6fb7f36d87004899aee26a6a802cc",
+      "state": "beta035",
+      "case": "ru-natural-ending",
+      "seed": 65,
+      "expected_text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+      "result": "normal_by_user",
+      "criteria": {
+        "intelligibility": "normal_by_user",
+        "pace": "normal_by_user",
+        "voice": "normal_by_user",
+        "artifacts": "no_problem_reported",
+        "final_tail": "no_problem_reported",
+        "stress": "not_separately_assessed"
+      },
+      "user": "остальные треки нормальные.",
+      "notes": "User explicitly declared every unlisted generated track normal within the requested subjective listening scope."
+    }
+  ],
+  "recommendations": [
+    "Prioritize D for a separately frozen development comparison against beta=.35; this is a follow-up recommendation, not completed stress-retention acceptance or a new GPU authorization.",
+    "Do not promote C/E/F or A to an accepted correction from frame counts or fixed-history EOS. Preserve pace, phonetic and voice failures separately.",
+    "Keep full-word abrupt tails distinct from lost phonemes. Fade/pause is a cosmetic option for an intact ending, cannot recover missing speech and has not been tested on these raw files.",
+    "Do not alter frozen text to repair correctly placed accents after observing results. Any marked/unmarked diagnostic requires a separately identified protocol.",
+    "Retain beta=.35 as a comparative control, not a defect-free production candidate. Held-out and real gradient/causal qualification remain open."
+  ]
+}

@@ -1,8 +1,11 @@
 # Selective LoRA refinement and gradient preparation
 
 Status: CPU preparation, saved-trajectory analysis and the authorized
-free-generation window are complete. All 30 new candidate WAVs await human
-listening. See the [canonical executed report](../reports/astra-lora-refinement-cmp50hx-20261201.md)
+free-generation window are complete. All 30 candidate WAVs now have scoped
+human feedback: 18 normal, ten clear concerns, one minor pronunciation residual
+and one tentative stress error. D passes both sampled short cases; A has more
+development defects than beta=.35 in this matched sample. No broad qualification.
+See the [canonical executed report](../reports/astra-lora-refinement-cmp50hx-20261201.md)
 for the exact window, resource measurements, complete matrix and listening
 packet layout. No real-model gradient ranking exists yet.
 Research only; R1 remains NO-GO. Production pins, ABI and QTB are unchanged.
@@ -28,8 +31,9 @@ and matched beta=.35, using the [published ten-case corpus](astra-lora-refinemen
 at seed 65. It includes all four stress contrasts, processor, English and a
 long natural ending. A was already audible on both short cases, but only its
 `Ладно.` was normal; no quality claim transfers to development speech.
-New C--F development comparisons require human listening and a frozen
-follow-up selection; no automatic ranking by EOS, amplitude or duration.
+New C--F development comparisons require a frozen follow-up selection; human
+short listening now recommends D for that next comparison, without qualifying
+its stress retention. No automatic ranking by EOS, amplitude or duration.
 The final held-out corpus is not read or used by the runner.
 
 Every fractional target is independently recomputed from immutable Base and
@@ -164,7 +168,10 @@ The final pre-publication suite completed 640 tests, eight skipped, in
 contracts) also passed in the locked research interpreter with CUDA hidden.
 The real CPU postflight then checked all 30 candidate traces, 966 raw score
 rows, 128 trajectory payload bindings and exact restored Base. Seven canonical
-receipts now include this experiment; listening remains not_run. A controlled
+receipts now include this experiment; subsequent human listening is fail, as
+recorded in the linked per-file report. Input U+0301 positions were verified
+correct; the reported insertion-like sounds are not misplaced input marks.
+A controlled
 worker restart lifecycle was not tested, so this receipt does not turn research
 completion into aggregate release-case PASS.
 

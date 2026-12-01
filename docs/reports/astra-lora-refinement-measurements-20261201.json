@@ -147,7 +147,7 @@
         "bytes": 13451,
         "sha256": "e2fc30c1f5fd254dbfcaa41d8f5eec573e59a1a44bdf6445e5914da552b2f377"
       },
-      "listening": "not_assessed"
+      "listening": "fail_intelligibility_or_pace"
     },
     {
       "phase": "free",
@@ -173,7 +173,7 @@
         "bytes": 26856,
         "sha256": "55f4b69ac7d1b4d2ac5a0eed11961ade34d934d929b95846089b306cc6f9c7e4"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "free",
@@ -199,7 +199,7 @@
         "bytes": 20857,
         "sha256": "cafa6d4b9e6cbcc3b7426ad77aa1237e40046a03cdb0af03e36aadd4f1222d54"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "free",
@@ -225,7 +225,7 @@
         "bytes": 26833,
         "sha256": "0430b612c414b39913e4525b6081d783a6aaab7237403fbf7d0a49c1a08967e3"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "free",
@@ -251,7 +251,7 @@
         "bytes": 17919,
         "sha256": "59b6d17c108f47de07daeb74449cbf7615ce44d370b4e710f61a7b296f543086"
       },
-      "listening": "not_assessed"
+      "listening": "fail_voice_identity"
     },
     {
       "phase": "free",
@@ -277,7 +277,7 @@
         "bytes": 22362,
         "sha256": "d2f79f805e71cfe322c6e83e3255222496064c4ca2b4ab3bcb59a49ea28817db"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "free",
@@ -303,7 +303,7 @@
         "bytes": 8952,
         "sha256": "318437a8a2832d484026e3a18047107f76d4fe864c3db8125cb2537ba1a1fe8a"
       },
-      "listening": "not_assessed"
+      "listening": "fail_no_voice"
     },
     {
       "phase": "free",
@@ -329,7 +329,7 @@
         "bytes": 10464,
         "sha256": "e4992f38d4719e4168aff22c327b03aaec14f8748d6d828971f43d748a3900ba"
       },
-      "listening": "not_assessed"
+      "listening": "fail_no_voice"
     },
     {
       "phase": "free",
@@ -355,7 +355,7 @@
         "bytes": 25345,
         "sha256": "89bba304554c859e8e948bce10a391750958f0f7c0377fd58b516be7830c970a"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "free",
@@ -381,7 +381,7 @@
         "bytes": 23842,
         "sha256": "bba7d9757ca9e740f4c0466da9d10f5f22f8b9da17df5332d3f78f40a63b0b65"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "development",
@@ -407,7 +407,7 @@
         "bytes": 92359,
         "sha256": "21197f8b21f46e375eecee8e9b9f74b6e2b8240b8967377df93022df4b641e2e"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "development",
@@ -433,7 +433,7 @@
         "bytes": 56680,
         "sha256": "930c079dab27dbe64ce731abba53058cc15c0a05ec90b4385688a9d3f024acd2"
       },
-      "listening": "not_assessed"
+      "listening": "fail_pronunciation"
     },
     {
       "phase": "development",
@@ -459,7 +459,7 @@
         "bytes": 41746,
         "sha256": "ab310e7c51115ad4f6707d1e1990181f06db9353eebb80f832d0a1ec2e3a17e9"
       },
-      "listening": "not_assessed"
+      "listening": "full_word_abrupt_tail"
     },
     {
       "phase": "development",
@@ -485,7 +485,7 @@
         "bytes": 64077,
         "sha256": "e48b2aac397c576cf505ded249d727f3be8e3542b02ae02ee18b010d3a1fed57"
       },
-      "listening": "not_assessed"
+      "listening": "fail_pronunciation"
     },
     {
       "phase": "development",
@@ -511,7 +511,7 @@
         "bytes": 49310,
         "sha256": "e314f0e6bc43b87db19a4e6387e2cb0a4ffb437931afe6f9207a533be50e1507"
       },
-      "listening": "not_assessed"
+      "listening": "fail_pronunciation"
     },
     {
       "phase": "development",
@@ -537,7 +537,7 @@
         "bytes": 35797,
         "sha256": "7689cf77307b7bd71756ebd9261f3555780b380b4c64421ab19f9595027a3396"
       },
-      "listening": "not_assessed"
+      "listening": "fail_pronunciation"
     },
     {
       "phase": "development",
@@ -563,7 +563,7 @@
         "bytes": 44804,
         "sha256": "cc1c4f49f49a690a3af86ff5b8eace24f808959ac9b118cb28ab01b91508b1b0"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "development",
@@ -589,7 +589,7 @@
         "bytes": 126566,
         "sha256": "13a0fdce870533265123937117720c9e159c078018eff8182ecbb83934054a71"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "development",
@@ -615,7 +615,7 @@
         "bytes": 26982,
         "sha256": "0bc34e699673139a9d76bcc9f2298b8fb93cd94e3aaa6f354964af1c7dfaa063"
       },
-      "listening": "not_assessed"
+      "listening": "fail_voice_identity"
     },
     {
       "phase": "development",
@@ -641,7 +641,7 @@
         "bytes": 104324,
         "sha256": "d83de06b64a4bb264bdd74a1232a75ddd196d01c31ef78ca5e52c10458e0e72b"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "development",
@@ -667,7 +667,7 @@
         "bytes": 96968,
         "sha256": "80a30908f094f9d48d3ccc3671654ded44c070ef1d0c5c48e606deb29d4c6cb9"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "development",
@@ -693,7 +693,7 @@
         "bytes": 49288,
         "sha256": "59562bbefc1ab8bfdf3c0c0a23ed7e231451684f31a42956f9818540d7ba99f1"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "development",
@@ -719,7 +719,7 @@
         "bytes": 46224,
         "sha256": "0959c05d63064a52e3ab9e6d4c44a9ef3ef725b9e9002d385eade12928dc5cc1"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "development",
@@ -745,7 +745,7 @@
         "bytes": 62642,
         "sha256": "d203f9ebefe5da43ba49b521a0e3ef1e9306112f57e395b436fdc2fe35c4bfab"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "development",
@@ -771,7 +771,7 @@
         "bytes": 52225,
         "sha256": "9c26e66c61fa2b23ca085a59efd90d4e0057545a26a89c4738ed615a17d9018e"
       },
-      "listening": "not_assessed"
+      "listening": "minor_pronunciation_residual_nearly_normal"
     },
     {
       "phase": "development",
@@ -797,7 +797,7 @@
         "bytes": 35828,
         "sha256": "97a7c3dde574e65c4f96c11109264d8df04d321b79242cb80f4d775f83a13e9f"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "development",
@@ -823,7 +823,7 @@
         "bytes": 50743,
         "sha256": "2ec0df36c17f3259127e98f19e7cac464f77d3f57dfdd02b908641dd6523526f"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "development",
@@ -849,7 +849,7 @@
         "bytes": 147573,
         "sha256": "2e29221278f14e55617282a62385ba16b3886ffff6b0874521bf81ef8cfbff26"
       },
-      "listening": "not_assessed"
+      "listening": "suspected_stress_error"
     },
     {
       "phase": "development",
@@ -875,7 +875,7 @@
         "bytes": 32812,
         "sha256": "ef2a033f196b8f2ca3e5353faff42fb417e9f7b9a2fea05c0a62d352f6a99cc7"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     },
     {
       "phase": "development",
@@ -901,7 +901,13 @@
         "bytes": 116301,
         "sha256": "79ad3ee555f8871ed5c643054815234bef7a657f0f3d031259b2a5c3da36b423"
       },
-      "listening": "not_assessed"
+      "listening": "normal_by_user"
     }
-  ]
+  ],
+  "listening_status_source": {
+    "path": "docs/reports/astra-lora-refinement-listening-20261201.json",
+    "observer": "user",
+    "recorded_at": "2026-12-01",
+    "scope": "Tracked listening fields updated after user feedback; numerical measurements and frozen local evidence unchanged."
+  }
 }

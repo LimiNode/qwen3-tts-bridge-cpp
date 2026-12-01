@@ -1,7 +1,8 @@
 # Selective LoRA refinement: C--F and A / beta=0.35 speech
 
 Status: the authorized free-generation campaign is complete and independently
-audited. All new speech remains **not assessed**. Research only; R1 NO-GO.
+audited. Human listening is recorded for all 30 candidates: **scoped failures
+remain**. Research only; R1 NO-GO.
 No production pins, ABI, QTB, model export or frozen release-package changes.
 
 The [canonical receipt](astra-lora-refinement-cmp50hx-20261201.json) owns
@@ -48,10 +49,13 @@ preceded development speech. Frames are mechanical observations, not ratings.
 | beta=.35 | all 196 targets at .35 | 14 | 13 |
 
 All stopped through the original EOS selection path. Neither more frames nor
-lower fixed-history EOS probability establishes speech recovery. C's six-frame
-`Нет.` and F's short outputs require listening; no inferred silence, normality,
-branch exclusion or universal early-layer cause is recorded. New C--F stress
-testing waits for human short-packet selection and a frozen follow-up plan.
+lower fixed-history EOS probability establishes speech recovery. Subsequent
+human listening found C's `Нет.` unclear/too fast, E's `Нет.` with a reference-
+voice mismatch, and both F outputs without audible speech. Other short outputs
+were normal by the user's subjective assessment. D and beta=.35 therefore
+pass these two sampled short cases only. D is the recommended next development
+comparison, not a stress-qualified correction. No branch exclusion or universal
+early-layer cause follows. New C--F stress testing needs a frozen follow-up plan.
 
 ## A versus beta=.35 development comparison
 
@@ -73,9 +77,57 @@ transfers to this fresh corpus, reference setup or exact output bytes.
 | All right. | 15 | 19 |
 | Long natural ending | 67 | 75 |
 
-Every output ended by EOS, but full text, normative stress, phonetics,
-naturalness and voice identity remain unassessed. The matrix is a development
-comparison, not proof that stress control survives selective editing.
+Every output ended by EOS; subsequent listening nevertheless found four A
+pronunciation distortions, one abrupt full-word tail and one voice mismatch.
+The matrix is a development comparison, not proof that stress control survives
+selective editing. Current per-file listening results follow below.
+
+## Human listening (December 1)
+
+The [tracked per-file observations](astra-lora-refinement-listening-20261201.json)
+bind all 30 WAVs by path, bytes and SHA-256. The user explicitly declared every
+unlisted generated track normal separately for each packet. There is no new
+rating of reference00. All 32 source/copy pairs were reverified; no raw WAV,
+frozen manifest, trace, numerical measurement or inventory was changed.
+
+| Scope | Normal by user | Other observations |
+| --- | ---: | --- |
+| Short C | 1/2 | 01 unclear / too fast, poorly resembles Нет. |
+| Short D | 2/2 | no reported problem in this sample |
+| Short E | 1/2 | 05 word Нет. audible, reference voice differs |
+| Short F | 0/2 | 07 and 08 no audible speech |
+| Short beta=.35 | 2/2 | no reported problem in this sample |
+| Development A | 4/10 | four pronunciation distortions, abrupt full-word tail, English voice mismatch |
+| Development beta=.35 | 8/10 | 15 nearly normal with slight й-like residual; 18 suspected processor stress error |
+
+A02 `му́ка` sounds like «муюка», A04 `а́тлас` like «аутлас», A05 includes
+«шоклковый атлейс», and A06 `пла́чу` like «плайчу». A03 `мука́` is complete
+but ends abruptly: this is a tail-envelope complaint, not a lost syllable.
+Fade/pause could be evaluated for an intact ending; it cannot recover missing
+speech or repair pronunciation/voice, and was not applied here. A09 has a
+reference-voice mismatch. Beta15's slight й-like residual is kept as minor,
+nearly normal, not equated with A's substantial distortions. Beta18's perceived
+final-о stress remains uncertain (the user said «скорее»), not a confirmed
+phonetic transcription. Earlier independent-beta listening is a different sample.
+
+The frozen corpus SHA remains
+`ea99ba0df37886460723587d66069eaa2bcebb90929c5a47c2c8b1839ae2b485`.
+Each text matches both states' saved `trace.case.text`. Direct Unicode inspection
+confirms U+0301 immediately after the intended vowel: `му́ка` after у (U+0443),
+`а́тлас` after initial а, `атла́с` after final а, and `пла́чу` after а (U+0430).
+The insertion-like sounds are therefore pronunciation defects observed with
+correctly marked input, not evidence that the mark was placed on a consonant
+or wrong vowel. Whether combining-accent/tokenizer handling causes them remains
+unproven; there is no new unmarked counterfactual. The processor input is plain
+`процессор`: normative `проце́ссор` is expected, and `процессо́р` was not requested.
+Final-а stress in «Она» is normative and is not classified as an error.
+
+Overall: 18 normal, ten clear concerns, one minor residual and one tentative
+stress concern. In this matched ten-phrase seed65 comparison beta=.35 has fewer
+reported issues than A; this is not statistical or held-out superiority. D is
+worth a separately frozen development comparison against beta=.35. C/E/F/A
+are not accepted corrections, and beta=.35 is not defect-free. No new GPU
+authorization, broad reliability qualification or release promotion follows.
 
 ## Integrity and restoration
 
@@ -110,7 +162,9 @@ byte-for-byte and SHA-256 verified. Thirty candidate WAVs and one final Base
 control were synthesized in the model process. There is no fade, trimming,
 padding or normalization. Assess speech presence, full words/endings, intended
 stress, phoneme distortions, pace, extra sounds and identity against reference.
-The tracked receipt binds both manifests and every packet WAV. Raw codes,
+The tracked receipt binds both manifests and every packet WAV. Frozen local
+manifests retain their original pre-listening status for provenance; the tracked
+receipt and per-file observations own the current human verdict. Raw codes,
 PCM, logits, transcripts, supervisor logs and all other payloads are bound by
 the complete local inventory. Ignored payloads are not transferred by Git.
 
@@ -145,4 +199,5 @@ run.** Gradient GPU work was explicitly excluded from this authorization;
 it requires a prepared, separately authorized window. No CMP gradient memory
 limit has been demonstrated, and no neuron or direction is claimed causal.
 The overall review task and ASTRA-HANDOFF are therefore not declared complete
-or unrestricted READY. First obtain human feedback for these new recordings.
+or unrestricted READY. Human feedback is now recorded; next freeze D's
+development comparison and prepare the separately bounded gradient qualification.

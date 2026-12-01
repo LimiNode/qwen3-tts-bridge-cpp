@@ -8,8 +8,15 @@ analysis](astra-lora-refinement-20261201.md). C--F plus a matched beta=.35
 control and A/.35 development speech completed all 30 candidates in a
 21m25.765s authorized CMP window, with seven resident checks and exact restored
 Base. See the [new canonical report](../reports/astra-lora-refinement-cmp50hx-20261201.md)
-and its two byte-verified listening packets. **All new speech is unassessed**;
-no C--F development selection or held-out evaluation has occurred. That window
+and its two byte-verified listening packets. Human feedback for all 30 tracks
+is [recorded](../reports/astra-lora-refinement-listening-20261201.json): 18 normal,
+ten clear concerns, one minor residual and one tentative stress error. D and
+beta=.35 pass both sampled short cases; C has an unclear/fast Нет., E a voice
+mismatch and F two no-voice outputs. Development A has four normal and six
+problematic tracks; beta=.35 eight normal, one nearly normal and one tentative
+processor stress error. Correct input U+0301 placement is verified. D is
+recommended for a frozen development comparison, not a qualified correction.
+No C--F development run or held-out evaluation has occurred. That window
 is finished and excluded gradient GPU work. Scalar-gate/input-tape/
 MLP-gradient/IG seams have
 synthetic CPU tests only, not real-model forward qualification or rankings.
