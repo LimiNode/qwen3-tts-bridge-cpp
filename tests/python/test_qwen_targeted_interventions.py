@@ -10,7 +10,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from test_qwen_lora_refinement import ROOT, load, torch
+from test_qwen_lora_refinement import ROOT, load, np, torch
 
 
 class TargetPlanTests(unittest.TestCase):
@@ -238,7 +238,6 @@ class MaterializedTargetTests(unittest.TestCase):
     def test_full_orchestration_and_mid_intervention_failure_restore(self):
         import tempfile
 
-        import numpy as np
 
         for fail_at in (None, 13):
             model = torch.nn.Linear(2, 2, bias=False)
