@@ -1,16 +1,22 @@
 # ASTRA handoff: Qwen3-TTS EOS and RU-stress LoRA
 
-Status: research-only preparation; no production defaults, model pins, ABI,
+Status: research-only evidence and tools; no production defaults, model pins, ABI,
 QTB protocol, or release disposition are changed by this handoff.
 
-December 2 preparation: [D development and Attention gradient
-qualification](astra-attention-localization-20261202.md) extends the existing
-runner, adds audio-only KL and prepares real-Qwen two-metric qualification
-on full saved histories. Ten beta=.35 controls have been rehashed for reuse;
-no new controls, D development WAVs or GPU gradients have been generated.
-New 30-minute GPU authorization is pending. CPU fixtures do not qualify the
-real gradient path. Targeted causal/random/norm controls and accent
-counterfactuals remain subsequent required work, not completed by preparation.
+December 2 executed result: [D development and real gradient qualification](../reports/astra-attention-localization-cmp50hx-20261202.md)
+completed in a separately authorized 16m44.266s CMP window. Ten new D WAVs
+have matched prefill conditioning against reused beta=.35 controls; new D
+listening is not_run. All six full-history Base/RU anchor cells, twelve exact
+zero-gate comparisons, 20 exploratory finite-difference checks and exact
+restored Base passed. The linked measurements retain all504 signed scores
+across21 targets, including the leading L1 MLP gate derivative rather than
+only Attention. Dynamic/materialized BF16 differences are recorded separately.
+This qualifies the exact Talker-tape gradient path, not a causal speech fix.
+Counterfactual inputs/tokenizer traces are frozen; counterfactual WAVs and
+targeted causal/random/norm controls remain not_run. The completed GPU budget
+is not reusable. See the [frozen protocol](astra-attention-localization-20261202.md)
+for commands and the known unrelated full-suite failure. ASTRA-READY and
+production promotion are not implied.
 
 December 1 follow-up: [selective refinement and CPU divergence
 analysis](astra-lora-refinement-20261201.md). C--F plus a matched beta=.35
@@ -25,10 +31,12 @@ mismatch and F two no-voice outputs. Development A has four normal and six
 problematic tracks; beta=.35 eight normal, one nearly normal and one tentative
 processor stress error. Correct input U+0301 placement is verified. D is
 recommended for a frozen development comparison, not a qualified correction.
-No C--F development run or held-out evaluation has occurred. That window
+At that December1 snapshot no C--F development run or held-out evaluation had
+occurred; D development is now recorded above. That window
 is finished and excluded gradient GPU work. Scalar-gate/input-tape/
 MLP-gradient/IG seams have
-synthetic CPU tests only, not real-model forward qualification or rankings.
+synthetic CPU tests only at that snapshot; the scoped December2 qualification
+is recorded above, not retroactively assigned to December1.
 Saved free histories already show first-frame Predictor differences before
 the next Talker divergence for Base/A `Нет.`. No universal EOS neuron or
 speech correction is established; do not promote the handoff to READY.

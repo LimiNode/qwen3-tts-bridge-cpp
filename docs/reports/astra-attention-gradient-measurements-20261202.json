@@ -1,0 +1,2879 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-02",
+  "source_commit": "755bcc14833852bc36f598360ccbe726dfabc598",
+  "source_qualification": {
+    "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/campaign/gradient/qualification.json",
+    "bytes": 914130,
+    "sha256": "8d78f47e7ded514939291448abee590ed3873e3fe042dca30b4c1148395f6ab8"
+  },
+  "scope": "Complete early-layer21-target local sensitivities for both metrics, anchors and frozen history endpoints. Not a causal ranking or speech verdict.",
+  "ranking_order": "Descending absolute derivative; signed values retained. Base self-KL is stationary, including numerical residuals.",
+  "gate_semantics": "Zero additional FP32 low-rank output delta at loaded Base or full RU anchor, cast to BF16 module output; not an absolute beta and not numerically identical to materialized BF16 weights.",
+  "tensor_scope": "Layers0--2:12 Attention Q/K/V/O and9 MLP down/gate/up projections. No target omitted.",
+  "gradient": {
+    "contexts": [
+      {
+        "history": "ru-stress",
+        "case": "ru-ladno",
+        "frames": 2,
+        "history_identity": {
+          "frames": 2,
+          "codebooks": 16,
+          "dtype": "torch.int64",
+          "sha256": "5be0e043838ab5f63dfc205435dbbb80e91ffc65c93d569baf8981630b0d81d7"
+        },
+        "anchors": [
+          {
+            "decisions": [
+              {
+                "zero_gate_exact": true,
+                "metrics": [
+                  {
+                    "value": -20.107913970947266,
+                    "backward_peak_allocated_bytes": 5036813312,
+                    "metric": "eos",
+                    "backward_peak_reserved_bytes": 6966738944,
+                    "prefill_gradient_norm": 26.874340057373047,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 0.2968641519546509
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.28032052516937256
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0.26329463720321655
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0.26107197999954224
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0.25608423352241516
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 0.23477384448051453
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": 0.23136544227600098
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0.23030731081962585
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0.2254599928855896
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0.21476000547409058
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0.1607862412929535
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.1593349725008011
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.15151938796043396
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.13266852498054504
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.09065990149974823
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.08120813965797424
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.061362314969301224
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.05764062702655792
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.04862206056714058
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.03543614596128464
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 0.006742899306118488
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  },
+                  {
+                    "value": 0,
+                    "backward_peak_allocated_bytes": 5025473024,
+                    "metric": "audio_kl",
+                    "backward_peak_reserved_bytes": 6966738944,
+                    "prefill_gradient_norm": 0,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 0
+                      }
+                    ],
+                    "interpretation": "stationary self-KL; floating-point residual is not an importance ranking"
+                  }
+                ],
+                "decision": 0
+              },
+              {
+                "zero_gate_exact": true,
+                "metrics": [
+                  {
+                    "value": -12.362470626831055,
+                    "backward_peak_allocated_bytes": 5245705216,
+                    "metric": "eos",
+                    "backward_peak_reserved_bytes": 6966738944,
+                    "prefill_gradient_norm": 54.42308807373047,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": 0.9558966159820557
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0.7862074375152588
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 0.7615970373153687
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.7298071980476379
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0.6780675053596497
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0.6553117036819458
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0.6134322881698608
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0.5592919588088989
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0.46524882316589355
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 0.4366333782672882
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.40721216797828674
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.400261789560318
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.35961365699768066
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.27927595376968384
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.25380218029022217
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.2378878891468048
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0.23090413212776184
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.1773798018693924
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.13175851106643677
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 0.1052350401878357
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.05716953054070473
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  },
+                  {
+                    "value": 0,
+                    "backward_peak_allocated_bytes": 5208600064,
+                    "metric": "audio_kl",
+                    "backward_peak_reserved_bytes": 6966738944,
+                    "prefill_gradient_norm": 5.531290412363887e-7,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 5.8319389317773584e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": -3.189456476704322e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 2.6696274080251214e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 2.2670851862471864e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 2.1387998039301692e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 1.5588008661637787e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 1.5561427701982211e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": -1.2976570928913134e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": -1.2425290796258537e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": -1.2330536591775854e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": 1.2126057935546442e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 1.2014672590154873e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 1.161804652483056e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": -1.025593165948635e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 8.060397349574089e-10
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": -6.255657658549296e-10
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 4.910690187820421e-10
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": -3.347119803542853e-10
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 4.959165023077361e-11
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": -2.93673696472041e-11
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 1.6644907674390197e-11
+                      }
+                    ],
+                    "interpretation": "stationary self-KL; floating-point residual is not an importance ranking"
+                  }
+                ],
+                "decision": 2
+              }
+            ],
+            "post_scope_repeat_exact": true,
+            "absolute_anchor_beta": 0,
+            "anchor": "base",
+            "finite_differences": [
+              {
+                "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                "metric": "eos",
+                "signed_gate_step": 0.125,
+                "autograd": 0.35961365699768066,
+                "central_difference": 0.1714324951171875,
+                "absolute_error": 0.18818116188049316,
+                "negative_value": -12.349298477172852,
+                "positive_value": -12.306440353393555,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                "metric": "audio_kl",
+                "signed_gate_step": 0.125,
+                "autograd": 2.6696274080251214e-9,
+                "central_difference": -0.0009744204580783844,
+                "absolute_error": 0.0009744231277057924,
+                "negative_value": 0.0007442906498908997,
+                "positive_value": 0.0005006855353713036,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                "metric": "eos",
+                "signed_gate_step": 0.25,
+                "autograd": 0.35961365699768066,
+                "central_difference": 0.143463134765625,
+                "absolute_error": 0.21615052223205566,
+                "negative_value": -12.414323806762695,
+                "positive_value": -12.342592239379883,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                "metric": "audio_kl",
+                "signed_gate_step": 0.25,
+                "autograd": 2.6696274080251214e-9,
+                "central_difference": -0.0015343055129051208,
+                "absolute_error": 0.0015343081825325289,
+                "negative_value": 0.001283298246562481,
+                "positive_value": 0.0005161454901099205,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                "metric": "eos",
+                "signed_gate_step": 0.125,
+                "autograd": 0.6553117036819458,
+                "central_difference": 0.6350326538085938,
+                "absolute_error": 0.02027904987335205,
+                "negative_value": -12.424993515014648,
+                "positive_value": -12.2662353515625,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                "metric": "audio_kl",
+                "signed_gate_step": 0.125,
+                "autograd": 5.8319389317773584e-9,
+                "central_difference": 0.00012720748782157898,
+                "absolute_error": 0.0001272016558826472,
+                "negative_value": 0.0006037801504135132,
+                "positive_value": 0.0006355820223689079,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                "metric": "eos",
+                "signed_gate_step": 0.25,
+                "autograd": 0.6553117036819458,
+                "central_difference": 0.7575225830078125,
+                "absolute_error": 0.1022108793258667,
+                "negative_value": -12.524768829345703,
+                "positive_value": -12.146007537841797,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                "metric": "audio_kl",
+                "signed_gate_step": 0.25,
+                "autograd": 5.8319389317773584e-9,
+                "central_difference": 0.0020268280059099197,
+                "absolute_error": 0.002026822173970988,
+                "negative_value": 0.001226457767188549,
+                "positive_value": 0.002239871770143509,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                "metric": "eos",
+                "signed_gate_step": 0.125,
+                "autograd": 0.9558966159820557,
+                "central_difference": 1.2688751220703125,
+                "absolute_error": 0.31297850608825684,
+                "negative_value": -12.511199951171875,
+                "positive_value": -12.193981170654297,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                "metric": "audio_kl",
+                "signed_gate_step": 0.125,
+                "autograd": 1.2126057935546442e-9,
+                "central_difference": -0.0004180464893579483,
+                "absolute_error": 0.00041804770196374186,
+                "negative_value": 0.0021238774061203003,
+                "positive_value": 0.0020193657837808132,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                "metric": "eos",
+                "signed_gate_step": 0.25,
+                "autograd": 0.9558966159820557,
+                "central_difference": 0.7347755432128906,
+                "absolute_error": 0.22112107276916504,
+                "negative_value": -12.484079360961914,
+                "positive_value": -12.116691589355469,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                "metric": "audio_kl",
+                "signed_gate_step": 0.25,
+                "autograd": 1.2126057935546442e-9,
+                "central_difference": 0.000794457271695137,
+                "absolute_error": 0.0007944560590893435,
+                "negative_value": 0.0011407891288399696,
+                "positive_value": 0.0015380177646875381,
+                "within_predeclared_tolerance": true
+              }
+            ]
+          },
+          {
+            "decisions": [
+              {
+                "zero_gate_exact": true,
+                "metrics": [
+                  {
+                    "value": -3.383336067199707,
+                    "backward_peak_allocated_bytes": 5038148096,
+                    "metric": "eos",
+                    "backward_peak_reserved_bytes": 5916065792,
+                    "prefill_gradient_norm": 16.578676223754883,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 0.29606109857559204
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 0.1905081868171692
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0.14269933104515076
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0.13733990490436554
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0.09175027906894684
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.08320506662130356
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": -0.07075884193181992
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.06701813638210297
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0.06445124000310898
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.05604466795921326
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.05358800292015076
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": -0.052935779094696045
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.047245852649211884
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": -0.04499756544828415
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.035307519137859344
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.02063293382525444
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.019685503095388412
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": -0.012919235974550247
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.012028234079480171
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.005244438536465168
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": -0.0018889596685767174
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  },
+                  {
+                    "value": 5.18320894241333,
+                    "backward_peak_allocated_bytes": 5026807808,
+                    "metric": "audio_kl",
+                    "backward_peak_reserved_bytes": 5916065792,
+                    "prefill_gradient_norm": 75.70571899414062,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 2.4339709281921387
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 1.738204002380371
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 1.4941871166229248
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 1.447432041168213
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.616165280342102
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.5890126824378967
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.36869195103645325
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.3186933994293213
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.314161479473114
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0.31029877066612244
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.300850510597229
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": -0.2555125653743744
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0.19586077332496643
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.18601921200752258
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.1393079161643982
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0.12935245037078857
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.11469787359237671
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0.08980583399534225
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": -0.08256832510232925
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 0.061916593462228775
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.05393611639738083
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  }
+                ],
+                "decision": 0
+              },
+              {
+                "zero_gate_exact": true,
+                "metrics": [
+                  {
+                    "value": 5.768274307250977,
+                    "backward_peak_allocated_bytes": 5247275008,
+                    "metric": "eos",
+                    "backward_peak_reserved_bytes": 5922357248,
+                    "prefill_gradient_norm": 37.41810607910156,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 0.8843612670898438
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 0.7143707275390625
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0.5736517906188965
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0.557740330696106
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": -0.4371981918811798
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.3916627764701843
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": -0.3534577488899231
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.32516714930534363
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.3079383969306946
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0.23583216965198517
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.20154649019241333
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.18346446752548218
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.17477186024188995
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0.10467132925987244
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.08315315842628479
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": -0.07402970641851425
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.0735355019569397
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0.0607423409819603
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.05587978661060333
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.05056744068861008
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": -0.03818075358867645
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  },
+                  {
+                    "value": 6.173546314239502,
+                    "backward_peak_allocated_bytes": 5210585088,
+                    "metric": "audio_kl",
+                    "backward_peak_reserved_bytes": 5922357248,
+                    "prefill_gradient_norm": 20.62044906616211,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": -0.3021218180656433
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": -0.28637537360191345
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": -0.1876107156276703
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": -0.1583387404680252
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": -0.15772870182991028
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": -0.15018868446350098
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": 0.1417786180973053
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": -0.1360808163881302
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": -0.09825466573238373
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0.09537943452596664
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": -0.08895973861217499
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": -0.07759508490562439
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": -0.0753297284245491
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": -0.06175146624445915
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": -0.02553384378552437
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": -0.020842863246798515
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": -0.017446842044591904
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": -0.01669759303331375
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": -0.0153625113889575
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0.0072062015533447266
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0.005828859284520149
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  }
+                ],
+                "decision": 2
+              }
+            ],
+            "post_scope_repeat_exact": true,
+            "absolute_anchor_beta": 1,
+            "anchor": "ru-stress",
+            "finite_differences": [
+              {
+                "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                "metric": "eos",
+                "signed_gate_step": 0.125,
+                "autograd": 0.8843612670898438,
+                "central_difference": 0.9636955261230469,
+                "absolute_error": 0.07933425903320312,
+                "negative_value": 5.650442123413086,
+                "positive_value": 5.891366004943848,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                "metric": "audio_kl",
+                "signed_gate_step": 0.125,
+                "autograd": -0.28637537360191345,
+                "central_difference": -0.5211277008056641,
+                "absolute_error": 0.2347523272037506,
+                "negative_value": 6.285459041595459,
+                "positive_value": 6.155177116394043,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                "metric": "eos",
+                "signed_gate_step": 0.25,
+                "autograd": 0.8843612670898438,
+                "central_difference": 0.4683876037597656,
+                "absolute_error": 0.4159736633300781,
+                "negative_value": 5.6495513916015625,
+                "positive_value": 5.883745193481445,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                "metric": "audio_kl",
+                "signed_gate_step": 0.25,
+                "autograd": -0.28637537360191345,
+                "central_difference": -0.43322086334228516,
+                "absolute_error": 0.1468454897403717,
+                "negative_value": 6.258906841278076,
+                "positive_value": 6.042296409606934,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                "metric": "eos",
+                "signed_gate_step": 0.125,
+                "autograd": 0.7143707275390625,
+                "central_difference": 1.2279014587402344,
+                "absolute_error": 0.5135307312011719,
+                "negative_value": 5.58343505859375,
+                "positive_value": 5.890410423278809,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                "metric": "audio_kl",
+                "signed_gate_step": 0.125,
+                "autograd": -0.3021218180656433,
+                "central_difference": -0.21966934204101562,
+                "absolute_error": 0.08245247602462769,
+                "negative_value": 6.188633918762207,
+                "positive_value": 6.133716583251953,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                "metric": "eos",
+                "signed_gate_step": 0.25,
+                "autograd": 0.7143707275390625,
+                "central_difference": 0.46714019775390625,
+                "absolute_error": 0.24723052978515625,
+                "negative_value": 5.6502532958984375,
+                "positive_value": 5.883823394775391,
+                "within_predeclared_tolerance": true
+              },
+              {
+                "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                "metric": "audio_kl",
+                "signed_gate_step": 0.25,
+                "autograd": -0.3021218180656433,
+                "central_difference": -0.3976879119873047,
+                "absolute_error": 0.09556609392166138,
+                "negative_value": 6.2636871337890625,
+                "positive_value": 6.06484317779541,
+                "within_predeclared_tolerance": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "history": "ru-stress",
+        "case": "ru-no",
+        "frames": 3,
+        "history_identity": {
+          "frames": 3,
+          "codebooks": 16,
+          "dtype": "torch.int64",
+          "sha256": "7aab312c5de2679cde14b4e10e7010e15f177fdc197775278673e10db10c2935"
+        },
+        "anchors": [
+          {
+            "decisions": [
+              {
+                "zero_gate_exact": true,
+                "metrics": [
+                  {
+                    "value": -17.900171279907227,
+                    "backward_peak_allocated_bytes": 5038148096,
+                    "metric": "eos",
+                    "backward_peak_reserved_bytes": 5922357248,
+                    "prefill_gradient_norm": 113.64155578613281,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 1.465939998626709
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 1.0730769634246826
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 1.071380615234375
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0.9948081970214844
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0.6401163935661316
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.6348212957382202
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.535103976726532
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0.5151345729827881
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.5108749866485596
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.4974417984485626
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0.4940176010131836
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 0.4736274182796478
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0.4559333920478821
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.35966140031814575
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.31550735235214233
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.30458274483680725
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": 0.3025282621383667
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0.26443570852279663
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.18449273705482483
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.17403481900691986
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 0.028439069166779518
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  },
+                  {
+                    "value": 0,
+                    "backward_peak_allocated_bytes": 5026807808,
+                    "metric": "audio_kl",
+                    "backward_peak_reserved_bytes": 5922357248,
+                    "prefill_gradient_norm": 0.000001831695158216462,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 1.3278315336151536e-8
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": -1.2930294168711498e-8
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": -1.1169849045700175e-8
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": -1.0402273709075871e-8
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": -9.798828415341632e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 7.816460367848777e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": -6.44894360135595e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 3.536485992938765e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": -3.2001685745797204e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 3.129491554787478e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 3.1134255173981273e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": -2.6457751545194697e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 2.3929094261632144e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": -2.130675635925172e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": -1.76879066948743e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": -1.7179819788992745e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": -1.4628924738246951e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 1.0382602555480958e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": -7.548400793311316e-10
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": -3.687772309746151e-10
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 2.5884797083541855e-10
+                      }
+                    ],
+                    "interpretation": "stationary self-KL; floating-point residual is not an importance ranking"
+                  }
+                ],
+                "decision": 0
+              },
+              {
+                "zero_gate_exact": true,
+                "metrics": [
+                  {
+                    "value": -13.458694458007812,
+                    "backward_peak_allocated_bytes": 5353518592,
+                    "metric": "eos",
+                    "backward_peak_reserved_bytes": 5928648704,
+                    "prefill_gradient_norm": 51.523990631103516,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 0.561670184135437
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.5311245918273926
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0.3953116834163666
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0.3575915992259979
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0.3280809819698334
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": 0.31108012795448303
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.28311872482299805
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0.27111202478408813
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0.2633479833602905
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.2197292447090149
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0.16908226907253265
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.15998800098896027
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.13809600472450256
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.12097428739070892
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0.10593152791261673
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.057458650320768356
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 0.044225551187992096
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.032804470509290695
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": -0.032324522733688354
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.02382785454392433
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 0.011311730369925499
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  },
+                  {
+                    "value": 0,
+                    "backward_peak_allocated_bytes": 5316422144,
+                    "metric": "audio_kl",
+                    "backward_peak_reserved_bytes": 5928648704,
+                    "prefill_gradient_norm": 0.0000035866985399479745,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 1.3894815076298528e-8
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": -1.2342121991082422e-8
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 1.195537446818662e-8
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 1.0753538504104654e-8
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": -7.3688180002307035e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": -6.731541102311667e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": -6.464222046531631e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 6.323930712426318e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 6.26465812558763e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": -6.142569120015651e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 5.574584349687939e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": -5.1481170437739365e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 3.867594244866268e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": -3.5585208113531053e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 3.4525602377044606e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": -2.577003499482089e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 2.3252253456007566e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 2.1940609329362815e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": -1.327652432436821e-9
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 5.458450358375444e-10
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 5.107216316524443e-10
+                      }
+                    ],
+                    "interpretation": "stationary self-KL; floating-point residual is not an importance ranking"
+                  }
+                ],
+                "decision": 3
+              }
+            ],
+            "post_scope_repeat_exact": true,
+            "absolute_anchor_beta": 0,
+            "anchor": "base",
+            "finite_differences": []
+          },
+          {
+            "decisions": [
+              {
+                "zero_gate_exact": true,
+                "metrics": [
+                  {
+                    "value": -3.3068275451660156,
+                    "backward_peak_allocated_bytes": 5038148096,
+                    "metric": "eos",
+                    "backward_peak_reserved_bytes": 5922357248,
+                    "prefill_gradient_norm": 13.905837059020996,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 0.20369896292686462
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 0.14193430542945862
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.1013292744755745
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0.09783406555652618
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": -0.09778710454702377
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0.08607473969459534
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.048113107681274414
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": -0.04617917537689209
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0.04039788991212845
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.03837837278842926
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.03645031899213791
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": -0.0318635031580925
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.030044637620449066
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": -0.025901000946760178
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.024252913892269135
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.023254254832863808
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.016929667443037033
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.009946739301085472
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": -0.008451835252344608
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.0037919250316917896
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0.0019420692697167397
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  },
+                  {
+                    "value": 3.8170199394226074,
+                    "backward_peak_allocated_bytes": 5026807808,
+                    "metric": "audio_kl",
+                    "backward_peak_reserved_bytes": 5922357248,
+                    "prefill_gradient_norm": 67.32005310058594,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 2.226128578186035
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 1.5874725580215454
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 1.354336142539978
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 1.2965525388717651
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.6284433007240295
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.5315476059913635
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.3651697039604187
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.31616878509521484
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.28570759296417236
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.28133532404899597
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0.25474315881729126
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.24415472149848938
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0.19389009475708008
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": -0.18431231379508972
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.13299787044525146
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0.12999512255191803
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.1226063072681427
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0.07882630825042725
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": -0.06359653919935226
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.05616141855716705
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 0.055150289088487625
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  }
+                ],
+                "decision": 0
+              },
+              {
+                "zero_gate_exact": true,
+                "metrics": [
+                  {
+                    "value": 8.056791305541992,
+                    "backward_peak_allocated_bytes": 5353518592,
+                    "metric": "eos",
+                    "backward_peak_reserved_bytes": 5928648704,
+                    "prefill_gradient_norm": 63.455284118652344,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 1.1553272008895874
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 1.0887608528137207
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0.7601732015609741
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0.6778205633163452
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.5708747506141663
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.4752611517906189
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.4083344638347626
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": -0.29214245080947876
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": -0.28267812728881836
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.25654080510139465
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.22672949731349945
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": -0.18736234307289124
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.17724165320396423
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0.15203212201595306
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.1475829780101776
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.13891355693340302
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0.12177179753780365
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.12034761905670166
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": -0.0862448439002037
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0.07491129636764526
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.05444807559251785
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  },
+                  {
+                    "value": 8.111163139343262,
+                    "backward_peak_allocated_bytes": 5316422144,
+                    "metric": "audio_kl",
+                    "backward_peak_reserved_bytes": 5928648704,
+                    "prefill_gradient_norm": 25.425580978393555,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": -0.3674076199531555
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": -0.3106367588043213
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0.2644262909889221
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": -0.2404029667377472
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": -0.22928300499916077
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": -0.20398373901844025
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": -0.17962493002414703
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": -0.15321384370326996
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": -0.15135112404823303
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": -0.14580027759075165
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": 0.14013980329036713
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": -0.09475693106651306
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": -0.0904640406370163
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": -0.08327978849411011
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0.08091671764850616
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": -0.07205384969711304
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": -0.05718318372964859
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": -0.055335525423288345
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": -0.04341036081314087
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 0.040849171578884125
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.004977198783308268
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  }
+                ],
+                "decision": 3
+              }
+            ],
+            "post_scope_repeat_exact": true,
+            "absolute_anchor_beta": 1,
+            "anchor": "ru-stress",
+            "finite_differences": []
+          }
+        ]
+      },
+      {
+        "history": "base",
+        "case": "ru-ladno",
+        "frames": 12,
+        "history_identity": {
+          "frames": 12,
+          "codebooks": 16,
+          "dtype": "torch.int64",
+          "sha256": "ae07f43c982094fe9fb5f5ee073086ab2bbc226f26206c86326b52d95da7da26"
+        },
+        "anchors": [
+          {
+            "decisions": [
+              {
+                "zero_gate_exact": true,
+                "metrics": [
+                  {
+                    "value": -20.107913970947266,
+                    "backward_peak_allocated_bytes": 5038148096,
+                    "metric": "eos",
+                    "backward_peak_reserved_bytes": 5962203136,
+                    "prefill_gradient_norm": 26.874340057373047,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 0.2968641519546509
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.28032052516937256
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0.26329463720321655
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0.26107197999954224
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0.25608423352241516
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 0.23477384448051453
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": 0.23136544227600098
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0.23030731081962585
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0.2254599928855896
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0.21476000547409058
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0.1607862412929535
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.1593349725008011
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.15151938796043396
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.13266852498054504
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.09065990149974823
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.08120813965797424
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.061362314969301224
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.05764062702655792
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.04862206056714058
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.03543614596128464
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 0.006742899306118488
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  },
+                  {
+                    "value": 0,
+                    "backward_peak_allocated_bytes": 5026807808,
+                    "metric": "audio_kl",
+                    "backward_peak_reserved_bytes": 5962203136,
+                    "prefill_gradient_norm": 0,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 0
+                      }
+                    ],
+                    "interpretation": "stationary self-KL; floating-point residual is not an importance ranking"
+                  }
+                ],
+                "decision": 0
+              },
+              {
+                "zero_gate_exact": true,
+                "metrics": [
+                  {
+                    "value": -1.674325942993164,
+                    "backward_peak_allocated_bytes": 6327355904,
+                    "metric": "eos",
+                    "backward_peak_reserved_bytes": 6425673728,
+                    "prefill_gradient_norm": 11.884243965148926,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": -0.18279489874839783
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": -0.11985698342323303
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": -0.0785580649971962
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.07003697752952576
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.03688782826066017
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.027275217697024345
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.024623515084385872
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": -0.020376170054078102
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.019237661734223366
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": -0.018079614266753197
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0.016743678599596024
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.016360076144337654
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": -0.016013409942388535
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": -0.01336953416466713
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.01231253519654274
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.012199817225337029
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": -0.011235770769417286
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": -0.008949020877480507
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": -0.008725054562091827
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": -0.0026848376728594303
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": -0.0024720090441405773
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  },
+                  {
+                    "value": 0,
+                    "backward_peak_allocated_bytes": 6289855488,
+                    "metric": "audio_kl",
+                    "backward_peak_reserved_bytes": 6425673728,
+                    "prefill_gradient_norm": 0,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": 0
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 0
+                      }
+                    ],
+                    "interpretation": "stationary self-KL; floating-point residual is not an importance ranking"
+                  }
+                ],
+                "decision": 12
+              }
+            ],
+            "post_scope_repeat_exact": true,
+            "absolute_anchor_beta": 0,
+            "anchor": "base",
+            "finite_differences": []
+          },
+          {
+            "decisions": [
+              {
+                "zero_gate_exact": true,
+                "metrics": [
+                  {
+                    "value": -3.383336067199707,
+                    "backward_peak_allocated_bytes": 5038148096,
+                    "metric": "eos",
+                    "backward_peak_reserved_bytes": 5962203136,
+                    "prefill_gradient_norm": 16.578676223754883,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 0.29606109857559204
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 0.1905081868171692
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0.14269933104515076
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0.13733990490436554
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0.09175027906894684
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.08320506662130356
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": -0.07075884193181992
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.06701813638210297
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0.06445124000310898
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.05604466795921326
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.05358800292015076
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": -0.052935779094696045
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.047245852649211884
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": -0.04499756544828415
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.035307519137859344
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.02063293382525444
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.019685503095388412
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": -0.012919235974550247
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.012028234079480171
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.005244438536465168
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": -0.0018889596685767174
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  },
+                  {
+                    "value": 5.18320894241333,
+                    "backward_peak_allocated_bytes": 5026807808,
+                    "metric": "audio_kl",
+                    "backward_peak_reserved_bytes": 5962203136,
+                    "prefill_gradient_norm": 75.70571899414062,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 2.4339709281921387
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 1.738204002380371
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 1.4941871166229248
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 1.447432041168213
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.616165280342102
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.5890126824378967
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.36869195103645325
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.3186933994293213
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.314161479473114
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": 0.31029877066612244
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.300850510597229
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": -0.2555125653743744
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0.19586077332496643
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.18601921200752258
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.1393079161643982
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": 0.12935245037078857
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.11469787359237671
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0.08980583399534225
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": -0.08256832510232925
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": 0.061916593462228775
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.05393611639738083
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  }
+                ],
+                "decision": 0
+              },
+              {
+                "zero_gate_exact": true,
+                "metrics": [
+                  {
+                    "value": -3.9727869033813477,
+                    "backward_peak_allocated_bytes": 6327355904,
+                    "metric": "eos",
+                    "backward_peak_reserved_bytes": 6425673728,
+                    "prefill_gradient_norm": 6.093651294708252,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": 0.11811993271112442
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": -0.11231304705142975
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": 0.11136922985315323
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0.0908123105764389
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": 0.07680737227201462
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": 0.041941896080970764
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.03210173547267914
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": 0.023352304473519325
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.019680963829159737
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": 0.018696730956435204
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": 0.011813229881227016
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": -0.00800279900431633
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.0078106955625116825
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": 0.006770956330001354
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": -0.004288886673748493
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": 0.004050860181450844
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": -0.003944717347621918
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": -0.0038693593814969063
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": -0.0035787331871688366
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": -0.003534551477059722
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.00310647115111351
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  },
+                  {
+                    "value": 0.34554681181907654,
+                    "backward_peak_allocated_bytes": 6289855488,
+                    "metric": "audio_kl",
+                    "backward_peak_reserved_bytes": 6425673728,
+                    "prefill_gradient_norm": 2.0777480602264404,
+                    "ranking": [
+                      {
+                        "tensor": "talker.model.layers.2.mlp.down_proj.weight",
+                        "signed_derivative": 0.034811414778232574
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+                        "signed_derivative": -0.025542233139276505
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.v_proj.weight",
+                        "signed_derivative": 0.02525598555803299
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+                        "signed_derivative": -0.017908157780766487
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.up_proj.weight",
+                        "signed_derivative": 0.013906314969062805
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.k_proj.weight",
+                        "signed_derivative": 0.010531316511332989
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.q_proj.weight",
+                        "signed_derivative": 0.007677671033889055
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.k_proj.weight",
+                        "signed_derivative": -0.007617606781423092
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.k_proj.weight",
+                        "signed_derivative": -0.005760613828897476
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.gate_proj.weight",
+                        "signed_derivative": -0.004967751447111368
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.o_proj.weight",
+                        "signed_derivative": -0.004953755997121334
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.v_proj.weight",
+                        "signed_derivative": -0.004930396564304829
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+                        "signed_derivative": -0.0037047634832561016
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.self_attn.q_proj.weight",
+                        "signed_derivative": 0.003370853839442134
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.down_proj.weight",
+                        "signed_derivative": -0.0031192651949822903
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.mlp.up_proj.weight",
+                        "signed_derivative": -0.002790603321045637
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.up_proj.weight",
+                        "signed_derivative": -0.002313761506229639
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.self_attn.v_proj.weight",
+                        "signed_derivative": -0.0022659404203295708
+                      },
+                      {
+                        "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+                        "signed_derivative": 0.001873999834060669
+                      },
+                      {
+                        "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+                        "signed_derivative": 0.0013892026618123055
+                      },
+                      {
+                        "tensor": "talker.model.layers.1.mlp.down_proj.weight",
+                        "signed_derivative": -0.0006859039422124624
+                      }
+                    ],
+                    "interpretation": "local signed gate sensitivity, not causal evidence"
+                  }
+                ],
+                "decision": 12
+              }
+            ],
+            "post_scope_repeat_exact": true,
+            "absolute_anchor_beta": 1,
+            "anchor": "ru-stress",
+            "finite_differences": []
+          }
+        ]
+      }
+    ],
+    "ranking_scope": "exploratory_signed_dynamic_perturbations",
+    "materialized_probes": [
+      {
+        "dynamic_same_signed_step_metrics": {
+          "eos": -12.116691589355469,
+          "audio_kl": 0.0015380177646875381
+        },
+        "absolute_beta": 0.25,
+        "tensor": "talker.model.layers.2.self_attn.q_proj.weight",
+        "signed_change": 0.25,
+        "materialized_minus_dynamic": {
+          "eos": -0.08804130554199219,
+          "audio_kl": -0.0003956500440835953
+        },
+        "anchor": "base",
+        "interpretation": "materialized BF16 edit; not assumed dynamic-equivalent or causally sufficient",
+        "metrics": {
+          "eos": -12.204732894897461,
+          "audio_kl": 0.0011423677206039429
+        }
+      },
+      {
+        "dynamic_same_signed_step_metrics": {
+          "eos": 5.6502532958984375,
+          "audio_kl": 6.2636871337890625
+        },
+        "absolute_beta": 0.75,
+        "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+        "signed_change": -0.25,
+        "materialized_minus_dynamic": {
+          "eos": 0.003429412841796875,
+          "audio_kl": 0.04949188232421875
+        },
+        "anchor": "ru-stress",
+        "interpretation": "materialized BF16 edit; not assumed dynamic-equivalent or causally sufficient",
+        "metrics": {
+          "eos": 5.653682708740234,
+          "audio_kl": 6.313179016113281
+        }
+      }
+    ],
+    "base_restored": true,
+    "scope": "real_model_gradient_path",
+    "parameter_flags_restored": true,
+    "hooks_restored": true,
+    "status": "pass",
+    "fd_tolerance": {
+      "absolute": 0.25,
+      "relative": 0.3
+    }
+  },
+  "window": {
+    "started_utc": "2026-12-02T01:44:41.679203+00:00",
+    "budget_seconds": 1800,
+    "jobs": [
+      {
+        "name": "cuda-preflight",
+        "returncode": 0,
+        "stopped_by": null,
+        "peak_gpu_bytes": 205520896,
+        "peak_rss_bytes": 688705536,
+        "peak_memory": {
+          "rss_available_bytes": 44786581504,
+          "pagefile_used_bytes": 5384843264,
+          "pagefile_total_bytes": 108474490880,
+          "commit_used_bytes": 199300636672,
+          "commit_limit_bytes": 245746745344,
+          "commit_peak_bytes": 262159224832,
+          "commit_page_size_bytes": 4096
+        },
+        "commit_measurement_source": "GetPerformanceInfo",
+        "minimum_commit_headroom_bytes": 46446108672,
+        "monitor_error": null
+      },
+      {
+        "name": "attention-localization",
+        "returncode": 0,
+        "stopped_by": null,
+        "peak_gpu_bytes": 7161774080,
+        "peak_rss_bytes": 5288755200,
+        "peak_memory": {
+          "rss_available_bytes": 45537992704,
+          "pagefile_used_bytes": 5384130560,
+          "pagefile_total_bytes": 108474490880,
+          "commit_used_bytes": 214360961024,
+          "commit_limit_bytes": 245746745344,
+          "commit_peak_bytes": 262159224832,
+          "commit_page_size_bytes": 4096
+        },
+        "commit_measurement_source": "GetPerformanceInfo",
+        "minimum_commit_headroom_bytes": 31385784320,
+        "monitor_error": null
+      }
+    ],
+    "scope": "research_only",
+    "minimum_commit_headroom_bytes": 31385784320,
+    "preflight_memory": {
+      "rss_available_bytes": 44786581504,
+      "pagefile_used_bytes": 5384843264,
+      "pagefile_total_bytes": 108474490880,
+      "commit_used_bytes": 196496994304,
+      "commit_limit_bytes": 245746745344,
+      "commit_peak_bytes": 262159224832,
+      "commit_page_size_bytes": 4096,
+      "commit_source": "GetPerformanceInfo"
+    },
+    "preflight_commit_headroom_bytes": 49249751040,
+    "elapsed_seconds": 1004.2659999998286
+  },
+  "postflight_audit": {
+    "score_rows_recomputed": 463,
+    "trajectory_payload_bindings_checked": 48,
+    "final_base_repeat_exact": true,
+    "resident_checks": 1,
+    "gradient_artifact_bindings_rehashed": 12
+  },
+  "development": [
+    {
+      "case": "ru-stress-contrast",
+      "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+      "seed": 65,
+      "frames": 60,
+      "samples": 115082,
+      "sample_rate": 24000,
+      "stop_reason": "EOS",
+      "listening": "not_assessed"
+    },
+    {
+      "case": "ru-muka-acute",
+      "text": "Он произнёс слово му́ка.",
+      "seed": 65,
+      "frames": 35,
+      "samples": 67124,
+      "sample_rate": 24000,
+      "stop_reason": "EOS",
+      "listening": "not_assessed"
+    },
+    {
+      "case": "ru-muka-final",
+      "text": "Он произнёс слово мука́.",
+      "seed": 65,
+      "frames": 31,
+      "samples": 59452,
+      "sample_rate": 24000,
+      "stop_reason": "EOS",
+      "listening": "not_assessed"
+    },
+    {
+      "case": "ru-atlas-acute",
+      "text": "Он открыл географический а́тлас.",
+      "seed": 65,
+      "frames": 44,
+      "samples": 84388,
+      "sample_rate": 24000,
+      "stop_reason": "EOS",
+      "listening": "not_assessed"
+    },
+    {
+      "case": "ru-atlas-final",
+      "text": "Она выбрала шёлковый атла́с.",
+      "seed": 65,
+      "frames": 41,
+      "samples": 78633,
+      "sample_rate": 24000,
+      "stop_reason": "EOS",
+      "listening": "not_assessed"
+    },
+    {
+      "case": "ru-plachu-acute",
+      "text": "Я пла́чу от боли.",
+      "seed": 65,
+      "frames": 27,
+      "samples": 51780,
+      "sample_rate": 24000,
+      "stop_reason": "EOS",
+      "listening": "not_assessed"
+    },
+    {
+      "case": "ru-plachu-final",
+      "text": "Я плачу́ по счёту.",
+      "seed": 65,
+      "frames": 27,
+      "samples": 51780,
+      "sample_rate": 24000,
+      "stop_reason": "EOS",
+      "listening": "not_assessed"
+    },
+    {
+      "case": "ru-mgu-long",
+      "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.",
+      "seed": 65,
+      "frames": 100,
+      "samples": 191654,
+      "sample_rate": 24000,
+      "stop_reason": "EOS",
+      "listening": "not_assessed"
+    },
+    {
+      "case": "en-all-right",
+      "text": "All right.",
+      "seed": 65,
+      "frames": 16,
+      "samples": 30683,
+      "sample_rate": 24000,
+      "stop_reason": "EOS",
+      "listening": "not_assessed"
+    },
+    {
+      "case": "ru-natural-ending",
+      "text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+      "seed": 65,
+      "frames": 72,
+      "samples": 138104,
+      "sample_rate": 24000,
+      "stop_reason": "EOS",
+      "listening": "not_assessed"
+    }
+  ],
+  "pending": [
+    "D human listening",
+    "targeted causal/random/norm-matched edits and free generation",
+    "counterfactual WAVs",
+    "independent D seeds conditional on positive development listening",
+    "held-out remains sealed"
+  ]
+}

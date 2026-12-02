@@ -61,6 +61,10 @@ are identified in the tracked receipts by SHA-256.
 
 The later native EOS/voice research is tracked separately in the
 [research consolidation](reports/qwen3-tts-research-consolidation-20261128.md).
+The upstream [December 2 D/gradient research](reports/astra-attention-localization-cmp50hx-20261202.md)
+adds ten unassessed D development WAVs and qualified early-target gradient
+measurements on full saved histories. It is not a causal speech correction
+or a native/production promotion; R1 remains NO-GO.
 It found semantic failures in the phase-2 A/B/C/F listening set, including one
 voice drift, one truncated `проце` ending and one silent batch output. These
 findings keep R1 quality promotion conditional. Base's better behaviour on the

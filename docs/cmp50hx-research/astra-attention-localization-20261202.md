@@ -1,7 +1,12 @@
 # Attention localization and real-model gradient qualification
 
-Status: CPU preparation implemented; new GPU authorization pending. No new D
-WAV, real-Qwen gradient parity, gradient ranking or causal correction is claimed.
+Status: first authorized window completed in 16m44.266s. Ten new D development
+WAVs and real-Qwen gradient qualification completed; human listening is pending.
+See the [executed report](../reports/astra-attention-localization-cmp50hx-20261202.md)
+and its canonical receipt/full signed measurements. Twenty exploratory FD
+checks passed; all six anchor/history cells and exact restored Base passed.
+No causal speech correction is claimed. This protocol preserves the frozen
+execution contract below; the completed authorization is not reusable.
 The [frozen first-window plan](astra-attention-localization-plan-20261202.json)
 is SHA-256 `7941985475c3ba2a7a15c7ec025ad0e473ad708a21161cbce79fb77793e53205`.
 Research only; R1 NO-GO. Production pins, ABI, QTB, original checkpoints and
@@ -122,8 +127,8 @@ and resource supervisor are reused. The new helper owns the frozen D schedule
 and control bindings; the new qualification harness owns capture, backward,
 numerical comparisons and failure receipts. It adds no second generator,
 training framework, checkpoint exporter or production configuration. The
-larger harness is necessary to distinguish actual real-model qualification
-from synthetic success; its GPU behavior remains explicitly unverified.
+larger harness distinguishes actual real-model qualification from synthetic
+success; its scoped GPU behavior is now verified in the executed report.
 
 ## Subsequent requested work, not covered by first-window completion
 
@@ -137,9 +142,10 @@ required reference conditioning. Preserve failed qualification evidence.
 
 Only after a projection is causally supported proceed to actual head/GQA
 mapping or rank-16 QR/SVD directions, not dense SVD or all-196-target search.
-Separately freeze marked/unmarked/alternative-stress counterfactuals for
-мука/атлас/плачу with tokenizer traces and combining-mark positions. U+0301
-placement is already correct; pronunciation causality remains unestablished.
+The [marked/unmarked/alternative-stress corpus](astra-stress-counterfactuals-20261202.json)
+and [CPU tokenizer traces](../reports/astra-stress-tokenization-20261202.json)
+are now frozen; their paired counterfactual WAVs are not_run. U+0301 placement
+is correct; pronunciation causality remains unestablished.
 Keep phonemes, stress and vowel duration distinct. A03's intact abrupt tail
 belongs to separate DSP work, not missing-text or weight-correction evidence.
 
