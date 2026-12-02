@@ -166,6 +166,9 @@ def completion_status(result: dict[str, Any]) -> str:
     if ("gradient_qualification" in result
             and result["gradient_qualification"].get("status") != "pass"):
         return "incomplete_gradient_qualification"
+    if ("targeted_interventions" in result
+            and result["targeted_interventions"].get("status") != "pass"):
+        return "incomplete_targeted_interventions"
     counts = result.get("expected_counts", {"free": 8, "forced": 16})
     if (
         not counts
@@ -335,6 +338,7 @@ def main() -> None:
         helper_name = {
             "selective-refinement-v1": "qwen_lora_refinement.py",
             "attention-localization-v1": "qwen_attention_localization.py",
+            "targeted-interventions-v1": "qwen_targeted_interventions.py",
         }.get(plan.get("campaign"))
         refinement = load_script(helper_name) if helper_name else None
         cases = (
@@ -358,6 +362,14 @@ def main() -> None:
             result["scripts"].extend(
                 runner.artifact(Path(__file__).with_name(name)) for name in (
                     "qwen_lora_refinement.py", "research_qwen_gradients.py",
+                    "qwen_gradient_qualification.py",
+                )
+            )
+        if plan.get("campaign") == "targeted-interventions-v1":
+            result["targeted_interventions"] = {"status": "not_run"}
+            result["scripts"].extend(
+                runner.artifact(Path(__file__).with_name(name)) for name in (
+                    "research_qwen_interventions.py", "research_qwen_gradients.py",
                     "qwen_gradient_qualification.py",
                 )
             )
@@ -547,6 +559,16 @@ def main() -> None:
                 break
         pilot.restore_and_verify()
         result["base_restored"] = True
+        if plan.get("campaign") == "targeted-interventions-v1":
+            assert refinement is not None
+            result["targeted_interventions"] = refinement.run_interventions(
+                tts=tts, pilot=pilot, runner=runner, legacy=sys.modules[__name__],
+                prompt=prompt, cases=cases, generation=original["generation"],
+                histories=histories, controls=controls, configs=configs,
+                identities=identities, plan=plan, output=output / "targeted",
+                deadline=started + plan["limits"]["soft_stop_seconds"],
+            )
+            runner.write_json(output / "results.json", result)
         if "gradient_qualification" in plan and not result.get("soft_deadline_reached"):
             from qwen_gradient_qualification import run_qualification
 
