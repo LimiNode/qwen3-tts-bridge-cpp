@@ -3,6 +3,34 @@
 Status: research-only evidence and tools; no production defaults, model pins, ABI,
 QTB protocol, or release disposition are changed by this handoff.
 
+December 2 subsequent window: [real materialized projection interventions](../reports/astra-targeted-interventions-cmp50hx-20261202.md)
+completed all six frozen states in22m32.687s, including CUDA preflight.
+Exact Base replacements of L1 Attention O and MLP gate, their pair, one
+shape/type-matched alternative-layer pair and one realized-BF16 norm-matched
+random-direction pair were compared with an exact RU self-replacement.
+All52 trajectories/208 payload bindings,935 recorded FP32 raw-score rows and
+120 independent paired metrics passed CPU postflight. All selected/full
+resident restoration and six post-forced free repeats are exact. No-op RU and
+Base own-history controls reproduce saved trajectories.
+
+The pair extends free Нет.3->11 frames (single removals5; random group4;
+norm control2), but Ладно.2->4, and both short-history EOS log odds remain
+strongly positive. Audio-only KL to Base increases rather than recovering
+Base distributions. These are scoped causal metric effects, not a speech fix
+or universal mechanism. Random-group norms differ and only one group/direction
+draw was tested. All24 new free candidates require human listening; raw WAVs
+and exact texts are in `run-001/listening-targeted/01-short` and
+`02-development` under the new receipt's artifact root. No DSP or transferred
+verdicts. R1 remains NO-GO; no D independent seeds, held-out, checkpoint export,
+head/neuron sweep or production changes. The completed window is not reusable.
+
+Working research interpreter remains
+`E:/_repoz/qwen3-tts-bridge-cpp/.tmp/source-lab-20261129/venv/Scripts/python.exe`.
+Use the [frozen protocol and actual commands](astra-targeted-interventions-20261202.md)
+and [complete compact comparison](../reports/astra-targeted-intervention-measurements-20261202.json).
+The earlier D/gradient result below is a separate preceding campaign; its
+failed human development gate is preserved and not reversed.
+
 December 2 executed result: [D development and real gradient qualification](../reports/astra-attention-localization-cmp50hx-20261202.md)
 completed in a separately authorized 16m44.266s CMP window. Ten new D WAVs
 have matched prefill conditioning against reused beta=.35 controls. The
@@ -19,8 +47,9 @@ restored Base passed. The linked measurements retain all504 signed scores
 across21 targets, including the leading L1 MLP gate derivative rather than
 only Attention. Dynamic/materialized BF16 differences are recorded separately.
 This qualifies the exact Talker-tape gradient path, not a causal speech fix.
-Counterfactual inputs/tokenizer traces are frozen; counterfactual WAVs and
-targeted causal/random/norm controls remain not_run. The completed GPU budget
+Counterfactual inputs/tokenizer traces are frozen; counterfactual WAVs remain
+not_run. At that earlier snapshot targeted causal/random/norm controls were
+not_run; their subsequent execution is recorded above. The completed GPU budget
 is not reusable. See the [frozen protocol](astra-attention-localization-20261202.md)
 for commands and the known unrelated full-suite failure. ASTRA-READY and
 production promotion are not implied.

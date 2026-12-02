@@ -1,7 +1,10 @@
 # Materialized projection interventions: first bounded causal comparison
 
-Status: prepared protocol; execution requires completed CPU checks and resource
-preflight. The user authorized one new30-minute CMP window after preparation.
+Status: executed frozen protocol. The separately authorized window completed
+in1352.687s including CUDA preflight; see the
+[canonical result](../reports/astra-targeted-interventions-cmp50hx-20261202.md).
+All six states/52 trajectories completed; human listening is not_assessed.
+The user-authorized30-minute CMP window is completed and not reusable.
 Research only, R1 NO-GO. Production pins, ABI, QTB, frozen R1 and original
 checkpoints remain unchanged. No model export, D independent seeds or held-out.
 
@@ -87,3 +90,33 @@ Require the new free WAVs to be listened to before claiming intelligibility,
 voice retention or stress preservation. No head/GQA/neuron/direction search
 is started in this window. A projection-local result does not justify a
 universal EOS cause or production promotion.
+
+## Actual commands and source boundaries
+
+The frozen JSON plan was published before execution at
+`fa7dadccd30035a42233e5ae804d5fc0ddbf0cc5`, SHA-256
+`9f2823d152587cd986975d6960d45d354815502b5f25108dd7f87b52529c04b2`.
+The local supervisor plan preserves exact paths/commands and is bound by the
+canonical receipt. Research interpreter:
+
+```text
+E:/_repoz/qwen3-tts-bridge-cpp/.tmp/source-lab-20261129/venv/Scripts/python.exe
+```
+
+Run from the `research/astra-causal-lab` worktree. These are historical commands,
+not permission to run a second window:
+
+```powershell
+& $ResearchPython -E -s scripts/run-source-lab-window.py `
+  --plan E:/_repoz/qwen3-tts-bridge-cpp/.tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/window-plan-001.json `
+  --seconds 1800
+
+& $ResearchPython -E -s scripts/audit-qwen-targeted-interventions.py `
+  --campaign E:/_repoz/qwen3-tts-bridge-cpp/.tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign `
+  --output E:/_repoz/qwen3-tts-bridge-cpp/.tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/postflight-audit.json
+```
+
+The CPU auditor was refined after generation to verify recorded FP32 metrics
+exactly and separately report independent FP64 probability drift. Its exact
+source hash is bound in the postflight result. Frozen generator/helper/input
+hashes still match the generation-time receipt. No model/GPU rerun was used.

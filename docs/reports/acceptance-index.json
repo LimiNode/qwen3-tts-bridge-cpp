@@ -3,6 +3,14 @@
   "generated_at": "2026-12-02",
   "canonical_receipts": [
     {
+      "acceptance_id": "astra-targeted-interventions-cmp50hx-20261202",
+      "receipt": "docs/reports/astra-targeted-interventions-cmp50hx-20261202.json",
+      "model_family": "other",
+      "backend": "upstream",
+      "human_listening": "not_run",
+      "release_status": "blocked"
+    },
+    {
       "acceptance_id": "astra-attention-localization-cmp50hx-20261202",
       "receipt": "docs/reports/astra-attention-localization-cmp50hx-20261202.json",
       "model_family": "other",
