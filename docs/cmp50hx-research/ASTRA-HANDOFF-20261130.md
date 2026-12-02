@@ -3,6 +3,15 @@
 Status: research-only preparation; no production defaults, model pins, ABI,
 QTB protocol, or release disposition are changed by this handoff.
 
+December 2 preparation: [D development and Attention gradient
+qualification](astra-attention-localization-20261202.md) extends the existing
+runner, adds audio-only KL and prepares real-Qwen two-metric qualification
+on full saved histories. Ten beta=.35 controls have been rehashed for reuse;
+no new controls, D development WAVs or GPU gradients have been generated.
+New 30-minute GPU authorization is pending. CPU fixtures do not qualify the
+real gradient path. Targeted causal/random/norm controls and accent
+counterfactuals remain subsequent required work, not completed by preparation.
+
 December 1 follow-up: [selective refinement and CPU divergence
 analysis](astra-lora-refinement-20261201.md). C--F plus a matched beta=.35
 control and A/.35 development speech completed all 30 candidates in a
