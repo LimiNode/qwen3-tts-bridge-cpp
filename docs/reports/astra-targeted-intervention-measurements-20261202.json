@@ -1,5 +1,7 @@
 {
   "scope": "Complete frozen materialized intervention comparison, not speech acceptance",
+  "current_listening_report": "docs/reports/astra-targeted-interventions-listening-20261202.json",
+  "listening_snapshot_note": "Unchanged numerical/postflight rows preserve their generation-time not_assessed labels, not the current gate. Later user listening fails all12 short responses; development pronunciation/stress pass but group reference-voice fidelity fails. The linked report and canonical receipt own current observations.",
   "source_commit": "fa7dadccd30035a42233e5ae804d5fc0ddbf0cc5",
   "source_results": {
     "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\results.json",

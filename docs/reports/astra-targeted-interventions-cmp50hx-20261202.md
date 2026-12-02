@@ -1,7 +1,10 @@
 # Materialized LoRA projection interventions: first controlled comparison
 
-Status: frozen six-state research campaign completed; **new human listening not
-assessed**. **R1 NO-GO**. No production changes, checkpoint exports, broad sweep,
+Status: frozen six-state research campaign completed; subsequent **human
+listening failed**. No normal usable short reply among12 candidates;
+development pronunciation/stress pass, but group reference-voice fidelity
+fails. See the [scoped listening report](astra-targeted-interventions-listening-20261202.json).
+**R1 NO-GO**. No production changes, checkpoint exports, broad sweep,
 D independent seeds or held-out evaluation.
 
 The [canonical receipt](astra-targeted-interventions-cmp50hx-20261202.json) binds exact local payloads.
@@ -63,8 +66,8 @@ All24 candidates stopped by the original unmodified EOS mechanism.
 The pair changes free Нет. from3 to11 frames (each separate removal gives5);
 Ладно. changes2 to4, not the12-frame historical Base trajectory. A length
 equal to Base does **not** establish correct Нет., voice or full spoken text.
-Free stress/natural-ending waveforms require listening; neither frame count
-nor EOS is a proxy for pronunciation.
+Subsequent user listening below now assesses the free waveforms; neither
+frame count nor EOS is a proxy for pronunciation or usable speech.
 
 ## Matched histories: raw EOS/audio log odds and audio-only KL
 
@@ -121,14 +124,46 @@ Local packet:
 - `02-development`:same state order; odd/even files are the marked
   `Он произнёс слово за́мок, а затем слово замо́к.` contrast and
   `Ладно, проверка завершена. Теперь можно спокойно завершить работу.`.
-- Assess audibility, exact full words, phonemes/stress, reference voice,
-  naturalness and tail separately. All new candidates are **not_assessed**;
-  reference copies have no new rating. No prior verdict transfers.
+- At generation time all candidates were not_assessed. The current human
+  observations are now recorded below and in the tracked listening report;
+  reference copies have no new quality rating. No prior verdict transfers.
 
-The comparison supports a further bounded investigation of the selected
-pair/history interaction, conditional on listening and a separately frozen,
-authorized next experiment. It does not qualify a corrective model, justify
-a broad search, reverse D's failed development gate or unlock held-out data.
+## Human listening: short-response failure and development voice drift
+
+The original two bullets both named the packet root. The user subsequently
+corrected the second path explicitly to `02-development`; the first observation
+maps to the other paired folder, `01-short`. Preserve this clarification,
+rather than treating the two statements as conflicting assessments of one file.
+
+- `01-short`: all12 candidates are brief abnormal sounds or silence; the user
+  found **no normal usable reply**. No per-file split of silence versus noisy
+  sound was supplied, so none is invented. This includes unchanged RU and
+  both selected-pair tracks07/08. In particular,11 codec frames for Нет.
+  did **not** become a usable spoken Нет. All six states fail this tested
+  short-response gate.
+- `02-development`: pronunciation and stress are normal across the folder.
+  However, voice identity varies strongly **between tracks**, and the group
+  is poorly similar to the reference. This is a group-level voice failure,
+  not12 independently named voice failures or a claim that every phrase
+  changes voice internally. No per-file ranking, separate full-text/tail
+  assessment or sequential-contamination diagnosis was supplied.
+
+The positive pronunciation/stress verdict is retained separately from failed
+voice cloning; it is not an overall audio-quality pass. Reference00 copies
+have no new quality rating. All26 source/copy WAV pairs and299 frozen
+inventory files were rehashed unchanged. The original waveform/PCM/trace and
+generation-time not_assessed fields are preserved. The tracked listening
+report/canonical receipt own the current gate; compact numerical rows are
+explicitly marked as generation-time snapshots.
+
+The causal EOS/logit changes remain measured effects, but they did not deliver
+a human-qualified short-speech correction. Do not promote the selected pair
+or start independent-seed/held-out expansion based on codec length. Across-track
+voice drift does not prove a cache leak, failed restore or a new regression
+caused specifically by the edited weights: unchanged RU is also in this packet,
+and the user supplied no per-state voice comparison. Further mechanistic work
+requires a separately frozen protocol and authorization. No broad search,
+reversal of D's failed gate or held-out access follows from this feedback.
 
 ## Verification and limitations
 
@@ -146,6 +181,10 @@ CI initially found an optional NumPy import and Windows autocrlf of the
 hash-bound gradient report. Reused the existing optional fixture and pinned
 that report LF; no dependency or data hash was weakened. Exact `c99a1759`
 CI then passed8/8; later postflight/report HEAD must be checked independently.
+Exact generation-report HEAD `d2d18170546572b78639c54b66451af70c7517c7`
+subsequently also passed8/8. This later documentation-only listening update
+does not inherit that CI verdict. No GPU run or full-suite rerun accompanies
+the listening feedback; acceptance-contract validation is rerun.
 No local C++ rebuild; C++/production/pins/ABI/QTB are untouched. Full process
 restart, new independent-seed reliability, broad random controls, held-out
 acceptance, head/neuron localization and a qualified speech correction remain

@@ -400,18 +400,18 @@
     "restart": "not_run"
   },
   "human_listening": {
-    "status": "not_run",
-    "observer": "none",
+    "status": "fail",
+    "observer": "user",
     "recorded_at": "2026-12-02",
-    "scope": "24 exact new free candidate WAVs in listening-targeted/01-short and 02-development; two reference copies have no new rating. Forced-history audio is diagnostic-only, excluded from speech acceptance.",
+    "scope": "Paired free-generation packet: all12 candidates in 01-short have no normal usable reply; 02-development explicitly identified by the user's path clarification has normal pronunciation/stress across12 candidates but strong group-level voice instability and poor reference similarity. Reference00 copies have no new quality rating; no per-file silence/noise or voice ranking.",
     "criteria": {
-      "intelligibility": "not_assessed",
-      "voice_or_instruction": "not_assessed",
-      "artifacts": "not_assessed",
+      "intelligibility": "fail",
+      "voice_or_instruction": "fail",
+      "artifacts": "fail",
       "final_tail": "not_assessed",
       "sequential_contamination": "not_assessed"
     },
-    "notes": "All candidates remain not_assessed. Frame count, EOS, PCM energy and restored controls do not establish intelligibility, correct stress, voice identity or semantic completeness. No DSP or transferred historical listening verdict."
+    "notes": "See tracked astra-targeted-interventions-listening-20261202.json for exact per-file hashes, original wording and path clarification. Short responses are brief abnormal sounds or silence, not individually distinguished. Development pronunciation/stress pass is separate from failed voice fidelity at group level; no claim that every individual file changes voice mid-phrase. No full-text/tail assessment or proven cache-contamination cause. The selected pair's 11-frame Нет. is still not usable speech. Frozen local generation-time not_assessed fields remain historical snapshots; this tracked receipt owns the current gate. No GPU rerun, DSP or transferred verdict."
   },
   "release_status": "blocked",
   "case_result": {
@@ -419,19 +419,20 @@
     "reason": "Frozen 52-trajectory research campaign and scoped controls passed; restart and the release matrix were not run."
   },
   "listening_result": {
-    "status": "not_assessed",
-    "reason": "No human listening observation for the 24 new free candidates."
+    "status": "fail",
+    "reason": "User reports zero normal usable short replies among12 candidates, including the selected pair, and failed group voice fidelity/consistency in the12 development recordings despite normal pronunciation/stress."
   },
   "release_disposition": {
     "status": "blocked",
-    "reason": "No qualified speech correction or robustness/held-out acceptance; R1 remains NO-GO. Earlier D development failure is not reversed by these interventions."
+    "reason": "Human listening fails the tested short-response and reference-voice quality gates. No human-qualified corrective model or broader reliability/held-out acceptance; do not promote the selected pair based on frame count. R1 remains NO-GO."
   },
   "related_reports": [
+    "docs/reports/astra-targeted-interventions-listening-20261202.json",
     "docs/reports/astra-targeted-intervention-measurements-20261202.json",
     "docs/reports/astra-targeted-interventions-cmp50hx-20261202.md",
     "docs/cmp50hx-research/astra-targeted-interventions-20261202.md",
     "docs/reports/astra-attention-localization-cmp50hx-20261202.json",
     "docs/reports/astra-attention-localization-listening-20261202.json"
   ],
-  "notes": "Separate user-approved window: 1352.687s including CUDA preflight; peak GPU10871635968 bytes, RSS5316390912 bytes, minimum GetPerformanceInfo commit headroom23239925760 bytes. All6 exact resident edit scopes, post-forced free repeats and Base restoration passed; own Base history and unchanged RU short controls match saved trajectories. CPU postflight verifies52 trajectories,208 payload bindings,935 original FP32 score metrics exactly and120 paired EOS/audio-KL rows independently in FP64 within1e-5; maximum independent FP64-vs-FP32 EOS probability difference1.047054959180116e-6 is reported, not used to rewrite raw evidence. Inventory299 files/25296535 bytes;26 byte-exact packet copies (24 candidates plus2 reference copies). Source generator/helper frozen at bridge_commit; independent postflight auditor refined afterward without GPU rerun. No production/pins/ABI/QTB/export/D independent seeds/broad sweep/held-out changes. This authorization is completed and not reusable."
+  "notes": "Separate user-approved window: 1352.687s including CUDA preflight; peak GPU10871635968 bytes, RSS5316390912 bytes, minimum GetPerformanceInfo commit headroom23239925760 bytes. All6 exact resident edit scopes, post-forced free repeats and Base restoration passed; own Base history and unchanged RU short controls match saved trajectories. CPU postflight verifies52 trajectories,208 payload bindings,935 original FP32 score metrics exactly and120 paired EOS/audio-KL rows independently in FP64 within1e-5; maximum independent FP64-vs-FP32 EOS probability difference1.047054959180116e-6 is reported, not used to rewrite raw evidence. Inventory299 files/25296535 bytes;26 byte-exact packet copies (24 candidates plus2 reference copies). Source generator/helper frozen at bridge_commit; independent postflight auditor refined afterward without GPU rerun. No production/pins/ABI/QTB/export/D independent seeds/broad sweep/held-out changes. This authorization is completed and not reusable. Subsequent user listening is recorded for the exact24-candidate packet:12 short failures; development pronunciation/stress pass with group-level voice failure. Reference copies and individual silence/noise/voice ranking are not newly assessed. Both original path strings named the packet root; the user corrected the second item to02-development. All26 source/copy WAV pairs and299 frozen inventory files reverified unchanged. Mechanical/numerical outcomes remain scoped successes, not a speech correction."
 }

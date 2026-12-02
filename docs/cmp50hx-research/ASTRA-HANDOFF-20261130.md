@@ -18,9 +18,19 @@ norm control2), but Ладно.2->4, and both short-history EOS log odds remain
 strongly positive. Audio-only KL to Base increases rather than recovering
 Base distributions. These are scoped causal metric effects, not a speech fix
 or universal mechanism. Random-group norms differ and only one group/direction
-draw was tested. All24 new free candidates require human listening; raw WAVs
-and exact texts are in `run-001/listening-targeted/01-short` and
-`02-development` under the new receipt's artifact root. No DSP or transferred
+draw was tested. Subsequent [user listening](../reports/astra-targeted-interventions-listening-20261202.json)
+fails the gate: all12 short candidates are abnormal sounds or silence, with
+no usable normal reply, including the pair's11-frame Нет. The12 development
+tracks have normal pronunciation/stress, but group voice identity varies
+strongly between tracks and is poorly similar to the reference. Do not infer
+which individual short files are silent/noisy or rank individual voices;
+neither was supplied. No separate full-text/tail or within-phrase drift claim.
+The user corrected the second duplicated root path to `02-development`.
+All26 source/copy WAV pairs and299 frozen inventory files remain unchanged.
+The numeric EOS effect is not a human-qualified speech correction. Do not
+promote any of these six states based on the failed short-response gate.
+Raw WAVs and exact texts remain in `run-001/listening-targeted/01-short` and
+`02-development` under the receipt's artifact root. No DSP or transferred
 verdicts. R1 remains NO-GO; no D independent seeds, held-out, checkpoint export,
 head/neuron sweep or production changes. The completed window is not reusable.
 

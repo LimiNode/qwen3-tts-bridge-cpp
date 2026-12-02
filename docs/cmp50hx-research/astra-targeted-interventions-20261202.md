@@ -3,7 +3,9 @@
 Status: executed frozen protocol. The separately authorized window completed
 in1352.687s including CUDA preflight; see the
 [canonical result](../reports/astra-targeted-interventions-cmp50hx-20261202.md).
-All six states/52 trajectories completed; human listening is not_assessed.
+All six states/52 trajectories completed. Subsequent human listening failed:
+no usable short replies; development pronunciation/stress pass but group
+reference-voice fidelity fails. The linked canonical result owns current status.
 The user-authorized30-minute CMP window is completed and not reusable.
 Research only, R1 NO-GO. Production pins, ABI, QTB, frozen R1 and original
 checkpoints remain unchanged. No model export, D independent seeds or held-out.
