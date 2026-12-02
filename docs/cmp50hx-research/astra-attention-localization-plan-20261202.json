@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "scope": "research_only_D_development_and_real_gradient_qualification_not_release_acceptance",
+  "hypothesis": "E/F support case-scoped prioritization of early Attention, not a universal cause. Test D development without regenerating beta controls, then qualify real matched-history gradients before causal projection search.",
+  "stage1_directory": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/campaign",
+  "stage1_results_sha256": "108d969c29a8fc001fee0c7d5eab22c5571f15572e36553f6ab0ee0de28a0ac5",
+  "history_directory": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign",
+  "history_results_sha256": "88f53ade274c2c2552908ee93dde3812306040318bf904fc5538fe5d332b216c",
+  "artifact_manifest": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/artifact-manifest-001.json",
+  "artifact_manifest_sha256": "d3f73e86b4585a123b8c6dae3b57250c8ed71db8422146f0c9b49500e9b19e3e",
+  "model_identities_sha256": "7a960e9647910ce4d848f871646ed5496dada8de28bb450c7cdabcb04b6520c1",
+  "cases": [
+    "ru-no",
+    "ru-ladno"
+  ],
+  "case_seeds": {
+    "ru-no": 64,
+    "ru-ladno": 2027
+  },
+  "frames": {
+    "ru-no": 3,
+    "ru-ladno": 2
+  },
+  "base_frames": {
+    "ru-no": 11,
+    "ru-ladno": 12
+  },
+  "states": [
+    "hybrid-d"
+  ],
+  "active_targets": {
+    "hybrid-d": 175
+  },
+  "weight_split": {
+    "hybrid-d": "layers0-2 beta0; layers3-27 beta0.35",
+    "gradient_anchors": "Base beta0 and full RU beta1; gates are signed perturbations relative to loaded anchor. No second full adapter added.",
+    "non_targets": "Exact source-bound Base; no checkpoint writes."
+  },
+  "history_semantics": "Development speech generates fresh histories without forcing. Gradient qualification separately captures forced replay of the frozen full16-codebook histories; each frame/token alignment is checked by the qualified observer.",
+  "execution_order": "Ten D development WAVs first, no new beta controls. Then gradient contexts in frozen order: full RU Ладно. two frames first, RU Нет. three frames, normal Base Ладно. twelve frames if budget permits. Base/RU anchors, decision0/terminal; finite differences and materialized comparison only on first context. Final exact Base repeat. Stop admitting work at1620s; partial evidence remains partial.",
+  "frozen_conditioning": "Use source stage1 reference WAV and exact reference_text including terminal LF, original sampler, seeds and short-case max_new_tokens=128. Fresh KV cache for every trajectory; no EOS hold, penalty changes, fade, padding, or audio postprocessing.",
+  "measurements": [
+    "raw EOS logit",
+    "best audio-token logit and ID",
+    "raw EOS margin",
+    "raw EOS probability",
+    "effective EOS probability",
+    "effective EOS margin or suppression",
+    "all codec frames",
+    "PCM",
+    "WAV",
+    "natural EOS versus max-token limit",
+    "exact conditioning signatures",
+    "resident tensor identities",
+    "restore verification",
+    "two-metric signed gradient rankings",
+    "full decoder input tape",
+    "prefill gradient norm through KV cache",
+    "allocated and reserved peak bytes specifically during backward",
+    "finite difference errors at both steps",
+    "dynamic/materialized metric difference"
+  ],
+  "qualification": [
+    "All prior model/input/control identities rehashed",
+    "Exact source corpus and original sampler/reference with terminal LF",
+    "D prefill audit identical to saved beta control",
+    "Zero-gate grad-OFF and grad-ON outputs exactly match original generator",
+    "Prefill derivative reaches later decision through fresh KV cache",
+    "Finite EOS/audio-KL gradients and bounded numerical finite differences",
+    "Actual materialized BF16 effects recorded separately",
+    "Hooks/flags/caches restored and final Base repeated exactly"
+  ],
+  "limits": {
+    "seconds": 1800,
+    "soft_stop_seconds": 1620,
+    "gpu": "CMP 50HX",
+    "resident_model_processes": 1,
+    "max_vram_bytes": 19327352832,
+    "max_rss_bytes": 25769803776,
+    "max_output_bytes": 1073741824,
+    "min_free_disk_bytes": 2147483648,
+    "min_commit_headroom_bytes": 8589934592
+  },
+  "stop_conditions": [
+    "qualification mismatch",
+    "resource breach",
+    "nonfinite raw scores",
+    "soft deadline: stop new trajectories and restore",
+    "hard shared deadline",
+    "restore failure"
+  ],
+  "listening": "D new WAVs not_assessed; old beta controls retain existing per-file human observations. No transfer of verdicts to D.",
+  "followup": "Freeze subsequent bounded targeted causal edits only after actual gradient parity/FD evidence. D independent seeds require positive new listening feedback. Accent/tokenization counterfactuals separate from EOS weight edits; no held-out selection or broad beta sweep.",
+  "heldout": "not_used; reserve astra-heldout-v1-20261130.json for final validation",
+  "production": "unchanged; no checkpoint export; R1 NO-GO",
+  "campaign": "attention-localization-v1",
+  "development_manifest": "docs/cmp50hx-research/astra-lora-refinement-development-20261201.json",
+  "development_manifest_sha256": "ea99ba0df37886460723587d66069eaa2bcebb90929c5a47c2c8b1839ae2b485",
+  "development_cases": [
+    {
+      "name": "ru-stress-contrast",
+      "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 192
+    },
+    {
+      "name": "ru-muka-acute",
+      "text": "Он произнёс слово му́ка.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-muka-final",
+      "text": "Он произнёс слово мука́.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-atlas-acute",
+      "text": "Он открыл географический а́тлас.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-atlas-final",
+      "text": "Она выбрала шёлковый атла́с.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-plachu-acute",
+      "text": "Я пла́чу от боли.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-plachu-final",
+      "text": "Я плачу́ по счёту.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-mgu-long",
+      "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 256
+    },
+    {
+      "name": "en-all-right",
+      "text": "All right.",
+      "language": "English",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-natural-ending",
+      "text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 256
+    }
+  ],
+  "control_campaign": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign",
+  "control_results_sha256": "c34eeb321ee206d40d4e8eeaf285dc9276ddd8600ab186e3779871bfc7de9672",
+  "gradient_qualification": {
+    "anchors": [
+      "base",
+      "ru-stress"
+    ],
+    "contexts": [
+      {
+        "case": "ru-ladno",
+        "history": "ru-stress",
+        "frames": 2
+      },
+      {
+        "case": "ru-no",
+        "history": "ru-stress",
+        "frames": 3
+      },
+      {
+        "case": "ru-ladno",
+        "history": "base",
+        "frames": 12
+      }
+    ],
+    "layers": [
+      0,
+      1,
+      2
+    ],
+    "finite_difference_steps": [
+      0.125,
+      0.25
+    ],
+    "materialized_step": 0.25,
+    "max_tape_calls": 13,
+    "max_tape_bytes": 8388608,
+    "fd_tolerance": {
+      "absolute": 0.25,
+      "relative": 0.3
+    },
+    "tolerance_scope": "Exploratory finite-step consistency of BF16 surrogate gradients, not exact equivalence or causal significance. Publish all errors including disagreements. Smaller steps can be dominated by BF16 rounding.",
+    "ranking_scope": "21 early targets,12 Attention and9 MLP. Both metrics at decision0 and full-history endpoint. Multiple histories include normal Base natural ending. Base-anchor KL is stationary at0 and not an importance ranking.",
+    "materialized_scope": "First two-frame context only: one top Attention EOS target per anchor, plus.25 from Base or minus.25 from full RU; numerical dynamic/materialized comparison only, not a completed causal correction."
+  }
+}

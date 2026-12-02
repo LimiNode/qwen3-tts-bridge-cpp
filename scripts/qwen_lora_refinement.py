@@ -18,6 +18,7 @@ ACTIVE_TARGETS = {
     "hybrid-c": 196, "hybrid-d": 175, "hybrid-e": 184,
     "hybrid-f": 187, "beta035": 196,
 }
+EXPECTED_COUNTS = {"free": 10, "development": 20}
 
 
 def configurations(keys: Iterable[str], groups: dict) -> dict[str, dict[str, Any]]:

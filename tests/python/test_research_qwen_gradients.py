@@ -216,3 +216,42 @@ class DifferentiableResearchTests(unittest.TestCase):
         )
         materialized = torch.nn.functional.linear(source, weight)
         self.assertFalse(torch.equal(dynamic, materialized))
+
+    def test_audio_kl_excludes_eos_and_service_tokens_and_detaches_donor(self):
+        donor = torch.tensor([1., 2., 3., 40., -7.], requires_grad=True)
+        edited = torch.tensor([3., 2., 1., -50., 9.], requires_grad=True)
+        value = self.module.audio_kl(donor, edited, 3, range(3))
+        log_p = donor[:3].detach().log_softmax(0)
+        expected = (log_p.exp() * (log_p - edited[:3].log_softmax(0))).sum()
+        self.assertTrue(torch.equal(value, expected))
+        actual_gradient, = torch.autograd.grad(value, edited)
+        self.assertGreater(float(actual_gradient[:3].abs().sum()), 0)
+        self.assertTrue(torch.equal(actual_gradient[3:], torch.zeros(2)))
+        self.assertIsNone(donor.grad)
+        moved = edited.detach().clone()
+        moved[3:] = torch.tensor([100., -200.])
+        self.assertTrue(torch.equal(
+            value, self.module.audio_kl(donor, moved, 3, range(3))
+        ))
+        self.assertAlmostEqual(float(self.module.audio_kl(
+            donor, donor, 3, range(3)
+        ).detach()), 0.)
+
+    def test_audio_kl_gradient_matches_fd_and_rejects_mismatched_vocab(self):
+        donor = torch.tensor([1., 2., 3., 4.])
+        edited = torch.tensor([2., 1., 3., 4.], requires_grad=True)
+        loss = self.module.audio_kl(donor, edited, 3, range(3))
+        gradient, = torch.autograd.grad(loss, edited)
+        plus, minus = edited.detach().clone(), edited.detach().clone()
+        plus[0] += .001
+        minus[0] -= .001
+        fd = (self.module.audio_kl(donor, plus, 3, range(3))
+              - self.module.audio_kl(donor, minus, 3, range(3))) / .002
+        self.assertAlmostEqual(float(gradient[0]), float(fd), delta=1e-4)
+        for source, target, ids in (
+            (donor, edited, []), (donor, edited, [3]),
+            (donor, edited, [0, 0]), (donor, torch.ones(5), [0, 1]),
+            (donor * float('nan'), edited, [0, 1]),
+        ):
+            with self.subTest(ids=ids), self.assertRaises(ValueError):
+                self.module.audio_kl(source, target, 3, ids)

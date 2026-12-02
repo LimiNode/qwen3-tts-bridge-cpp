@@ -163,6 +163,9 @@ def in_configuration(pilot: Any, config: dict, operation: Callable[[dict], Any])
 def completion_status(result: dict[str, Any]) -> str:
     if result.get("soft_deadline_reached"):
         return "partial_soft_deadline"
+    if ("gradient_qualification" in result
+            and result["gradient_qualification"].get("status") != "pass"):
+        return "incomplete_gradient_qualification"
     counts = result.get("expected_counts", {"free": 8, "forced": 16})
     if (
         not counts
@@ -329,20 +332,34 @@ def main() -> None:
         stage, history_dir, previous, original, identities = validate_evidence(
             plan, root, sha256_file
         )
-        refinement = (
-            load_script("qwen_lora_refinement.py")
-            if plan.get("campaign") == "selective-refinement-v1" else None
-        )
+        helper_name = {
+            "selective-refinement-v1": "qwen_lora_refinement.py",
+            "attention-localization-v1": "qwen_attention_localization.py",
+        }.get(plan.get("campaign"))
+        refinement = load_script(helper_name) if helper_name else None
         cases = (
             refinement.validate_plan(plan, original, sys.modules[__name__])
             if refinement else validate_plan(plan, original)
         )
         if refinement:
+            assert helper_name is not None
             result["scripts"].append(runner.artifact(
-                Path(__file__).with_name("qwen_lora_refinement.py")
+                Path(__file__).with_name(helper_name)
             ))
             result["development_manifest"] = runner.artifact(
                 Path(__file__).parents[1] / plan["development_manifest"]
+            )
+        paired_controls = {}
+        if plan.get("campaign") == "attention-localization-v1":
+            assert refinement is not None
+            paired_controls = refinement.verify_controls(plan, root, sha256_file)
+            result["reused_beta_controls"] = paired_controls
+            result["gradient_qualification"] = {"status": "not_run"}
+            result["scripts"].extend(
+                runner.artifact(Path(__file__).with_name(name)) for name in (
+                    "qwen_lora_refinement.py", "research_qwen_gradients.py",
+                    "qwen_gradient_qualification.py",
+                )
             )
         base_manifest = output / "base-identity.json"
         runner.write_json(base_manifest, identities["base"])
@@ -408,7 +425,7 @@ def main() -> None:
             configs.update(refinement.configurations(
                 pilot._originals, configs["base"]["groups"]
             ))
-            result["expected_counts"] = {"free": 10, "development": 20}
+            result["expected_counts"] = refinement.EXPECTED_COUNTS
         result["configurations"] = configs
         result["initial_state"] = verify_weight_state(
             pilot, configs["base"], identities
@@ -466,6 +483,10 @@ def main() -> None:
                             early.require_saved_equal(
                                 destination, controls[state, name]
                             )
+                        if paired_controls and phase == "development":
+                            prefill = paired_controls[name]["prefill_inputs"]
+                            if run["inputs"][0] != prefill:
+                                raise ValueError("D/beta prefill conditioning differs")
                         if source == state:
                             early.require_saved_equal(
                                 destination, controls[state, name]
@@ -526,6 +547,19 @@ def main() -> None:
                 break
         pilot.restore_and_verify()
         result["base_restored"] = True
+        if "gradient_qualification" in plan and not result.get("soft_deadline_reached"):
+            from qwen_gradient_qualification import run_qualification
+
+            result["gradient_qualification"] = run_qualification(
+                tts=tts, pilot=pilot, runner=runner, legacy=sys.modules[__name__],
+                prompt=prompt, cases=cases, generation=original["generation"],
+                histories=histories, controls=controls, configs=configs,
+                identities=identities, plan=plan["gradient_qualification"],
+                output=output / "gradient", deadline=(
+                    started + plan["limits"]["soft_stop_seconds"]
+                ),
+            )
+            runner.write_json(output / "results.json", result)
         # Reserved soft/hard-deadline gap is for restoration and this control.
         after = output / "base-after"
         runner.trajectory(

@@ -32,6 +32,26 @@ def eos_log_odds(logits: Any, eos_id: int, continuation_ids: Sequence[int]) -> A
     return row[eos_id] - torch.logsumexp(row[list(ids)], dim=0)
 
 
+def audio_kl(reference: Any, edited: Any, eos_id: int,
+             continuation_ids: Sequence[int]) -> Any:
+    """KL(Base || edited) over explicit audio IDs only, with a fixed donor.
+
+    This diagnostic must use identical history/conditioning. It is not a loss
+    to minimize globally: useful stress adaptation may differ from Base.
+    """
+    torch = _torch()
+    ids = tuple(continuation_ids)
+    # Share the finite-score / disjoint-ID contract with the EOS metric.
+    eos_log_odds(reference, eos_id, ids)
+    eos_log_odds(edited, eos_id, ids)
+    if reference.shape != edited.shape:
+        raise ValueError("matched reference/edited vocabulary required")
+    donor = reference.detach().float()[list(ids)].to(edited.device)
+    log_p = torch.log_softmax(donor, dim=-1)
+    log_q = torch.log_softmax(edited.float()[list(ids)], dim=-1)
+    return (log_p.exp() * (log_p - log_q)).sum()
+
+
 class DecoderInputTape:
     """Capture actual inputs of a qualified full-16-codebook forced replay.
 
