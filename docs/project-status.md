@@ -65,7 +65,7 @@ The upstream [December 2 D/gradient research](reports/astra-attention-localizati
 adds ten unassessed D development WAVs and qualified early-target gradient
 measurements on full saved histories. It is not a causal speech correction
 or a native/production promotion; R1 remains NO-GO.
-It found semantic failures in the phase-2 A/B/C/F listening set, including one
+The phase-2 A/B/C/F listening set revealed semantic failures, including one
 voice drift, one truncated `проце` ending and one silent batch output. These
 findings keep R1 quality promotion conditional. Base's better behaviour on the
 tested short controls does not replace the requirement to support the declared
