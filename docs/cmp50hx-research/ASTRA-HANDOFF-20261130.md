@@ -1,7 +1,119 @@
 # ASTRA handoff: Qwen3-TTS EOS and RU-stress LoRA
 
-Status: research-only preparation; no production defaults, model pins, ABI,
+Status: research-only evidence and tools; no production defaults, model pins, ABI,
 QTB protocol, or release disposition are changed by this handoff.
+
+December 2 subsequent window: [real materialized projection interventions](../reports/astra-targeted-interventions-cmp50hx-20261202.md)
+completed all six frozen states in22m32.687s, including CUDA preflight.
+Exact Base replacements of L1 Attention O and MLP gate, their pair, one
+shape/type-matched alternative-layer pair and one realized-BF16 norm-matched
+random-direction pair were compared with an exact RU self-replacement.
+All52 trajectories/208 payload bindings,935 recorded FP32 raw-score rows and
+120 independent paired metrics passed CPU postflight. All selected/full
+resident restoration and six post-forced free repeats are exact. No-op RU and
+Base own-history controls reproduce saved trajectories.
+
+The pair extends free Нет.3->11 frames (single removals5; random group4;
+norm control2), but Ладно.2->4, and both short-history EOS log odds remain
+strongly positive. Audio-only KL to Base increases rather than recovering
+Base distributions. These are scoped causal metric effects, not a speech fix
+or universal mechanism. Random-group norms differ and only one group/direction
+draw was tested. Subsequent [user listening](../reports/astra-targeted-interventions-listening-20261202.json)
+fails the gate: all12 short candidates are abnormal sounds or silence, with
+no usable normal reply, including the pair's11-frame Нет. The12 development
+tracks have normal pronunciation/stress, but group voice identity varies
+strongly between tracks and is poorly similar to the reference. Do not infer
+which individual short files are silent/noisy or rank individual voices;
+neither was supplied. No separate full-text/tail or within-phrase drift claim.
+The user corrected the second duplicated root path to `02-development`.
+All26 source/copy WAV pairs and299 frozen inventory files remain unchanged.
+The numeric EOS effect is not a human-qualified speech correction. Do not
+promote any of these six states based on the failed short-response gate.
+Raw WAVs and exact texts remain in `run-001/listening-targeted/01-short` and
+`02-development` under the receipt's artifact root. No DSP or transferred
+verdicts. R1 remains NO-GO; no D independent seeds, held-out, checkpoint export,
+head/neuron sweep or production changes. The completed window is not reusable.
+
+Working research interpreter remains
+`E:/_repoz/qwen3-tts-bridge-cpp/.tmp/source-lab-20261129/venv/Scripts/python.exe`.
+Use the [frozen protocol and actual commands](astra-targeted-interventions-20261202.md)
+and [complete compact comparison](../reports/astra-targeted-intervention-measurements-20261202.json).
+The earlier D/gradient result below is a separate preceding campaign; its
+failed human development gate is preserved and not reversed.
+
+December 2 executed result: [D development and real gradient qualification](../reports/astra-attention-localization-cmp50hx-20261202.md)
+completed in a separately authorized 16m44.266s CMP window. Ten new D WAVs
+have matched prefill conditioning against reused beta=.35 controls. The
+[current listening report](../reports/astra-attention-localization-listening-20261202.json)
+records all20 candidates: D3 normal,6 pronunciation defects and1 duration
+concern; beta=.35 has8 normal,1 pronunciation defect and1 explicit stress
+error. D development failed: do not advance it to independent seeds on this
+evidence. The beta files are the same bytes as December1, not new independent
+samples. Re-listening changes the previous labels for the contrast phrase,
+atlas-final and processor; the earlier report remains a historical observation.
+All six full-history Base/RU anchor cells, twelve exact
+zero-gate comparisons, 20 exploratory finite-difference checks and exact
+restored Base passed. The linked measurements retain all504 signed scores
+across21 targets, including the leading L1 MLP gate derivative rather than
+only Attention. Dynamic/materialized BF16 differences are recorded separately.
+This qualifies the exact Talker-tape gradient path, not a causal speech fix.
+Counterfactual inputs/tokenizer traces are frozen; counterfactual WAVs remain
+not_run. At that earlier snapshot targeted causal/random/norm controls were
+not_run; their subsequent execution is recorded above. The completed GPU budget
+is not reusable. See the [frozen protocol](astra-attention-localization-20261202.md)
+for commands and the known unrelated full-suite failure. ASTRA-READY and
+production promotion are not implied.
+
+December 1 follow-up: [selective refinement and CPU divergence
+analysis](astra-lora-refinement-20261201.md). C--F plus a matched beta=.35
+control and A/.35 development speech completed all 30 candidates in a
+21m25.765s authorized CMP window, with seven resident checks and exact restored
+Base. See the [new canonical report](../reports/astra-lora-refinement-cmp50hx-20261201.md)
+and its two byte-verified listening packets. Human feedback for all 30 tracks
+is [recorded](../reports/astra-lora-refinement-listening-20261201.json): 18 normal,
+ten clear concerns, one minor residual and one tentative stress error. D and
+beta=.35 pass both sampled short cases; C has an unclear/fast Нет., E a voice
+mismatch and F two no-voice outputs. Development A has four normal and six
+problematic tracks; beta=.35 eight normal, one nearly normal and one tentative
+processor stress error. Correct input U+0301 placement is verified. D is
+recommended for a frozen development comparison, not a qualified correction.
+At that December1 snapshot no C--F development run or held-out evaluation had
+occurred; D development is now recorded above. That window
+is finished and excluded gradient GPU work. Scalar-gate/input-tape/
+MLP-gradient/IG seams have
+synthetic CPU tests only at that snapshot; the scoped December2 qualification
+is recorded above, not retroactively assigned to December1.
+Saved free histories already show first-frame Predictor differences before
+the next Talker divergence for Base/A `Нет.`. No universal EOS neuron or
+speech correction is established; do not promote the handoff to READY.
+
+Follow-up research is isolated on `research/astra-causal-lab`, starting from
+`6a000575`. See [stage-1 evidence and commands](../reports/astra-causal-stage1-20261130.md).
+The replay offset/sampler defects are corrected and selective coefficients now
+apply real LoRA factors. Trained-model CUDA qualification, coarse bidirectional
+patching and a 24-cell history-by-weight follow-up are now complete within one
+24m52s campaign. Own-history replay and restored Base are exact. EOS preference
+depends strongly on weights and generated history; preliminary branch tests
+point to information inherited before layer 6, not an identified EOS neuron.
+No corrective model or held-out success is claimed. Subsequent control listening
+is limited to audibility, as recorded below. This is
+qualification of the exercised paths, not an unrestricted ASTRA-READY verdict.
+
+The [selective LoRA hybrid screen](../reports/astra-lora-hybrids-cmp50hx-20261130.md)
+is now mechanically complete: complementary 21/175-target groups, eight free
+WAVs before sixteen saved-history diagnostics, and exact restoration controls.
+The frozen plan was published at `47840992` before its 597.297-second window.
+Hybrid A produced 6/13 frames and Hybrid B 9/2 for the two short cases. At the
+complete RU-history endpoint A substantially lowers EOS preference; B retains
+higher preference. Subsequent human listening found A «Ладно.» and B «Нет.»
+normal; A «Нет.» is audible but very fast, with a slight voice change and
+possible extra «да»; B «Ладно.» has no voice. Base controls are normal; full
+RU controls have no voice. Neither hybrid passes both cases. See the
+[exact listening observations](../reports/astra-lora-hybrids-listening-20261130.json).
+The outcome is phrase-specific and does not establish a universal early-group
+cause or qualified correction. Stress retention, independent-seed reliability
+and human assessment of the new development comparison with beta=.35 remain open; the held-out corpus
+remains sealed. This GPU authorization is completed, not a reusable budget.
 
 ## Frozen evidence
 
@@ -24,7 +136,7 @@ index separately.  The first complete frame is materialised on forward pass
 is kept separate from `last_complete_codec_frame` so a terminal token is never
 presented as audio evidence.
 
-The fixed source-lab controls remain:
+The historical source-lab controls remain preserved:
 
 | model | «Нет.» | MGU long |
 | --- | ---: | ---: |
@@ -34,6 +146,11 @@ The fixed source-lab controls remain:
 
 These are mechanical EOS observations.  WAV files are not human-assessed by
 the runner.  They do not establish a release-quality speech verdict.
+The new causal campaign includes a terminal LF in its frozen reference text
+(171 versus historical 170 characters). It is not an exact reproduction:
+Base MGU has 88 frames, and RU/CF «Нет.» have 3 frames before EOS. The new
+comparisons are internally matched; LF alone was not tested as the cause of
+the difference. Do not transfer historical counts or listening verdicts.
 
 ## Weight-space inventory
 
@@ -110,17 +227,67 @@ RMSNorm plus codec-head Logit Lens, activation patching, neuron and direction
 ablation, selective LoRA strength resolution, and exception-safe reversible
 weight edits.  Synthetic tests cover no-op parity, target isolation, exact
 restore, hook cleanup, non-empty evidence, and cache reset.  These tools are
-research-only; no real-model causal intervention result is claimed yet.
+research-only. The new real-model campaign verifies complete-history replay,
+nonempty observation evidence, final norm/head reconstruction, no-op parity,
+coarse self/donor/random patches, β=1 serialized target equivalence and exact
+restoration. Arbitrary neuron/direction corrections are not real-model-qualified
+merely because their CPU fixture passed.
 
 ## Mechanistic next step
 
-The next experiment should use matched-history executions: hold the selected
-audio-code history fixed while comparing hidden states and EOS logits across
-β, then separately inspect free trajectories.  First collect prefill and the
-first two complete audio frames, with bounded layer/position activation dumps.
-Use reversible synthetic interventions only after the observation baseline is
-verified.  Do not rank layers or neurons by delta magnitude alone and do not
-perform a broad sweep before a matched-history causal contrast is available.
+For «Ладно.» after two frames, full RU weights yield raw P(EOS)=0.006490 on
+Base history and 0.996885 on RU history; β=.35 reaches 0.682530 on that forced
+RU history. This is a counterfactual vulnerability, not a new free β=.35
+listening failure. All four free RU/CF own-prefix replays were audited exactly.
+
+The first exploratory layer-6 branch comparison lacked same-site self/random
+controls. The subsequent separately authorized campaign below added them,
+tested layers 0–5, split prefill/decode/terminal timing, and used complete
+three-frame «Нет.» histories. The earlier two-frame prefix is not its final EOS
+decision. Input replacement still has a larger bidirectional effect than the
+isolated Attention/MLP output swaps on these fixed histories; this does not prove
+that Attention is uninvolved or identify where the signal is created.
+Do not rank heads/neurons by correlation or delta norm alone. No broad β sweep.
+
+One late-history test shows the layer-6 donor effect is not uniformly
+EOS-suppressing, but natural termination frequency remains untested. A promising
+selective weight edit still needs free-generation RU/EN, stress/phoneme/prosody,
+new listening and the untouched frozen held-out corpus before acceptance.
+
+See the [canonical receipt](../reports/astra-causal-stage1-cmp50hx-20261130.json),
+[history matrix](../reports/astra-causal-history-measurements-20261130.json) and
+[layer diagnostics](../reports/astra-causal-layer-diagnostics-20261130.json).
+Original GPU deadline was 2026-11-30 07:28:59.577880 UTC; the campaign finished
+07:23:52.036560 UTC. That authorization is not an ongoing GPU permit.
+
+The subsequent controlled early-layer campaign was separately authorized and
+completed at 09:51:43 UTC. Its [receipt](../reports/astra-causal-early-cmp50hx-20261130.json)
+and [measurements](../reports/astra-causal-early-measurements-20261130.json)
+cover 162 interventions on full saved RU histories. Layers 1–5 show a strong
+bidirectional fixed-history effect; layer0 input is an exact negative control.
+Timing slices change logits and are consistent with distributed, path-dependent
+influence; they do not isolate cache mediation. No correction or speech-quality
+conclusion follows. The full 162-row matrix includes every self/donor/random
+control. The Base → RU «Нет.» layer-2 random control is not negligible:
+P(EOS) 0.999683 → 0.647388, margin change −7.5; one random direction cannot
+establish a null distribution. This second GPU authorization is also complete.
+
+The byte-exact free-control packet is at
+`.tmp/listening-astra-controls-20261130`: 00 reference; 01–03 Base/RU/CF
+«Нет.»; 04–06 Base/RU/CF «Ладно.». The latest user report confirms audible
+sound in 00 reference and 01/04 Base; 02/03/05/06 were silent to the listener.
+The first report marked 01 silent; the user confirmed that both reports concern
+the same folder. Neither report separately assesses Base word completeness,
+voice identity or final tails. The [per-file record](../reports/astra-controls-listening-20261130.json)
+preserves both observations and byte-verified source/copy hashes. There was no
+fade, normalization or regeneration. These are stage1 original-state controls,
+not corrected models or early-layer intervention WAVs; their scoped audibility
+failure does not change the passed fixed-history audit.
+
+Next, freeze a selective-target hypothesis and its controls before any new
+GPU work. No adaptive target was selected in this campaign. A candidate weight
+edit must be tested in free generation and on natural endings, stress, phonemes,
+prosody, voice identity and the untouched held-out set before acceptance.
 
 ## Boundaries and disposition
 

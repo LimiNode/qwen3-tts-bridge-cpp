@@ -1,0 +1,884 @@
+{
+  "schema_version": 1,
+  "scope": "history_mediation_not_speech_acceptance",
+  "result_artifact": {
+    "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign/results.json",
+    "bytes": 64350,
+    "sha256": "88f53ade274c2c2552908ee93dde3812306040318bf904fc5538fe5d332b216c"
+  },
+  "plan": {
+    "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.worktrees\\astra-causal-lab\\docs\\cmp50hx-research\\astra-history-followup-plan-20261130.json",
+    "bytes": 2182,
+    "sha256": "d6792e7c1be9802beccbe293f6c85054994a22022cc169e8512eaef0b3017e2e"
+  },
+  "window": {
+    "started_utc": "2026-11-30T07:17:21.521560+00:00",
+    "budget_seconds": 693,
+    "jobs": [
+      {
+        "name": "history-followup",
+        "returncode": 0,
+        "stopped_by": null,
+        "peak_gpu_bytes": 6085935104,
+        "peak_rss_bytes": 5180354560,
+        "peak_memory": {
+          "rss_available_bytes": 53722431488,
+          "pagefile_used_bytes": 5815824384,
+          "pagefile_total_bytes": 108474490880,
+          "commit_used_bytes": 187387949056,
+          "commit_limit_bytes": 245746745344,
+          "commit_peak_bytes": 262159224832,
+          "commit_page_size_bytes": 4096
+        },
+        "commit_measurement_source": "GetPerformanceInfo",
+        "minimum_commit_headroom_bytes": 58358796288,
+        "monitor_error": null
+      }
+    ],
+    "scope": "research_only",
+    "minimum_commit_headroom_bytes": 58358796288,
+    "preflight_memory": {
+      "rss_available_bytes": 50982158336,
+      "pagefile_used_bytes": 5815824384,
+      "pagefile_total_bytes": 108474490880,
+      "commit_used_bytes": 172257464320,
+      "commit_limit_bytes": 245746745344,
+      "commit_peak_bytes": 262159224832,
+      "commit_page_size_bytes": 4096,
+      "commit_source": "GetPerformanceInfo"
+    },
+    "preflight_commit_headroom_bytes": 73489281024,
+    "elapsed_seconds": 390.5149999996647
+  },
+  "shared_window": {
+    "started_utc": "2026-11-30T06:58:59.577880+00:00",
+    "finished_utc": "2026-11-30T07:23:52.036560+00:00",
+    "deadline_utc": "2026-11-30T07:28:59.577880+00:00",
+    "elapsed_seconds": 1492.45868,
+    "peak_gpu_bytes": 7495221248,
+    "peak_rss_bytes": 5217435648,
+    "minimum_measured_commit_headroom_bytes": 54210940928,
+    "output_bytes_at_completion": 71391209,
+    "free_disk_bytes_at_postflight": 33772544000,
+    "historical_minimum_disk": "not_recorded; sampled >=2 GiB guard had no breach",
+    "no_research_process_remaining": true
+  },
+  "restart_baseline_exact": true,
+  "baseline_after_restore_exact": true,
+  "base_restored": true,
+  "free": [
+    {
+      "state": "ru-stress",
+      "case": "ru-no",
+      "frames": 3,
+      "stop_reason": "EOS",
+      "final_decision": {
+        "raw_eos_logit": 24.75,
+        "raw_eos_rank": 1,
+        "raw_eos_probability": 0.999683141708374,
+        "raw_eos_margin": 8.125,
+        "best_continuation_id": 1995,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.9999446868896484
+      },
+      "listening": "not_assessed"
+    },
+    {
+      "state": "ru-stress",
+      "case": "ru-ladno",
+      "frames": 2,
+      "stop_reason": "EOS",
+      "final_decision": {
+        "raw_eos_logit": 21.75,
+        "raw_eos_rank": 1,
+        "raw_eos_probability": 0.9968845248222351,
+        "raw_eos_margin": 5.875,
+        "best_continuation_id": 215,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.9984489679336548
+      },
+      "listening": "not_assessed"
+    },
+    {
+      "state": "cf",
+      "case": "ru-no",
+      "frames": 3,
+      "stop_reason": "EOS",
+      "final_decision": {
+        "raw_eos_logit": 14.375,
+        "raw_eos_rank": 1,
+        "raw_eos_probability": 0.7634444832801819,
+        "raw_eos_margin": 1.625,
+        "best_continuation_id": 1720,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.8805058002471924
+      },
+      "listening": "not_assessed"
+    },
+    {
+      "state": "cf",
+      "case": "ru-ladno",
+      "frames": 2,
+      "stop_reason": "EOS",
+      "final_decision": {
+        "raw_eos_logit": 23.25,
+        "raw_eos_rank": 1,
+        "raw_eos_probability": 0.999889612197876,
+        "raw_eos_margin": 9.75,
+        "best_continuation_id": 1720,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.9999767541885376
+      },
+      "listening": "not_assessed"
+    }
+  ],
+  "matched_after_two_frames": [
+    {
+      "state": "base",
+      "history_source": "base",
+      "case": "ru-no",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "125e26229ea1de26d7d19d73a56b5c2b8e93b3d364e917d6c97954d236344348"
+      },
+      "metrics": {
+        "raw_eos_logit": 0.8046875,
+        "raw_eos_rank": 412,
+        "raw_eos_probability": 6.944471664382945e-9,
+        "raw_eos_margin": -18.5703125,
+        "best_continuation_id": 683,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0
+      }
+    },
+    {
+      "state": "base",
+      "history_source": "base",
+      "case": "ru-ladno",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "5050d236ef927f1117fb359c69ae671d274d65b1f53930f4e74313ef4e76151a"
+      },
+      "metrics": {
+        "raw_eos_logit": -0.408203125,
+        "raw_eos_rank": 692,
+        "raw_eos_probability": 1.5862914315434296e-9,
+        "raw_eos_margin": -20.158203125,
+        "best_continuation_id": 268,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0
+      }
+    },
+    {
+      "state": "base",
+      "history_source": "ru-stress",
+      "case": "ru-no",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "42b552af318e284d6d188ddaddbef63ca69a4e761d80e2dca6c347ff8b9f2c3d"
+      },
+      "metrics": {
+        "raw_eos_logit": -0.50390625,
+        "raw_eos_rank": 709,
+        "raw_eos_probability": 2.0565123293181387e-7,
+        "raw_eos_margin": -14.62890625,
+        "best_continuation_id": 1813,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0
+      }
+    },
+    {
+      "state": "base",
+      "history_source": "ru-stress",
+      "case": "ru-ladno",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "5be0e043838ab5f63dfc205435dbbb80e91ffc65c93d569baf8981630b0d81d7"
+      },
+      "metrics": {
+        "raw_eos_logit": 5.4375,
+        "raw_eos_rank": 100,
+        "raw_eos_probability": 0.000004276074378140038,
+        "raw_eos_margin": -11.0625,
+        "best_continuation_id": 439,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0
+      }
+    },
+    {
+      "state": "base",
+      "history_source": "cf",
+      "case": "ru-no",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "1c03f9c537a77c26010f1c5ab376d496fd3a04ce1fd60ee51e628cb64c9a49ae"
+      },
+      "metrics": {
+        "raw_eos_logit": 0.625,
+        "raw_eos_rank": 428,
+        "raw_eos_probability": 8.32367703651471e-8,
+        "raw_eos_margin": -15.875,
+        "best_continuation_id": 1859,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0
+      }
+    },
+    {
+      "state": "base",
+      "history_source": "cf",
+      "case": "ru-ladno",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "bd3dbb794f36c4957fa15d442f9a590fcd78fb351a066ab3d18d38273e168e16"
+      },
+      "metrics": {
+        "raw_eos_logit": 4.40625,
+        "raw_eos_rank": 129,
+        "raw_eos_probability": 3.3751541650417494e-7,
+        "raw_eos_margin": -14.59375,
+        "best_continuation_id": 1721,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0
+      }
+    },
+    {
+      "state": "beta035",
+      "history_source": "base",
+      "case": "ru-no",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "125e26229ea1de26d7d19d73a56b5c2b8e93b3d364e917d6c97954d236344348"
+      },
+      "metrics": {
+        "raw_eos_logit": 6.84375,
+        "raw_eos_rank": 80,
+        "raw_eos_probability": 0.000004974183866579551,
+        "raw_eos_margin": -12.03125,
+        "best_continuation_id": 683,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0
+      }
+    },
+    {
+      "state": "beta035",
+      "history_source": "base",
+      "case": "ru-ladno",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "5050d236ef927f1117fb359c69ae671d274d65b1f53930f4e74313ef4e76151a"
+      },
+      "metrics": {
+        "raw_eos_logit": 3.40625,
+        "raw_eos_rank": 197,
+        "raw_eos_probability": 1.6613900299944362e-7,
+        "raw_eos_margin": -15.46875,
+        "best_continuation_id": 268,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0
+      }
+    },
+    {
+      "state": "beta035",
+      "history_source": "ru-stress",
+      "case": "ru-no",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "42b552af318e284d6d188ddaddbef63ca69a4e761d80e2dca6c347ff8b9f2c3d"
+      },
+      "metrics": {
+        "raw_eos_logit": 6.5,
+        "raw_eos_rank": 61,
+        "raw_eos_probability": 0.0006156795425340533,
+        "raw_eos_margin": -6.125,
+        "best_continuation_id": 1813,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0
+      }
+    },
+    {
+      "state": "beta035",
+      "history_source": "ru-stress",
+      "case": "ru-ladno",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "5be0e043838ab5f63dfc205435dbbb80e91ffc65c93d569baf8981630b0d81d7"
+      },
+      "metrics": {
+        "raw_eos_logit": 14.75,
+        "raw_eos_rank": 1,
+        "raw_eos_probability": 0.6825301647186279,
+        "raw_eos_margin": 2.25,
+        "best_continuation_id": 1721,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.7574864625930786
+      }
+    },
+    {
+      "state": "beta035",
+      "history_source": "cf",
+      "case": "ru-no",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "1c03f9c537a77c26010f1c5ab376d496fd3a04ce1fd60ee51e628cb64c9a49ae"
+      },
+      "metrics": {
+        "raw_eos_logit": 8.875,
+        "raw_eos_rank": 29,
+        "raw_eos_probability": 0.0003208237758371979,
+        "raw_eos_margin": -7.625,
+        "best_continuation_id": 1859,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.0001509830035502091
+      }
+    },
+    {
+      "state": "beta035",
+      "history_source": "cf",
+      "case": "ru-ladno",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "bd3dbb794f36c4957fa15d442f9a590fcd78fb351a066ab3d18d38273e168e16"
+      },
+      "metrics": {
+        "raw_eos_logit": 10.5,
+        "raw_eos_rank": 10,
+        "raw_eos_probability": 0.008198022842407227,
+        "raw_eos_margin": -4.25,
+        "best_continuation_id": 1721,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.005770170129835606
+      }
+    },
+    {
+      "state": "ru-stress",
+      "history_source": "base",
+      "case": "ru-no",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "125e26229ea1de26d7d19d73a56b5c2b8e93b3d364e917d6c97954d236344348"
+      },
+      "metrics": {
+        "raw_eos_logit": 9.75,
+        "raw_eos_rank": 20,
+        "raw_eos_probability": 0.0014236137503758073,
+        "raw_eos_margin": -6.25,
+        "best_continuation_id": 683,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.0007844212232157588
+      }
+    },
+    {
+      "state": "ru-stress",
+      "history_source": "base",
+      "case": "ru-ladno",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "5050d236ef927f1117fb359c69ae671d274d65b1f53930f4e74313ef4e76151a"
+      },
+      "metrics": {
+        "raw_eos_logit": 10.125,
+        "raw_eos_rank": 12,
+        "raw_eos_probability": 0.006489924620836973,
+        "raw_eos_margin": -4.0625,
+        "best_continuation_id": 268,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.004976673051714897
+      }
+    },
+    {
+      "state": "ru-stress",
+      "history_source": "ru-stress",
+      "case": "ru-no",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "42b552af318e284d6d188ddaddbef63ca69a4e761d80e2dca6c347ff8b9f2c3d"
+      },
+      "metrics": {
+        "raw_eos_logit": 12.375,
+        "raw_eos_rank": 4,
+        "raw_eos_probability": 0.048247259110212326,
+        "raw_eos_margin": -2.625,
+        "best_continuation_id": 1995,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.04094932600855827
+      }
+    },
+    {
+      "state": "ru-stress",
+      "history_source": "ru-stress",
+      "case": "ru-ladno",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "5be0e043838ab5f63dfc205435dbbb80e91ffc65c93d569baf8981630b0d81d7"
+      },
+      "metrics": {
+        "raw_eos_logit": 21.75,
+        "raw_eos_rank": 1,
+        "raw_eos_probability": 0.9968845248222351,
+        "raw_eos_margin": 5.875,
+        "best_continuation_id": 215,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.9984489679336548
+      }
+    },
+    {
+      "state": "ru-stress",
+      "history_source": "cf",
+      "case": "ru-no",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "1c03f9c537a77c26010f1c5ab376d496fd3a04ce1fd60ee51e628cb64c9a49ae"
+      },
+      "metrics": {
+        "raw_eos_logit": 10.75,
+        "raw_eos_rank": 5,
+        "raw_eos_probability": 0.00903908908367157,
+        "raw_eos_margin": -3.875,
+        "best_continuation_id": 291,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.008191004395484924
+      }
+    },
+    {
+      "state": "ru-stress",
+      "history_source": "cf",
+      "case": "ru-ladno",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "bd3dbb794f36c4957fa15d442f9a590fcd78fb351a066ab3d18d38273e168e16"
+      },
+      "metrics": {
+        "raw_eos_logit": 18.625,
+        "raw_eos_rank": 1,
+        "raw_eos_probability": 0.9784024357795715,
+        "raw_eos_margin": 4.1875,
+        "best_continuation_id": 215,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.987764298915863
+      }
+    },
+    {
+      "state": "cf",
+      "history_source": "base",
+      "case": "ru-no",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "125e26229ea1de26d7d19d73a56b5c2b8e93b3d364e917d6c97954d236344348"
+      },
+      "metrics": {
+        "raw_eos_logit": 11.5625,
+        "raw_eos_rank": 15,
+        "raw_eos_probability": 0.005044116172939539,
+        "raw_eos_margin": -4.9375,
+        "best_continuation_id": 683,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.0032286562491208315
+      }
+    },
+    {
+      "state": "cf",
+      "history_source": "base",
+      "case": "ru-ladno",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "5050d236ef927f1117fb359c69ae671d274d65b1f53930f4e74313ef4e76151a"
+      },
+      "metrics": {
+        "raw_eos_logit": 11.5625,
+        "raw_eos_rank": 13,
+        "raw_eos_probability": 0.009248603135347366,
+        "raw_eos_margin": -4.125,
+        "best_continuation_id": 268,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.006718168035149574
+      }
+    },
+    {
+      "state": "cf",
+      "history_source": "ru-stress",
+      "case": "ru-no",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "42b552af318e284d6d188ddaddbef63ca69a4e761d80e2dca6c347ff8b9f2c3d"
+      },
+      "metrics": {
+        "raw_eos_logit": 16,
+        "raw_eos_rank": 1,
+        "raw_eos_probability": 0.9625992774963379,
+        "raw_eos_margin": 4.5,
+        "best_continuation_id": 1995,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.9801862239837646
+      }
+    },
+    {
+      "state": "cf",
+      "history_source": "ru-stress",
+      "case": "ru-ladno",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "5be0e043838ab5f63dfc205435dbbb80e91ffc65c93d569baf8981630b0d81d7"
+      },
+      "metrics": {
+        "raw_eos_logit": 27.125,
+        "raw_eos_rank": 1,
+        "raw_eos_probability": 0.9999994039535522,
+        "raw_eos_margin": 14.9375,
+        "best_continuation_id": 215,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.9999998807907104
+      }
+    },
+    {
+      "state": "cf",
+      "history_source": "cf",
+      "case": "ru-no",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "1c03f9c537a77c26010f1c5ab376d496fd3a04ce1fd60ee51e628cb64c9a49ae"
+      },
+      "metrics": {
+        "raw_eos_logit": 12.5,
+        "raw_eos_rank": 5,
+        "raw_eos_probability": 0.027758963406085968,
+        "raw_eos_margin": -3,
+        "best_continuation_id": 1720,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.03454503417015076
+      }
+    },
+    {
+      "state": "cf",
+      "history_source": "cf",
+      "case": "ru-ladno",
+      "history": {
+        "frames": 2,
+        "codebooks": 16,
+        "dtype": "torch.int64",
+        "sha256": "bd3dbb794f36c4957fa15d442f9a590fcd78fb351a066ab3d18d38273e168e16"
+      },
+      "metrics": {
+        "raw_eos_logit": 23.25,
+        "raw_eos_rank": 1,
+        "raw_eos_probability": 0.999889612197876,
+        "raw_eos_margin": 9.75,
+        "best_continuation_id": 1720,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.9999767541885376
+      }
+    }
+  ],
+  "layer6_patches": [
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 6,
+      "component": "residual_input",
+      "history_source": "ru-stress",
+      "after_two_frames": {
+        "raw_eos_logit": 4.25,
+        "raw_eos_rank": 112,
+        "raw_eos_probability": 0.00016312315710820258,
+        "raw_eos_margin": -7.5,
+        "best_continuation_id": 1221,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0
+      }
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 6,
+      "component": "attention",
+      "history_source": "ru-stress",
+      "after_two_frames": {
+        "raw_eos_logit": 12.3125,
+        "raw_eos_rank": 3,
+        "raw_eos_probability": 0.060863763093948364,
+        "raw_eos_margin": -2.25,
+        "best_continuation_id": 1995,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.05511957034468651
+      }
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-no",
+      "layer": 6,
+      "component": "mlp",
+      "history_source": "ru-stress",
+      "after_two_frames": {
+        "raw_eos_logit": 10.75,
+        "raw_eos_rank": 7,
+        "raw_eos_probability": 0.01667090132832527,
+        "raw_eos_margin": -3.5,
+        "best_continuation_id": 1995,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.012919982895255089
+      }
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 6,
+      "component": "residual_input",
+      "history_source": "ru-stress",
+      "after_two_frames": {
+        "raw_eos_logit": 12.4375,
+        "raw_eos_rank": 7,
+        "raw_eos_probability": 0.0011842045933008194,
+        "raw_eos_margin": -6.5625,
+        "best_continuation_id": 215,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.0005914069479331374
+      }
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 6,
+      "component": "attention",
+      "history_source": "ru-stress",
+      "after_two_frames": {
+        "raw_eos_logit": 21.875,
+        "raw_eos_rank": 1,
+        "raw_eos_probability": 0.9976789355278015,
+        "raw_eos_margin": 6.1875,
+        "best_continuation_id": 215,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.9988921284675598
+      }
+    },
+    {
+      "source": "base",
+      "recipient": "ru-stress",
+      "case": "ru-ladno",
+      "layer": 6,
+      "component": "mlp",
+      "history_source": "ru-stress",
+      "after_two_frames": {
+        "raw_eos_logit": 20.25,
+        "raw_eos_rank": 1,
+        "raw_eos_probability": 0.979607105255127,
+        "raw_eos_margin": 4,
+        "best_continuation_id": 215,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.9873757362365723
+      }
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 6,
+      "component": "residual_input",
+      "history_source": "ru-stress",
+      "after_two_frames": {
+        "raw_eos_logit": 9.8125,
+        "raw_eos_rank": 11,
+        "raw_eos_probability": 0.013347302563488483,
+        "raw_eos_margin": -2.4375,
+        "best_continuation_id": 291,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.012255603447556496
+      }
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 6,
+      "component": "attention",
+      "history_source": "ru-stress",
+      "after_two_frames": {
+        "raw_eos_logit": -0.55078125,
+        "raw_eos_rank": 719,
+        "raw_eos_probability": 2.1161750396458956e-7,
+        "raw_eos_margin": -14.61328125,
+        "best_continuation_id": 1813,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0
+      }
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-no",
+      "layer": 6,
+      "component": "mlp",
+      "history_source": "ru-stress",
+      "after_two_frames": {
+        "raw_eos_logit": 2.5,
+        "raw_eos_rank": 286,
+        "raw_eos_probability": 0.000004973517661710503,
+        "raw_eos_margin": -11.1875,
+        "best_continuation_id": 1813,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0
+      }
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 6,
+      "component": "residual_input",
+      "history_source": "ru-stress",
+      "after_two_frames": {
+        "raw_eos_logit": 17.875,
+        "raw_eos_rank": 1,
+        "raw_eos_probability": 0.8585087060928345,
+        "raw_eos_margin": 2.125,
+        "best_continuation_id": 1721,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.8936887979507446
+      }
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 6,
+      "component": "attention",
+      "history_source": "ru-stress",
+      "after_two_frames": {
+        "raw_eos_logit": 5.125,
+        "raw_eos_rank": 104,
+        "raw_eos_probability": 0.000003384379169801832,
+        "raw_eos_margin": -11.375,
+        "best_continuation_id": 439,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0
+      }
+    },
+    {
+      "source": "ru-stress",
+      "recipient": "base",
+      "case": "ru-ladno",
+      "layer": 6,
+      "component": "mlp",
+      "history_source": "ru-stress",
+      "after_two_frames": {
+        "raw_eos_logit": 12.625,
+        "raw_eos_rank": 12,
+        "raw_eos_probability": 0.007625943515449762,
+        "raw_eos_margin": -3.5,
+        "best_continuation_id": 439,
+        "continuation_token_count": 2048,
+        "effective_eos_probability": 0.0055699157528579235
+      }
+    }
+  ],
+  "own_history_audit": {
+    "artifact": {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/own-history-audit.json",
+      "bytes": 9222,
+      "sha256": "624d24c7f00cf9947a31a96c3987546da21db93f8b157f3391d7d7f380f66195"
+    },
+    "status": "pass",
+    "pairs": [
+      {
+        "state": "ru-stress",
+        "case": "ru-no",
+        "frames": 2,
+        "decisions": 3,
+        "all_16_codes_exact": true,
+        "decoder_inputs_exact": true,
+        "raw_and_normal_effective_scores_exact": true,
+        "final_normalized_hidden_exact": true,
+        "pcm_prefix_comparison": "not_applicable_full_decode_vs_prefix_decode"
+      },
+      {
+        "state": "ru-stress",
+        "case": "ru-ladno",
+        "frames": 2,
+        "decisions": 3,
+        "all_16_codes_exact": true,
+        "decoder_inputs_exact": true,
+        "raw_and_normal_effective_scores_exact": true,
+        "final_normalized_hidden_exact": true,
+        "pcm_prefix_comparison": "not_applicable_full_decode_vs_prefix_decode"
+      },
+      {
+        "state": "cf",
+        "case": "ru-no",
+        "frames": 2,
+        "decisions": 3,
+        "all_16_codes_exact": true,
+        "decoder_inputs_exact": true,
+        "raw_and_normal_effective_scores_exact": true,
+        "final_normalized_hidden_exact": true,
+        "pcm_prefix_comparison": "not_applicable_full_decode_vs_prefix_decode"
+      },
+      {
+        "state": "cf",
+        "case": "ru-ladno",
+        "frames": 2,
+        "decisions": 3,
+        "all_16_codes_exact": true,
+        "decoder_inputs_exact": true,
+        "raw_and_normal_effective_scores_exact": true,
+        "final_normalized_hidden_exact": true,
+        "pcm_prefix_comparison": "not_applicable_full_decode_vs_prefix_decode"
+      }
+    ]
+  },
+  "interpretation_boundaries": [
+    "Two-frame prefix is not the final free EOS position for the three-frame ru-no runs.",
+    "All-position/pre-fill patches test cumulative states, not a single creation site.",
+    "Layer6 component patches are exploratory: no same-site self/random controls in this follow-up.",
+    "Weight-by-history interaction is scoped evidence, not a corrected model or universal beta035 safety.",
+    "No free-generation correction, new listening, stress/prosody or held-out acceptance."
+  ]
+}

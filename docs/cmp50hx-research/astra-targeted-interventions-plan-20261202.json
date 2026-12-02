@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "stage1_directory": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/campaign",
+  "stage1_results_sha256": "108d969c29a8fc001fee0c7d5eab22c5571f15572e36553f6ab0ee0de28a0ac5",
+  "history_directory": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign",
+  "history_results_sha256": "88f53ade274c2c2552908ee93dde3812306040318bf904fc5538fe5d332b216c",
+  "artifact_manifest": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/artifact-manifest-001.json",
+  "artifact_manifest_sha256": "d3f73e86b4585a123b8c6dae3b57250c8ed71db8422146f0c9b49500e9b19e3e",
+  "model_identities_sha256": "7a960e9647910ce4d848f871646ed5496dada8de28bb450c7cdabcb04b6520c1",
+  "cases": [
+    "ru-no",
+    "ru-ladno"
+  ],
+  "case_seeds": {
+    "ru-no": 64,
+    "ru-ladno": 2027
+  },
+  "frames": {
+    "ru-no": 3,
+    "ru-ladno": 2
+  },
+  "base_frames": {
+    "ru-no": 11,
+    "ru-ladno": 12
+  },
+  "limits": {
+    "seconds": 1800,
+    "soft_stop_seconds": 1620,
+    "gpu": "CMP 50HX",
+    "resident_model_processes": 1,
+    "max_vram_bytes": 19327352832,
+    "max_rss_bytes": 25769803776,
+    "max_output_bytes": 1073741824,
+    "min_free_disk_bytes": 2147483648,
+    "min_commit_headroom_bytes": 8589934592
+  },
+  "development_manifest": "docs/cmp50hx-research/astra-lora-refinement-development-20261201.json",
+  "development_manifest_sha256": "ea99ba0df37886460723587d66069eaa2bcebb90929c5a47c2c8b1839ae2b485",
+  "development_cases": [
+    {
+      "name": "ru-stress-contrast",
+      "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 192
+    },
+    {
+      "name": "ru-muka-acute",
+      "text": "Он произнёс слово му́ка.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-muka-final",
+      "text": "Он произнёс слово мука́.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-atlas-acute",
+      "text": "Он открыл географический а́тлас.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-atlas-final",
+      "text": "Она выбрала шёлковый атла́с.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-plachu-acute",
+      "text": "Я пла́чу от боли.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-plachu-final",
+      "text": "Я плачу́ по счёту.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-mgu-long",
+      "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 256
+    },
+    {
+      "name": "en-all-right",
+      "text": "All right.",
+      "language": "English",
+      "seed": 65,
+      "max_new_tokens": 128
+    },
+    {
+      "name": "ru-natural-ending",
+      "text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+      "language": "Russian",
+      "seed": 65,
+      "max_new_tokens": 256
+    }
+  ],
+  "campaign": "targeted-interventions-v1",
+  "scope": "research_only_real_BF16_projection_interventions_not_release_acceptance",
+  "states": [],
+  "active_targets": {},
+  "gradient_report": "docs/reports/astra-attention-gradient-measurements-20261202.json",
+  "gradient_report_sha256": "233cf0fbae6bdd4cf04c8a733dac3bbd6155d071185abf3d93cb754c120f4c07",
+  "targeted": {
+    "states": [
+      "ru-unchanged",
+      "remove-attention",
+      "remove-mlp",
+      "remove-pair",
+      "random-matched-pair",
+      "norm-matched-pair"
+    ],
+    "targets": [
+      "talker.model.layers.1.self_attn.o_proj.weight",
+      "talker.model.layers.1.mlp.gate_proj.weight"
+    ],
+    "contexts": [
+      {
+        "case": "ru-ladno",
+        "history": "ru-stress",
+        "frames": 2
+      },
+      {
+        "case": "ru-no",
+        "history": "ru-stress",
+        "frames": 3
+      },
+      {
+        "case": "ru-ladno",
+        "history": "base",
+        "frames": 12
+      }
+    ],
+    "random_seed": 73021,
+    "random_targets": [
+      "talker.model.layers.0.self_attn.o_proj.weight",
+      "talker.model.layers.2.mlp.gate_proj.weight"
+    ],
+    "norm_seed": 73022,
+    "norm_relative_tolerance": 0.03,
+    "max_backup_bytes": 67108864,
+    "expected_free": 24,
+    "expected_forced": 18,
+    "free_cases": [
+      {
+        "name": "ru-no",
+        "text": "Нет.",
+        "language": "Russian",
+        "seed": 64,
+        "max_new_tokens": 128
+      },
+      {
+        "name": "ru-ladno",
+        "text": "Ладно.",
+        "language": "Russian",
+        "seed": 2027,
+        "max_new_tokens": 128
+      },
+      {
+        "name": "ru-stress-contrast",
+        "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 192
+      },
+      {
+        "name": "ru-natural-ending",
+        "text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 256
+      }
+    ]
+  },
+  "hypothesis": "L1 Attention O and MLP gate local signed sensitivities motivate a bounded materialized comparison. Scores do not prove causal sufficiency. D development failed; no D expansion or broad sweep.",
+  "weight_semantics": "Full RU anchor beta1. Selected removals replace only named tensors with exact Base BF16 weights (absolute beta0), not another dynamic LoRA addition. Random pair removes same projection types/shapes at one preregistered seeded alternative layer draw. Norm control matches realized per-matrix BF16 perturbation norms to removal-pair changes within3%, with fixed random directions. Report actual magnitudes; do not assume equal norms for random-target removal.",
+  "execution_order": "3 Base donors on complete histories; for each of6 frozen states:4 free WAVs before3 forced diagnostics, then exact free Нет. repeat after forced requests. Finally exact historical Base repeat. Stop admitting work at1620 seconds; shared hard limit1800 including CUDA preflight.",
+  "conditioning": "Use source stage1 reference WAV and exact reference_text including terminal LF, original sampler, seeds and short-case max_new_tokens=128. Fresh KV cache for every trajectory; no EOS hold, penalty changes, fade, padding, or audio postprocessing.",
+  "listening": "All new24 free WAVs not_assessed; forced-history WAVs diagnostic-only. Reused Base short controls keep prior scope; no automatic speech-quality pass.",
+  "qualifications": [
+    "Source-bound model and full reference identities",
+    "Byte-exact no-op against saved RU short controls",
+    "All resident weights hashed, only exact named replacements differ",
+    "Full16-codebook histories; identical Base/edited decoder inputs",
+    "EOS log odds and audio-only KL at every forced decision",
+    "Record free prefill audio divergence only before history divergence",
+    "Per-state free repeat exact after forced calls",
+    "Selected weights/full RU/Base/hook/parameter restoration"
+  ],
+  "heldout": "sealed,not_used",
+  "excluded": [
+    "independent D seeds",
+    "broad196 target search",
+    "head/neuron/SVD search",
+    "new global beta sweep",
+    "counterfactual waveform matrix",
+    "checkpoint export",
+    "production defaults/pins/ABI/QTB/R1 changes"
+  ],
+  "production": "unchanged;R1 NO-GO"
+}

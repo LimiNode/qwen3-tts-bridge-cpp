@@ -1,0 +1,1683 @@
+{
+  "scope": "Complete frozen materialized intervention comparison, not speech acceptance",
+  "current_listening_report": "docs/reports/astra-targeted-interventions-listening-20261202.json",
+  "listening_snapshot_note": "Unchanged numerical/postflight rows preserve their generation-time not_assessed labels, not the current gate. Later user listening fails all12 short responses; development pronunciation/stress pass but group reference-voice fidelity fails. The linked report and canonical receipt own current observations.",
+  "source_commit": "fa7dadccd30035a42233e5ae804d5fc0ddbf0cc5",
+  "source_results": {
+    "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\results.json",
+    "bytes": 461962,
+    "sha256": "3794e78236b4af8a040d3a42584fe92ace170b2a33a32bae1f287a0e0e71180f"
+  },
+  "auditor": {
+    "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.worktrees\\astra-causal-lab\\scripts\\audit-qwen-targeted-interventions.py",
+    "bytes": 11284,
+    "sha256": "4c951ca23749120bc9e15a608838fd15e898214b64c0895109bdc291ee791ca0"
+  },
+  "plan_sha256": "9f2823d152587cd986975d6960d45d354815502b5f25108dd7f87b52529c04b2",
+  "checks": {
+    "status": "pass",
+    "scope": "CPU_integrity_not_speech_acceptance",
+    "trajectories": 52,
+    "payload_bindings_checked": 208,
+    "score_rows_recomputed": 935,
+    "recorded_fp32_metrics_exact": true,
+    "max_fp64_probability_difference": 0.000001047054959180116,
+    "paired_rows_recomputed": 120,
+    "restored_base_exact": true,
+    "listening": "not_assessed"
+  },
+  "states": [
+    {
+      "state": "ru-unchanged",
+      "edits": [
+        {
+          "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+          "before": {
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "bytes": 8388608,
+            "sha256": "c82f63a9071a41f231ca6f5f3509d2bca40e1385be57d2e846bcd7ef5e07e0ab"
+          },
+          "after": {
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "bytes": 8388608,
+            "sha256": "c82f63a9071a41f231ca6f5f3509d2bca40e1385be57d2e846bcd7ef5e07e0ab"
+          },
+          "realized_change_norm": 0,
+          "changed_elements": 0
+        }
+      ],
+      "weight_identity": {
+        "selected_exact": 1,
+        "other_tensors_exact": 479
+      },
+      "restored": true,
+      "selected_restored_exact": true,
+      "free_repeat_exact": true
+    },
+    {
+      "state": "remove-attention",
+      "edits": [
+        {
+          "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+          "before": {
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "bytes": 8388608,
+            "sha256": "c82f63a9071a41f231ca6f5f3509d2bca40e1385be57d2e846bcd7ef5e07e0ab"
+          },
+          "after": {
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "bytes": 8388608,
+            "sha256": "f4e6ec19d6f4c9f98988a454466d1bf34c4fb8b680fa2fd8bf1a3bf622a40d8b"
+          },
+          "realized_change_norm": 0.420730859041214,
+          "changed_elements": 3501788
+        }
+      ],
+      "weight_identity": {
+        "selected_exact": 1,
+        "other_tensors_exact": 479
+      },
+      "restored": true,
+      "selected_restored_exact": true,
+      "free_repeat_exact": true
+    },
+    {
+      "state": "remove-mlp",
+      "edits": [
+        {
+          "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+          "before": {
+            "dtype": "BF16",
+            "shape": [
+              6144,
+              2048
+            ],
+            "bytes": 25165824,
+            "sha256": "cc1b1c6a65bd47292d2ca49e0d6aa8fea1d75fe0974cc1c8d093813ff3ca709c"
+          },
+          "after": {
+            "dtype": "BF16",
+            "shape": [
+              6144,
+              2048
+            ],
+            "bytes": 25165824,
+            "sha256": "aac8ba63899627e63792999c1e9dbf73c000aa55c2d8a6518611b952872e79b5"
+          },
+          "realized_change_norm": 0.7982699871063232,
+          "changed_elements": 9591778
+        }
+      ],
+      "weight_identity": {
+        "selected_exact": 1,
+        "other_tensors_exact": 479
+      },
+      "restored": true,
+      "selected_restored_exact": true,
+      "free_repeat_exact": true
+    },
+    {
+      "state": "remove-pair",
+      "edits": [
+        {
+          "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+          "before": {
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "bytes": 8388608,
+            "sha256": "c82f63a9071a41f231ca6f5f3509d2bca40e1385be57d2e846bcd7ef5e07e0ab"
+          },
+          "after": {
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "bytes": 8388608,
+            "sha256": "f4e6ec19d6f4c9f98988a454466d1bf34c4fb8b680fa2fd8bf1a3bf622a40d8b"
+          },
+          "realized_change_norm": 0.420730859041214,
+          "changed_elements": 3501788
+        },
+        {
+          "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+          "before": {
+            "dtype": "BF16",
+            "shape": [
+              6144,
+              2048
+            ],
+            "bytes": 25165824,
+            "sha256": "cc1b1c6a65bd47292d2ca49e0d6aa8fea1d75fe0974cc1c8d093813ff3ca709c"
+          },
+          "after": {
+            "dtype": "BF16",
+            "shape": [
+              6144,
+              2048
+            ],
+            "bytes": 25165824,
+            "sha256": "aac8ba63899627e63792999c1e9dbf73c000aa55c2d8a6518611b952872e79b5"
+          },
+          "realized_change_norm": 0.7982699871063232,
+          "changed_elements": 9591778
+        }
+      ],
+      "weight_identity": {
+        "selected_exact": 2,
+        "other_tensors_exact": 478
+      },
+      "restored": true,
+      "selected_restored_exact": true,
+      "free_repeat_exact": true
+    },
+    {
+      "state": "random-matched-pair",
+      "edits": [
+        {
+          "tensor": "talker.model.layers.0.self_attn.o_proj.weight",
+          "before": {
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "bytes": 8388608,
+            "sha256": "30b570658724173f541e07f25732ae24d34cdae9c844dbc94f0e787cdf346488"
+          },
+          "after": {
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "bytes": 8388608,
+            "sha256": "cd5dd95a9a972169d5f603621bfd2c2a2be9ac2eedad78e3ef0f6fdd0fe09e56"
+          },
+          "realized_change_norm": 0.343797892332077,
+          "changed_elements": 3583191
+        },
+        {
+          "tensor": "talker.model.layers.2.mlp.gate_proj.weight",
+          "before": {
+            "dtype": "BF16",
+            "shape": [
+              6144,
+              2048
+            ],
+            "bytes": 25165824,
+            "sha256": "adc8ebbab0c4685ffdd51825a36345cbb0db7d2907c5204726c29eed8e6f2d12"
+          },
+          "after": {
+            "dtype": "BF16",
+            "shape": [
+              6144,
+              2048
+            ],
+            "bytes": 25165824,
+            "sha256": "e60b7d1163e647f4d4f1eb40a5052000196c78811fd4f7f56f9d3bde2cd8dfea"
+          },
+          "realized_change_norm": 0.829831600189209,
+          "changed_elements": 9638792
+        }
+      ],
+      "weight_identity": {
+        "selected_exact": 2,
+        "other_tensors_exact": 478
+      },
+      "restored": true,
+      "selected_restored_exact": true,
+      "free_repeat_exact": true
+    },
+    {
+      "state": "norm-matched-pair",
+      "edits": [
+        {
+          "tensor": "talker.model.layers.1.self_attn.o_proj.weight",
+          "before": {
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "bytes": 8388608,
+            "sha256": "c82f63a9071a41f231ca6f5f3509d2bca40e1385be57d2e846bcd7ef5e07e0ab"
+          },
+          "norm_control": {
+            "seed": 73022,
+            "reference_change_norm": 0.420730859041214,
+            "realized_change_norm": 0.41143861413002014,
+            "relative_error": 0.022085959970631956,
+            "noise_scale": 0.96875,
+            "iterations": 5,
+            "tolerance": 0.03
+          },
+          "after": {
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "bytes": 8388608,
+            "sha256": "ba45f94ed0131c48a7fe8208089e995e4393fdcea6ad2228caa37b12ac449f2b"
+          },
+          "realized_change_norm": 0.41143861413002014,
+          "changed_elements": 3592328
+        },
+        {
+          "tensor": "talker.model.layers.1.mlp.gate_proj.weight",
+          "before": {
+            "dtype": "BF16",
+            "shape": [
+              6144,
+              2048
+            ],
+            "bytes": 25165824,
+            "sha256": "cc1b1c6a65bd47292d2ca49e0d6aa8fea1d75fe0974cc1c8d093813ff3ca709c"
+          },
+          "norm_control": {
+            "seed": 73023,
+            "reference_change_norm": 0.7982699871063232,
+            "realized_change_norm": 0.7854548692703247,
+            "relative_error": 0.016053613492914225,
+            "noise_scale": 0.96875,
+            "iterations": 5,
+            "tolerance": 0.03
+          },
+          "after": {
+            "dtype": "BF16",
+            "shape": [
+              6144,
+              2048
+            ],
+            "bytes": 25165824,
+            "sha256": "fd8f2ea4ce70864121b915d9587e764cfaf2a48da49b1ef564053fc43d820379"
+          },
+          "realized_change_norm": 0.7854548692703247,
+          "changed_elements": 10224145
+        }
+      ],
+      "weight_identity": {
+        "selected_exact": 2,
+        "other_tensors_exact": 478
+      },
+      "restored": true,
+      "selected_restored_exact": true,
+      "free_repeat_exact": true
+    }
+  ],
+  "free": [
+    {
+      "state": "ru-unchanged",
+      "case": "ru-no",
+      "text": "РќРµС‚.",
+      "seed": 64,
+      "frames": 3,
+      "samples": 5753,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-ru-unchanged-ru-no\\trace.json",
+        "bytes": 9036,
+        "sha256": "05b0b6371ece5256fb4976759d0eda57bd06cdc6910e23ca0406a0464e0f8ef2"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -3.306827229665073,
+        "reference_eos_log_odds": -3.306827229665073,
+        "audio_kl_reference_to_edited": 0
+      }
+    },
+    {
+      "state": "ru-unchanged",
+      "case": "ru-ladno",
+      "text": "Р›Р°РґРЅРѕ.",
+      "seed": 2027,
+      "frames": 2,
+      "samples": 3835,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-ru-unchanged-ru-ladno\\trace.json",
+        "bytes": 7561,
+        "sha256": "f648c0795b0aa83cd584228f2f14b822c006961306fde8b153c59abd44c21b1c"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -3.3833363536323624,
+        "reference_eos_log_odds": -3.3833363536323624,
+        "audio_kl_reference_to_edited": 0
+      }
+    },
+    {
+      "state": "ru-unchanged",
+      "case": "ru-stress-contrast",
+      "text": "РћРЅ РїСЂРѕРёР·РЅС‘СЃ СЃР»РѕРІРѕ Р·Р°МЃРјРѕРє, Р° Р·Р°С‚РµРј СЃР»РѕРІРѕ Р·Р°РјРѕМЃРє.",
+      "seed": 65,
+      "frames": 47,
+      "samples": 90143,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-ru-unchanged-ru-stress-contrast\\trace.json",
+        "bytes": 74664,
+        "sha256": "f2457644e2009c9a1e2d9e93daf5dfdcbc20df3260e655d18e29f4db93e7d536"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -7.336710578051903,
+        "reference_eos_log_odds": -7.336710578051903,
+        "audio_kl_reference_to_edited": 0
+      }
+    },
+    {
+      "state": "ru-unchanged",
+      "case": "ru-natural-ending",
+      "text": "Р›Р°РґРЅРѕ, РїСЂРѕРІРµСЂРєР° Р·Р°РІРµСЂС€РµРЅР°. РўРµРїРµСЂСЊ РјРѕР¶РЅРѕ СЃРїРѕРєРѕР№РЅРѕ Р·Р°РІРµСЂС€РёС‚СЊ СЂР°Р±РѕС‚Сѓ.",
+      "seed": 65,
+      "frames": 60,
+      "samples": 115082,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-ru-unchanged-ru-natural-ending\\trace.json",
+        "bytes": 94128,
+        "sha256": "dd68bcdcb28751e47bebd47101e6494b612711c7027238e6bd3b1855e409eb16"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -5.489236770698231,
+        "reference_eos_log_odds": -5.489236770698231,
+        "audio_kl_reference_to_edited": 0
+      }
+    },
+    {
+      "state": "remove-attention",
+      "case": "ru-no",
+      "text": "РќРµС‚.",
+      "seed": 64,
+      "frames": 5,
+      "samples": 9588,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-remove-attention-ru-no\\trace.json",
+        "bytes": 12029,
+        "sha256": "6d6f6217bef8869b82431b8aa5faeb7fbf9c2bbd46ed4fbaa969f2d1b099e193"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -3.521175241209619,
+        "reference_eos_log_odds": -3.306827229665073,
+        "audio_kl_reference_to_edited": 0.1735612740413252
+      }
+    },
+    {
+      "state": "remove-attention",
+      "case": "ru-ladno",
+      "text": "Р›Р°РґРЅРѕ.",
+      "seed": 2027,
+      "frames": 2,
+      "samples": 3835,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-remove-attention-ru-ladno\\trace.json",
+        "bytes": 7566,
+        "sha256": "5cd668ca5602b4eaedef44b98d5288c02fdd50b839900e7ffbf97bfe76413ee5"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -3.644786699493423,
+        "reference_eos_log_odds": -3.3833363536323624,
+        "audio_kl_reference_to_edited": 0.1410478494344029
+      }
+    },
+    {
+      "state": "remove-attention",
+      "case": "ru-stress-contrast",
+      "text": "РћРЅ РїСЂРѕРёР·РЅС‘СЃ СЃР»РѕРІРѕ Р·Р°МЃРјРѕРє, Р° Р·Р°С‚РµРј СЃР»РѕРІРѕ Р·Р°РјРѕМЃРє.",
+      "seed": 65,
+      "frames": 47,
+      "samples": 90143,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-remove-attention-ru-stress-contrast\\trace.json",
+        "bytes": 74718,
+        "sha256": "07ee116a4eda24af42280333181d5b2449f67b3503a8cc9a057f0a6591db797d"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -8.606923612454267,
+        "reference_eos_log_odds": -7.336710578051903,
+        "audio_kl_reference_to_edited": 0.443029224441441
+      }
+    },
+    {
+      "state": "remove-attention",
+      "case": "ru-natural-ending",
+      "text": "Р›Р°РґРЅРѕ, РїСЂРѕРІРµСЂРєР° Р·Р°РІРµСЂС€РµРЅР°. РўРµРїРµСЂСЊ РјРѕР¶РЅРѕ СЃРїРѕРєРѕР№РЅРѕ Р·Р°РІРµСЂС€РёС‚СЊ СЂР°Р±РѕС‚Сѓ.",
+      "seed": 65,
+      "frames": 64,
+      "samples": 122755,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-remove-attention-ru-natural-ending\\trace.json",
+        "bytes": 99994,
+        "sha256": "9c1b6274a9a2fcf022c73f737e5cb1c4cac52d661e5f84483cde1b44e0d325ad"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -7.18112055579947,
+        "reference_eos_log_odds": -5.489236770698231,
+        "audio_kl_reference_to_edited": 0.39261515787527657
+      }
+    },
+    {
+      "state": "remove-mlp",
+      "case": "ru-no",
+      "text": "РќРµС‚.",
+      "seed": 64,
+      "frames": 5,
+      "samples": 9588,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-remove-mlp-ru-no\\trace.json",
+        "bytes": 12000,
+        "sha256": "614ed99ee661e2e54efa82445e9aaf20eb02d644492b12d1da3870da57a39d27"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -3.5641171840898735,
+        "reference_eos_log_odds": -3.306827229665073,
+        "audio_kl_reference_to_edited": 0.2739506481823149
+      }
+    },
+    {
+      "state": "remove-mlp",
+      "case": "ru-ladno",
+      "text": "Р›Р°РґРЅРѕ.",
+      "seed": 2027,
+      "frames": 4,
+      "samples": 7671,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-remove-mlp-ru-ladno\\trace.json",
+        "bytes": 10529,
+        "sha256": "c514ddc26ea34df324f53ded2c5454b25c1c7ad4b2274699e281944cae0ae3e7"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -3.7094849554663227,
+        "reference_eos_log_odds": -3.3833363536323624,
+        "audio_kl_reference_to_edited": 0.19985349613214098
+      }
+    },
+    {
+      "state": "remove-mlp",
+      "case": "ru-stress-contrast",
+      "text": "РћРЅ РїСЂРѕРёР·РЅС‘СЃ СЃР»РѕРІРѕ Р·Р°МЃРјРѕРє, Р° Р·Р°С‚РµРј СЃР»РѕРІРѕ Р·Р°РјРѕМЃРє.",
+      "seed": 65,
+      "frames": 47,
+      "samples": 90143,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-remove-mlp-ru-stress-contrast\\trace.json",
+        "bytes": 74632,
+        "sha256": "3e6b10b7263f20fac212a0527906e4e9e292c89c33bc8e95cbfc2815d7d82642"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -9.15944173430615,
+        "reference_eos_log_odds": -7.336710578051903,
+        "audio_kl_reference_to_edited": 0.906289765869227
+      }
+    },
+    {
+      "state": "remove-mlp",
+      "case": "ru-natural-ending",
+      "text": "Р›Р°РґРЅРѕ, РїСЂРѕРІРµСЂРєР° Р·Р°РІРµСЂС€РµРЅР°. РўРµРїРµСЂСЊ РјРѕР¶РЅРѕ СЃРїРѕРєРѕР№РЅРѕ Р·Р°РІРµСЂС€РёС‚СЊ СЂР°Р±РѕС‚Сѓ.",
+      "seed": 65,
+      "frames": 64,
+      "samples": 122755,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-remove-mlp-ru-natural-ending\\trace.json",
+        "bytes": 99998,
+        "sha256": "78a822b0b10c496391a4d754efe5cb92cf6ad325b98864c651c46b3211775051"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -7.6725358317063765,
+        "reference_eos_log_odds": -5.489236770698231,
+        "audio_kl_reference_to_edited": 0.7536181554066209
+      }
+    },
+    {
+      "state": "remove-pair",
+      "case": "ru-no",
+      "text": "РќРµС‚.",
+      "seed": 64,
+      "frames": 11,
+      "samples": 21094,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-remove-pair-ru-no\\trace.json",
+        "bytes": 20994,
+        "sha256": "b90c87bb434f1b8aaabe3273a9bafaa98be55785800cbd8753c4139d645e7c3f"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -4.062896068157642,
+        "reference_eos_log_odds": -3.306827229665073,
+        "audio_kl_reference_to_edited": 0.944979987725546
+      }
+    },
+    {
+      "state": "remove-pair",
+      "case": "ru-ladno",
+      "text": "Р›Р°РґРЅРѕ.",
+      "seed": 2027,
+      "frames": 4,
+      "samples": 7671,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-remove-pair-ru-ladno\\trace.json",
+        "bytes": 10531,
+        "sha256": "13e44d8e18dd5dc58111ef028b38e34d68d1ca98bfb1d7282304bed69248d062"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -4.3454064487028745,
+        "reference_eos_log_odds": -3.3833363536323624,
+        "audio_kl_reference_to_edited": 0.8457272856696305
+      }
+    },
+    {
+      "state": "remove-pair",
+      "case": "ru-stress-contrast",
+      "text": "РћРЅ РїСЂРѕРёР·РЅС‘СЃ СЃР»РѕРІРѕ Р·Р°МЃРјРѕРє, Р° Р·Р°С‚РµРј СЃР»РѕРІРѕ Р·Р°РјРѕМЃРє.",
+      "seed": 65,
+      "frames": 44,
+      "samples": 84388,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-remove-pair-ru-stress-contrast\\trace.json",
+        "bytes": 70291,
+        "sha256": "0e0b0bcd89ca909e5c05cef8bbc48aae45666621bf647d325bad006ee135ada0"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -10.927619705691814,
+        "reference_eos_log_odds": -7.336710578051903,
+        "audio_kl_reference_to_edited": 2.5544704401900695
+      }
+    },
+    {
+      "state": "remove-pair",
+      "case": "ru-natural-ending",
+      "text": "Р›Р°РґРЅРѕ, РїСЂРѕРІРµСЂРєР° Р·Р°РІРµСЂС€РµРЅР°. РўРµРїРµСЂСЊ РјРѕР¶РЅРѕ СЃРїРѕРєРѕР№РЅРѕ Р·Р°РІРµСЂС€РёС‚СЊ СЂР°Р±РѕС‚Сѓ.",
+      "seed": 65,
+      "frames": 66,
+      "samples": 126592,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-remove-pair-ru-natural-ending\\trace.json",
+        "bytes": 102865,
+        "sha256": "a1daae471a51ed70865242be56ad40852776c57f599c7141460b0d369e5c455c"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -10.335737564175604,
+        "reference_eos_log_odds": -5.489236770698231,
+        "audio_kl_reference_to_edited": 2.48570559723256
+      }
+    },
+    {
+      "state": "random-matched-pair",
+      "case": "ru-no",
+      "text": "РќРµС‚.",
+      "seed": 64,
+      "frames": 4,
+      "samples": 7671,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-random-matched-pair-ru-no\\trace.json",
+        "bytes": 10546,
+        "sha256": "6fb6e34ca01417441b28c25ee937fea16ecd92416c90a95217d00630cbc3ca59"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -3.45291920933529,
+        "reference_eos_log_odds": -3.306827229665073,
+        "audio_kl_reference_to_edited": 0.16217534059655636
+      }
+    },
+    {
+      "state": "random-matched-pair",
+      "case": "ru-ladno",
+      "text": "Р›Р°РґРЅРѕ.",
+      "seed": 2027,
+      "frames": 2,
+      "samples": 3835,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-random-matched-pair-ru-ladno\\trace.json",
+        "bytes": 7574,
+        "sha256": "9e9f5e1fa7e973f5cab81fe948440a41b6f5dfa05f5870843f4312dbee717360"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -3.6836817925888283,
+        "reference_eos_log_odds": -3.3833363536323624,
+        "audio_kl_reference_to_edited": 0.0989567864126889
+      }
+    },
+    {
+      "state": "random-matched-pair",
+      "case": "ru-stress-contrast",
+      "text": "РћРЅ РїСЂРѕРёР·РЅС‘СЃ СЃР»РѕРІРѕ Р·Р°МЃРјРѕРє, Р° Р·Р°С‚РµРј СЃР»РѕРІРѕ Р·Р°РјРѕМЃРє.",
+      "seed": 65,
+      "frames": 54,
+      "samples": 103571,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-random-matched-pair-ru-stress-contrast\\trace.json",
+        "bytes": 85091,
+        "sha256": "03b68c8d42f38745cdfcdb1295a4be2866600e29b621de8ec91a6979abdef883"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -8.642485051102977,
+        "reference_eos_log_odds": -7.336710578051903,
+        "audio_kl_reference_to_edited": 0.3686056059633213
+      }
+    },
+    {
+      "state": "random-matched-pair",
+      "case": "ru-natural-ending",
+      "text": "Р›Р°РґРЅРѕ, РїСЂРѕРІРµСЂРєР° Р·Р°РІРµСЂС€РµРЅР°. РўРµРїРµСЂСЊ РјРѕР¶РЅРѕ СЃРїРѕРєРѕР№РЅРѕ Р·Р°РІРµСЂС€РёС‚СЊ СЂР°Р±РѕС‚Сѓ.",
+      "seed": 65,
+      "frames": 69,
+      "samples": 132348,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-random-matched-pair-ru-natural-ending\\trace.json",
+        "bytes": 107554,
+        "sha256": "1aa93d56b6cc90856409941f75662d429e569b233d814b4c484c026db2539810"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -7.13290211870625,
+        "reference_eos_log_odds": -5.489236770698231,
+        "audio_kl_reference_to_edited": 0.36433896995855575
+      }
+    },
+    {
+      "state": "norm-matched-pair",
+      "case": "ru-no",
+      "text": "РќРµС‚.",
+      "seed": 64,
+      "frames": 2,
+      "samples": 3835,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-norm-matched-pair-ru-no\\trace.json",
+        "bytes": 7537,
+        "sha256": "1392ce2c9fa46beb7aaaadd9ae233f113914b151df3c7c61456c29c8b60e0f5d"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -3.2411205897217226,
+        "reference_eos_log_odds": -3.306827229665073,
+        "audio_kl_reference_to_edited": 0.0011153318683353162
+      }
+    },
+    {
+      "state": "norm-matched-pair",
+      "case": "ru-ladno",
+      "text": "Р›Р°РґРЅРѕ.",
+      "seed": 2027,
+      "frames": 2,
+      "samples": 3835,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-norm-matched-pair-ru-ladno\\trace.json",
+        "bytes": 7577,
+        "sha256": "f6d60f96ef9df89a54c45c7a4ca6b6db1710e152af9abc2a7e3b468f00c9a862"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -3.382097541648479,
+        "reference_eos_log_odds": -3.3833363536323624,
+        "audio_kl_reference_to_edited": 0.00005120788147728152
+      }
+    },
+    {
+      "state": "norm-matched-pair",
+      "case": "ru-stress-contrast",
+      "text": "РћРЅ РїСЂРѕРёР·РЅС‘СЃ СЃР»РѕРІРѕ Р·Р°МЃРјРѕРє, Р° Р·Р°С‚РµРј СЃР»РѕРІРѕ Р·Р°РјРѕМЃРє.",
+      "seed": 65,
+      "frames": 53,
+      "samples": 101653,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-norm-matched-pair-ru-stress-contrast\\trace.json",
+        "bytes": 83655,
+        "sha256": "a099350d22bed74219dfb6996a63a87fe138e588734eeaf4d1130740293231ce"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -7.285148507229653,
+        "reference_eos_log_odds": -7.336710578051903,
+        "audio_kl_reference_to_edited": 0.00032648665020893874
+      }
+    },
+    {
+      "state": "norm-matched-pair",
+      "case": "ru-natural-ending",
+      "text": "Р›Р°РґРЅРѕ, РїСЂРѕРІРµСЂРєР° Р·Р°РІРµСЂС€РµРЅР°. РўРµРїРµСЂСЊ РјРѕР¶РЅРѕ СЃРїРѕРєРѕР№РЅРѕ Р·Р°РІРµСЂС€РёС‚СЊ СЂР°Р±РѕС‚Сѓ.",
+      "seed": 65,
+      "frames": 62,
+      "samples": 118918,
+      "stop_reason": "EOS",
+      "trace": {
+        "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\campaign\\targeted\\free-norm-matched-pair-ru-natural-ending\\trace.json",
+        "bytes": 97110,
+        "sha256": "27d334b2c8b16303d8fade0f086d3efd4c5c2e3ef53e1842324e301378e165af"
+      },
+      "listening": "not_assessed",
+      "prefill_reference": "ru-unchanged (not Base)",
+      "prefill": {
+        "eos_log_odds": -5.463045091406212,
+        "reference_eos_log_odds": -5.489236770698231,
+        "audio_kl_reference_to_edited": 0.001440887200511231
+      }
+    }
+  ],
+  "forced": [
+    {
+      "state": "ru-unchanged",
+      "context": 0,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.3833363536323624,
+          "reference_eos_log_odds": -20.107914863039674,
+          "audio_kl_reference_to_edited": 5.183209053573346
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": 8.08876836117934,
+          "reference_eos_log_odds": -10.51954960520812,
+          "audio_kl_reference_to_edited": 7.426624899881004
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": 5.7682741835366915,
+          "reference_eos_log_odds": -12.36247150314831,
+          "audio_kl_reference_to_edited": 6.173547315510717
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "ru-unchanged",
+      "context": 1,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.306827229665073,
+          "reference_eos_log_odds": -17.900171585808433,
+          "audio_kl_reference_to_edited": 3.8170194596739537
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": -3.0946705902444513,
+          "reference_eos_log_odds": -17.757582607603908,
+          "audio_kl_reference_to_edited": 5.860935173620301
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": -2.981962764663338,
+          "reference_eos_log_odds": -15.397083932390055,
+          "audio_kl_reference_to_edited": 7.783593052874311
+        },
+        {
+          "decision": 3,
+          "eos_log_odds": 8.056790458379062,
+          "reference_eos_log_odds": -13.458695365383218,
+          "audio_kl_reference_to_edited": 8.111159875449978
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "ru-unchanged",
+      "context": 2,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.3833363536323624,
+          "reference_eos_log_odds": -20.107914863039674,
+          "audio_kl_reference_to_edited": 5.183209053573346
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": -5.87817558121384,
+          "reference_eos_log_odds": -21.224771632735504,
+          "audio_kl_reference_to_edited": 1.5210751378251197
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": -5.0309931122197185,
+          "reference_eos_log_odds": -20.261868062267524,
+          "audio_kl_reference_to_edited": 0.7109493966436771
+        },
+        {
+          "decision": 3,
+          "eos_log_odds": -4.2431143023162115,
+          "reference_eos_log_odds": -19.680930099962456,
+          "audio_kl_reference_to_edited": 0.6947654764790078
+        },
+        {
+          "decision": 4,
+          "eos_log_odds": -3.7362601755405294,
+          "reference_eos_log_odds": -20.49783251729829,
+          "audio_kl_reference_to_edited": 0.9169981065383954
+        },
+        {
+          "decision": 5,
+          "eos_log_odds": -5.4569322552793125,
+          "reference_eos_log_odds": -18.15285343678503,
+          "audio_kl_reference_to_edited": 0.23091043653225019
+        },
+        {
+          "decision": 6,
+          "eos_log_odds": -7.227480490005668,
+          "reference_eos_log_odds": -18.9533201828443,
+          "audio_kl_reference_to_edited": 0.1865144467877929
+        },
+        {
+          "decision": 7,
+          "eos_log_odds": -6.218669824850441,
+          "reference_eos_log_odds": -16.363893537723374,
+          "audio_kl_reference_to_edited": 0.2552863816706722
+        },
+        {
+          "decision": 8,
+          "eos_log_odds": -5.714441597809481,
+          "reference_eos_log_odds": -13.608912917779701,
+          "audio_kl_reference_to_edited": 0.2580288392721869
+        },
+        {
+          "decision": 9,
+          "eos_log_odds": -7.39085023169493,
+          "reference_eos_log_odds": -9.921902557808345,
+          "audio_kl_reference_to_edited": 0.14632427719825297
+        },
+        {
+          "decision": 10,
+          "eos_log_odds": -5.936242586669081,
+          "reference_eos_log_odds": -4.1319851357019814,
+          "audio_kl_reference_to_edited": 0.19871550028876425
+        },
+        {
+          "decision": 11,
+          "eos_log_odds": -4.05956316907813,
+          "reference_eos_log_odds": -0.6841289260964452,
+          "audio_kl_reference_to_edited": 0.32437704213868235
+        },
+        {
+          "decision": 12,
+          "eos_log_odds": -3.972786634861704,
+          "reference_eos_log_odds": -1.6743259757382951,
+          "audio_kl_reference_to_edited": 0.3455469642727568
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "remove-attention",
+      "context": 0,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.644786699493423,
+          "reference_eos_log_odds": -20.107914863039674,
+          "audio_kl_reference_to_edited": 3.357403756223586
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": 7.476650946968455,
+          "reference_eos_log_odds": -10.51954960520812,
+          "audio_kl_reference_to_edited": 7.479983768791627
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": 4.90733145530999,
+          "reference_eos_log_odds": -12.36247150314831,
+          "audio_kl_reference_to_edited": 6.4736602334937245
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "remove-attention",
+      "context": 1,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.521175241209619,
+          "reference_eos_log_odds": -17.900171585808433,
+          "audio_kl_reference_to_edited": 2.306275703965821
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": -3.322567652778348,
+          "reference_eos_log_odds": -17.757582607603908,
+          "audio_kl_reference_to_edited": 3.874381417545756
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": -3.6868915500684736,
+          "reference_eos_log_odds": -15.397083932390055,
+          "audio_kl_reference_to_edited": 7.44938095533955
+        },
+        {
+          "decision": 3,
+          "eos_log_odds": 6.839572344387204,
+          "reference_eos_log_odds": -13.458695365383218,
+          "audio_kl_reference_to_edited": 8.469743659337498
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "remove-attention",
+      "context": 2,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.644786699493423,
+          "reference_eos_log_odds": -20.107914863039674,
+          "audio_kl_reference_to_edited": 3.357403756223586
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": -6.391235298874307,
+          "reference_eos_log_odds": -21.224771632735504,
+          "audio_kl_reference_to_edited": 1.4015172165259757
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": -5.6219517776766565,
+          "reference_eos_log_odds": -20.261868062267524,
+          "audio_kl_reference_to_edited": 0.6700093166574964
+        },
+        {
+          "decision": 3,
+          "eos_log_odds": -4.838407523484557,
+          "reference_eos_log_odds": -19.680930099962456,
+          "audio_kl_reference_to_edited": 0.6971734838166311
+        },
+        {
+          "decision": 4,
+          "eos_log_odds": -4.463943666514394,
+          "reference_eos_log_odds": -20.49783251729829,
+          "audio_kl_reference_to_edited": 0.690991249043021
+        },
+        {
+          "decision": 5,
+          "eos_log_odds": -5.998760227174131,
+          "reference_eos_log_odds": -18.15285343678503,
+          "audio_kl_reference_to_edited": 0.20308336103396096
+        },
+        {
+          "decision": 6,
+          "eos_log_odds": -7.654892950305385,
+          "reference_eos_log_odds": -18.9533201828443,
+          "audio_kl_reference_to_edited": 0.15065742828892076
+        },
+        {
+          "decision": 7,
+          "eos_log_odds": -6.538227324885085,
+          "reference_eos_log_odds": -16.363893537723374,
+          "audio_kl_reference_to_edited": 0.19113665029821608
+        },
+        {
+          "decision": 8,
+          "eos_log_odds": -5.99856664099447,
+          "reference_eos_log_odds": -13.608912917779701,
+          "audio_kl_reference_to_edited": 0.22120656917684903
+        },
+        {
+          "decision": 9,
+          "eos_log_odds": -7.435252837825683,
+          "reference_eos_log_odds": -9.921902557808345,
+          "audio_kl_reference_to_edited": 0.12653163737454398
+        },
+        {
+          "decision": 10,
+          "eos_log_odds": -6.234488381459158,
+          "reference_eos_log_odds": -4.1319851357019814,
+          "audio_kl_reference_to_edited": 0.21523499546482502
+        },
+        {
+          "decision": 11,
+          "eos_log_odds": -4.302019318127016,
+          "reference_eos_log_odds": -0.6841289260964452,
+          "audio_kl_reference_to_edited": 0.3282714396597838
+        },
+        {
+          "decision": 12,
+          "eos_log_odds": -4.109513043002849,
+          "reference_eos_log_odds": -1.6743259757382951,
+          "audio_kl_reference_to_edited": 0.353004707974486
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "remove-mlp",
+      "context": 0,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.7094849554663227,
+          "reference_eos_log_odds": -20.107914863039674,
+          "audio_kl_reference_to_edited": 2.958374377231846
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": 7.356294871117473,
+          "reference_eos_log_odds": -10.51954960520812,
+          "audio_kl_reference_to_edited": 7.553672619915943
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": 4.78293827766727,
+          "reference_eos_log_odds": -12.36247150314831,
+          "audio_kl_reference_to_edited": 6.425040082872907
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "remove-mlp",
+      "context": 1,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.5641171840898735,
+          "reference_eos_log_odds": -17.900171585808433,
+          "audio_kl_reference_to_edited": 2.053705347455116
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": -3.2999756627110557,
+          "reference_eos_log_odds": -17.757582607603908,
+          "audio_kl_reference_to_edited": 3.697452714597989
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": -3.7274799904908544,
+          "reference_eos_log_odds": -15.397083932390055,
+          "audio_kl_reference_to_edited": 7.548514902945373
+        },
+        {
+          "decision": 3,
+          "eos_log_odds": 6.4689465550580145,
+          "reference_eos_log_odds": -13.458695365383218,
+          "audio_kl_reference_to_edited": 8.65910725199468
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "remove-mlp",
+      "context": 2,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.7094849554663227,
+          "reference_eos_log_odds": -20.107914863039674,
+          "audio_kl_reference_to_edited": 2.958374377231846
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": -6.534221393119273,
+          "reference_eos_log_odds": -21.224771632735504,
+          "audio_kl_reference_to_edited": 1.3781271226066467
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": -5.770681285350676,
+          "reference_eos_log_odds": -20.261868062267524,
+          "audio_kl_reference_to_edited": 0.6886199240379249
+        },
+        {
+          "decision": 3,
+          "eos_log_odds": -5.0169693249775165,
+          "reference_eos_log_odds": -19.680930099962456,
+          "audio_kl_reference_to_edited": 0.6857974372324868
+        },
+        {
+          "decision": 4,
+          "eos_log_odds": -4.637605607350027,
+          "reference_eos_log_odds": -20.49783251729829,
+          "audio_kl_reference_to_edited": 0.651024243082784
+        },
+        {
+          "decision": 5,
+          "eos_log_odds": -6.065674040788487,
+          "reference_eos_log_odds": -18.15285343678503,
+          "audio_kl_reference_to_edited": 0.19251108481633003
+        },
+        {
+          "decision": 6,
+          "eos_log_odds": -7.824512596074527,
+          "reference_eos_log_odds": -18.9533201828443,
+          "audio_kl_reference_to_edited": 0.14315948681724266
+        },
+        {
+          "decision": 7,
+          "eos_log_odds": -6.704723213857058,
+          "reference_eos_log_odds": -16.363893537723374,
+          "audio_kl_reference_to_edited": 0.17509033818531988
+        },
+        {
+          "decision": 8,
+          "eos_log_odds": -6.179380909991368,
+          "reference_eos_log_odds": -13.608912917779701,
+          "audio_kl_reference_to_edited": 0.206117486130503
+        },
+        {
+          "decision": 9,
+          "eos_log_odds": -7.634914118740316,
+          "reference_eos_log_odds": -9.921902557808345,
+          "audio_kl_reference_to_edited": 0.1008410396681154
+        },
+        {
+          "decision": 10,
+          "eos_log_odds": -6.334517128030473,
+          "reference_eos_log_odds": -4.1319851357019814,
+          "audio_kl_reference_to_edited": 0.24360933313010918
+        },
+        {
+          "decision": 11,
+          "eos_log_odds": -4.285782874108328,
+          "reference_eos_log_odds": -0.6841289260964452,
+          "audio_kl_reference_to_edited": 0.3300402047670069
+        },
+        {
+          "decision": 12,
+          "eos_log_odds": -4.093500452039143,
+          "reference_eos_log_odds": -1.6743259757382951,
+          "audio_kl_reference_to_edited": 0.35529104230550473
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "remove-pair",
+      "context": 0,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -4.3454064487028745,
+          "reference_eos_log_odds": -20.107914863039674,
+          "audio_kl_reference_to_edited": 1.7486953826828981
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": 7.1084556007778765,
+          "reference_eos_log_odds": -10.51954960520812,
+          "audio_kl_reference_to_edited": 7.2902139112817785
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": 4.285150285378837,
+          "reference_eos_log_odds": -12.36247150314831,
+          "audio_kl_reference_to_edited": 6.636780296329665
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "remove-pair",
+      "context": 1,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -4.062896068157642,
+          "reference_eos_log_odds": -17.900171585808433,
+          "audio_kl_reference_to_edited": 1.1566756408333472
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": -3.567042851913641,
+          "reference_eos_log_odds": -17.757582607603908,
+          "audio_kl_reference_to_edited": 2.2963980531139465
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": -4.132753742191877,
+          "reference_eos_log_odds": -15.397083932390055,
+          "audio_kl_reference_to_edited": 7.113782655146056
+        },
+        {
+          "decision": 3,
+          "eos_log_odds": 5.353326655588582,
+          "reference_eos_log_odds": -13.458695365383218,
+          "audio_kl_reference_to_edited": 8.935941717087013
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "remove-pair",
+      "context": 2,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -4.3454064487028745,
+          "reference_eos_log_odds": -20.107914863039674,
+          "audio_kl_reference_to_edited": 1.7486953826828981
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": -7.096056241762316,
+          "reference_eos_log_odds": -21.224771632735504,
+          "audio_kl_reference_to_edited": 1.241164465790001
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": -6.15395281092491,
+          "reference_eos_log_odds": -20.261868062267524,
+          "audio_kl_reference_to_edited": 0.6369258603992181
+        },
+        {
+          "decision": 3,
+          "eos_log_odds": -5.5231771601139865,
+          "reference_eos_log_odds": -19.680930099962456,
+          "audio_kl_reference_to_edited": 0.676685613289148
+        },
+        {
+          "decision": 4,
+          "eos_log_odds": -5.311796285918602,
+          "reference_eos_log_odds": -20.49783251729829,
+          "audio_kl_reference_to_edited": 0.5180617835103598
+        },
+        {
+          "decision": 5,
+          "eos_log_odds": -6.4932456323249035,
+          "reference_eos_log_odds": -18.15285343678503,
+          "audio_kl_reference_to_edited": 0.1751099243705903
+        },
+        {
+          "decision": 6,
+          "eos_log_odds": -8.302067022463458,
+          "reference_eos_log_odds": -18.9533201828443,
+          "audio_kl_reference_to_edited": 0.09901339655095585
+        },
+        {
+          "decision": 7,
+          "eos_log_odds": -6.900523329581613,
+          "reference_eos_log_odds": -16.363893537723374,
+          "audio_kl_reference_to_edited": 0.14627795223358614
+        },
+        {
+          "decision": 8,
+          "eos_log_odds": -6.235049134982232,
+          "reference_eos_log_odds": -13.608912917779701,
+          "audio_kl_reference_to_edited": 0.19332164882037844
+        },
+        {
+          "decision": 9,
+          "eos_log_odds": -7.692043869956137,
+          "reference_eos_log_odds": -9.921902557808345,
+          "audio_kl_reference_to_edited": 0.09476293471759972
+        },
+        {
+          "decision": 10,
+          "eos_log_odds": -6.46115910861883,
+          "reference_eos_log_odds": -4.1319851357019814,
+          "audio_kl_reference_to_edited": 0.24423652176707233
+        },
+        {
+          "decision": 11,
+          "eos_log_odds": -4.388282961935554,
+          "reference_eos_log_odds": -0.6841289260964452,
+          "audio_kl_reference_to_edited": 0.33518260812332895
+        },
+        {
+          "decision": 12,
+          "eos_log_odds": -4.1343844796933045,
+          "reference_eos_log_odds": -1.6743259757382951,
+          "audio_kl_reference_to_edited": 0.3701830742753313
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "random-matched-pair",
+      "context": 0,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.6836817925888283,
+          "reference_eos_log_odds": -20.107914863039674,
+          "audio_kl_reference_to_edited": 3.559898868401211
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": 7.479178582085893,
+          "reference_eos_log_odds": -10.51954960520812,
+          "audio_kl_reference_to_edited": 7.456136329999077
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": 5.03672187282098,
+          "reference_eos_log_odds": -12.36247150314831,
+          "audio_kl_reference_to_edited": 6.484060377978266
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "random-matched-pair",
+      "context": 1,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.45291920933529,
+          "reference_eos_log_odds": -17.900171585808433,
+          "audio_kl_reference_to_edited": 2.454349123847913
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": -3.144110287516268,
+          "reference_eos_log_odds": -17.757582607603908,
+          "audio_kl_reference_to_edited": 4.104948424300892
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": -3.700781794301662,
+          "reference_eos_log_odds": -15.397083932390055,
+          "audio_kl_reference_to_edited": 7.779219500497575
+        },
+        {
+          "decision": 3,
+          "eos_log_odds": 6.963283601699608,
+          "reference_eos_log_odds": -13.458695365383218,
+          "audio_kl_reference_to_edited": 8.505584723750397
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "random-matched-pair",
+      "context": 2,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.6836817925888283,
+          "reference_eos_log_odds": -20.107914863039674,
+          "audio_kl_reference_to_edited": 3.559898868401211
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": -6.349788447448486,
+          "reference_eos_log_odds": -21.224771632735504,
+          "audio_kl_reference_to_edited": 1.3944544475092393
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": -5.565054525384662,
+          "reference_eos_log_odds": -20.261868062267524,
+          "audio_kl_reference_to_edited": 0.67867370871182
+        },
+        {
+          "decision": 3,
+          "eos_log_odds": -4.716551592230298,
+          "reference_eos_log_odds": -19.680930099962456,
+          "audio_kl_reference_to_edited": 0.7023438194690627
+        },
+        {
+          "decision": 4,
+          "eos_log_odds": -4.288715140208566,
+          "reference_eos_log_odds": -20.49783251729829,
+          "audio_kl_reference_to_edited": 0.7108440088107228
+        },
+        {
+          "decision": 5,
+          "eos_log_odds": -5.936476839425339,
+          "reference_eos_log_odds": -18.15285343678503,
+          "audio_kl_reference_to_edited": 0.19214968182888947
+        },
+        {
+          "decision": 6,
+          "eos_log_odds": -7.59654484521673,
+          "reference_eos_log_odds": -18.9533201828443,
+          "audio_kl_reference_to_edited": 0.15287049899197452
+        },
+        {
+          "decision": 7,
+          "eos_log_odds": -6.4454375812146125,
+          "reference_eos_log_odds": -16.363893537723374,
+          "audio_kl_reference_to_edited": 0.22555146157514142
+        },
+        {
+          "decision": 8,
+          "eos_log_odds": -5.942644106127011,
+          "reference_eos_log_odds": -13.608912917779701,
+          "audio_kl_reference_to_edited": 0.22364629841829978
+        },
+        {
+          "decision": 9,
+          "eos_log_odds": -7.4914186206294495,
+          "reference_eos_log_odds": -9.921902557808345,
+          "audio_kl_reference_to_edited": 0.12304667157564049
+        },
+        {
+          "decision": 10,
+          "eos_log_odds": -6.230310339706424,
+          "reference_eos_log_odds": -4.1319851357019814,
+          "audio_kl_reference_to_edited": 0.21475825365803392
+        },
+        {
+          "decision": 11,
+          "eos_log_odds": -4.228181238063261,
+          "reference_eos_log_odds": -0.6841289260964452,
+          "audio_kl_reference_to_edited": 0.33717322444218134
+        },
+        {
+          "decision": 12,
+          "eos_log_odds": -4.071719702420115,
+          "reference_eos_log_odds": -1.6743259757382951,
+          "audio_kl_reference_to_edited": 0.31071328694700834
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "norm-matched-pair",
+      "context": 0,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.382097541648479,
+          "reference_eos_log_odds": -20.107914863039674,
+          "audio_kl_reference_to_edited": 5.181887864237612
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": 8.2141016140312,
+          "reference_eos_log_odds": -10.51954960520812,
+          "audio_kl_reference_to_edited": 7.496587386243576
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": 5.889950652839364,
+          "reference_eos_log_odds": -12.36247150314831,
+          "audio_kl_reference_to_edited": 6.1626435071396175
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "norm-matched-pair",
+      "context": 1,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.2411205897217226,
+          "reference_eos_log_odds": -17.900171585808433,
+          "audio_kl_reference_to_edited": 3.873474254462935
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": -3.1608539083267537,
+          "reference_eos_log_odds": -17.757582607603908,
+          "audio_kl_reference_to_edited": 5.825228024308837
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": -3.037358874698352,
+          "reference_eos_log_odds": -15.397083932390055,
+          "audio_kl_reference_to_edited": 7.819422365154969
+        },
+        {
+          "decision": 3,
+          "eos_log_odds": 7.819473491671204,
+          "reference_eos_log_odds": -13.458695365383218,
+          "audio_kl_reference_to_edited": 8.31061197507925
+        }
+      ],
+      "reference": "Base on identical complete history"
+    },
+    {
+      "state": "norm-matched-pair",
+      "context": 2,
+      "metrics": [
+        {
+          "decision": 0,
+          "eos_log_odds": -3.382097541648479,
+          "reference_eos_log_odds": -20.107914863039674,
+          "audio_kl_reference_to_edited": 5.181887864237612
+        },
+        {
+          "decision": 1,
+          "eos_log_odds": -5.744373121967525,
+          "reference_eos_log_odds": -21.224771632735504,
+          "audio_kl_reference_to_edited": 1.5619999401276579
+        },
+        {
+          "decision": 2,
+          "eos_log_odds": -5.084315345577709,
+          "reference_eos_log_odds": -20.261868062267524,
+          "audio_kl_reference_to_edited": 0.7017515986219227
+        },
+        {
+          "decision": 3,
+          "eos_log_odds": -4.275104820467746,
+          "reference_eos_log_odds": -19.680930099962456,
+          "audio_kl_reference_to_edited": 0.7183156822616243
+        },
+        {
+          "decision": 4,
+          "eos_log_odds": -3.7283763949268227,
+          "reference_eos_log_odds": -20.49783251729829,
+          "audio_kl_reference_to_edited": 0.9389441513508852
+        },
+        {
+          "decision": 5,
+          "eos_log_odds": -5.4934183152693485,
+          "reference_eos_log_odds": -18.15285343678503,
+          "audio_kl_reference_to_edited": 0.23962631225106526
+        },
+        {
+          "decision": 6,
+          "eos_log_odds": -7.2461614249451145,
+          "reference_eos_log_odds": -18.9533201828443,
+          "audio_kl_reference_to_edited": 0.1589873024852239
+        },
+        {
+          "decision": 7,
+          "eos_log_odds": -6.209917513800434,
+          "reference_eos_log_odds": -16.363893537723374,
+          "audio_kl_reference_to_edited": 0.2623397727302433
+        },
+        {
+          "decision": 8,
+          "eos_log_odds": -5.711810326807777,
+          "reference_eos_log_odds": -13.608912917779701,
+          "audio_kl_reference_to_edited": 0.25629419375360957
+        },
+        {
+          "decision": 9,
+          "eos_log_odds": -7.337317233442544,
+          "reference_eos_log_odds": -9.921902557808345,
+          "audio_kl_reference_to_edited": 0.14736912818978404
+        },
+        {
+          "decision": 10,
+          "eos_log_odds": -5.937027227749631,
+          "reference_eos_log_odds": -4.1319851357019814,
+          "audio_kl_reference_to_edited": 0.1983756411205168
+        },
+        {
+          "decision": 11,
+          "eos_log_odds": -4.110245556321333,
+          "reference_eos_log_odds": -0.6841289260964452,
+          "audio_kl_reference_to_edited": 0.32535999815051564
+        },
+        {
+          "decision": 12,
+          "eos_log_odds": -3.9755247106304754,
+          "reference_eos_log_odds": -1.6743259757382951,
+          "audio_kl_reference_to_edited": 0.34579461178040516
+        }
+      ],
+      "reference": "Base on identical complete history"
+    }
+  ],
+  "interpretation": "Forced comparisons use exact identical full conditioning and Base donors; free prefill KL explicitly uses unchanged RU, not Base. Free histories after prefill can diverge. Forced terminal EOS is artificial. Random group is one preregistered shape/type-matched pair with measured unequal norms, not a random population. Norm directions meet <=3% realized BF16 per-matrix error. No automatic speech-quality or necessity/sufficiency claim."
+}

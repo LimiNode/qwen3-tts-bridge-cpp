@@ -1,0 +1,101 @@
+{
+  "report_kind": "scoped_human_audibility_observations",
+  "recorded_at": "2026-11-30",
+  "observer": "user",
+  "listening_folder": ".tmp/listening-astra-controls-20261130",
+  "scope": "Audibility of seven exact unprocessed WAVs only. Expected text is a prompt label, not a transcription or confirmation of complete words.",
+  "observation_history": [
+    {
+      "order": 1,
+      "audible_files": ["00-reference.wav", "04-base-ladno.wav"],
+      "note": "Initial report said all other tracks were silent. The user subsequently confirmed this was the same listening folder."
+    },
+    {
+      "order": 2,
+      "audible_files": ["00-reference.wav", "01-base-net.wav", "04-base-ladno.wav"],
+      "note": "Latest audibility report; this is the current observation. The change for 01 is a listening-report clarification, not evidence of different WAV bytes or a model change."
+    }
+  ],
+  "unassessed_for_all_files": [
+    "word_completeness",
+    "final_tail",
+    "voice_identity",
+    "stress",
+    "artifacts",
+    "overall_speech_quality"
+  ],
+  "artifact_verification": "All seven listening copies and their source files matched the byte counts and SHA-256 values below. No regeneration, fade or normalization was performed.",
+  "files": [
+    {
+      "file": "00-reference.wav",
+      "source": ".tmp/base-acceptance/native-r1-aa2770ec-20261120/voice/reference.wav",
+      "model": "reference",
+      "expected_text": "Reference, Kraftwerk",
+      "bytes": 844844,
+      "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+      "audibility": "audible_sound",
+      "intelligibility": "not_assessed"
+    },
+    {
+      "file": "01-base-net.wav",
+      "source": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/campaign/qualification-on/audio.wav",
+      "model": "Base",
+      "expected_text": "Нет.",
+      "bytes": 42232,
+      "sha256": "056828653413cbff46e655fff6a86368a2443538d9b4bfb90b451b25070c58ed",
+      "audibility": "audible_sound",
+      "intelligibility": "not_assessed"
+    },
+    {
+      "file": "02-ru-stress-net.wav",
+      "source": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign/free-ru-stress-ru-no/audio.wav",
+      "model": "RU-stress",
+      "expected_text": "Нет.",
+      "bytes": 11550,
+      "sha256": "a7b44c10aa6ef306ca23af6448a586bb46442dac92b3ed0acd3ca15c2bd5ed6a",
+      "audibility": "silent_to_listener",
+      "intelligibility": "fail_due_to_no_audible_output"
+    },
+    {
+      "file": "03-cf-net.wav",
+      "source": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign/free-cf-ru-no/audio.wav",
+      "model": "RU-stress-CF",
+      "expected_text": "Нет.",
+      "bytes": 11550,
+      "sha256": "da24354876af2126c3fc46f509deabbc8810029add09d52a2608e0b1f15feb99",
+      "audibility": "silent_to_listener",
+      "intelligibility": "fail_due_to_no_audible_output"
+    },
+    {
+      "file": "04-base-ladno.wav",
+      "source": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/campaign/ru-ladno-base-free/audio.wav",
+      "model": "Base",
+      "expected_text": "Ладно.",
+      "bytes": 46068,
+      "sha256": "02ea5d52a56f602d43764c4e0df59b77873c7f6f4dc971ff4735f39b79a38086",
+      "audibility": "audible_sound",
+      "intelligibility": "not_assessed"
+    },
+    {
+      "file": "05-ru-stress-ladno.wav",
+      "source": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign/free-ru-stress-ru-ladno/audio.wav",
+      "model": "RU-stress",
+      "expected_text": "Ладно.",
+      "bytes": 7714,
+      "sha256": "76b044581722e34237db2e2dab66534f704aa2a3f9e07de3b281828b080ee1a7",
+      "audibility": "silent_to_listener",
+      "intelligibility": "fail_due_to_no_audible_output"
+    },
+    {
+      "file": "06-cf-ladno.wav",
+      "source": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign/free-cf-ru-ladno/audio.wav",
+      "model": "RU-stress-CF",
+      "expected_text": "Ладно.",
+      "bytes": 7714,
+      "sha256": "89a5e46dad486975bec04042a0f3a11a1cfe527e9b6e71211d6358ffd7a4d7d5",
+      "audibility": "silent_to_listener",
+      "intelligibility": "fail_due_to_no_audible_output"
+    }
+  ],
+  "limits": "Silence is the listener's observation, not a claim of numerically zero PCM. The four silent RU/CF outputs fail audibility; this does not assess Base intelligibility or any final tail. No verdict transfers to fixed-history interventions or to hybrid/corrected weights. R1 remains NO-GO."
+}

@@ -1,0 +1,250 @@
+{
+  "scope": "historical_descriptive_inventory_not_causal_ranking",
+  "source": ".tmp/lora-strength-pilot-20261130/weight-inventory-with-cf.json",
+  "source_bytes": 322102,
+  "source_sha256": "f9723e464c6c6abc145cb982575f63b2fd0a2e3a4eeab1cbc8daafd781dfa2eb",
+  "target_count": 196,
+  "non_target_count": 284,
+  "codec_head": [
+    {
+      "key": "talker.codec_head.weight",
+      "shape": [
+        3072,
+        2048
+      ],
+      "dtype": "torch.bfloat16",
+      "eos_row": {
+        "index": 2150,
+        "norm": 0.9172414541244507,
+        "max_abs": 0.08935546875,
+        "raw_sha256": "bc120cf74da2aef77cef999b582255b522440b04a7223c3a1f8dc25d970b1ffe"
+      }
+    }
+  ],
+  "layers": [
+    {
+      "layer": 0,
+      "targets": 7,
+      "raw_lora_frobenius": 1.3962602533381334,
+      "bf16_delta_frobenius": 1.3970524412782939,
+      "cf_minus_base_frobenius": 1.7296445030952567,
+      "per_matrix_top_direction_energy_fraction": 0.6551010482746447
+    },
+    {
+      "layer": 1,
+      "targets": 7,
+      "raw_lora_frobenius": 1.366622947241789,
+      "bf16_delta_frobenius": 1.3677705230093538,
+      "cf_minus_base_frobenius": 1.7470869761501748,
+      "per_matrix_top_direction_energy_fraction": 0.7126800117820887
+    },
+    {
+      "layer": 2,
+      "targets": 7,
+      "raw_lora_frobenius": 1.2999552122064457,
+      "bf16_delta_frobenius": 1.3000009390020648,
+      "cf_minus_base_frobenius": 1.6883263643420823,
+      "per_matrix_top_direction_energy_fraction": 0.6269168417403305
+    },
+    {
+      "layer": 3,
+      "targets": 7,
+      "raw_lora_frobenius": 1.3209774155274574,
+      "bf16_delta_frobenius": 1.320516175580861,
+      "cf_minus_base_frobenius": 1.8344635146984873,
+      "per_matrix_top_direction_energy_fraction": 0.6728479297025669
+    },
+    {
+      "layer": 4,
+      "targets": 7,
+      "raw_lora_frobenius": 1.3954415257243915,
+      "bf16_delta_frobenius": 1.3952303290867831,
+      "cf_minus_base_frobenius": 1.7649276666744356,
+      "per_matrix_top_direction_energy_fraction": 0.6489541170620746
+    },
+    {
+      "layer": 5,
+      "targets": 7,
+      "raw_lora_frobenius": 1.3989846472623064,
+      "bf16_delta_frobenius": 1.3981633263878221,
+      "cf_minus_base_frobenius": 1.7618067141639644,
+      "per_matrix_top_direction_energy_fraction": 0.6398782184616908
+    },
+    {
+      "layer": 6,
+      "targets": 7,
+      "raw_lora_frobenius": 1.3149133773043704,
+      "bf16_delta_frobenius": 1.316778928260414,
+      "cf_minus_base_frobenius": 1.7955710926716177,
+      "per_matrix_top_direction_energy_fraction": 0.5344198482706393
+    },
+    {
+      "layer": 7,
+      "targets": 7,
+      "raw_lora_frobenius": 1.4292484861709962,
+      "bf16_delta_frobenius": 1.4287506536046732,
+      "cf_minus_base_frobenius": 1.8933226019024232,
+      "per_matrix_top_direction_energy_fraction": 0.5638408234121258
+    },
+    {
+      "layer": 8,
+      "targets": 7,
+      "raw_lora_frobenius": 1.3221656840917335,
+      "bf16_delta_frobenius": 1.3219193832124903,
+      "cf_minus_base_frobenius": 1.830559930173944,
+      "per_matrix_top_direction_energy_fraction": 0.5058030508259094
+    },
+    {
+      "layer": 9,
+      "targets": 7,
+      "raw_lora_frobenius": 1.3725352384714473,
+      "bf16_delta_frobenius": 1.3739467401523942,
+      "cf_minus_base_frobenius": 1.8232605657165224,
+      "per_matrix_top_direction_energy_fraction": 0.5307096695475068
+    },
+    {
+      "layer": 10,
+      "targets": 7,
+      "raw_lora_frobenius": 1.4246445785014175,
+      "bf16_delta_frobenius": 1.4259925999175211,
+      "cf_minus_base_frobenius": 1.7930672424262932,
+      "per_matrix_top_direction_energy_fraction": 0.5665248827544471
+    },
+    {
+      "layer": 11,
+      "targets": 7,
+      "raw_lora_frobenius": 1.3419142494801504,
+      "bf16_delta_frobenius": 1.3422701471571283,
+      "cf_minus_base_frobenius": 1.7639415984119884,
+      "per_matrix_top_direction_energy_fraction": 0.4947288513986136
+    },
+    {
+      "layer": 12,
+      "targets": 7,
+      "raw_lora_frobenius": 1.4165267121427785,
+      "bf16_delta_frobenius": 1.4158718272891213,
+      "cf_minus_base_frobenius": 1.8029803966866595,
+      "per_matrix_top_direction_energy_fraction": 0.5181657068697114
+    },
+    {
+      "layer": 13,
+      "targets": 7,
+      "raw_lora_frobenius": 1.3879819460889828,
+      "bf16_delta_frobenius": 1.3881347304152996,
+      "cf_minus_base_frobenius": 1.8301914307399216,
+      "per_matrix_top_direction_energy_fraction": 0.4936176346218356
+    },
+    {
+      "layer": 14,
+      "targets": 7,
+      "raw_lora_frobenius": 1.4869097921550667,
+      "bf16_delta_frobenius": 1.487789363124323,
+      "cf_minus_base_frobenius": 2.0599125433825805,
+      "per_matrix_top_direction_energy_fraction": 0.48793222279611675
+    },
+    {
+      "layer": 15,
+      "targets": 7,
+      "raw_lora_frobenius": 1.513562704910597,
+      "bf16_delta_frobenius": 1.5155167688482223,
+      "cf_minus_base_frobenius": 2.2777005569778876,
+      "per_matrix_top_direction_energy_fraction": 0.4358290302289992
+    },
+    {
+      "layer": 16,
+      "targets": 7,
+      "raw_lora_frobenius": 1.5076964911326518,
+      "bf16_delta_frobenius": 1.506597632342906,
+      "cf_minus_base_frobenius": 2.1993728140974116,
+      "per_matrix_top_direction_energy_fraction": 0.5595435656743055
+    },
+    {
+      "layer": 17,
+      "targets": 7,
+      "raw_lora_frobenius": 1.4654839800335444,
+      "bf16_delta_frobenius": 1.4641821422565995,
+      "cf_minus_base_frobenius": 2.154814937973015,
+      "per_matrix_top_direction_energy_fraction": 0.45349445568422303
+    },
+    {
+      "layer": 18,
+      "targets": 7,
+      "raw_lora_frobenius": 1.4834216533347098,
+      "bf16_delta_frobenius": 1.4842503545528412,
+      "cf_minus_base_frobenius": 2.0263506565751115,
+      "per_matrix_top_direction_energy_fraction": 0.5037266340687547
+    },
+    {
+      "layer": 19,
+      "targets": 7,
+      "raw_lora_frobenius": 1.453000211428063,
+      "bf16_delta_frobenius": 1.4518420390650233,
+      "cf_minus_base_frobenius": 2.054415777768888,
+      "per_matrix_top_direction_energy_fraction": 0.5109467030119611
+    },
+    {
+      "layer": 20,
+      "targets": 7,
+      "raw_lora_frobenius": 1.4841443928778786,
+      "bf16_delta_frobenius": 1.4850199051367439,
+      "cf_minus_base_frobenius": 2.1071846437126096,
+      "per_matrix_top_direction_energy_fraction": 0.4672818756019284
+    },
+    {
+      "layer": 21,
+      "targets": 7,
+      "raw_lora_frobenius": 1.5316543995906666,
+      "bf16_delta_frobenius": 1.5339294656902875,
+      "cf_minus_base_frobenius": 2.124896730950007,
+      "per_matrix_top_direction_energy_fraction": 0.440299138299773
+    },
+    {
+      "layer": 22,
+      "targets": 7,
+      "raw_lora_frobenius": 1.581032230588693,
+      "bf16_delta_frobenius": 1.582761694797903,
+      "cf_minus_base_frobenius": 2.3071638823947045,
+      "per_matrix_top_direction_energy_fraction": 0.6003998465406024
+    },
+    {
+      "layer": 23,
+      "targets": 7,
+      "raw_lora_frobenius": 1.4828805959790323,
+      "bf16_delta_frobenius": 1.4815170884268536,
+      "cf_minus_base_frobenius": 2.074434782547584,
+      "per_matrix_top_direction_energy_fraction": 0.4921240791780749
+    },
+    {
+      "layer": 24,
+      "targets": 7,
+      "raw_lora_frobenius": 1.5826365188906995,
+      "bf16_delta_frobenius": 1.5817551360127566,
+      "cf_minus_base_frobenius": 2.239680006362214,
+      "per_matrix_top_direction_energy_fraction": 0.5563236843646314
+    },
+    {
+      "layer": 25,
+      "targets": 7,
+      "raw_lora_frobenius": 1.5711331801798847,
+      "bf16_delta_frobenius": 1.571535156400497,
+      "cf_minus_base_frobenius": 2.1874654962146067,
+      "per_matrix_top_direction_energy_fraction": 0.5259987823907668
+    },
+    {
+      "layer": 26,
+      "targets": 7,
+      "raw_lora_frobenius": 1.684198802229518,
+      "bf16_delta_frobenius": 1.6838916771633268,
+      "cf_minus_base_frobenius": 2.321662447665479,
+      "per_matrix_top_direction_energy_fraction": 0.6066480838977646
+    },
+    {
+      "layer": 27,
+      "targets": 7,
+      "raw_lora_frobenius": 1.7654271585134285,
+      "bf16_delta_frobenius": 1.764541158280979,
+      "cf_minus_base_frobenius": 2.3384240423364484,
+      "per_matrix_top_direction_energy_fraction": 0.710593777327737
+    }
+  ]
+}

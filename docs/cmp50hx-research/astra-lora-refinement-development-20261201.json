@@ -1,0 +1,72 @@
+[
+  {
+    "name": "ru-stress-contrast",
+    "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 192
+  },
+  {
+    "name": "ru-muka-acute",
+    "text": "Он произнёс слово му́ка.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-muka-final",
+    "text": "Он произнёс слово мука́.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-atlas-acute",
+    "text": "Он открыл географический а́тлас.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-atlas-final",
+    "text": "Она выбрала шёлковый атла́с.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-plachu-acute",
+    "text": "Я пла́чу от боли.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-plachu-final",
+    "text": "Я плачу́ по счёту.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-mgu-long",
+    "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 256
+  },
+  {
+    "name": "en-all-right",
+    "text": "All right.",
+    "language": "English",
+    "seed": 65,
+    "max_new_tokens": 128
+  },
+  {
+    "name": "ru-natural-ending",
+    "text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+    "language": "Russian",
+    "seed": 65,
+    "max_new_tokens": 256
+  }
+]

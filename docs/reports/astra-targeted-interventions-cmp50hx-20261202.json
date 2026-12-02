@@ -1,0 +1,438 @@
+{
+  "schema_version": 2,
+  "acceptance_id": "astra-targeted-interventions-cmp50hx-20261202",
+  "recorded_at": "2026-12-02",
+  "model_family": "other",
+  "backend": "upstream",
+  "bridge_commit": "fa7dadccd30035a42233e5ae804d5fc0ddbf0cc5",
+  "model_revision": "Base 38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c; RU-stress 9742ba7f6ca86732875c4a910f8f60988183c525c84e99dd724f02424ee88fe0",
+  "runtime_revision": {
+    "python": "3.11.9",
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "qwen_tts": "0.0.4",
+    "interpreter": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\source-lab-20261129\\venv\\Scripts\\python.exe",
+    "qwen_source_tree_sha256": "16e657ee613248707215e0af67f95460f2dbeda4360c7c45d34e37b477a01d55",
+    "transformers_sampler_sha256": "a20024b1e82ed5361a524d238d2197be5407abc91297dd9888c57e8284d63fef",
+    "scope": "Real materialized BF16 projection replacements at full RU anchor; free synthesis and complete 16-codebook matched-history diagnostics; no training or checkpoint exports"
+  },
+  "input_identity": {
+    "status": "recorded",
+    "source": "Frozen four-case/three-history plan published before execution at bridge_commit; plan SHA-256 9f2823d152587cd986975d6960d45d354815502b5f25108dd7f87b52529c04b2. Short seeds64/2027; development seed65. Historical checkpoint, sampler and original aligned reference including terminal LF identities revalidated.",
+    "corpus_sha256": "9f2823d152587cd986975d6960d45d354815502b5f25108dd7f87b52529c04b2"
+  },
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "compute_capability": "SM75; BF16 emulated, native BF16 unavailable",
+    "driver": "581.94",
+    "cuda": "12.8 runtime; isolated CUDA operation passed",
+    "gpu_uuid": "GPU-40361931-6cb5-ac58-a059-5ba3e70986fb",
+    "gpu_uuid_status": "recorded"
+  },
+  "artifact_root": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202",
+  "artifacts": [
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/artifact-manifest-001.json",
+      "sha256": "62ac5998544c7527ef7450a47aa4edcac31985022b8e65d1d4b1a11785735bf2",
+      "bytes": 62092,
+      "kind": "manifest",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/authorization-001.json",
+      "sha256": "1180c471adf9040d081e5e3ffc4b7d6f185b713e3e3cb8aaeda740c5473ac928",
+      "bytes": 1024,
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/window-plan-001.json",
+      "sha256": "9cfd6b2269f04d8d42f24c005a2f85fd3d1b4eee76de9f3930887ea9e8c505d0",
+      "bytes": 1957,
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/cpu-001/preflight.json",
+      "sha256": "9f85094ec817ecf664003211e61f65eb52f5806c2ee688f0fe5edfec2df2d3f0",
+      "bytes": 1284,
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/window.json",
+      "sha256": "58b25cdc0e2bbe45d7cedf9befc9749b124f40c67f7d071157a4ed53330f4b95",
+      "bytes": 1948,
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/preflight-cuda.json",
+      "sha256": "889eab7be42d9946aca5cb43377721bc0f4dec0477021386576ce7de0e7b0548",
+      "bytes": 4027,
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/results.json",
+      "sha256": "3794e78236b4af8a040d3a42584fe92ace170b2a33a32bae1f287a0e0e71180f",
+      "bytes": 461962,
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/results.json",
+      "sha256": "1872d5fb2b248799cdfa01bb45628b6741a550fd4bfe0a3675c98f5cea894b41",
+      "bytes": 382858,
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/postflight-audit.json",
+      "sha256": "3b2ff06e9a138301b6407798a146a4a32f623f32b41415d12ae76436a9a3eff8",
+      "bytes": 50387,
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/manifest.json",
+      "sha256": "d33628b2c933e85a827de264cec58fb5df20c598d93e34fd3c16f86d3059310e",
+      "bytes": 23713,
+      "kind": "manifest",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/00-reference.wav",
+      "bytes": 844844,
+      "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/01-ru-unchanged-ru-no.wav",
+      "bytes": 11550,
+      "sha256": "a7b44c10aa6ef306ca23af6448a586bb46442dac92b3ed0acd3ca15c2bd5ed6a",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/02-ru-unchanged-ru-ladno.wav",
+      "bytes": 7714,
+      "sha256": "76b044581722e34237db2e2dab66534f704aa2a3f9e07de3b281828b080ee1a7",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/03-remove-attention-ru-no.wav",
+      "bytes": 19220,
+      "sha256": "41498b748f1cd0aa91ffe359d60a7b63ee5440bddf19f187cd786ed032b7f013",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/04-remove-attention-ru-ladno.wav",
+      "bytes": 7714,
+      "sha256": "17cf0fe0e96e77cdc2af1c8336938b71db9edac77a2ad75ec03a34f67300a56b",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/05-remove-mlp-ru-no.wav",
+      "bytes": 19220,
+      "sha256": "1b89553c6b461c692bbf19dbac4726146d30909d93e7469115cbf8dd8d5d2877",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/06-remove-mlp-ru-ladno.wav",
+      "bytes": 15386,
+      "sha256": "9a3bc28dce36d8d915f4d33d066bb45ab82797b160c30686c372e6b97976418c",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/07-remove-pair-ru-no.wav",
+      "bytes": 42232,
+      "sha256": "0254adafb60fc9192221e388210c4945cd916d56aa393cfcaf4465d70fd68548",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/08-remove-pair-ru-ladno.wav",
+      "bytes": 15386,
+      "sha256": "ad363760df14e00e4bf2f171081695c6e0d97c9f079e7f8fdaa47861caef28e0",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/09-random-matched-pair-ru-no.wav",
+      "bytes": 15386,
+      "sha256": "1b431a02bf8bc13f4db3ef084e5cf61992e79c1627920ea13af603031420d9f4",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/10-random-matched-pair-ru-ladno.wav",
+      "bytes": 7714,
+      "sha256": "17cf0fe0e96e77cdc2af1c8336938b71db9edac77a2ad75ec03a34f67300a56b",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/11-norm-matched-pair-ru-no.wav",
+      "bytes": 7714,
+      "sha256": "a674132b6ec4405eb7240d99998ce98b2d6a2292dfe844aa36044e84702efd43",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/12-norm-matched-pair-ru-ladno.wav",
+      "bytes": 7714,
+      "sha256": "76b044581722e34237db2e2dab66534f704aa2a3f9e07de3b281828b080ee1a7",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/00-reference.wav",
+      "bytes": 844844,
+      "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/01-ru-unchanged-ru-stress-contrast.wav",
+      "bytes": 180330,
+      "sha256": "d782c0e9aa40ee7e41d061c0a394967bfcff9920701260ffa7cc60593f0c1d40",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/02-ru-unchanged-ru-natural-ending.wav",
+      "bytes": 230208,
+      "sha256": "cf9086954cf05a81857c672e8a3bc4d73bbf8b739e9750f90b87e7ae40bb6608",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/03-remove-attention-ru-stress-contrast.wav",
+      "bytes": 180330,
+      "sha256": "c99046bab26964d5c9ad19e32b526df9560fee35e452152c4b128681b368b546",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/04-remove-attention-ru-natural-ending.wav",
+      "bytes": 245554,
+      "sha256": "51883d2adce39477a3892577a705c802d5b49f824b60f7ce1870e2fa9d2e2743",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/05-remove-mlp-ru-stress-contrast.wav",
+      "bytes": 180330,
+      "sha256": "529a0f882127d5d8bb27a8b925a471048f9af03d58876337d1010fd38dba8ed8",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/06-remove-mlp-ru-natural-ending.wav",
+      "bytes": 245554,
+      "sha256": "c2a4c3c40716936e3e991602e6850cbbb8dec89c90317581f21b69ce09208a9b",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/07-remove-pair-ru-stress-contrast.wav",
+      "bytes": 168820,
+      "sha256": "d0dcfa071ce50f3ec9907b533fff83f6a0a2be267f37069f8b3e83b82da997ef",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/08-remove-pair-ru-natural-ending.wav",
+      "bytes": 253228,
+      "sha256": "51d73fb190273ec7573e824d22e0d2c405c868d7e14764ac0c7543cd4013754c",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/09-random-matched-pair-ru-stress-contrast.wav",
+      "bytes": 207186,
+      "sha256": "c1662e4e784b33038a0fa131e2452d49f096300c0be4a7cde9ccff63c48c0a7b",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/10-random-matched-pair-ru-natural-ending.wav",
+      "bytes": 264740,
+      "sha256": "da4091c7d1cce1e3ea067e81938815346143716035071ace2a394e674c4877fa",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/11-norm-matched-pair-ru-stress-contrast.wav",
+      "bytes": 203350,
+      "sha256": "67222f0cb67aaefd5d30f0c3c10312b59baeceb72648b4be13e1f9c1696dd34f",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/12-norm-matched-pair-ru-natural-ending.wav",
+      "bytes": 237880,
+      "sha256": "8786dd0dafe148a9d99dda9c98a024a2201386f75dc980e85d9315b2b9620489",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked against the exact completed payload; ignored local evidence is not transferred by Git."
+      }
+    }
+  ],
+  "mechanical": {
+    "model_load": "pass",
+    "pcm": "pass",
+    "natural_eos": "pass",
+    "persistent_repeat": "pass",
+    "restart": "not_run"
+  },
+  "human_listening": {
+    "status": "fail",
+    "observer": "user",
+    "recorded_at": "2026-12-02",
+    "scope": "Paired free-generation packet: all12 candidates in 01-short have no normal usable reply; 02-development explicitly identified by the user's path clarification has normal pronunciation/stress across12 candidates but strong group-level voice instability and poor reference similarity. Reference00 copies have no new quality rating; no per-file silence/noise or voice ranking.",
+    "criteria": {
+      "intelligibility": "fail",
+      "voice_or_instruction": "fail",
+      "artifacts": "fail",
+      "final_tail": "not_assessed",
+      "sequential_contamination": "not_assessed"
+    },
+    "notes": "See tracked astra-targeted-interventions-listening-20261202.json for exact per-file hashes, original wording and path clarification. Short responses are brief abnormal sounds or silence, not individually distinguished. Development pronunciation/stress pass is separate from failed voice fidelity at group level; no claim that every individual file changes voice mid-phrase. No full-text/tail assessment or proven cache-contamination cause. The selected pair's 11-frame Нет. is still not usable speech. Frozen local generation-time not_assessed fields remain historical snapshots; this tracked receipt owns the current gate. No GPU rerun, DSP or transferred verdict."
+  },
+  "release_status": "blocked",
+  "case_result": {
+    "status": "not_assessed",
+    "reason": "Frozen 52-trajectory research campaign and scoped controls passed; restart and the release matrix were not run."
+  },
+  "listening_result": {
+    "status": "fail",
+    "reason": "User reports zero normal usable short replies among12 candidates, including the selected pair, and failed group voice fidelity/consistency in the12 development recordings despite normal pronunciation/stress."
+  },
+  "release_disposition": {
+    "status": "blocked",
+    "reason": "Human listening fails the tested short-response and reference-voice quality gates. No human-qualified corrective model or broader reliability/held-out acceptance; do not promote the selected pair based on frame count. R1 remains NO-GO."
+  },
+  "related_reports": [
+    "docs/reports/astra-targeted-interventions-listening-20261202.json",
+    "docs/reports/astra-targeted-intervention-measurements-20261202.json",
+    "docs/reports/astra-targeted-interventions-cmp50hx-20261202.md",
+    "docs/cmp50hx-research/astra-targeted-interventions-20261202.md",
+    "docs/reports/astra-attention-localization-cmp50hx-20261202.json",
+    "docs/reports/astra-attention-localization-listening-20261202.json"
+  ],
+  "notes": "Separate user-approved window: 1352.687s including CUDA preflight; peak GPU10871635968 bytes, RSS5316390912 bytes, minimum GetPerformanceInfo commit headroom23239925760 bytes. All6 exact resident edit scopes, post-forced free repeats and Base restoration passed; own Base history and unchanged RU short controls match saved trajectories. CPU postflight verifies52 trajectories,208 payload bindings,935 original FP32 score metrics exactly and120 paired EOS/audio-KL rows independently in FP64 within1e-5; maximum independent FP64-vs-FP32 EOS probability difference1.047054959180116e-6 is reported, not used to rewrite raw evidence. Inventory299 files/25296535 bytes;26 byte-exact packet copies (24 candidates plus2 reference copies). Source generator/helper frozen at bridge_commit; independent postflight auditor refined afterward without GPU rerun. No production/pins/ABI/QTB/export/D independent seeds/broad sweep/held-out changes. This authorization is completed and not reusable. Subsequent user listening is recorded for the exact24-candidate packet:12 short failures; development pronunciation/stress pass with group-level voice failure. Reference copies and individual silence/noise/voice ranking are not newly assessed. Both original path strings named the packet root; the user corrected the second item to02-development. All26 source/copy WAV pairs and299 frozen inventory files reverified unchanged. Mechanical/numerical outcomes remain scoped successes, not a speech correction."
+}

@@ -1,0 +1,853 @@
+{
+  "report_kind": "scoped_human_listening_observations",
+  "recorded_at": "2026-12-02",
+  "observer": "user",
+  "generation_commit": "fa7dadccd30035a42233e5ae804d5fc0ddbf0cc5",
+  "scope": "24 generated candidate WAVs across the paired 01-short/02-development packet, six states and four texts. Two reference00 copies have no new reference-quality rating. No forced-history waveform verdict, independent seeds or held-out evaluation.",
+  "path_clarification": {
+    "original_supplied_path_for_both_items": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\listening-targeted",
+    "second_item_user_clarified_path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-targeted-interventions-cmp50hx-20261202\\run-001\\listening-targeted\\02-development",
+    "mapping": "Second item explicitly corrected to 02-development; first item maps to the other paired candidate folder 01-short in the preceding listening request. Not two contradictory verdicts on the same files."
+  },
+  "original_user_observations": [
+    {
+      "item": 1,
+      "mapped_folder": "01-short",
+      "verbatim": "тут либо странные зуки короткие либо тишина. Нормальных вариантов нет."
+    },
+    {
+      "item": 2,
+      "mapped_folder": "02-development",
+      "verbatim": "тут все нормально по удароениям и произношению. Но, идентичность голоса плывет сильно от трека к треку. То есть плохо похожи на референс."
+    }
+  ],
+  "artifact_verification": {
+    "source_and_copy_wav_pairs_rehashed": 26,
+    "frozen_inventory_files_rehashed": 299,
+    "method": "Byte count and SHA-256 for all26 source/copy WAV pairs, including reference copies; unchanged299-file run inventory verified. No inference, DSP or payload modification.",
+    "packet_manifest": {
+      "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/manifest.json",
+      "sha256": "d33628b2c933e85a827de264cec58fb5df20c598d93e34fd3c16f86d3059310e",
+      "bytes": 23713
+    }
+  },
+  "summary": {
+    "short": {
+      "candidate_tracks": 12,
+      "usable_normal_reply_count": 0,
+      "expected_speech_result": "fail",
+      "reported_sound": "brief abnormal sounds or silence",
+      "per_file_silence_vs_noise_counts": "not_recorded",
+      "scope": "All12 candidates, including the unchanged RU control and selected-pair tracks07/08."
+    },
+    "development": {
+      "candidate_tracks": 12,
+      "pronunciation": "pass",
+      "stress": "pass",
+      "reference_voice_similarity_group": "fail",
+      "voice_consistency_across_tracks": "fail",
+      "individual_voice_fail_count": "not_recorded",
+      "complete_text": "not_assessed",
+      "final_tail": "not_assessed",
+      "scope": "Pronunciation/stress assessed for whole folder; voice issue reported at group level without named files or a ranking."
+    },
+    "candidate_promotion": "none; all six states fail the tested short-response gate",
+    "interpretation": "The selected pair's 3->11 frame Нет. is still not a usable spoken reply. Scoped EOS/logit changes remain measured, but this experiment produced no human-qualified short-speech correction. Development pronunciation/stress success does not establish voice-clone fidelity. Across-track voice instability does not prove within-phrase drift, contamination, defective restore, a new weight-edit regression or a mechanistic cause."
+  },
+  "mechanical_evidence": "Unchanged: source-bound identities,52 trajectories,208 payload bindings,935 original FP32 raw-score rows,120 independent paired metrics and exact no-op/repeat/Base controls. Human listening is an independent gate.",
+  "files": [
+    {
+      "role": "reference",
+      "source": {
+        "path": ".tmp/base-acceptance/native-r1-aa2770ec-20261120/voice/reference.wav",
+        "bytes": 844844,
+        "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/00-reference.wav",
+        "bytes": 844844,
+        "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1"
+      },
+      "criteria": {
+        "status": "not_assessed",
+        "reason": "No new reference-quality verdict."
+      },
+      "observation_scope": "excluded from candidate verdict"
+    },
+    {
+      "role": "free_candidate",
+      "state": "ru-unchanged",
+      "case": {
+        "name": "ru-no",
+        "text": "Нет.",
+        "language": "Russian",
+        "seed": 64,
+        "max_new_tokens": 128
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-ru-unchanged-ru-no/audio.wav",
+        "bytes": 11550,
+        "sha256": "a7b44c10aa6ef306ca23af6448a586bb46442dac92b3ed0acd3ca15c2bd5ed6a"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/01-ru-unchanged-ru-no.wav",
+        "bytes": 11550,
+        "sha256": "a7b44c10aa6ef306ca23af6448a586bb46442dac92b3ed0acd3ca15c2bd5ed6a"
+      },
+      "criteria": {
+        "usable_expected_speech": "fail",
+        "complete_expected_words": "fail",
+        "silence_vs_abnormal_sound": "not_individually_disambiguated",
+        "pronunciation": "not_assessed",
+        "stress": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide report: every candidate is a brief abnormal sound or silence; no usable normal reply. User did not identify which file is silent versus noisy."
+    },
+    {
+      "role": "free_candidate",
+      "state": "ru-unchanged",
+      "case": {
+        "name": "ru-ladno",
+        "text": "Ладно.",
+        "language": "Russian",
+        "seed": 2027,
+        "max_new_tokens": 128
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-ru-unchanged-ru-ladno/audio.wav",
+        "bytes": 7714,
+        "sha256": "76b044581722e34237db2e2dab66534f704aa2a3f9e07de3b281828b080ee1a7"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/02-ru-unchanged-ru-ladno.wav",
+        "bytes": 7714,
+        "sha256": "76b044581722e34237db2e2dab66534f704aa2a3f9e07de3b281828b080ee1a7"
+      },
+      "criteria": {
+        "usable_expected_speech": "fail",
+        "complete_expected_words": "fail",
+        "silence_vs_abnormal_sound": "not_individually_disambiguated",
+        "pronunciation": "not_assessed",
+        "stress": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide report: every candidate is a brief abnormal sound or silence; no usable normal reply. User did not identify which file is silent versus noisy."
+    },
+    {
+      "role": "free_candidate",
+      "state": "remove-attention",
+      "case": {
+        "name": "ru-no",
+        "text": "Нет.",
+        "language": "Russian",
+        "seed": 64,
+        "max_new_tokens": 128
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-remove-attention-ru-no/audio.wav",
+        "bytes": 19220,
+        "sha256": "41498b748f1cd0aa91ffe359d60a7b63ee5440bddf19f187cd786ed032b7f013"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/03-remove-attention-ru-no.wav",
+        "bytes": 19220,
+        "sha256": "41498b748f1cd0aa91ffe359d60a7b63ee5440bddf19f187cd786ed032b7f013"
+      },
+      "criteria": {
+        "usable_expected_speech": "fail",
+        "complete_expected_words": "fail",
+        "silence_vs_abnormal_sound": "not_individually_disambiguated",
+        "pronunciation": "not_assessed",
+        "stress": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide report: every candidate is a brief abnormal sound or silence; no usable normal reply. User did not identify which file is silent versus noisy."
+    },
+    {
+      "role": "free_candidate",
+      "state": "remove-attention",
+      "case": {
+        "name": "ru-ladno",
+        "text": "Ладно.",
+        "language": "Russian",
+        "seed": 2027,
+        "max_new_tokens": 128
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-remove-attention-ru-ladno/audio.wav",
+        "bytes": 7714,
+        "sha256": "17cf0fe0e96e77cdc2af1c8336938b71db9edac77a2ad75ec03a34f67300a56b"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/04-remove-attention-ru-ladno.wav",
+        "bytes": 7714,
+        "sha256": "17cf0fe0e96e77cdc2af1c8336938b71db9edac77a2ad75ec03a34f67300a56b"
+      },
+      "criteria": {
+        "usable_expected_speech": "fail",
+        "complete_expected_words": "fail",
+        "silence_vs_abnormal_sound": "not_individually_disambiguated",
+        "pronunciation": "not_assessed",
+        "stress": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide report: every candidate is a brief abnormal sound or silence; no usable normal reply. User did not identify which file is silent versus noisy."
+    },
+    {
+      "role": "free_candidate",
+      "state": "remove-mlp",
+      "case": {
+        "name": "ru-no",
+        "text": "Нет.",
+        "language": "Russian",
+        "seed": 64,
+        "max_new_tokens": 128
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-remove-mlp-ru-no/audio.wav",
+        "bytes": 19220,
+        "sha256": "1b89553c6b461c692bbf19dbac4726146d30909d93e7469115cbf8dd8d5d2877"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/05-remove-mlp-ru-no.wav",
+        "bytes": 19220,
+        "sha256": "1b89553c6b461c692bbf19dbac4726146d30909d93e7469115cbf8dd8d5d2877"
+      },
+      "criteria": {
+        "usable_expected_speech": "fail",
+        "complete_expected_words": "fail",
+        "silence_vs_abnormal_sound": "not_individually_disambiguated",
+        "pronunciation": "not_assessed",
+        "stress": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide report: every candidate is a brief abnormal sound or silence; no usable normal reply. User did not identify which file is silent versus noisy."
+    },
+    {
+      "role": "free_candidate",
+      "state": "remove-mlp",
+      "case": {
+        "name": "ru-ladno",
+        "text": "Ладно.",
+        "language": "Russian",
+        "seed": 2027,
+        "max_new_tokens": 128
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-remove-mlp-ru-ladno/audio.wav",
+        "bytes": 15386,
+        "sha256": "9a3bc28dce36d8d915f4d33d066bb45ab82797b160c30686c372e6b97976418c"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/06-remove-mlp-ru-ladno.wav",
+        "bytes": 15386,
+        "sha256": "9a3bc28dce36d8d915f4d33d066bb45ab82797b160c30686c372e6b97976418c"
+      },
+      "criteria": {
+        "usable_expected_speech": "fail",
+        "complete_expected_words": "fail",
+        "silence_vs_abnormal_sound": "not_individually_disambiguated",
+        "pronunciation": "not_assessed",
+        "stress": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide report: every candidate is a brief abnormal sound or silence; no usable normal reply. User did not identify which file is silent versus noisy."
+    },
+    {
+      "role": "free_candidate",
+      "state": "remove-pair",
+      "case": {
+        "name": "ru-no",
+        "text": "Нет.",
+        "language": "Russian",
+        "seed": 64,
+        "max_new_tokens": 128
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-remove-pair-ru-no/audio.wav",
+        "bytes": 42232,
+        "sha256": "0254adafb60fc9192221e388210c4945cd916d56aa393cfcaf4465d70fd68548"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/07-remove-pair-ru-no.wav",
+        "bytes": 42232,
+        "sha256": "0254adafb60fc9192221e388210c4945cd916d56aa393cfcaf4465d70fd68548"
+      },
+      "criteria": {
+        "usable_expected_speech": "fail",
+        "complete_expected_words": "fail",
+        "silence_vs_abnormal_sound": "not_individually_disambiguated",
+        "pronunciation": "not_assessed",
+        "stress": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide report: every candidate is a brief abnormal sound or silence; no usable normal reply. User did not identify which file is silent versus noisy."
+    },
+    {
+      "role": "free_candidate",
+      "state": "remove-pair",
+      "case": {
+        "name": "ru-ladno",
+        "text": "Ладно.",
+        "language": "Russian",
+        "seed": 2027,
+        "max_new_tokens": 128
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-remove-pair-ru-ladno/audio.wav",
+        "bytes": 15386,
+        "sha256": "ad363760df14e00e4bf2f171081695c6e0d97c9f079e7f8fdaa47861caef28e0"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/08-remove-pair-ru-ladno.wav",
+        "bytes": 15386,
+        "sha256": "ad363760df14e00e4bf2f171081695c6e0d97c9f079e7f8fdaa47861caef28e0"
+      },
+      "criteria": {
+        "usable_expected_speech": "fail",
+        "complete_expected_words": "fail",
+        "silence_vs_abnormal_sound": "not_individually_disambiguated",
+        "pronunciation": "not_assessed",
+        "stress": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide report: every candidate is a brief abnormal sound or silence; no usable normal reply. User did not identify which file is silent versus noisy."
+    },
+    {
+      "role": "free_candidate",
+      "state": "random-matched-pair",
+      "case": {
+        "name": "ru-no",
+        "text": "Нет.",
+        "language": "Russian",
+        "seed": 64,
+        "max_new_tokens": 128
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-random-matched-pair-ru-no/audio.wav",
+        "bytes": 15386,
+        "sha256": "1b431a02bf8bc13f4db3ef084e5cf61992e79c1627920ea13af603031420d9f4"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/09-random-matched-pair-ru-no.wav",
+        "bytes": 15386,
+        "sha256": "1b431a02bf8bc13f4db3ef084e5cf61992e79c1627920ea13af603031420d9f4"
+      },
+      "criteria": {
+        "usable_expected_speech": "fail",
+        "complete_expected_words": "fail",
+        "silence_vs_abnormal_sound": "not_individually_disambiguated",
+        "pronunciation": "not_assessed",
+        "stress": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide report: every candidate is a brief abnormal sound or silence; no usable normal reply. User did not identify which file is silent versus noisy."
+    },
+    {
+      "role": "free_candidate",
+      "state": "random-matched-pair",
+      "case": {
+        "name": "ru-ladno",
+        "text": "Ладно.",
+        "language": "Russian",
+        "seed": 2027,
+        "max_new_tokens": 128
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-random-matched-pair-ru-ladno/audio.wav",
+        "bytes": 7714,
+        "sha256": "17cf0fe0e96e77cdc2af1c8336938b71db9edac77a2ad75ec03a34f67300a56b"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/10-random-matched-pair-ru-ladno.wav",
+        "bytes": 7714,
+        "sha256": "17cf0fe0e96e77cdc2af1c8336938b71db9edac77a2ad75ec03a34f67300a56b"
+      },
+      "criteria": {
+        "usable_expected_speech": "fail",
+        "complete_expected_words": "fail",
+        "silence_vs_abnormal_sound": "not_individually_disambiguated",
+        "pronunciation": "not_assessed",
+        "stress": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide report: every candidate is a brief abnormal sound or silence; no usable normal reply. User did not identify which file is silent versus noisy."
+    },
+    {
+      "role": "free_candidate",
+      "state": "norm-matched-pair",
+      "case": {
+        "name": "ru-no",
+        "text": "Нет.",
+        "language": "Russian",
+        "seed": 64,
+        "max_new_tokens": 128
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-norm-matched-pair-ru-no/audio.wav",
+        "bytes": 7714,
+        "sha256": "a674132b6ec4405eb7240d99998ce98b2d6a2292dfe844aa36044e84702efd43"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/11-norm-matched-pair-ru-no.wav",
+        "bytes": 7714,
+        "sha256": "a674132b6ec4405eb7240d99998ce98b2d6a2292dfe844aa36044e84702efd43"
+      },
+      "criteria": {
+        "usable_expected_speech": "fail",
+        "complete_expected_words": "fail",
+        "silence_vs_abnormal_sound": "not_individually_disambiguated",
+        "pronunciation": "not_assessed",
+        "stress": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide report: every candidate is a brief abnormal sound or silence; no usable normal reply. User did not identify which file is silent versus noisy."
+    },
+    {
+      "role": "free_candidate",
+      "state": "norm-matched-pair",
+      "case": {
+        "name": "ru-ladno",
+        "text": "Ладно.",
+        "language": "Russian",
+        "seed": 2027,
+        "max_new_tokens": 128
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-norm-matched-pair-ru-ladno/audio.wav",
+        "bytes": 7714,
+        "sha256": "76b044581722e34237db2e2dab66534f704aa2a3f9e07de3b281828b080ee1a7"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/01-short/12-norm-matched-pair-ru-ladno.wav",
+        "bytes": 7714,
+        "sha256": "76b044581722e34237db2e2dab66534f704aa2a3f9e07de3b281828b080ee1a7"
+      },
+      "criteria": {
+        "usable_expected_speech": "fail",
+        "complete_expected_words": "fail",
+        "silence_vs_abnormal_sound": "not_individually_disambiguated",
+        "pronunciation": "not_assessed",
+        "stress": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide report: every candidate is a brief abnormal sound or silence; no usable normal reply. User did not identify which file is silent versus noisy."
+    },
+    {
+      "role": "reference",
+      "source": {
+        "path": ".tmp/base-acceptance/native-r1-aa2770ec-20261120/voice/reference.wav",
+        "bytes": 844844,
+        "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/00-reference.wav",
+        "bytes": 844844,
+        "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1"
+      },
+      "criteria": {
+        "status": "not_assessed",
+        "reason": "No new reference-quality verdict."
+      },
+      "observation_scope": "excluded from candidate verdict"
+    },
+    {
+      "role": "free_candidate",
+      "state": "ru-unchanged",
+      "case": {
+        "name": "ru-stress-contrast",
+        "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 192
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-ru-unchanged-ru-stress-contrast/audio.wav",
+        "bytes": 180330,
+        "sha256": "d782c0e9aa40ee7e41d061c0a394967bfcff9920701260ffa7cc60593f0c1d40"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/01-ru-unchanged-ru-stress-contrast.wav",
+        "bytes": 180330,
+        "sha256": "d782c0e9aa40ee7e41d061c0a394967bfcff9920701260ffa7cc60593f0c1d40"
+      },
+      "criteria": {
+        "pronunciation": "pass",
+        "stress": "pass",
+        "complete_text": "not_assessed",
+        "reference_voice_similarity": "not_individually_assessed",
+        "voice_consistency_across_group": "fail",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide pronunciation/stress pass; strong across-track identity instability and poor similarity to reference. No per-file voice score, intra-utterance drift or complete-text/tail claim."
+    },
+    {
+      "role": "free_candidate",
+      "state": "ru-unchanged",
+      "case": {
+        "name": "ru-natural-ending",
+        "text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 256
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-ru-unchanged-ru-natural-ending/audio.wav",
+        "bytes": 230208,
+        "sha256": "cf9086954cf05a81857c672e8a3bc4d73bbf8b739e9750f90b87e7ae40bb6608"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/02-ru-unchanged-ru-natural-ending.wav",
+        "bytes": 230208,
+        "sha256": "cf9086954cf05a81857c672e8a3bc4d73bbf8b739e9750f90b87e7ae40bb6608"
+      },
+      "criteria": {
+        "pronunciation": "pass",
+        "stress": "pass",
+        "complete_text": "not_assessed",
+        "reference_voice_similarity": "not_individually_assessed",
+        "voice_consistency_across_group": "fail",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide pronunciation/stress pass; strong across-track identity instability and poor similarity to reference. No per-file voice score, intra-utterance drift or complete-text/tail claim."
+    },
+    {
+      "role": "free_candidate",
+      "state": "remove-attention",
+      "case": {
+        "name": "ru-stress-contrast",
+        "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 192
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-remove-attention-ru-stress-contrast/audio.wav",
+        "bytes": 180330,
+        "sha256": "c99046bab26964d5c9ad19e32b526df9560fee35e452152c4b128681b368b546"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/03-remove-attention-ru-stress-contrast.wav",
+        "bytes": 180330,
+        "sha256": "c99046bab26964d5c9ad19e32b526df9560fee35e452152c4b128681b368b546"
+      },
+      "criteria": {
+        "pronunciation": "pass",
+        "stress": "pass",
+        "complete_text": "not_assessed",
+        "reference_voice_similarity": "not_individually_assessed",
+        "voice_consistency_across_group": "fail",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide pronunciation/stress pass; strong across-track identity instability and poor similarity to reference. No per-file voice score, intra-utterance drift or complete-text/tail claim."
+    },
+    {
+      "role": "free_candidate",
+      "state": "remove-attention",
+      "case": {
+        "name": "ru-natural-ending",
+        "text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 256
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-remove-attention-ru-natural-ending/audio.wav",
+        "bytes": 245554,
+        "sha256": "51883d2adce39477a3892577a705c802d5b49f824b60f7ce1870e2fa9d2e2743"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/04-remove-attention-ru-natural-ending.wav",
+        "bytes": 245554,
+        "sha256": "51883d2adce39477a3892577a705c802d5b49f824b60f7ce1870e2fa9d2e2743"
+      },
+      "criteria": {
+        "pronunciation": "pass",
+        "stress": "pass",
+        "complete_text": "not_assessed",
+        "reference_voice_similarity": "not_individually_assessed",
+        "voice_consistency_across_group": "fail",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide pronunciation/stress pass; strong across-track identity instability and poor similarity to reference. No per-file voice score, intra-utterance drift or complete-text/tail claim."
+    },
+    {
+      "role": "free_candidate",
+      "state": "remove-mlp",
+      "case": {
+        "name": "ru-stress-contrast",
+        "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 192
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-remove-mlp-ru-stress-contrast/audio.wav",
+        "bytes": 180330,
+        "sha256": "529a0f882127d5d8bb27a8b925a471048f9af03d58876337d1010fd38dba8ed8"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/05-remove-mlp-ru-stress-contrast.wav",
+        "bytes": 180330,
+        "sha256": "529a0f882127d5d8bb27a8b925a471048f9af03d58876337d1010fd38dba8ed8"
+      },
+      "criteria": {
+        "pronunciation": "pass",
+        "stress": "pass",
+        "complete_text": "not_assessed",
+        "reference_voice_similarity": "not_individually_assessed",
+        "voice_consistency_across_group": "fail",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide pronunciation/stress pass; strong across-track identity instability and poor similarity to reference. No per-file voice score, intra-utterance drift or complete-text/tail claim."
+    },
+    {
+      "role": "free_candidate",
+      "state": "remove-mlp",
+      "case": {
+        "name": "ru-natural-ending",
+        "text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 256
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-remove-mlp-ru-natural-ending/audio.wav",
+        "bytes": 245554,
+        "sha256": "c2a4c3c40716936e3e991602e6850cbbb8dec89c90317581f21b69ce09208a9b"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/06-remove-mlp-ru-natural-ending.wav",
+        "bytes": 245554,
+        "sha256": "c2a4c3c40716936e3e991602e6850cbbb8dec89c90317581f21b69ce09208a9b"
+      },
+      "criteria": {
+        "pronunciation": "pass",
+        "stress": "pass",
+        "complete_text": "not_assessed",
+        "reference_voice_similarity": "not_individually_assessed",
+        "voice_consistency_across_group": "fail",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide pronunciation/stress pass; strong across-track identity instability and poor similarity to reference. No per-file voice score, intra-utterance drift or complete-text/tail claim."
+    },
+    {
+      "role": "free_candidate",
+      "state": "remove-pair",
+      "case": {
+        "name": "ru-stress-contrast",
+        "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 192
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-remove-pair-ru-stress-contrast/audio.wav",
+        "bytes": 168820,
+        "sha256": "d0dcfa071ce50f3ec9907b533fff83f6a0a2be267f37069f8b3e83b82da997ef"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/07-remove-pair-ru-stress-contrast.wav",
+        "bytes": 168820,
+        "sha256": "d0dcfa071ce50f3ec9907b533fff83f6a0a2be267f37069f8b3e83b82da997ef"
+      },
+      "criteria": {
+        "pronunciation": "pass",
+        "stress": "pass",
+        "complete_text": "not_assessed",
+        "reference_voice_similarity": "not_individually_assessed",
+        "voice_consistency_across_group": "fail",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide pronunciation/stress pass; strong across-track identity instability and poor similarity to reference. No per-file voice score, intra-utterance drift or complete-text/tail claim."
+    },
+    {
+      "role": "free_candidate",
+      "state": "remove-pair",
+      "case": {
+        "name": "ru-natural-ending",
+        "text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 256
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-remove-pair-ru-natural-ending/audio.wav",
+        "bytes": 253228,
+        "sha256": "51d73fb190273ec7573e824d22e0d2c405c868d7e14764ac0c7543cd4013754c"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/08-remove-pair-ru-natural-ending.wav",
+        "bytes": 253228,
+        "sha256": "51d73fb190273ec7573e824d22e0d2c405c868d7e14764ac0c7543cd4013754c"
+      },
+      "criteria": {
+        "pronunciation": "pass",
+        "stress": "pass",
+        "complete_text": "not_assessed",
+        "reference_voice_similarity": "not_individually_assessed",
+        "voice_consistency_across_group": "fail",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide pronunciation/stress pass; strong across-track identity instability and poor similarity to reference. No per-file voice score, intra-utterance drift or complete-text/tail claim."
+    },
+    {
+      "role": "free_candidate",
+      "state": "random-matched-pair",
+      "case": {
+        "name": "ru-stress-contrast",
+        "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 192
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-random-matched-pair-ru-stress-contrast/audio.wav",
+        "bytes": 207186,
+        "sha256": "c1662e4e784b33038a0fa131e2452d49f096300c0be4a7cde9ccff63c48c0a7b"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/09-random-matched-pair-ru-stress-contrast.wav",
+        "bytes": 207186,
+        "sha256": "c1662e4e784b33038a0fa131e2452d49f096300c0be4a7cde9ccff63c48c0a7b"
+      },
+      "criteria": {
+        "pronunciation": "pass",
+        "stress": "pass",
+        "complete_text": "not_assessed",
+        "reference_voice_similarity": "not_individually_assessed",
+        "voice_consistency_across_group": "fail",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide pronunciation/stress pass; strong across-track identity instability and poor similarity to reference. No per-file voice score, intra-utterance drift or complete-text/tail claim."
+    },
+    {
+      "role": "free_candidate",
+      "state": "random-matched-pair",
+      "case": {
+        "name": "ru-natural-ending",
+        "text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 256
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-random-matched-pair-ru-natural-ending/audio.wav",
+        "bytes": 264740,
+        "sha256": "da4091c7d1cce1e3ea067e81938815346143716035071ace2a394e674c4877fa"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/10-random-matched-pair-ru-natural-ending.wav",
+        "bytes": 264740,
+        "sha256": "da4091c7d1cce1e3ea067e81938815346143716035071ace2a394e674c4877fa"
+      },
+      "criteria": {
+        "pronunciation": "pass",
+        "stress": "pass",
+        "complete_text": "not_assessed",
+        "reference_voice_similarity": "not_individually_assessed",
+        "voice_consistency_across_group": "fail",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide pronunciation/stress pass; strong across-track identity instability and poor similarity to reference. No per-file voice score, intra-utterance drift or complete-text/tail claim."
+    },
+    {
+      "role": "free_candidate",
+      "state": "norm-matched-pair",
+      "case": {
+        "name": "ru-stress-contrast",
+        "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 192
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-norm-matched-pair-ru-stress-contrast/audio.wav",
+        "bytes": 203350,
+        "sha256": "67222f0cb67aaefd5d30f0c3c10312b59baeceb72648b4be13e1f9c1696dd34f"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/11-norm-matched-pair-ru-stress-contrast.wav",
+        "bytes": 203350,
+        "sha256": "67222f0cb67aaefd5d30f0c3c10312b59baeceb72648b4be13e1f9c1696dd34f"
+      },
+      "criteria": {
+        "pronunciation": "pass",
+        "stress": "pass",
+        "complete_text": "not_assessed",
+        "reference_voice_similarity": "not_individually_assessed",
+        "voice_consistency_across_group": "fail",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide pronunciation/stress pass; strong across-track identity instability and poor similarity to reference. No per-file voice score, intra-utterance drift or complete-text/tail claim."
+    },
+    {
+      "role": "free_candidate",
+      "state": "norm-matched-pair",
+      "case": {
+        "name": "ru-natural-ending",
+        "text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+        "language": "Russian",
+        "seed": 65,
+        "max_new_tokens": 256
+      },
+      "source": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/campaign/targeted/free-norm-matched-pair-ru-natural-ending/audio.wav",
+        "bytes": 237880,
+        "sha256": "8786dd0dafe148a9d99dda9c98a024a2201386f75dc980e85d9315b2b9620489"
+      },
+      "copy": {
+        "path": ".tmp/base-acceptance/astra-targeted-interventions-cmp50hx-20261202/run-001/listening-targeted/02-development/12-norm-matched-pair-ru-natural-ending.wav",
+        "bytes": 237880,
+        "sha256": "8786dd0dafe148a9d99dda9c98a024a2201386f75dc980e85d9315b2b9620489"
+      },
+      "criteria": {
+        "pronunciation": "pass",
+        "stress": "pass",
+        "complete_text": "not_assessed",
+        "reference_voice_similarity": "not_individually_assessed",
+        "voice_consistency_across_group": "fail",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "observation_scope": "Folder-wide pronunciation/stress pass; strong across-track identity instability and poor similarity to reference. No per-file voice score, intra-utterance drift or complete-text/tail claim."
+    }
+  ],
+  "next_gate": "Do not promote this selected pair as a working correction or start independent-seed/held-out expansion based on codec length. Further research needs a separately frozen protocol and authorization; no GPU work accompanies feedback."
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "scope": "research_only_causal_stage1_not_release_acceptance",
+  "preparation_head": "6a000575d17316f9b45a9195617ace28925dfc32",
+  "hypothesis": "The complete RU-stress adapter changes early Talker EOS preference through decoder layers even when conditioning and all 16 codec codebooks are held fixed. Coarse residual patches can test this causally; delta norms alone cannot.",
+  "qualification_case": "ru-no",
+  "states": ["base", "beta035", "ru-stress", "cf"],
+  "coarse_layers": [6, 13, 20, 27],
+  "prefix_frames": 2,
+  "discovery_cases": [
+    {"name": "ru-no", "text": "Нет.", "language": "Russian", "seed": 64, "max_new_tokens": 128},
+    {"name": "ru-ladno", "text": "Ладно.", "language": "Russian", "seed": 2027, "max_new_tokens": 128},
+    {"name": "ru-mgu-long", "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.", "language": "Russian", "seed": 64, "max_new_tokens": 256}
+  ],
+  "generation": {
+    "do_sample": true, "top_k": 50, "top_p": 1.0, "temperature": 0.9,
+    "subtalker_dosample": true, "subtalker_top_k": 50,
+    "subtalker_top_p": 1.0, "subtalker_temperature": 0.9,
+    "repetition_penalty": 1.05
+  },
+  "reference": ".tmp/base-acceptance/native-r1-aa2770ec-20261120/voice/reference.wav",
+  "reference_sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+  "reference_text": "docs/cmp50hx-research/lora-strength-pilot-reference-20261130.txt",
+  "model_dirs": {
+    "base": ".models/source-lab-base-sharded-20261129",
+    "ru-stress": ".models/source-lab-ru-stress-sharded-20261129",
+    "cf": ".models/source-lab-ru-stress-cf-sharded-20261129"
+  },
+  "source_weights": {
+    "base": {"path": ".models/ru-stress-20261006/base/model.safetensors", "sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c"},
+    "ru-stress": {"path": ".models/ru-stress-20261006/merged3/model.safetensors", "sha256": "9742ba7f6ca86732875c4a910f8f60988183c525c84e99dd724f02424ee88fe0"},
+    "cf": {"path": "models/ru-stress-cf/merged/model.safetensors", "sha256": "3bd0eb6fe97120d8039a138032f72d238f366f57392a6f99a849103c3839f51b"}
+  },
+  "adapter_dir": ".models/ru-stress-20261006/lora",
+  "auxiliary_model_dir": ".models/ru-stress-20261006/base",
+  "auxiliary_provenance": "All states must match official Base tokenizer/config/codec bytes. CF's source weight-only merged directory lacks speech_tokenizer; its sharded directory uses the Base hardlinks documented in source-lab receipt correction dated 2026-11-29.",
+  "qualification": [
+    "pristine PCM equals observer OFF and ON PCM",
+    "observer OFF/ON actual nonempty codes, raw head logits and conditioning agree",
+    "own full-history replay reproduces actual codes, raw logits, inputs and PCM",
+    "N complete frames yield N+1 Talker decisions and N Predictor calls",
+    "no-op weight edit and repeated baseline after restore agree exactly",
+    "resident targets match Base; beta1 matches serialized RU-stress target manifests",
+    "real final RMSNorm and codec_head reconstruct final logits"
+  ],
+  "causal_design": {
+    "history_source": "fresh Base free generation for each discovery case",
+    "donors": ["base", "beta035", "ru-stress"],
+    "bidirectional_pairs": [["base", "ru-stress"], ["ru-stress", "base"]],
+    "patch_sites": "one coarse residual layer at a time, all positions, prefill and first two frames",
+    "controls": "self patch and seeded isotropic per-position norm-matched donor-minus-recipient perturbation",
+    "natural_eos": "replay full Base ru-no history and compare the next-decision EOS before and after patches",
+    "followup_rule": "Attention/MLP and selective-weight interventions only after qualified coarse effects are inspected; no automatic correction selection in stage1"
+  },
+  "stop_conditions": ["qualification mismatch", "resource guard", "shared deadline", "nonfinite values", "restore mismatch"],
+  "limits": {"seconds": 1800, "gpu": "CMP 50HX", "resident_processes": 1, "vram_bytes": 19327352832, "output_bytes": 1073741824, "min_free_disk_bytes": 2147483648, "min_commit_headroom_bytes": 8589934592},
+  "listening": "not_assessed_for_all_new_audio",
+  "release_status": "blocked"
+}

@@ -1,0 +1,1081 @@
+{
+  "scope": "CPU_tokenization_only_not_phonetic_causality",
+  "model_load": "not_requested",
+  "CUDA_execution": "not_requested",
+  "corpus": {
+    "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.worktrees\\astra-causal-lab\\docs\\cmp50hx-research\\astra-stress-counterfactuals-20261202.json",
+    "bytes": 1176,
+    "sha256": "8dfd27bf3a968806489f45cf323ccd6908e628dcb313bb66e97d0012927605cb"
+  },
+  "tracer": {
+    "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\base-acceptance\\astra-attention-localization-cmp50hx-20261202\\cpu-002\\trace-stress.py",
+    "bytes": 3970,
+    "sha256": "5120eb7c06b7f6024d286e42f9966bb1b7ad4cccb545a9cbe19b262ba3fa482f"
+  },
+  "processor_source": {
+    "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\source-lab-20261129\\venv\\Lib\\site-packages\\qwen_tts\\core\\models\\processing_qwen3_tts.py",
+    "bytes": 4022,
+    "sha256": "61472203188e46eda68d740c25f0f228ece24a61ecf942e57d6e49e78b4d6bcd"
+  },
+  "wrapper_source": {
+    "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\source-lab-20261129\\venv\\Lib\\site-packages\\qwen_tts\\inference\\qwen3_tts_model.py",
+    "bytes": 37123,
+    "sha256": "94fb740c0bfca470e95325d0a559939e68eda24ea3d30c344c5b969e20318210"
+  },
+  "tokenizer_class": "Qwen2TokenizerFast",
+  "tokenizer_load_kwargs": {
+    "local_files_only": true,
+    "fix_mistral_regex": true
+  },
+  "loader_identity_note": "fix_mistral_regex=True matches pinned Qwen3TTSModel.from_pretrained",
+  "tokenizer_files": [
+    {
+      "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.models\\source-lab-base-sharded-20261129\\tokenizer_config.json",
+      "bytes": 7344,
+      "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+    },
+    {
+      "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.models\\source-lab-base-sharded-20261129\\merges.txt",
+      "bytes": 1671839,
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    {
+      "path": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.models\\source-lab-base-sharded-20261129\\vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  ],
+  "rows": [
+    {
+      "name": "muka-unmarked",
+      "word": "мука",
+      "variant": "unmarked",
+      "text": "Он произнёс слово мука.",
+      "combining_marks": [],
+      "formatted_text": "<|im_start|>assistant\nОн произнёс слово мука.<|im_end|>\n<|im_start|>assistant\n",
+      "input_ids": [
+        151644,
+        77091,
+        198,
+        20353,
+        2108,
+        126034,
+        2108,
+        44022,
+        2247,
+        91107,
+        1456,
+        133294,
+        13132,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "offset_mapping": [
+        [
+          0,
+          12
+        ],
+        [
+          12,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          42
+        ],
+        [
+          42,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          55
+        ],
+        [
+          55,
+          56
+        ],
+        [
+          56,
+          68
+        ],
+        [
+          68,
+          77
+        ],
+        [
+          77,
+          78
+        ]
+      ],
+      "roundtrip_exact": true
+    },
+    {
+      "name": "muka-first",
+      "word": "мука",
+      "variant": "first-vowel",
+      "text": "Он произнёс слово му́ка.",
+      "combining_marks": [
+        {
+          "codepoint_index": 20,
+          "utf8_byte_offset": 37,
+          "preceding_character": "у"
+        }
+      ],
+      "formatted_text": "<|im_start|>assistant\nОн произнёс слово му́ка.<|im_end|>\n<|im_start|>assistant\n",
+      "input_ids": [
+        151644,
+        77091,
+        198,
+        20353,
+        2108,
+        126034,
+        2108,
+        44022,
+        2247,
+        91107,
+        1456,
+        133294,
+        53839,
+        13132,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "offset_mapping": [
+        [
+          0,
+          12
+        ],
+        [
+          12,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          56
+        ],
+        [
+          56,
+          57
+        ],
+        [
+          57,
+          69
+        ],
+        [
+          69,
+          78
+        ],
+        [
+          78,
+          79
+        ]
+      ],
+      "roundtrip_exact": true
+    },
+    {
+      "name": "muka-final",
+      "word": "мука",
+      "variant": "final-vowel",
+      "text": "Он произнёс слово мука́.",
+      "combining_marks": [
+        {
+          "codepoint_index": 22,
+          "utf8_byte_offset": 41,
+          "preceding_character": "а"
+        }
+      ],
+      "formatted_text": "<|im_start|>assistant\nОн произнёс слово мука́.<|im_end|>\n<|im_start|>assistant\n",
+      "input_ids": [
+        151644,
+        77091,
+        198,
+        20353,
+        2108,
+        126034,
+        2108,
+        44022,
+        2247,
+        91107,
+        1456,
+        133294,
+        13132,
+        53839,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "offset_mapping": [
+        [
+          0,
+          12
+        ],
+        [
+          12,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          30
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          32
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          33,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          42
+        ],
+        [
+          42,
+          44
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          46,
+          56
+        ],
+        [
+          56,
+          57
+        ],
+        [
+          57,
+          69
+        ],
+        [
+          69,
+          78
+        ],
+        [
+          78,
+          79
+        ]
+      ],
+      "roundtrip_exact": true
+    },
+    {
+      "name": "atlas-unmarked",
+      "word": "атлас",
+      "variant": "unmarked",
+      "text": "Он открыл географический атлас.",
+      "combining_marks": [],
+      "formatted_text": "<|im_start|>assistant\nОн открыл географический атлас.<|im_end|>\n<|im_start|>assistant\n",
+      "input_ids": [
+        151644,
+        77091,
+        198,
+        20353,
+        2108,
+        20264,
+        138320,
+        24725,
+        1504,
+        127603,
+        131195,
+        20396,
+        1792,
+        125608,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "offset_mapping": [
+        [
+          0,
+          12
+        ],
+        [
+          12,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          27
+        ],
+        [
+          27,
+          31
+        ],
+        [
+          31,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          39
+        ],
+        [
+          39,
+          46
+        ],
+        [
+          46,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          63
+        ],
+        [
+          63,
+          64
+        ],
+        [
+          64,
+          76
+        ],
+        [
+          76,
+          85
+        ],
+        [
+          85,
+          86
+        ]
+      ],
+      "roundtrip_exact": true
+    },
+    {
+      "name": "atlas-first",
+      "word": "атлас",
+      "variant": "first-vowel",
+      "text": "Он открыл географический а́тлас.",
+      "combining_marks": [
+        {
+          "codepoint_index": 26,
+          "utf8_byte_offset": 49,
+          "preceding_character": "а"
+        }
+      ],
+      "formatted_text": "<|im_start|>assistant\nОн открыл географический а́тлас.<|im_end|>\n<|im_start|>assistant\n",
+      "input_ids": [
+        151644,
+        77091,
+        198,
+        20353,
+        2108,
+        20264,
+        138320,
+        24725,
+        1504,
+        127603,
+        131195,
+        20396,
+        53839,
+        1792,
+        125608,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "offset_mapping": [
+        [
+          0,
+          12
+        ],
+        [
+          12,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          27
+        ],
+        [
+          27,
+          31
+        ],
+        [
+          31,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          39
+        ],
+        [
+          39,
+          46
+        ],
+        [
+          46,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          54,
+          64
+        ],
+        [
+          64,
+          65
+        ],
+        [
+          65,
+          77
+        ],
+        [
+          77,
+          86
+        ],
+        [
+          86,
+          87
+        ]
+      ],
+      "roundtrip_exact": true
+    },
+    {
+      "name": "atlas-final",
+      "word": "атлас",
+      "variant": "final-vowel",
+      "text": "Он открыл географический атла́с.",
+      "combining_marks": [
+        {
+          "codepoint_index": 29,
+          "utf8_byte_offset": 55,
+          "preceding_character": "а"
+        }
+      ],
+      "formatted_text": "<|im_start|>assistant\nОн открыл географический атла́с.<|im_end|>\n<|im_start|>assistant\n",
+      "input_ids": [
+        151644,
+        77091,
+        198,
+        20353,
+        2108,
+        20264,
+        138320,
+        24725,
+        1504,
+        127603,
+        131195,
+        20396,
+        1792,
+        30343,
+        53839,
+        2247,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "offset_mapping": [
+        [
+          0,
+          12
+        ],
+        [
+          12,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          24,
+          27
+        ],
+        [
+          27,
+          31
+        ],
+        [
+          31,
+          33
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          39
+        ],
+        [
+          39,
+          46
+        ],
+        [
+          46,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          51
+        ],
+        [
+          51,
+          52
+        ],
+        [
+          52,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          54,
+          64
+        ],
+        [
+          64,
+          65
+        ],
+        [
+          65,
+          77
+        ],
+        [
+          77,
+          86
+        ],
+        [
+          86,
+          87
+        ]
+      ],
+      "roundtrip_exact": true
+    },
+    {
+      "name": "plachu-unmarked",
+      "word": "плачу",
+      "variant": "unmarked",
+      "text": "Я плачу от боли.",
+      "combining_marks": [],
+      "formatted_text": "<|im_start|>assistant\nЯ плачу от боли.<|im_end|>\n<|im_start|>assistant\n",
+      "input_ids": [
+        151644,
+        77091,
+        198,
+        85391,
+        5063,
+        30343,
+        130036,
+        20264,
+        128713,
+        1802,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "offset_mapping": [
+        [
+          0,
+          12
+        ],
+        [
+          12,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          29,
+          32
+        ],
+        [
+          32,
+          36
+        ],
+        [
+          36,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          48
+        ],
+        [
+          48,
+          49
+        ],
+        [
+          49,
+          61
+        ],
+        [
+          61,
+          70
+        ],
+        [
+          70,
+          71
+        ]
+      ],
+      "roundtrip_exact": true
+    },
+    {
+      "name": "plachu-first",
+      "word": "плачу",
+      "variant": "first-vowel",
+      "text": "Я пла́чу от боли.",
+      "combining_marks": [
+        {
+          "codepoint_index": 5,
+          "utf8_byte_offset": 9,
+          "preceding_character": "а"
+        }
+      ],
+      "formatted_text": "<|im_start|>assistant\nЯ пла́чу от боли.<|im_end|>\n<|im_start|>assistant\n",
+      "input_ids": [
+        151644,
+        77091,
+        198,
+        85391,
+        5063,
+        30343,
+        53839,
+        130036,
+        20264,
+        128713,
+        1802,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "offset_mapping": [
+        [
+          0,
+          12
+        ],
+        [
+          12,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          28,
+          30
+        ],
+        [
+          30,
+          33
+        ],
+        [
+          33,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          49
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          62
+        ],
+        [
+          62,
+          71
+        ],
+        [
+          71,
+          72
+        ]
+      ],
+      "roundtrip_exact": true
+    },
+    {
+      "name": "plachu-final",
+      "word": "плачу",
+      "variant": "final-vowel",
+      "text": "Я плачу́ от боли.",
+      "combining_marks": [
+        {
+          "codepoint_index": 7,
+          "utf8_byte_offset": 13,
+          "preceding_character": "у"
+        }
+      ],
+      "formatted_text": "<|im_start|>assistant\nЯ плачу́ от боли.<|im_end|>\n<|im_start|>assistant\n",
+      "input_ids": [
+        151644,
+        77091,
+        198,
+        85391,
+        5063,
+        30343,
+        130036,
+        53839,
+        20264,
+        128713,
+        1802,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "offset_mapping": [
+        [
+          0,
+          12
+        ],
+        [
+          12,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          33
+        ],
+        [
+          33,
+          37
+        ],
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          39,
+          49
+        ],
+        [
+          49,
+          50
+        ],
+        [
+          50,
+          62
+        ],
+        [
+          62,
+          71
+        ],
+        [
+          71,
+          72
+        ]
+      ],
+      "roundtrip_exact": true
+    }
+  ],
+  "interpretation": "Exact processor/wrapper token IDs and UTF-8 roundtrips only. Byte-BPE token changes or combining-mark token boundaries do not establish mispronunciation; paired free-generation WAVs remain not_run. Atlas/plachu alternative stress intentionally conflicts with the original context; never label it normative.",
+  "initial_unmatched_loader_comparison": {
+    "changed_case_ids": [],
+    "note": "Initial direct processor default did not mirror the pinned wrapper flag. Only the matched trace is current; no model/production settings were changed."
+  },
+  "recorded_at": "2026-12-02",
+  "trace_payload": {
+    "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/cpu-002/stress-tokenization-matched.json",
+    "bytes": 23686,
+    "sha256": "611becd591fda95242e9bac4ec905f28f84a17a69c82a7a6389195dfd96f142a"
+  },
+  "free_generation_counterfactuals": "not_run; not included in current GPU window",
+  "observations": [
+    "All nine raw texts roundtrip exactly through the pinned processor and actual Qwen wrapper text helpers on CPU.",
+    "All six explicit acute marks occur after the intended vowel and occupy token ID53839 at their recorded character offsets.",
+    "The atlas-final variant changes neighboring segmentation as well as adding a mark; this is not evidence of a phonetic defect.",
+    "The runtime's fix_mistral_regex=True loading flag is explicitly retained. The initial unmatched-default probe is superseded; these nine ID sequences happen to be unchanged by that flag, not proof it is universally redundant."
+  ]
+}

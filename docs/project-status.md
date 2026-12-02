@@ -61,7 +61,14 @@ are identified in the tracked receipts by SHA-256.
 
 The later native EOS/voice research is tracked separately in the
 [research consolidation](reports/qwen3-tts-research-consolidation-20261128.md).
-It found semantic failures in the phase-2 A/B/C/F listening set, including one
+The upstream [December 2 D/gradient research](reports/astra-attention-localization-cmp50hx-20261202.md)
+adds qualified early-target gradient measurements on full saved histories.
+[Human development listening](reports/astra-attention-localization-listening-20261202.json)
+finds D3/10 normal (six pronunciation defects and one duration concern) versus
+8/10 normal for the reused beta=.35 controls (pronunciation and stress errors).
+D does not pass the gate for independent-seed expansion. This is not a causal
+speech correction or a native/production promotion; R1 remains NO-GO.
+The phase-2 A/B/C/F listening set revealed semantic failures, including one
 voice drift, one truncated `проце` ending and one silent batch output. These
 findings keep R1 quality promotion conditional. Base's better behaviour on the
 tested short controls does not replace the requirement to support the declared
@@ -74,6 +81,23 @@ diagnostics and require an independent voice-identity check; they are not a
 replacement for the quality reference.
 
 ## Verified milestones
+
+### Research-only causal EOS campaign (2026-11-30)
+
+The [first bounded causal campaign](reports/astra-causal-stage1-20261130.md)
+qualified matched 16-codebook replay on the trained source model and obtained
+bidirectional hidden-state effects with exact Base restoration. A separate
+history-by-weight comparison shows strong interaction between adapted weights
+and generated codec history. This is narrower than an EOS fix: component
+localization, corrective free speech, stress/prosody, new listening and held-out
+acceptance remain open. No production pin or release gate is promoted.
+
+The follow-up [early-layer campaign](reports/astra-causal-early-20261130.md)
+completed 162 fixed-history interventions with exact restoration and saved
+artifact audit. Residual-output swaps at layers 1–5 show strong bidirectional
+effects on two fixed histories; the layer0 input is an exact negative control.
+These are cumulative state effects, not identification of their origin or a
+correction. Random controls are not uniformly negligible; speech is unqualified.
 
 ### Native qwentts.cpp runtime and DLL
 

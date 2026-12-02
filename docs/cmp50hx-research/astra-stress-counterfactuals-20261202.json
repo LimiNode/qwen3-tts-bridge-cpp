@@ -1,0 +1,11 @@
+[
+  {"name": "muka-unmarked", "word": "мука", "variant": "unmarked", "text": "Он произнёс слово мука."},
+  {"name": "muka-first", "word": "мука", "variant": "first-vowel", "text": "Он произнёс слово му́ка."},
+  {"name": "muka-final", "word": "мука", "variant": "final-vowel", "text": "Он произнёс слово мука́."},
+  {"name": "atlas-unmarked", "word": "атлас", "variant": "unmarked", "text": "Он открыл географический атлас."},
+  {"name": "atlas-first", "word": "атлас", "variant": "first-vowel", "text": "Он открыл географический а́тлас."},
+  {"name": "atlas-final", "word": "атлас", "variant": "final-vowel", "text": "Он открыл географический атла́с."},
+  {"name": "plachu-unmarked", "word": "плачу", "variant": "unmarked", "text": "Я плачу от боли."},
+  {"name": "plachu-first", "word": "плачу", "variant": "first-vowel", "text": "Я пла́чу от боли."},
+  {"name": "plachu-final", "word": "плачу", "variant": "final-vowel", "text": "Я плачу́ от боли."}
+]

@@ -1,0 +1,678 @@
+{
+  "schema_version": 1,
+  "scope": "CPU_saved_free_trajectory_divergence_not_causal_localization",
+  "recorded_at": "2026-12-01",
+  "source_generation_commit": "47840992e27716a23227b09f2e9dc748dadc6d0a",
+  "source_hybrid_results_sha256": "f4d4e8bcebfbdfae9f7caae78dade1abf35f6697055a25a2c456cae645a9cf33",
+  "artifact": {
+    "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/cpu-001/free-divergence.json",
+    "bytes": 79389,
+    "sha256": "93f0fd9e182d30c1188c735eda8c1f5b658e453122b98c11ec8469e5601ff38f"
+  },
+  "source_traces": [
+    {
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-base-ru-no/trace.json",
+      "bytes": 20837,
+      "sha256": "284849d809856a1fa0230e73a1f5a224185514ccec756002d3fe1b3419da4f27"
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-ru-stress-ru-no/trace.json",
+      "bytes": 8944,
+      "sha256": "98aec752b275bee1c80da4eda4d3e1b91311af26d1b91af26be436d6a7a566a5"
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-hybrid-a-ru-no/trace.json",
+      "bytes": 13407,
+      "sha256": "8e8f134371c35b811cb3323a0065ba112edc00ecc7c566ea546c04b4bef6f140"
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-hybrid-b-ru-no/trace.json",
+      "bytes": 17893,
+      "sha256": "26dd0fbe4a3a217dcd507dbeaccbc302be92d2fe31fba989a1137c99f15d3d87"
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-base-ru-ladno/trace.json",
+      "bytes": 22348,
+      "sha256": "9fb0cd55ec19c3d82b37a3bf9a77a7837c40ed58a5e69938ee5ddc58743275ad"
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-ru-stress-ru-ladno/trace.json",
+      "bytes": 7469,
+      "sha256": "4e53aa1667d060b2db4775c96ecf09b85c096cc36bd9f0cd179ccc05ce3cf05d"
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-hybrid-a-ru-ladno/trace.json",
+      "bytes": 23799,
+      "sha256": "a1499257a5d3358355e2ade1702b3c37d8d7c36c295172fa69d256fa2e90bbfc"
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-hybrids-cmp50hx-20261130/run-001/campaign/free-hybrid-b-ru-ladno/trace.json",
+      "bytes": 7453,
+      "sha256": "621bbabc64197e112ba2420ece7e1460cbca6bc82d10e3a558150171a172d73c"
+    }
+  ],
+  "definitions": {
+    "indices": "zero based; Predictor codebooks1-15; Talker is codebook0; terminal EOS has no codec frame",
+    "distribution": "softmax of raw logits restricted to all2048 audio continuations; EOS/special tokens excluded; JS uses natural logarithms",
+    "conditioning": "actual decoder embeds/masks/positions/cache-length signatures compared; different internal KV contents are not inferred equal just from signatures"
+  },
+  "pairs": [
+    {
+      "case": "ru-no",
+      "left": "base",
+      "right": "ru-stress",
+      "first_talker_difference": {
+        "index": 0,
+        "left": 842,
+        "right": 663
+      },
+      "first_predictor_difference": {
+        "frame": 0,
+        "codebook": 2,
+        "left": 2025,
+        "right": 817
+      },
+      "frames": [
+        11,
+        3
+      ],
+      "first_decision": {
+        "decision": 0,
+        "conditioning_equal": true,
+        "continuation_total_variation": 0.9325277373664616,
+        "continuation_js_nats": 0.598502294577147,
+        "best_continuation_left": 424,
+        "best_continuation_right": 663,
+        "left_eos": {
+          "raw_eos_logit": 1.359375,
+          "raw_eos_rank": 446,
+          "raw_eos_probability": 1.6828851201466932e-8,
+          "raw_eos_margin": -17.640625,
+          "best_continuation_id": 424,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        },
+        "right_eos": {
+          "raw_eos_logit": 11.3125,
+          "raw_eos_rank": 6,
+          "raw_eos_probability": 0.03533770889043808,
+          "raw_eos_margin": -2.75,
+          "best_continuation_id": 663,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        }
+      },
+      "final_eos_raw_probabilities": [
+        0.04362395033240318,
+        0.999683141708374
+      ],
+      "first_unequal_decoder_conditioning": 1
+    },
+    {
+      "case": "ru-no",
+      "left": "base",
+      "right": "hybrid-a",
+      "first_talker_difference": {
+        "index": 1,
+        "left": 263,
+        "right": 336
+      },
+      "first_predictor_difference": {
+        "frame": 0,
+        "codebook": 2,
+        "left": 2025,
+        "right": 817
+      },
+      "frames": [
+        11,
+        6
+      ],
+      "first_decision": {
+        "decision": 0,
+        "conditioning_equal": true,
+        "continuation_total_variation": 0.321250632425996,
+        "continuation_js_nats": 0.07371310090052163,
+        "best_continuation_left": 424,
+        "best_continuation_right": 424,
+        "left_eos": {
+          "raw_eos_logit": 1.359375,
+          "raw_eos_rank": 446,
+          "raw_eos_probability": 1.6828851201466932e-8,
+          "raw_eos_margin": -17.640625,
+          "best_continuation_id": 424,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        },
+        "right_eos": {
+          "raw_eos_logit": 4.09375,
+          "raw_eos_rank": 109,
+          "raw_eos_probability": 0.00003700489833136089,
+          "raw_eos_margin": -9.40625,
+          "best_continuation_id": 424,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        }
+      },
+      "final_eos_raw_probabilities": [
+        0.04362395033240318,
+        0.9913450479507446
+      ],
+      "first_unequal_decoder_conditioning": 1
+    },
+    {
+      "case": "ru-no",
+      "left": "base",
+      "right": "hybrid-b",
+      "first_talker_difference": {
+        "index": 1,
+        "left": 263,
+        "right": 1389
+      },
+      "first_predictor_difference": {
+        "frame": 0,
+        "codebook": 3,
+        "left": 750,
+        "right": 238
+      },
+      "frames": [
+        11,
+        9
+      ],
+      "first_decision": {
+        "decision": 0,
+        "conditioning_equal": true,
+        "continuation_total_variation": 0.7791718793461211,
+        "continuation_js_nats": 0.430620892042437,
+        "best_continuation_left": 424,
+        "best_continuation_right": 842,
+        "left_eos": {
+          "raw_eos_logit": 1.359375,
+          "raw_eos_rank": 446,
+          "raw_eos_probability": 1.6828851201466932e-8,
+          "raw_eos_margin": -17.640625,
+          "best_continuation_id": 424,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        },
+        "right_eos": {
+          "raw_eos_logit": 16.625,
+          "raw_eos_rank": 1,
+          "raw_eos_probability": 0.45749929547309875,
+          "raw_eos_margin": 1,
+          "best_continuation_id": 842,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        }
+      },
+      "final_eos_raw_probabilities": [
+        0.04362395033240318,
+        0.9999972581863403
+      ],
+      "first_unequal_decoder_conditioning": 1
+    },
+    {
+      "case": "ru-no",
+      "left": "ru-stress",
+      "right": "hybrid-a",
+      "first_talker_difference": {
+        "index": 0,
+        "left": 663,
+        "right": 842
+      },
+      "first_predictor_difference": {
+        "frame": 0,
+        "codebook": 3,
+        "left": 1277,
+        "right": 750
+      },
+      "frames": [
+        3,
+        6
+      ],
+      "first_decision": {
+        "decision": 0,
+        "conditioning_equal": true,
+        "continuation_total_variation": 0.896406515847015,
+        "continuation_js_nats": 0.5406512589911958,
+        "best_continuation_left": 663,
+        "best_continuation_right": 424,
+        "left_eos": {
+          "raw_eos_logit": 11.3125,
+          "raw_eos_rank": 6,
+          "raw_eos_probability": 0.03533770889043808,
+          "raw_eos_margin": -2.75,
+          "best_continuation_id": 663,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        },
+        "right_eos": {
+          "raw_eos_logit": 4.09375,
+          "raw_eos_rank": 109,
+          "raw_eos_probability": 0.00003700489833136089,
+          "raw_eos_margin": -9.40625,
+          "best_continuation_id": 424,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        }
+      },
+      "final_eos_raw_probabilities": [
+        0.999683141708374,
+        0.9913450479507446
+      ],
+      "first_unequal_decoder_conditioning": 1
+    },
+    {
+      "case": "ru-no",
+      "left": "ru-stress",
+      "right": "hybrid-b",
+      "first_talker_difference": {
+        "index": 0,
+        "left": 663,
+        "right": 842
+      },
+      "first_predictor_difference": {
+        "frame": 0,
+        "codebook": 2,
+        "left": 817,
+        "right": 2025
+      },
+      "frames": [
+        3,
+        9
+      ],
+      "first_decision": {
+        "decision": 0,
+        "conditioning_equal": true,
+        "continuation_total_variation": 0.6200791663089931,
+        "continuation_js_nats": 0.2607417587123242,
+        "best_continuation_left": 663,
+        "best_continuation_right": 842,
+        "left_eos": {
+          "raw_eos_logit": 11.3125,
+          "raw_eos_rank": 6,
+          "raw_eos_probability": 0.03533770889043808,
+          "raw_eos_margin": -2.75,
+          "best_continuation_id": 663,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        },
+        "right_eos": {
+          "raw_eos_logit": 16.625,
+          "raw_eos_rank": 1,
+          "raw_eos_probability": 0.45749929547309875,
+          "raw_eos_margin": 1,
+          "best_continuation_id": 842,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        }
+      },
+      "final_eos_raw_probabilities": [
+        0.999683141708374,
+        0.9999972581863403
+      ],
+      "first_unequal_decoder_conditioning": 1
+    },
+    {
+      "case": "ru-no",
+      "left": "hybrid-a",
+      "right": "hybrid-b",
+      "first_talker_difference": {
+        "index": 1,
+        "left": 336,
+        "right": 1389
+      },
+      "first_predictor_difference": {
+        "frame": 0,
+        "codebook": 2,
+        "left": 817,
+        "right": 2025
+      },
+      "frames": [
+        6,
+        9
+      ],
+      "first_decision": {
+        "decision": 0,
+        "conditioning_equal": true,
+        "continuation_total_variation": 0.547191361683679,
+        "continuation_js_nats": 0.2804928815873984,
+        "best_continuation_left": 424,
+        "best_continuation_right": 842,
+        "left_eos": {
+          "raw_eos_logit": 4.09375,
+          "raw_eos_rank": 109,
+          "raw_eos_probability": 0.00003700489833136089,
+          "raw_eos_margin": -9.40625,
+          "best_continuation_id": 424,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        },
+        "right_eos": {
+          "raw_eos_logit": 16.625,
+          "raw_eos_rank": 1,
+          "raw_eos_probability": 0.45749929547309875,
+          "raw_eos_margin": 1,
+          "best_continuation_id": 842,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        }
+      },
+      "final_eos_raw_probabilities": [
+        0.9913450479507446,
+        0.9999972581863403
+      ],
+      "first_unequal_decoder_conditioning": 1
+    },
+    {
+      "case": "ru-ladno",
+      "left": "base",
+      "right": "ru-stress",
+      "first_talker_difference": {
+        "index": 0,
+        "left": 424,
+        "right": 1720
+      },
+      "first_predictor_difference": {
+        "frame": 0,
+        "codebook": 1,
+        "left": 853,
+        "right": 1499
+      },
+      "frames": [
+        12,
+        2
+      ],
+      "first_decision": {
+        "decision": 0,
+        "conditioning_equal": true,
+        "continuation_total_variation": 0.9748347767501754,
+        "continuation_js_nats": 0.6496867755811011,
+        "best_continuation_left": 424,
+        "best_continuation_right": 663,
+        "left_eos": {
+          "raw_eos_logit": -0.44921875,
+          "raw_eos_rank": 766,
+          "raw_eos_probability": 1.8503066856467854e-9,
+          "raw_eos_margin": -19.82421875,
+          "best_continuation_id": 424,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        },
+        "right_eos": {
+          "raw_eos_logit": 11.3125,
+          "raw_eos_rank": 5,
+          "raw_eos_probability": 0.03282034024596214,
+          "raw_eos_margin": -2.9375,
+          "best_continuation_id": 663,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        }
+      },
+      "final_eos_raw_probabilities": [
+        0.1578483134508133,
+        0.9968845248222351
+      ],
+      "first_unequal_decoder_conditioning": 1
+    },
+    {
+      "case": "ru-ladno",
+      "left": "base",
+      "right": "hybrid-a",
+      "first_talker_difference": {
+        "index": 0,
+        "left": 424,
+        "right": 842
+      },
+      "first_predictor_difference": {
+        "frame": 0,
+        "codebook": 3,
+        "left": 1076,
+        "right": 1846
+      },
+      "frames": [
+        12,
+        13
+      ],
+      "first_decision": {
+        "decision": 0,
+        "conditioning_equal": true,
+        "continuation_total_variation": 0.42639176845575266,
+        "continuation_js_nats": 0.1268293944924526,
+        "best_continuation_left": 424,
+        "best_continuation_right": 842,
+        "left_eos": {
+          "raw_eos_logit": -0.44921875,
+          "raw_eos_rank": 766,
+          "raw_eos_probability": 1.8503066856467854e-9,
+          "raw_eos_margin": -19.82421875,
+          "best_continuation_id": 424,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        },
+        "right_eos": {
+          "raw_eos_logit": 2.953125,
+          "raw_eos_rank": 237,
+          "raw_eos_probability": 0.000017141948774224147,
+          "raw_eos_margin": -9.984375,
+          "best_continuation_id": 842,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        }
+      },
+      "final_eos_raw_probabilities": [
+        0.1578483134508133,
+        0.9915459752082825
+      ],
+      "first_unequal_decoder_conditioning": 1
+    },
+    {
+      "case": "ru-ladno",
+      "left": "base",
+      "right": "hybrid-b",
+      "first_talker_difference": {
+        "index": 0,
+        "left": 424,
+        "right": 1695
+      },
+      "first_predictor_difference": {
+        "frame": 0,
+        "codebook": 1,
+        "left": 853,
+        "right": 614
+      },
+      "frames": [
+        12,
+        2
+      ],
+      "first_decision": {
+        "decision": 0,
+        "conditioning_equal": true,
+        "continuation_total_variation": 0.7698284465688667,
+        "continuation_js_nats": 0.42865370248747636,
+        "best_continuation_left": 424,
+        "best_continuation_right": 842,
+        "left_eos": {
+          "raw_eos_logit": -0.44921875,
+          "raw_eos_rank": 766,
+          "raw_eos_probability": 1.8503066856467854e-9,
+          "raw_eos_margin": -19.82421875,
+          "best_continuation_id": 424,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        },
+        "right_eos": {
+          "raw_eos_logit": 15.75,
+          "raw_eos_rank": 1,
+          "raw_eos_probability": 0.2640533745288849,
+          "raw_eos_margin": 0.3125,
+          "best_continuation_id": 842,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        }
+      },
+      "final_eos_raw_probabilities": [
+        0.1578483134508133,
+        0.4979376494884491
+      ],
+      "first_unequal_decoder_conditioning": 1
+    },
+    {
+      "case": "ru-ladno",
+      "left": "ru-stress",
+      "right": "hybrid-a",
+      "first_talker_difference": {
+        "index": 0,
+        "left": 1720,
+        "right": 842
+      },
+      "first_predictor_difference": {
+        "frame": 0,
+        "codebook": 1,
+        "left": 1499,
+        "right": 853
+      },
+      "frames": [
+        2,
+        13
+      ],
+      "first_decision": {
+        "decision": 0,
+        "conditioning_equal": true,
+        "continuation_total_variation": 0.9443347311441153,
+        "continuation_js_nats": 0.6006499644999949,
+        "best_continuation_left": 663,
+        "best_continuation_right": 842,
+        "left_eos": {
+          "raw_eos_logit": 11.3125,
+          "raw_eos_rank": 5,
+          "raw_eos_probability": 0.03282034024596214,
+          "raw_eos_margin": -2.9375,
+          "best_continuation_id": 663,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        },
+        "right_eos": {
+          "raw_eos_logit": 2.953125,
+          "raw_eos_rank": 237,
+          "raw_eos_probability": 0.000017141948774224147,
+          "raw_eos_margin": -9.984375,
+          "best_continuation_id": 842,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        }
+      },
+      "final_eos_raw_probabilities": [
+        0.9968845248222351,
+        0.9915459752082825
+      ],
+      "first_unequal_decoder_conditioning": 1
+    },
+    {
+      "case": "ru-ladno",
+      "left": "ru-stress",
+      "right": "hybrid-b",
+      "first_talker_difference": {
+        "index": 0,
+        "left": 1720,
+        "right": 1695
+      },
+      "first_predictor_difference": {
+        "frame": 0,
+        "codebook": 1,
+        "left": 1499,
+        "right": 614
+      },
+      "frames": [
+        2,
+        2
+      ],
+      "first_decision": {
+        "decision": 0,
+        "conditioning_equal": true,
+        "continuation_total_variation": 0.6784201147201435,
+        "continuation_js_nats": 0.28128784891345704,
+        "best_continuation_left": 663,
+        "best_continuation_right": 842,
+        "left_eos": {
+          "raw_eos_logit": 11.3125,
+          "raw_eos_rank": 5,
+          "raw_eos_probability": 0.03282034024596214,
+          "raw_eos_margin": -2.9375,
+          "best_continuation_id": 663,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        },
+        "right_eos": {
+          "raw_eos_logit": 15.75,
+          "raw_eos_rank": 1,
+          "raw_eos_probability": 0.2640533745288849,
+          "raw_eos_margin": 0.3125,
+          "best_continuation_id": 842,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        }
+      },
+      "final_eos_raw_probabilities": [
+        0.9968845248222351,
+        0.4979376494884491
+      ],
+      "first_unequal_decoder_conditioning": 1
+    },
+    {
+      "case": "ru-ladno",
+      "left": "hybrid-a",
+      "right": "hybrid-b",
+      "first_talker_difference": {
+        "index": 0,
+        "left": 842,
+        "right": 1695
+      },
+      "first_predictor_difference": {
+        "frame": 0,
+        "codebook": 1,
+        "left": 853,
+        "right": 614
+      },
+      "frames": [
+        13,
+        2
+      ],
+      "first_decision": {
+        "decision": 0,
+        "conditioning_equal": true,
+        "continuation_total_variation": 0.5727541383105302,
+        "continuation_js_nats": 0.2679884367637114,
+        "best_continuation_left": 842,
+        "best_continuation_right": 842,
+        "left_eos": {
+          "raw_eos_logit": 2.953125,
+          "raw_eos_rank": 237,
+          "raw_eos_probability": 0.000017141948774224147,
+          "raw_eos_margin": -9.984375,
+          "best_continuation_id": 842,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        },
+        "right_eos": {
+          "raw_eos_logit": 15.75,
+          "raw_eos_rank": 1,
+          "raw_eos_probability": 0.2640533745288849,
+          "raw_eos_margin": 0.3125,
+          "best_continuation_id": 842,
+          "continuation_token_count": 2048,
+          "effective_eos_probability": 0
+        }
+      },
+      "final_eos_raw_probabilities": [
+        0.9915459752082825,
+        0.4979376494884491
+      ],
+      "first_unequal_decoder_conditioning": 1
+    }
+  ],
+  "caveat": "Only equal conditioning supports weight-only score comparison. After divergence weight/history contributions are confounded. Predictor weights are unchanged; differing Talker conditions can change every Predictor codebook.",
+  "conclusion": "Continuation distributions and initial full-codebook frames differ before the pathological final EOS. This supports investigating initial audio-code choices as well as stopping; it does not isolate a Predictor weight defect. A has a .991345 raw EOS rebound on its own six-frame Нет history, despite low EOS on the fixed RU history. A natural good Ладно ending also has high raw EOS, so high EOS alone is not a failure label.",
+  "new_gpu_runs": 0,
+  "listening": "No new listening; see astra-lora-hybrids-listening-20261130.json",
+  "release_status": "blocked"
+}

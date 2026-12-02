@@ -1,0 +1,511 @@
+{
+  "schema_version": 2,
+  "acceptance_id": "astra-lora-refinement-cmp50hx-20261201",
+  "recorded_at": "2026-12-01",
+  "model_family": "other",
+  "backend": "upstream",
+  "bridge_commit": "16fe03a91ea05bf78ba81431866661798d2564ef",
+  "model_revision": "Base 38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c; RU-stress 9742ba7f6ca86732875c4a910f8f60988183c525c84e99dd724f02424ee88fe0",
+  "runtime_revision": {
+    "python": "3.11.9",
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "qwen_tts": "0.0.4",
+    "interpreter": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\source-lab-20261129\\venv\\Scripts\\python.exe",
+    "qwen_source_tree_sha256": "16e657ee613248707215e0af67f95460f2dbeda4360c7c45d34e37b477a01d55",
+    "transformers_sampler_sha256": "a20024b1e82ed5361a524d238d2197be5407abc91297dd9888c57e8284d63fef",
+    "scope": "C--F selective refinement and matched A/beta=.35 development free generation; research only"
+  },
+  "input_identity": {
+    "status": "recorded",
+    "source": "Frozen refinement plan published before execution at 16fe03a91ea05bf78ba81431866661798d2564ef; development manifest SHA-256 ea99ba0df37886460723587d66069eaa2bcebb90929c5a47c2c8b1839ae2b485. Original aligned ICL, terminal LF, reference, sampler and short seeds retained.",
+    "corpus_sha256": "5ac02faa94b8cbb2a3f65ba1d724bfb84b76ce4b6e1d25fec980942dc03ba7e1"
+  },
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "compute_capability": "SM75; BF16 emulated, native BF16 unavailable",
+    "driver": "581.94",
+    "cuda": "12.8 runtime; isolated CUDA operation passed",
+    "gpu_uuid": "GPU-40361931-6cb5-ac58-a059-5ba3e70986fb",
+    "gpu_uuid_status": "recorded"
+  },
+  "artifact_root": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201",
+  "artifacts": [
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/artifact-manifest-001.json",
+      "bytes": 51457,
+      "sha256": "df4f0863a5e5db5e466ecd05acd1dd81cc3894f58df919880b700653bbe39ff7",
+      "kind": "manifest",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight verified local evidence; payload inventory binds every run file."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/window-plan-001.json",
+      "bytes": 1879,
+      "sha256": "fa96ce820fe821656cb7a21425b5d4d05c8fa9e63db0ed7e5dd21f9cf44a4cd3",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight verified local evidence; payload inventory binds every run file."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/cpu-001/preflight-runtime-no-cuda.json",
+      "bytes": 3894,
+      "sha256": "885275e6504fe496c9c893e876b79d0ec11d97675a3ed63cf9f0e584ff01210d",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight verified local evidence; payload inventory binds every run file."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/cpu-001/full-python-suite-final.log",
+      "bytes": 17452,
+      "sha256": "1232029eea8e85df6fd342b43c33fca9650a71fde09be44c6ae7984b5c15d844",
+      "kind": "log",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight verified local evidence; payload inventory binds every run file."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/authorization.json",
+      "bytes": 723,
+      "sha256": "d420cf4a6594df455110cd8c2630b4f3e02c647462f7a5d36b3c945d629deb27",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight verified local evidence; payload inventory binds every run file."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/results.json",
+      "bytes": 1529852,
+      "sha256": "c34eeb321ee206d40d4e8eeaf285dc9276ddd8600ab186e3779871bfc7de9672",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight verified local evidence; payload inventory binds every run file."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/00-reference.wav",
+      "bytes": 844844,
+      "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Original byte-verified reference; no new reference listening verdict."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/01-hybrid-c-ru-no.wav",
+      "bytes": 23056,
+      "sha256": "f156b220a8f4d72aae088c91c92fd25b52e91ba354c09cf08804de353c65a240",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/02-hybrid-c-ru-ladno.wav",
+      "bytes": 57574,
+      "sha256": "212584516d91ff01dd74cda3cccef7d9afceb45f944a92ea9837c9d4ffdcf8ae",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/03-hybrid-d-ru-no.wav",
+      "bytes": 42232,
+      "sha256": "ee32104684cdca90ad39b94295faf4580d4b71edfe2bdb95da22c5cd040e6df2",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/04-hybrid-d-ru-ladno.wav",
+      "bytes": 57574,
+      "sha256": "eedb4717dbee72836703f0bbf15937eab6c27637423d7c62f333faa8561e9e45",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/05-hybrid-e-ru-no.wav",
+      "bytes": 34562,
+      "sha256": "ef636e8f0ae0cfc39ed327a1cb53e0e5bc4388e9ac97f0e09e504e79e8827917",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/06-hybrid-e-ru-ladno.wav",
+      "bytes": 46068,
+      "sha256": "c53c55f1cf9f51477cba614531e5d2040e03e7052a62c80055232ae5186ff73e",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/07-hybrid-f-ru-no.wav",
+      "bytes": 11550,
+      "sha256": "feb2684c3ae2558b625389bb67463e30d6809635b44ebfcbe6b49b7bd394b7c5",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/08-hybrid-f-ru-ladno.wav",
+      "bytes": 15386,
+      "sha256": "8bc37a80cd6f848dcc0819f41c7505104a08fc774a4de1e7cf2cd03b9ef76ef7",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/09-beta035-ru-no.wav",
+      "bytes": 53738,
+      "sha256": "1d350b82de698cc10297c46d1694f6aaa4aba708968f7f3fd9d15f56e696e251",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/10-beta035-ru-ladno.wav",
+      "bytes": 49904,
+      "sha256": "bcd452e341e4f46b8e11cf22b70e8e9490113183da7516bcec8124fc7ff597e1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/01-short/manifest.json",
+      "bytes": 6344,
+      "sha256": "d97a9cbfe08906f6608d287b446c8f399224adb5ce0d97d8c3843e9634735316",
+      "kind": "manifest",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight verified local evidence; payload inventory binds every run file."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/00-reference.wav",
+      "bytes": 844844,
+      "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Original byte-verified reference; no new reference listening verdict."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/01-hybrid-a-ru-stress-contrast.wav",
+      "bytes": 226370,
+      "sha256": "eff63fc39aa403c71b2905d2bfed348b3d0548f81f7a8edbc017719ef0b672ae",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/02-hybrid-a-ru-muka-acute.wav",
+      "bytes": 134292,
+      "sha256": "e4d5a361a5f9a929cc72fc850e6ec27f8f5c4162e28d30c2c9e4222c34a1ea4e",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/03-hybrid-a-ru-muka-final.wav",
+      "bytes": 95932,
+      "sha256": "a048b235d39a093c94137c21642917f77d433c2ae91824ac2f917ea36ad192d0",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/04-hybrid-a-ru-atlas-acute.wav",
+      "bytes": 153474,
+      "sha256": "f6b152ae6fecf41b1266bdb33e95d2e38aa832cdebc401cbf1acb86a9a1521ab",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/05-hybrid-a-ru-atlas-final.wav",
+      "bytes": 115112,
+      "sha256": "e36846fea742aacb32c65fa876f738ecca3ab42178cac9d3674441349a9549e5",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/06-hybrid-a-ru-plachu-acute.wav",
+      "bytes": 80588,
+      "sha256": "9ed81dd74a24a71a64f7d94f09e10282a5b99b0c0441a1ec40ddbfd3e5635241",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/07-hybrid-a-ru-plachu-final.wav",
+      "bytes": 103604,
+      "sha256": "7425b461b9f11657a4f8e1742463885a31a87c102fcdea817201f5931f71b6f3",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/08-hybrid-a-ru-mgu-long.wav",
+      "bytes": 314322,
+      "sha256": "a9fb5285a0296c22ea60b11eae13fb0a6864d75d85273dbb896ce470bd20d7bf",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/09-hybrid-a-en-all-right.wav",
+      "bytes": 57574,
+      "sha256": "03f08fda423d13db6b164107af826503b63af3a3394c40460673befc894576cd",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/10-hybrid-a-ru-natural-ending.wav",
+      "bytes": 257066,
+      "sha256": "575b7de94eaf5ca6e694b981a98ecc9be391890a00581ee08269060ea08e8c14",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/11-beta035-ru-stress-contrast.wav",
+      "bytes": 237880,
+      "sha256": "7b4c8b11216e432a0a13a5f185edd7012fccdfecb26b08fb6c5fec9011a5061c",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/12-beta035-ru-muka-acute.wav",
+      "bytes": 115112,
+      "sha256": "ebcdc5ee6ad81aa508148f6a8a7f1b1921e5483bd917271a7afabb116298b75b",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/13-beta035-ru-muka-final.wav",
+      "bytes": 107440,
+      "sha256": "b238254bea168232c41610c3775aa47bd2cb421ce4bd7df417e9b8262ab39464",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/14-beta035-ru-atlas-acute.wav",
+      "bytes": 149638,
+      "sha256": "5392d5ac4dbe7bf6637e2d3fd73e3962a5d6628ec4886cfe8f479e2a4791c740",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/15-beta035-ru-atlas-final.wav",
+      "bytes": 122784,
+      "sha256": "45db5451c2316c5f3f44458aa110250ebfd903fc9ccd4bd89e8cd9a69cfc8135",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/16-beta035-ru-plachu-acute.wav",
+      "bytes": 80588,
+      "sha256": "a35757bf25144b58d949ca254d2910435faeaa50cf5e7e2f9e8a6972e89b4927",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/17-beta035-ru-plachu-final.wav",
+      "bytes": 118948,
+      "sha256": "0eb8e55ed89753bf2c84d9eca9d090eb1f63522cfa766909d484b33f09cae3a2",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/18-beta035-ru-mgu-long.wav",
+      "bytes": 368010,
+      "sha256": "2ede684c524852c79f117f364d8775315a4269195342c945a011eabbe5f4bb6c",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/19-beta035-en-all-right.wav",
+      "bytes": 72916,
+      "sha256": "9ec40b0b4e08295ce7944872623b892aca20e7c450a72e4da7aeeb3d8d46d1e5",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/20-beta035-ru-natural-ending.wav",
+      "bytes": 287762,
+      "sha256": "0e28cfb06f6750bf48efc8c68936133e15e6fb7f36d87004899aee26a6a802cc",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Exact byte-verified raw copy; current per-file human observation is in the linked tracked listening report."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/listening-refinement/02-development/manifest.json",
+      "bytes": 13848,
+      "sha256": "10eb45eb4f93985dcfd2a8079728abe1ea98e4cea1ba0284995f43fc70cd185c",
+      "kind": "manifest",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight verified local evidence; payload inventory binds every run file."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/postflight-audit.json",
+      "bytes": 28798,
+      "sha256": "81d6b7371c041d3e4e527f1e984928b4b2871739dbfd788645ed15c3912787d5",
+      "kind": "manifest",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight verified local evidence; payload inventory binds every run file."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/preflight-cuda.json",
+      "bytes": 4027,
+      "sha256": "889eab7be42d9946aca5cb43377721bc0f4dec0477021386576ce7de0e7b0548",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight verified local evidence; payload inventory binds every run file."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/window.json",
+      "bytes": 1942,
+      "sha256": "8129c3984c43ecdbecc8d87dbdcbfe34aeddbd4de455b959e5b8937ddac2ecd4",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight verified local evidence; payload inventory binds every run file."
+      }
+    }
+  ],
+  "mechanical": {
+    "model_load": "pass",
+    "pcm": "pass",
+    "natural_eos": "pass",
+    "persistent_repeat": "pass",
+    "restart": "not_run"
+  },
+  "human_listening": {
+    "status": "fail",
+    "observer": "user",
+    "recorded_at": "2026-12-01",
+    "scope": "All30 generated tracks in the exact two named listening packets. User named problems and explicitly declared every unlisted generated track normal separately for each packet. Reference00 excluded from a new verdict. Per-file byte counts, SHA-256, uncertainty and input-accent checks are in astra-lora-refinement-listening-20261201.json.",
+    "criteria": {
+      "intelligibility": "fail",
+      "voice_or_instruction": "fail",
+      "artifacts": "fail",
+      "final_tail": "fail",
+      "sequential_contamination": "not_assessed"
+    },
+    "notes": "Short packet: six normal; C01 unclear/too fast, E05 audible with reference-voice mismatch, F07/08 no voice. D03/04 and beta09/10 normal in this two-case sample only. Development A:4/10 normal; four pronunciation distortions, one complete-word abrupt tail and one voice mismatch. Development beta=.35:8/10 normal; atlas15 almost normal with slight й-like residual, processor18 suspected final-о stress (uncertain). Total18 normal,10 clear concerns,one minor concern,one tentative stress concern. Correct U+0301 placement verified in frozen source and both saved trace texts. Processor input unmarked, normative проце́ссор expected; final-о not requested. No new GPU run, processing, held-out assessment or reliability qualification. Frozen raw manifests and traces retain pre-listening status for provenance; tracked receipt and per-file report own current verdict."
+  },
+  "release_status": "blocked",
+  "case_result": {
+    "status": "not_assessed",
+    "reason": "The bounded research experiment completed 10/10 short plus 20/20 development trajectories, seven resident checks and exact restored Base comparison. A controlled worker restart lifecycle was not exercised; aggregate release-case PASS is not inferred."
+  },
+  "listening_result": {
+    "status": "fail",
+    "reason": "All30 candidate tracks assessed:18 declared normal,10 clear concerns (including two no-voice outputs),one minor pronunciation residual and one tentative stress error. D passes the two sampled short cases, but no new C--F development or held-out qualification exists."
+  },
+  "release_disposition": {
+    "status": "blocked",
+    "reason": "Scoped listening defects remain. D is a follow-up development candidate, not an accepted correction; beta=.35 is not defect-free. Held-out qualification, controlled restart lifecycle and real gradient-path parity/rankings/causal edits remain open. R1 NO-GO; production pins, ABI and QTB unchanged."
+  },
+  "related_reports": [
+    "docs/reports/astra-lora-refinement-listening-20261201.json",
+    "docs/reports/astra-lora-refinement-cmp50hx-20261201.md",
+    "docs/reports/astra-lora-refinement-measurements-20261201.json",
+    "docs/cmp50hx-research/astra-lora-refinement-20261201.md",
+    "docs/cmp50hx-research/astra-lora-refinement-plan-20261201.json",
+    "docs/cmp50hx-research/astra-lora-refinement-development-20261201.json",
+    "docs/cmp50hx-research/ASTRA-HANDOFF-20261130.md",
+    "docs/reports/astra-free-trajectory-divergence-20261201.json",
+    "docs/reports/astra-lora-hybrids-cmp50hx-20261130.json"
+  ],
+  "notes": "Authorized shared window 2026-11-30T21:56:30.220035Z, elapsed 1285.765s (Dec 1 local date); both jobs exit zero, no resource stop. Peak GPU8197767168 bytes, RSS5133463552 bytes, minimum sampled Windows commit headroom44204744704 bytes (GetPerformanceInfo). Complete run payloads201 files/27776441 bytes before external inventory; disk31778410496 bytes free at postflight. Seven checks cover480 resident tensors each; fractional targets independently reconstructed FP32 then cast BF16 one matrix at a time;284 nontargets unchanged. Auditor recomputed966 raw score rows and checked128 trajectory payload bindings. Final Base codes/PCM/raw/effective scores/normalized hidden/conditioning are nonempty, dtype-exact and equal to the historical separate-process Base. This is cross-process reproducibility evidence, not a controlled worker restart, hence restart not_run. Thirty candidate WAVs plus one final Base control were synthesized;32 packet WAVs include two reference copies. Gradient GPU work excluded from this authorization. Subsequent user listening is recorded separately from these mechanical measurements; all original local payload hashes remain unchanged."
+}

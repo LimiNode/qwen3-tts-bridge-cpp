@@ -1,0 +1,290 @@
+{
+  "schema_version": 2,
+  "acceptance_id": "astra-causal-stage1-cmp50hx-20261130",
+  "recorded_at": "2026-11-30",
+  "model_family": "other",
+  "backend": "upstream",
+  "bridge_commit": "2ffc20a55fd025bd2e8c7b319f138d264724ab0a",
+  "model_revision": "Base 38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c; RU-stress 9742ba7f6ca86732875c4a910f8f60988183c525c84e99dd724f02424ee88fe0; CF 3bd0eb6fe97120d8039a138032f72d238f366f57392a6f99a849103c3839f51b",
+  "runtime_revision": {
+    "python": "3.11.9",
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "qwen_tts": "0.0.4",
+    "qwen_source_tree_sha256": "16e657ee613248707215e0af67f95460f2dbeda4360c7c45d34e37b477a01d55",
+    "scope": "Trained-model CUDA qualification and scoped causal/history campaign; not production or speech acceptance",
+    "interpreter": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\source-lab-20261129\\venv\\Scripts\\python.exe",
+    "transformers_sampler_sha256": "a20024b1e82ed5361a524d238d2197be5407abc91297dd9888c57e8284d63fef",
+    "stage1_code_commit": "3e037ab8d121309ab9931a3d12b964e6474fe6ff"
+  },
+  "input_identity": {
+    "status": "recorded",
+    "source": "docs/cmp50hx-research/astra-causal-stage1-plan-20261130.json; held-out frozen separately before any new generation",
+    "corpus_sha256": "5db3566d3d7be68336347513a85e3c54050525added4afd5d4bf0874e06a503f"
+  },
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "compute_capability": "SM75; BF16 emulated, native BF16 unavailable",
+    "driver": "581.94",
+    "cuda": "12.8 runtime; isolated real CUDA tensor operation passed",
+    "gpu_uuid": "GPU-40361931-6cb5-ac58-a059-5ba3e70986fb",
+    "gpu_uuid_status": "recorded"
+  },
+  "artifact_root": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130",
+  "artifacts": [
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/campaign/qualification-on/audio.wav",
+      "kind": "wav",
+      "bytes": 42232,
+      "sha256": "056828653413cbff46e655fff6a86368a2443538d9b4bfb90b451b25070c58ed",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV byte-verified against listening copy 01-base-net.wav; audibility observation only."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign/free-ru-stress-ru-no/audio.wav",
+      "kind": "wav",
+      "bytes": 11550,
+      "sha256": "a7b44c10aa6ef306ca23af6448a586bb46442dac92b3ed0acd3ca15c2bd5ed6a",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV byte-verified against listening copy 02-ru-stress-net.wav; audibility observation only."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign/free-cf-ru-no/audio.wav",
+      "kind": "wav",
+      "bytes": 11550,
+      "sha256": "da24354876af2126c3fc46f509deabbc8810029add09d52a2608e0b1f15feb99",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV byte-verified against listening copy 03-cf-net.wav; audibility observation only."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/campaign/ru-ladno-base-free/audio.wav",
+      "kind": "wav",
+      "bytes": 46068,
+      "sha256": "02ea5d52a56f602d43764c4e0df59b77873c7f6f4dc971ff4735f39b79a38086",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV byte-verified against listening copy 04-base-ladno.wav; audibility observation only."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign/free-ru-stress-ru-ladno/audio.wav",
+      "kind": "wav",
+      "bytes": 7714,
+      "sha256": "76b044581722e34237db2e2dab66534f704aa2a3f9e07de3b281828b080ee1a7",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV byte-verified against listening copy 05-ru-stress-ladno.wav; audibility observation only."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign/free-cf-ru-ladno/audio.wav",
+      "kind": "wav",
+      "bytes": 7714,
+      "sha256": "89a5e46dad486975bec04042a0f3a11a1cfe527e9b6e71211d6358ffd7a4d7d5",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV byte-verified against listening copy 06-cf-ladno.wav; audibility observation only."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/artifact-manifest-001.json",
+      "bytes": 156894,
+      "sha256": "d3f73e86b4585a123b8c6dae3b57250c8ed71db8422146f0c9b49500e9b19e3e",
+      "kind": "manifest",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight snapshot binds all 786 existing files (71391209 bytes), including raw scores, codes, PCM, WAV and activation dumps. Manifest itself is excluded from its snapshot."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/preflight-cpu.json",
+      "kind": "json",
+      "bytes": 3894,
+      "sha256": "885275e6504fe496c9c893e876b79d0ec11d97675a3ed63cf9f0e584ff01210d",
+      "availability": {
+        "status": "local",
+        "reason": "Preserved historical CPU preflight evidence; failures and corrected provenance remain auditable."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/identity-preflight-001/results.json",
+      "kind": "json",
+      "bytes": 505,
+      "sha256": "2ae29e5ace7a4aab7cf388ab5c1d8ce7926c16ab3bc3565b843f55c279bcc6f1",
+      "availability": {
+        "status": "local",
+        "reason": "Preserved historical CPU preflight evidence; failures and corrected provenance remain auditable."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/identity-preflight-002/results.json",
+      "kind": "json",
+      "bytes": 27802,
+      "sha256": "96260287a728b1746454ac4bb8bbafae466b9918149e628904811f710fb2b05f",
+      "availability": {
+        "status": "local",
+        "reason": "Preserved historical CPU preflight evidence; failures and corrected provenance remain auditable."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/identity-preflight-002/model-identities.json",
+      "kind": "json",
+      "bytes": 528676,
+      "sha256": "7a960e9647910ce4d848f871646ed5496dada8de28bb450c7cdabcb04b6520c1",
+      "availability": {
+        "status": "local",
+        "reason": "Preserved historical CPU preflight evidence; failures and corrected provenance remain auditable."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/authorization.json",
+      "bytes": 713,
+      "sha256": "de2f5c0ae645d9e5110786e7139b173387d84b6b3de59b29f8b684c57f593aa7",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Completed bounded CUDA campaign evidence; large raw WAV/PCM/codes/activations remain local and are bound by per-trajectory manifests."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/window.json",
+      "bytes": 1940,
+      "sha256": "739ff05270270cf35e0397e80eba08a93fe9b138a953cbc185c21f75ddff3459",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Completed bounded CUDA campaign evidence; large raw WAV/PCM/codes/activations remain local and are bound by per-trajectory manifests."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/window.json",
+      "bytes": 1287,
+      "sha256": "8cb429b84eda6aceb4ac99aef5e94f6b83002b794ef72bc27871d8c0a740ca7c",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Completed bounded CUDA campaign evidence; large raw WAV/PCM/codes/activations remain local and are bound by per-trajectory manifests."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/preflight-cuda.json",
+      "bytes": 4027,
+      "sha256": "889eab7be42d9946aca5cb43377721bc0f4dec0477021386576ce7de0e7b0548",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Completed bounded CUDA campaign evidence; large raw WAV/PCM/codes/activations remain local and are bound by per-trajectory manifests."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/campaign/results.json",
+      "bytes": 112902,
+      "sha256": "108d969c29a8fc001fee0c7d5eab22c5571f15572e36553f6ab0ee0de28a0ac5",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Completed bounded CUDA campaign evidence; large raw WAV/PCM/codes/activations remain local and are bound by per-trajectory manifests."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/campaign/model-identities.json",
+      "bytes": 528676,
+      "sha256": "7a960e9647910ce4d848f871646ed5496dada8de28bb450c7cdabcb04b6520c1",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Completed bounded CUDA campaign evidence; large raw WAV/PCM/codes/activations remain local and are bound by per-trajectory manifests."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign/results.json",
+      "bytes": 64350,
+      "sha256": "88f53ade274c2c2552908ee93dde3812306040318bf904fc5538fe5d332b216c",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Completed bounded CUDA campaign evidence; large raw WAV/PCM/codes/activations remain local and are bound by per-trajectory manifests."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/own-history-audit.json",
+      "bytes": 9222,
+      "sha256": "624d24c7f00cf9947a31a96c3987546da21db93f8b157f3391d7d7f380f66195",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Completed bounded CUDA campaign evidence; large raw WAV/PCM/codes/activations remain local and are bound by per-trajectory manifests."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/window-plan-001.json",
+      "bytes": 1870,
+      "sha256": "6352248243d6e72dc24421ba7fd446b9f925aaf9e0f408e52b991757683ea78c",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Completed bounded CUDA campaign evidence; large raw WAV/PCM/codes/activations remain local and are bound by per-trajectory manifests."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/window-plan-followup-001.json",
+      "bytes": 1157,
+      "sha256": "35c338ff1563b1bbcd0a14ea7baa7d76261af5dacbd00625254c3c8c770f35b1",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Completed bounded CUDA campaign evidence; large raw WAV/PCM/codes/activations remain local and are bound by per-trajectory manifests."
+      }
+    }
+  ],
+  "mechanical": {
+    "model_load": "pass",
+    "pcm": "pass",
+    "natural_eos": "pass",
+    "persistent_repeat": "pass",
+    "restart": "pass"
+  },
+  "human_listening": {
+    "status": "fail",
+    "observer": "user",
+    "recorded_at": "2026-11-30",
+    "scope": "Audibility only, for six exact stage1 source WAVs heard as 01-06 in .tmp/listening-astra-controls-20261130. The reference 00 was also audible. All counterfactual/intervention WAVs remain unassessed.",
+    "criteria": {
+      "intelligibility": "fail",
+      "voice_or_instruction": "not_assessed",
+      "artifacts": "not_assessed",
+      "final_tail": "not_assessed",
+      "sequential_contamination": "not_assessed"
+    },
+    "notes": "The intelligibility failure is limited to 02/03/05/06 (RU-stress/CF), which were silent to the listener. Latest report: audible sound in 01/04 (Base), not a confirmation of whole words or voice identity; their intelligibility and all final tails remain unassessed. Initial report marked 01 silent; the later report marked it audible, and the user confirmed both reports concern the same folder. Exact per-file hashes and both reports are preserved in astra-controls-listening-20261130.json. Mechanical natural_eos=pass means observed free EOS, including early EOS, not correct semantic termination. No verdict transfers from earlier beta035 or to corrected models."
+  },
+  "release_status": "blocked",
+  "case_result": {
+    "status": "pass",
+    "reason": "Scoped trained-model qualification, 72 coarse interventions/controls, 8 late patches, 24 history-by-weight comparisons and 12 exploratory component patches completed. Four own-prefix audits and repeated/restored Base are exact. This is experiment integrity, not EOS correction or speech quality."
+  },
+  "listening_result": {
+    "status": "fail",
+    "reason": "Scoped human audibility failure in the four RU-stress/CF controls. Base controls were audible in the latest report; Base intelligibility, word completeness, voice and final tails were not separately assessed."
+  },
+  "release_disposition": {
+    "status": "blocked",
+    "reason": "Research only; no corrected model or held-out qualification. Scoped control audibility observations do not qualify speech quality. R1 remains NO-GO."
+  },
+  "related_reports": [
+    "docs/reports/astra-causal-stage1-20261130.md",
+    "docs/reports/astra-controls-listening-20261130.json",
+    "docs/reports/astra-causal-stage1-measurements-20261130.json",
+    "docs/reports/astra-causal-layer-diagnostics-20261130.json",
+    "docs/reports/astra-causal-history-measurements-20261130.json",
+    "docs/reports/astra-causal-weight-inventory-20261130.json",
+    "docs/reports/qwen3-tts-lora-beta035-independent-cmp50hx-20261130.json"
+  ],
+  "notes": "CPU preflight 001 failed because CF source lacks speech_tokenizer; 002 binds auxiliaries to exact Base hardlinks. Both retained. All 480 tensors match source; only 196 targets differ, all 284 non-targets are exact. Current reference text includes a terminal LF unlike historical source-lab (171 vs 170 characters), so historical frame counts are not exact reproductions. Free RU/CF ru-no now have 3 frames; ru-ladno has 2. No audio quality inferred from counts. Shared window 06:58:59.577880-07:23:52.036560 UTC (1492.459 s), no guard breach; peak VRAM 7495221248 bytes, RSS 5217435648 bytes, min sampled commit headroom 54210940928 bytes. Combined output at completion 71391209 bytes. No checkpoint writes or production change. Strong weight/history interaction and bidirectional residual effects narrow hypotheses; layer6 branch localization remains exploratory without same-site controls."
+}

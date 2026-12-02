@@ -1,0 +1,7 @@
+# Frozen input byte identities must survive Windows autocrlf checkout.
+docs/cmp50hx-research/astra-lora-refinement-development-20261201.json text eol=lf
+docs/cmp50hx-research/astra-lora-refinement-plan-20261201.json text eol=lf
+docs/cmp50hx-research/astra-attention-localization-plan-20261202.json text eol=lf
+docs/cmp50hx-research/astra-stress-counterfactuals-20261202.json text eol=lf
+docs/cmp50hx-research/astra-targeted-interventions-plan-20261202.json text eol=lf
+docs/reports/astra-attention-gradient-measurements-20261202.json text eol=lf

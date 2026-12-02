@@ -1,0 +1,378 @@
+{
+  "schema_version": 2,
+  "acceptance_id": "astra-attention-localization-cmp50hx-20261202",
+  "recorded_at": "2026-12-02",
+  "model_family": "other",
+  "backend": "upstream",
+  "bridge_commit": "755bcc14833852bc36f598360ccbe726dfabc598",
+  "model_revision": "Base 38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c; RU-stress 9742ba7f6ca86732875c4a910f8f60988183c525c84e99dd724f02424ee88fe0",
+  "runtime_revision": {
+    "python": "3.11.9",
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "qwen_tts": "0.0.4",
+    "interpreter": "E:\\_repoz\\qwen3-tts-bridge-cpp\\.tmp\\source-lab-20261129\\venv\\Scripts\\python.exe",
+    "qwen_source_tree_sha256": "16e657ee613248707215e0af67f95460f2dbeda4360c7c45d34e37b477a01d55",
+    "transformers_sampler_sha256": "a20024b1e82ed5361a524d238d2197be5407abc91297dd9888c57e8284d63fef",
+    "scope": "Hybrid D development and real-Qwen signed-gate gradient qualification; exact Talker tapes, no differentiable Predictor/free synthesis or causal speech correction"
+  },
+  "input_identity": {
+    "status": "recorded",
+    "source": "Frozen plan published at 755bcc14833852bc36f598360ccbe726dfabc598 before execution; plan SHA-256 7941985475c3ba2a7a15c7ec025ad0e473ad708a21161cbce79fb77793e53205; original aligned reference including terminal LF; development seed65; matched ten existing beta=.35 controls reused.",
+    "corpus_sha256": "ea99ba0df37886460723587d66069eaa2bcebb90929c5a47c2c8b1839ae2b485"
+  },
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "compute_capability": "SM75; BF16 emulated, native BF16 unavailable",
+    "driver": "581.94",
+    "cuda": "12.8 runtime; isolated CUDA operation passed",
+    "gpu_uuid": "GPU-40361931-6cb5-ac58-a059-5ba3e70986fb",
+    "gpu_uuid_status": "recorded"
+  },
+  "artifact_root": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202",
+  "artifacts": [
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/artifact-manifest-001.json",
+      "bytes": 23742,
+      "sha256": "b5b9ba72d971589072a776aeac5649eafdc4a1f4356e4de03ca63062638d4562",
+      "kind": "manifest",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked. Full run payload inventory is bound; prior beta controls are reused without new listening verdict."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/authorization-001.json",
+      "bytes": 956,
+      "sha256": "fda6fd5681144c46f33ec5f710483b4ae5128ae3312d1a525c0be99fac05c80b",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked. Full run payload inventory is bound; prior beta controls are reused without new listening verdict."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/window-plan-001.json",
+      "bytes": 1914,
+      "sha256": "05c06c9c51f2756b9464ca4c6a0b5cfd216fda4ea079ed2450e1161a1ee6993c",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked. Full run payload inventory is bound; prior beta controls are reused without new listening verdict."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/window.json",
+      "bytes": 1949,
+      "sha256": "24754db7f96ebd3cdc9c20a809d233e703cfaee8767f5342a1beb9825707bf76",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked. Full run payload inventory is bound; prior beta controls are reused without new listening verdict."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/preflight-cuda.json",
+      "bytes": 4027,
+      "sha256": "889eab7be42d9946aca5cb43377721bc0f4dec0477021386576ce7de0e7b0548",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked. Full run payload inventory is bound; prior beta controls are reused without new listening verdict."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/campaign/results.json",
+      "bytes": 1548956,
+      "sha256": "1bff7d76d0a3111ef811fe14049a1fbb2af0179a5ccf909abdcaaa1071a3bdd4",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked. Full run payload inventory is bound; prior beta controls are reused without new listening verdict."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/postflight-audit.json",
+      "bytes": 11204,
+      "sha256": "2a5fd1d39e1a95d44c06b3c8605297069ffac7afc0b6cdfbcda327deba091e86",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked. Full run payload inventory is bound; prior beta controls are reused without new listening verdict."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/manifest.json",
+      "bytes": 19444,
+      "sha256": "6f7e13a7c75ff78fdaca96b8a3a3cde6d57653b7ba2dfdb68881aa7b8bb397e5",
+      "kind": "manifest",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked. Full run payload inventory is bound; prior beta controls are reused without new listening verdict."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/campaign/gradient/qualification.json",
+      "bytes": 914130,
+      "sha256": "8d78f47e7ded514939291448abee590ed3873e3fe042dca30b4c1148395f6ab8",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked. Full run payload inventory is bound; prior beta controls are reused without new listening verdict."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/00-reference.wav",
+      "bytes": 844844,
+      "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Postflight byte/SHA-256 checked. Full run payload inventory is bound; prior beta controls are reused without new listening verdict."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/01-hybrid-d-ru-stress-contrast.wav",
+      "bytes": 230208,
+      "sha256": "265a62259e5cf69e93f42bf8ab84dd33689ccd3bcf345380fbed491a0daf7471",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/11-beta035-ru-stress-contrast.wav",
+      "bytes": 237880,
+      "sha256": "7b4c8b11216e432a0a13a5f185edd7012fccdfecb26b08fb6c5fec9011a5061c",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/02-hybrid-d-ru-muka-acute.wav",
+      "bytes": 134292,
+      "sha256": "07e84bb9176686faa7c6fa2cd919a30de121357dd9dff04a1194f83e7b815ff7",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/12-beta035-ru-muka-acute.wav",
+      "bytes": 115112,
+      "sha256": "ebcdc5ee6ad81aa508148f6a8a7f1b1921e5483bd917271a7afabb116298b75b",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/03-hybrid-d-ru-muka-final.wav",
+      "bytes": 118948,
+      "sha256": "ed803a6cf4ec74919cde6b083e20cd5828541650fe9c67a4a4e4011e2e17ad72",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/13-beta035-ru-muka-final.wav",
+      "bytes": 107440,
+      "sha256": "b238254bea168232c41610c3775aa47bd2cb421ce4bd7df417e9b8262ab39464",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/04-hybrid-d-ru-atlas-acute.wav",
+      "bytes": 168820,
+      "sha256": "f4cc60b825674b93109c5f312c87fafbe1ab9fe4257d285835452865bbd4bccc",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/14-beta035-ru-atlas-acute.wav",
+      "bytes": 149638,
+      "sha256": "5392d5ac4dbe7bf6637e2d3fd73e3962a5d6628ec4886cfe8f479e2a4791c740",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/05-hybrid-d-ru-atlas-final.wav",
+      "bytes": 157310,
+      "sha256": "58ecf9a175406e1439dcd3f27c3c48b471f37cef0539fd6f3f2f9a913cefbb6a",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/15-beta035-ru-atlas-final.wav",
+      "bytes": 122784,
+      "sha256": "45db5451c2316c5f3f44458aa110250ebfd903fc9ccd4bd89e8cd9a69cfc8135",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/06-hybrid-d-ru-plachu-acute.wav",
+      "bytes": 103604,
+      "sha256": "42873257257f1bb859fade1f5184e7c6e357095ea291801419900ee1fce034fd",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/16-beta035-ru-plachu-acute.wav",
+      "bytes": 80588,
+      "sha256": "a35757bf25144b58d949ca254d2910435faeaa50cf5e7e2f9e8a6972e89b4927",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/07-hybrid-d-ru-plachu-final.wav",
+      "bytes": 103604,
+      "sha256": "3eebb6eb03f6adc38d87b0f9917b2de0a7fe27b10cc567550061a6934f0cfa42",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/17-beta035-ru-plachu-final.wav",
+      "bytes": 118948,
+      "sha256": "0eb8e55ed89753bf2c84d9eca9d090eb1f63522cfa766909d484b33f09cae3a2",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/08-hybrid-d-ru-mgu-long.wav",
+      "bytes": 383352,
+      "sha256": "bc87391bbf6df2ee050e96a0e4ce8f8fb5e8eeb72375ea91038486c3be30de20",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/18-beta035-ru-mgu-long.wav",
+      "bytes": 368010,
+      "sha256": "2ede684c524852c79f117f364d8775315a4269195342c945a011eabbe5f4bb6c",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/09-hybrid-d-en-all-right.wav",
+      "bytes": 61410,
+      "sha256": "b8739e3ce4e48ea2abae836c17b3475516dfeae8bad14b4ca53281feed85b09c",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/19-beta035-en-all-right.wav",
+      "bytes": 72916,
+      "sha256": "9ec40b0b4e08295ce7944872623b892aca20e7c450a72e4da7aeeb3d8d46d1e5",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/10-hybrid-d-ru-natural-ending.wav",
+      "bytes": 276252,
+      "sha256": "2aa70ade030bb6ba425c55209659be2c8d8b35e4070993797671b7e61af8350f",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-attention-localization-cmp50hx-20261202/run-001/listening-d-versus-beta035/20-beta035-ru-natural-ending.wav",
+      "bytes": 287762,
+      "sha256": "0e28cfb06f6750bf48efc8c68936133e15e6fb7f36d87004899aee26a6a802cc",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Listening update rechecked source/copy byte counts and SHA-256; current per-file human observation is in the tracked December2 listening report. Audio payload unchanged."
+      }
+    }
+  ],
+  "mechanical": {
+    "model_load": "pass",
+    "pcm": "pass",
+    "natural_eos": "pass",
+    "persistent_repeat": "pass",
+    "restart": "not_run"
+  },
+  "human_listening": {
+    "status": "fail",
+    "observer": "user",
+    "recorded_at": "2026-12-02",
+    "scope": "Twenty paired development candidate WAVs at seed65: D01--10 and reused beta=.35 11--20. Reference00 has no new rating. Exact-word realization and stress assessed from explicit issues plus user's all-other-tracks-normal statement; no independent generations.",
+    "criteria": {
+      "intelligibility": "fail",
+      "voice_or_instruction": "not_assessed",
+      "artifacts": "fail",
+      "final_tail": "not_assessed",
+      "sequential_contamination": "not_assessed"
+    },
+    "notes": "See tracked per-file listening report. D:3 normal,6 clear pronunciation defects,1 prolonged-vowel concern; beta=.35:8 normal,1 pronunciation defect,1 explicit stress error. Intelligibility here includes fidelity to expected words; recognizable sentences can still contain corrupted words. D07 has broadly correct stress but distorted phonemes; D06 has correct overall word with prolonged а, not labeled wrong stress. Prior beta observations remain historical; same-byte relistening changes11 (previously normal),15 (previous minor now normal by exclusion),18 (tentative now explicit wrong stress). No automatic PASS, DSP or new generation. Gradients and mechanical checks are unchanged."
+  },
+  "release_status": "blocked",
+  "case_result": {
+    "status": "not_assessed",
+    "reason": "Scoped generation/gradient checks passed, but restart and release acceptance matrix were not run."
+  },
+  "listening_result": {
+    "status": "fail",
+    "reason": "Human assessment of the exact packet reports6 D pronunciation defects and1 duration concern; reused beta controls have1 pronunciation defect and1 explicit processor stress error. Remaining11 candidates were explicitly declared normal."
+  },
+  "release_disposition": {
+    "status": "blocked",
+    "reason": "Human development listening fails the required pronunciation/stress quality gate; D independent-seed promotion is not justified. No qualified causal correction or full release acceptance; R1 remains NO-GO."
+  },
+  "related_reports": [
+    "docs/reports/astra-attention-localization-listening-20261202.json",
+    "docs/reports/astra-attention-localization-cmp50hx-20261202.md",
+    "docs/reports/astra-attention-gradient-measurements-20261202.json",
+    "docs/cmp50hx-research/astra-attention-localization-20261202.md",
+    "docs/reports/astra-lora-refinement-listening-20261201.json",
+    "docs/reports/astra-stress-tokenization-20261202.json"
+  ],
+  "notes": "Authorized window elapsed1004.266s; peak monitored GPU7161774080 bytes; minimum commit headroom31385784320 bytes. Six anchor/history cells,12 exact zero-gate decision checks,504 signed derivatives,20/20 exploratory finite-difference checks and two distinct materialized BF16 probes. Dynamic/materialized endpoints are not assumed numerically equivalent. Base/hook/parameter flags and exact historical repeat restored. Later controlled causal interventions and counterfactual WAVs are not_run. Experimental sources are frozen at bridge_commit; independent postflight audit/report code is committed later. Subsequent human listening is now recorded for all20 candidates in the tracked listening report; generation-time not_assessed fields in frozen payloads are historical snapshots, not the current gate. No new GPU authorization or execution accompanies this feedback."
+}
