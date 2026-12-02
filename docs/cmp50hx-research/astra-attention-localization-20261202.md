@@ -1,7 +1,10 @@
 # Attention localization and real-model gradient qualification
 
 Status: first authorized window completed in 16m44.266s. Ten new D development
-WAVs and real-Qwen gradient qualification completed; human listening is pending.
+WAVs and real-Qwen gradient qualification completed. Subsequent human listening
+failed the development quality gate: D has3 normal tracks,6 pronunciation
+defects and1 vowel-duration concern; reused beta=.35 has8 normal and2 defects.
+See the [per-file observations](../reports/astra-attention-localization-listening-20261202.json).
 See the [executed report](../reports/astra-attention-localization-cmp50hx-20261202.md)
 and its canonical receipt/full signed measurements. Twenty exploratory FD
 checks passed; all six anchor/history cells and exact restored Base passed.
@@ -149,7 +152,8 @@ is correct; pronunciation causality remains unestablished.
 Keep phonemes, stress and vowel duration distinct. A03's intact abrupt tail
 belongs to separate DSP work, not missing-text or weight-correction evidence.
 
-D independent seeds require positive new development listening. No broad beta
+D independent seeds require positive development listening; the observed
+failure does not satisfy that gate, so do not advance D on this evidence. No broad beta
 sweep or frozen final held-out selection. The complete review task remains
 open until real qualification, rankings, controlled causal edits and requested
 counterfactual evidence exist; publishing this protocol does not finish it.

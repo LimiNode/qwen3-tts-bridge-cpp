@@ -8,6 +8,7 @@
     "sha256": "8d78f47e7ded514939291448abee590ed3873e3fe042dca30b4c1148395f6ab8"
   },
   "scope": "Complete early-layer21-target local sensitivities for both metrics, anchors and frozen history endpoints. Not a causal ranking or speech verdict.",
+  "human_listening_update": "docs/reports/astra-attention-localization-listening-20261202.json owns the current human verdict. Development listening fields below are immutable generation-time snapshots, not current gate status. D failed development; independent-seed expansion is not justified.",
   "ranking_order": "Descending absolute derivative; signed values retained. Base self-KL is stationary, including numerical residuals.",
   "gate_semantics": "Zero additional FP32 low-rank output delta at loaded Base or full RU anchor, cast to BF16 module output; not an absolute beta and not numerically identical to materialized BF16 weights.",
   "tensor_scope": "Layers0--2:12 Attention Q/K/V/O and9 MLP down/gate/up projections. No target omitted.",
@@ -2870,10 +2871,9 @@
     }
   ],
   "pending": [
-    "D human listening",
     "targeted causal/random/norm-matched edits and free generation",
     "counterfactual WAVs",
-    "independent D seeds conditional on positive development listening",
+    "independent D seeds deferred: current development listening failed",
     "held-out remains sealed"
   ]
 }

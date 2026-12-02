@@ -5,8 +5,15 @@ QTB protocol, or release disposition are changed by this handoff.
 
 December 2 executed result: [D development and real gradient qualification](../reports/astra-attention-localization-cmp50hx-20261202.md)
 completed in a separately authorized 16m44.266s CMP window. Ten new D WAVs
-have matched prefill conditioning against reused beta=.35 controls; new D
-listening is not_run. All six full-history Base/RU anchor cells, twelve exact
+have matched prefill conditioning against reused beta=.35 controls. The
+[current listening report](../reports/astra-attention-localization-listening-20261202.json)
+records all20 candidates: D3 normal,6 pronunciation defects and1 duration
+concern; beta=.35 has8 normal,1 pronunciation defect and1 explicit stress
+error. D development failed: do not advance it to independent seeds on this
+evidence. The beta files are the same bytes as December1, not new independent
+samples. Re-listening changes the previous labels for the contrast phrase,
+atlas-final and processor; the earlier report remains a historical observation.
+All six full-history Base/RU anchor cells, twelve exact
 zero-gate comparisons, 20 exploratory finite-difference checks and exact
 restored Base passed. The linked measurements retain all504 signed scores
 across21 targets, including the leading L1 MLP gate derivative rather than

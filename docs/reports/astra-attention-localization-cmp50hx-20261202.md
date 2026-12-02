@@ -1,6 +1,9 @@
 # Hybrid D development and real-Qwen gradient qualification
 
-Status: scoped mechanical/gradient qualification passed; D listening pending.
+Status: scoped mechanical/gradient qualification passed; subsequent human
+development listening **failed**. D has3/10 normal tracks, six pronunciation
+defects and one vowel-duration concern; reused beta=.35 has8/10 normal tracks
+and two defects. See the [per-file listening report](astra-attention-localization-listening-20261202.json).
 Research only, **R1 NO-GO**. No production changes, checkpoint export,
 held-out evaluation, head search or broad beta sweep.
 
@@ -29,7 +32,7 @@ real FP32/BF16 CUDA operations. BF16 is emulated on SM75.
 - Postflight inventory: 124 files, 22,474,231 bytes; free disk remained above
   the 2 GiB reserve. GPU returned to 11 MiB / idle after process exit.
 
-## D development: generated, not yet listened to
+## D development: generated and assessed by the user
 
 Hybrid D uses beta=0 on layers 0--2 and beta=.35 on layers 3--27. All ten
 development cases at seed65 completed, retained all 16 codebooks and stopped
@@ -40,13 +43,13 @@ Free trajectories after prefill may differ by design.
 
 | Case | D complete codec frames | Listening |
 | --- | ---: | --- |
-| stress contrast | 60 | not_assessed |
-| му́ка / мука́ | 35 / 31 | not_assessed |
-| а́тлас / атла́с | 44 / 41 | not_assessed |
-| пла́чу / плачу́ | 27 / 27 | not_assessed |
-| MGU long | 100 | not_assessed |
-| All right | 16 | not_assessed |
-| natural ending | 72 | not_assessed |
+| stress contrast | 60 | pronunciation defects: заемок / замоек |
+| му́ка / мука́ | 35 / 31 | pronunciation defects: муека / мукае |
+| а́тлас / атла́с | 44 / 41 | pronunciation defects: аетлас / атлаес |
+| пла́чу / плачу́ | 27 / 27 | prolonged а concern / pronunciation defect плачую |
+| MGU long | 100 | normal by user, including stress |
+| All right | 16 | normal by user |
+| natural ending | 72 | normal by user |
 
 The CPU postflight independently recomputed 463 score rows, checked 48
 trajectory payload bindings, twelve gradient tape/trace bindings, all 21
@@ -61,8 +64,38 @@ copies, without fading, trimming, padding, resampling or normalization.
 The manifest/README retain exact texts. Assess full text, phonemes, intended
 stress, voice, naturalness and tail separately. In the unmarked MGU sentence,
 the expected normative pronunciation is **проце́ссор**, not процессо́р.
-Prior beta listening remains in its [original report](astra-lora-refinement-listening-20261201.json);
-copying it does not create new assessments or a D verdict.
+Prior beta listening remains in its [original report](astra-lora-refinement-listening-20261201.json).
+The subsequent [actual user assessment](astra-attention-localization-listening-20261202.json)
+is now recorded for all20 candidates; copying alone did not create it.
+The reference has no new rating. The user explicitly declared all unlisted
+candidate tracks normal, without defects and with correct stress.
+
+## Human observations and candidate decision
+
+Six D files have clear word/phoneme distortions (01--05 and07); D06 retains
+the intended word/stress but has an unusually prolonged а. Do not recast
+duration as a wrong-stress failure or D07's broadly correct stress as correct
+pronunciation. D08--10 are normal under the user's stated scope.
+The good two short D replies from December1 therefore did not qualify D's
+development pronunciation. **Do not advance D to independent-seed expansion
+on this failed gate.**
+
+For the identical saved beta=.35 controls,11 has a distorted second замо́к
+(heard замоек), and18 has explicit процессо́р rather than normative проце́ссор.
+The other eight are normal in this assessment. This is a new human observation
+of the same audio, not an independent synthesis sample. In the earlier report11
+was normal,15 had a minor atlas residual and18 had a tentative processor stress
+concern. Preserve that dated report: the current observation changes11 to a
+pronunciation defect,15 to normal by explicit exclusion, and18 to a confirmed
+reported stress error. Do not count the two assessments as independent trials.
+
+Within this paired ten-phrase seed65 sample beta=.35 has fewer concerns than
+D, but it is not defect-free or production-qualified. Generic normal wording
+does not separately establish reference-voice similarity, dedicated tail
+assessment or sequential isolation; those canonical criteria remain unassessed.
+All21 source/copy WAV pairs were rehashed for this update, including reference.
+Frozen WAV/PCM, traces, inventory and generation-time not_assessed labels are
+unchanged. The tracked listening report/canonical receipt own the current gate.
 
 ## Real gradient path: qualified within the frozen exploratory contract
 
@@ -138,7 +171,8 @@ Retain an MLP comparator despite the Attention-priority hypothesis. Require
 free speech and human listening before any correction claim. Projection/head
 or rank16 QR/SVD follow only after causal support, not all196/dense search.
 Subsequent GPU work needs a separate authorized resource window. D independent
-seeds depend on positive development listening; held-out remains sealed.
+seeds would require positive development listening, which this assessment did
+not provide; do not run that expansion on the present evidence. Held-out remains sealed.
 The larger review task is therefore **not complete**.
 
 ## Verification boundaries
