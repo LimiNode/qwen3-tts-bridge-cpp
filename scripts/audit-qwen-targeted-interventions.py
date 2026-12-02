@@ -37,6 +37,25 @@ def distribution_metrics(raw: Any, donor: Any, eos: int, count: int) -> dict:
     }
 
 
+def verify_raw_row(raw: Any, metric: dict, eos: int) -> float:
+    """Verify recorded FP32 arithmetic exactly; report FP64 probability drift."""
+    import torch
+
+    row = torch.from_numpy(raw.copy()).float()
+    count = metric["continuation_token_count"]
+    probability = float(row.softmax(-1)[eos])
+    if (
+        probability != metric["raw_eos_probability"]
+        or float(row[eos] - row[:count].max()) != metric["raw_eos_margin"]
+        or int((row > row[eos]).sum()) + 1 != metric["raw_eos_rank"]
+        or int(row[:count].argmax()) != metric["best_continuation_id"]
+    ):
+        raise ValueError("recorded FP32 raw metric differs")
+    values = np.asarray(raw, dtype=np.float64)
+    p64 = np.exp(values - values.max())
+    return abs(float((p64 / p64.sum())[eos]) - probability)
+
+
 def audit(directory: Path) -> dict:
     """Verify sources, full codec histories, controls and saved paired metrics."""
     scripts = Path(__file__).parent
@@ -67,9 +86,10 @@ def audit(directory: Path) -> dict:
     root = directory / "targeted"
     loaded: dict[Path, dict] = {}
     score_rows = 0
+    max_fp64_probability_difference = 0.0
 
     def checked(path: Path) -> dict:
-        nonlocal score_rows
+        nonlocal score_rows, max_fp64_probability_difference
         if path not in loaded:
             run = load(path)
             trace = run["trace"]
@@ -77,17 +97,10 @@ def audit(directory: Path) -> dict:
                 raise ValueError("unverified codebook-0/token mapping")
             for raw, metric in zip(run["raw"], trace["metrics"], strict=True):
                 eos = trace["stop"]["eos_token_id"]
-                count = metric["continuation_token_count"]
-                if (
-                    abs(
-                        float(loader["softmax"](raw)[eos])
-                        - metric["raw_eos_probability"]
-                    )
-                    > 1e-6
-                    or float(raw[eos] - raw[:count].max()) != metric["raw_eos_margin"]
-                    or int((raw > raw[eos]).sum()) + 1 != metric["raw_eos_rank"]
-                ):
-                    raise ValueError("raw score recomputation differs")
+                drift = verify_raw_row(raw, metric, eos)
+                max_fp64_probability_difference = max(
+                    max_fp64_probability_difference, drift
+                )
                 score_rows += 1
             loaded[path] = run
         return loaded[path]
@@ -225,6 +238,8 @@ def audit(directory: Path) -> dict:
             len(r["trace"]["artifacts"]) for r in loaded.values()
         ),
         "score_rows_recomputed": score_rows,
+        "recorded_fp32_metrics_exact": True,
+        "max_fp64_probability_difference": max_fp64_probability_difference,
         "paired_rows_recomputed": metric_rows,
         "free": free_rows,
         "forced": forced_rows,
