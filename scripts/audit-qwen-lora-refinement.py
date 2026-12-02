@@ -1,4 +1,4 @@
-"""CPU postflight for the frozen C--F/A/.35 campaign; not speech acceptance."""
+"""CPU postflight for frozen refinement/D campaigns; not speech acceptance."""
 
 from __future__ import annotations
 
@@ -33,6 +33,40 @@ def same_saved_trajectory(left: Path, right: Path) -> None:
         raise ValueError("restored Base conditioning differs")
 
 
+def campaign_schedule(result: dict, plan: dict) -> dict[str, list[tuple]]:
+    """Keep generated-D integrity separate from failed gradient qualification."""
+    attention = plan.get("campaign") == "attention-localization-v1"
+    counts = {"development": 10} if attention else {"free": 10, "development": 20}
+    development_states = ["hybrid-d"] if attention else ["hybrid-a", "beta035"]
+    schedule = {
+        "free": [] if attention else [
+            (s, c) for s in plan["states"] for c in plan["cases"]
+        ],
+        "development": [(s, c["name"])
+                        for s in development_states
+                        for c in plan["development_cases"]],
+    }
+    status = result["status"]
+    if attention:
+        qualified = result.get("gradient_qualification", {}).get("status") == "pass"
+        allowed = ("completed_hybrid_lora_campaign_not_speech_acceptance"
+                   if qualified else "incomplete_gradient_qualification")
+    else:
+        allowed = "completed_hybrid_lora_campaign_not_speech_acceptance"
+    if (
+        status != allowed or result["expected_counts"] != counts
+        or not result["base_restored"] or not result["baseline_after_restore_exact"]
+        or len(result["weight_checks"]) != (1 if attention else 7)
+        or (attention and plan["states"] != ["hybrid-d"])
+    ):
+        raise ValueError("incomplete or contradictory generated campaign")
+    for phase, pairs in schedule.items():
+        if (len(pairs) != counts.get(phase, 0)
+                or [(e["state"], e["case"]) for e in result[phase]] != pairs):
+            raise ValueError("missing, duplicate or reordered frozen cases")
+    return schedule
+
+
 def audit(directory: Path) -> dict[str, Any]:
     helper = runpy.run_path(str(Path(__file__).with_name(
         "analyze-qwen-trajectory-divergence.py"
@@ -40,27 +74,12 @@ def audit(directory: Path) -> dict[str, Any]:
     load = helper["load_trajectory"]
     artifact = helper["artifact"]
     result = json.loads((directory / "results.json").read_text(encoding="utf-8"))
-    if (
-        not result["status"].startswith("completed")
-        or result["expected_counts"] != {"free": 10, "development": 20}
-        or len(result["free"]) != 10 or len(result["development"]) != 20
-        or not result["base_restored"] or not result["baseline_after_restore_exact"]
-        or len(result["weight_checks"]) != 7
-    ):
-        raise ValueError("incomplete refinement campaign")
     for entry in [result["plan"], result["development_manifest"], *result["scripts"]]:
         current = artifact(Path(entry["path"]))
         if any(current[key] != entry[key] for key in ("bytes", "sha256")):
             raise ValueError(f"frozen source/input changed: {entry['path']}")
     plan = json.loads(Path(result["plan"]["path"]).read_text(encoding="utf-8"))
-    expected = {
-        "free": [(s, c) for s in plan["states"] for c in plan["cases"]],
-        "development": [(s, c["name"]) for s in ("hybrid-a", "beta035")
-                        for c in plan["development_cases"]],
-    }
-    for phase, pairs in expected.items():
-        if [(e["state"], e["case"]) for e in result[phase]] != pairs:
-            raise ValueError("missing, duplicate or reordered frozen cases")
+    campaign_schedule(result, plan)
     rows = []
     score_rows = 0
     artifact_checks = 0
@@ -129,6 +148,10 @@ def audit(directory: Path) -> dict[str, Any]:
     same_saved_trajectory(after, original)
     return {
         "scope": "CPU_postflight_integrity_not_speech_acceptance",
+        "campaign_status": result["status"],
+        "gradient_qualification_status": result.get(
+            "gradient_qualification", {}
+        ).get("status", "not_run"),
         "source_results": artifact(directory / "results.json"),
         "auditor": artifact(Path(__file__)), "score_rows_recomputed": score_rows,
         "trajectory_payload_bindings_checked": artifact_checks,

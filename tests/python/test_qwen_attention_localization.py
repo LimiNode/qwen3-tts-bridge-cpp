@@ -102,6 +102,29 @@ class AttentionPlanTests(unittest.TestCase):
         result["gradient_qualification"] = {"status": "pass"}
         self.assertTrue(self.legacy.completion_status(result).startswith("completed"))
 
+    def test_accent_counterfactuals_change_only_correctly_placed_marks(self):
+        cases = json.loads((ROOT / "docs/cmp50hx-research" / (
+            "astra-stress-counterfactuals-20261202.json"
+        )).read_text(encoding="utf-8"))
+        self.assertEqual(len(cases), 9)
+        self.assertEqual(len({case["name"] for case in cases}), 9)
+        for word, vowels in (("мука", ("у", "а")), ("атлас", ("а", "а")),
+                             ("плачу", ("а", "у"))):
+            rows = {case["variant"]: case["text"] for case in cases
+                    if case["word"] == word}
+            self.assertEqual(set(rows), {"unmarked", "first-vowel", "final-vowel"})
+            plain = rows["unmarked"]
+            self.assertNotIn("\u0301", plain)
+            for variant, vowel in zip(
+                ("first-vowel", "final-vowel"), vowels, strict=True
+            ):
+                text = rows[variant]
+                self.assertEqual(text.replace("\u0301", ""), plain)
+                self.assertEqual(text.count("\u0301"), 1)
+                self.assertEqual(text[text.index("\u0301") - 1], vowel)
+            self.assertLess(rows["first-vowel"].index("\u0301"),
+                            rows["final-vowel"].index("\u0301"))
+
     def test_controls_are_rehashed_and_bound_to_exact_case_and_inputs(self):
         temporary_root = ROOT / ".tmp" / "attention-localization-tests"
         temporary_root.mkdir(parents=True, exist_ok=True)

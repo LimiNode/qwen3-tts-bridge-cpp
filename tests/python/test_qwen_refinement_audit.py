@@ -1,5 +1,6 @@
 """CPU failures for nonempty dtype-exact restored trajectory evidence."""
 
+import copy
 import importlib.util
 import json
 import tempfile
@@ -57,3 +58,47 @@ class RefinementAuditTests(unittest.TestCase):
             )
             with self.subTest(value=value), self.assertRaises(ValueError):
                 self.module.same_saved_trajectory(*self.paths)
+
+    def test_d_integrity_does_not_promote_failed_gradient_qualification(self):
+        plan = {"campaign": "attention-localization-v1", "states": ["hybrid-d"],
+                "development_cases": [{"name": str(i)} for i in range(10)]}
+        result = {"status": "incomplete_gradient_qualification",
+                  "expected_counts": {"development": 10}, "free": [],
+                  "development": [{"state": "hybrid-d", "case": str(i)}
+                                  for i in range(10)],
+                  "base_restored": True, "baseline_after_restore_exact": True,
+                  "weight_checks": [{}],
+                  "gradient_qualification": {"status": "failed_qualification"}}
+        schedule = self.module.campaign_schedule(result, plan)
+        self.assertEqual(len(schedule["development"]), 10)
+        self.assertEqual(result["gradient_qualification"]["status"],
+                         "failed_qualification")
+        completed = "completed_hybrid_lora_campaign_not_speech_acceptance"
+        for field, value in (("status", completed),
+                             ("base_restored", False), ("development", []),
+                             ("free", [{"state": "base", "case": "unexpected"}])):
+            broken = copy.deepcopy(result)
+            broken[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.module.campaign_schedule(broken, plan)
+        result["gradient_qualification"]["status"] = "pass"
+        with self.assertRaises(ValueError):
+            self.module.campaign_schedule(result, plan)
+        result["status"] = "completed_hybrid_lora_campaign_not_speech_acceptance"
+        self.module.campaign_schedule(result, plan)
+
+    def test_original_refinement_schedule_still_requires_all_thirty_cases(self):
+        plan = {"states": [str(i) for i in range(5)], "cases": ["no", "ladno"],
+                "development_cases": [{"name": str(i)} for i in range(10)]}
+        result = {"status": "completed_hybrid_lora_campaign_not_speech_acceptance",
+                  "expected_counts": {"free": 10, "development": 20},
+                  "free": [{"state": s, "case": c}
+                           for s in plan["states"] for c in plan["cases"]],
+                  "development": [{"state": s, "case": str(i)}
+                                  for s in ("hybrid-a", "beta035") for i in range(10)],
+                  "base_restored": True, "baseline_after_restore_exact": True,
+                  "weight_checks": [{}] * 7}
+        self.module.campaign_schedule(result, plan)
+        result["development"].reverse()
+        with self.assertRaises(ValueError):
+            self.module.campaign_schedule(result, plan)
