@@ -300,6 +300,8 @@
     "reason": "Research-only finite BF16 interventions. No qualified model or held-out listening, no export/merge; R1 remains NO-GO."
   },
   "related_reports": [
+    "docs/reports/astra-final-syllable-cpu-20261203.md",
+    "docs/reports/astra-codebook-reverse-cmp50hx-20261203.json",
     "docs/reports/astra-codebook-materialized-listening-20261203.json",
     "docs/reports/astra-codebook-materialized-cmp50hx-20261203.md",
     "docs/reports/astra-codebook-materialized-cmp50hx-20261203-measurements.json",

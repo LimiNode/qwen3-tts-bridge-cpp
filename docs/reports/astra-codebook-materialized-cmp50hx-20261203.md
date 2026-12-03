@@ -124,6 +124,13 @@ sequential isolation remains unassessed. All23 canonical payloads and15
 source/copy WAV pairs were rehashed unchanged. Raw generation-time
 not_assessed fields remain historical snapshots. R1 stays NO-GO.
 
+A [separate CPU tail check](astra-final-syllable-cpu-20261203.md) showed
+that track 05 is byte-identical to the earlier seed-72 control, and that
+the public decoder did not cut any end samples on the five saved histories.
+Re-decoding reproduced the terminal energy profile, but there is no
+phoneme-level segmentation or identified cause. Do not add a fade or
+classify the weak syllable as an omission or early EOS.
+
 ### Exploratory Reverse follow-up (archived free WAVs)
 
 The original three-projection correction remains rejected; this does not
