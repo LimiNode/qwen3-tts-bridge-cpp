@@ -1,5 +1,6 @@
 """Verify the signs, thresholds and restore requirements of the BF16 postflight."""
 
+import hashlib
 import runpy
 import unittest
 from math import log
@@ -19,14 +20,20 @@ class PostflightTests(unittest.TestCase):
         # Audio tokens 0/1, EOS 2; 3 is an invalid/non-audio token with a large
         # logit. Only the terminal decision (second row) scores EOS as the target.
         raw = np.array([[0, log(3), log(4), 20], [log(2), log(2), log(8), -7]])
-        hist = {"sha256": "fixture", "frames": 1, "codebooks": 16}
+        ids = np.ones((1, 16), dtype=np.int64)
+        hist = {
+            "sha256": hashlib.sha256(ids.tobytes()).hexdigest(),
+            "frames": 1,
+            "codebooks": 16,
+            "dtype": "torch.int64",
+        }
         trace = {
             "case": "fixture",
             "stop": {"eos_token_id": 2},
             "metrics": [{"continuation_token_count": 2}] * 2,
             "replay": {"history": hist, "all_codebooks_exact": True},
         }
-        run = {"raw": raw, "codes": np.ones((1, 16), dtype=np.int64), "trace": trace}
+        run = {"raw": raw, "codes": ids, "trace": trace}
         values = {
             "talker_audio_nll": log(4 / 3),
             "continue_nll": log(2),
@@ -42,6 +49,9 @@ class PostflightTests(unittest.TestCase):
         M["verify_raw"](run, cell)
         with self.assertRaisesRegex(ValueError, "unmatched quantities"):
             M["verify_raw"](run, {**cell, "sampled": {**values, "end_eos_nll": log(2)}})
+        ids[0, 15] = 0
+        with self.assertRaisesRegex(ValueError, "misaligned forced teacher"):
+            M["verify_raw"](run, cell)
 
     def test_interrupted_or_unrestored_window_is_not_a_comparison(self):
         states = {k: {"beta_restored": True} for k in M["STATES"]}

@@ -51,10 +51,17 @@ def verify_raw(run: dict, cell: dict) -> None:
     trace = run["trace"]
     eos = trace["stop"]["eos_token_id"]
     vocab = trace["metrics"][0]["continuation_token_count"]
+    history = {
+        "sha256": hashlib.sha256(ids.tobytes()).hexdigest(),
+        "dtype": f"torch.{ids.dtype}",
+        "frames": len(ids),
+        "codebooks": ids.shape[1],
+    }
     if (
         len(raw) != len(ids) + 1
         or not 0 < vocab <= eos < raw.shape[1]
-        or trace["replay"]["history"] != cell["forced_history"]
+        or trace["replay"]["history"] != history
+        or history != cell["forced_history"]
         or not trace["replay"]["all_codebooks_exact"]
         or trace["case"] != cell["case"]
         or ids.shape[1] != 16
