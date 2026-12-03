@@ -143,6 +143,11 @@ class CodebookCampaignTests(unittest.TestCase):
                     {**base, "codebooks": {"status": status}}
                 ).startswith("completed")
             )
+            self.assertFalse(
+                legacy.completion_status(
+                    {**base, "codebook_dynamic": {"status": status}}
+                ).startswith("completed")
+            )
 
 
 if __name__ == "__main__":

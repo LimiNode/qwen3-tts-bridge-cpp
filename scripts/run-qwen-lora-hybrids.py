@@ -174,6 +174,8 @@ def completion_status(result: dict[str, Any]) -> str:
     if ("codebook_followup" in result
             and result["codebook_followup"].get("status") != "pass"):
         return "incomplete_codebook_followup"
+    if "codebook_dynamic" in result and result["codebook_dynamic"].get("status") != "pass":
+        return "incomplete_dynamic_comparison"
     counts = result.get("expected_counts", {"free": 8, "forced": 16})
     if (
         not counts
@@ -346,6 +348,7 @@ def main() -> None:
             "targeted-interventions-v1": "qwen_targeted_interventions.py",
             "all-codebooks-v1": "qwen_codebook_campaign.py",
             "all-codebooks-followup-v1": "qwen_codebook_candidate.py",
+            "all-codebooks-dynamic-v1": "qwen_codebook_dynamic.py",
         }.get(plan.get("campaign"))
         refinement = load_script(helper_name) if helper_name else None
         cases = (
@@ -364,6 +367,7 @@ def main() -> None:
         codebook_result = {
             "all-codebooks-v1": "codebooks",
             "all-codebooks-followup-v1": "codebook_followup",
+            "all-codebooks-dynamic-v1": "codebook_dynamic",
         }.get(plan.get("campaign"))
         if codebook_result:
             result[codebook_result] = {"status": "not_run"}
@@ -378,6 +382,12 @@ def main() -> None:
                     runner.artifact(Path(__file__).with_name(name)) for name in (
                         "qwen_codebook_campaign.py", "qwen_targeted_interventions.py",
                         "research_qwen_interventions.py",
+                    )
+                )
+            if codebook_result == "codebook_dynamic":
+                result["scripts"].extend(
+                    runner.artifact(Path(__file__).with_name(name)) for name in (
+                        "qwen_codebook_candidate.py", "qwen_codebook_campaign.py",
                     )
                 )
         if plan.get("campaign") == "attention-localization-v1":
