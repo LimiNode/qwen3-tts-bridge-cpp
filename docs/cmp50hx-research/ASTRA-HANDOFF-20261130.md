@@ -11,7 +11,15 @@ rejects the proposed vector on its prespecified numerical criteria: the
 full final-stressed мука́ margin decreased and short Ладно. c0 NLL
 exceeded its allowed increase. This is not a new quality default. Seven
 pairs of **free** development/short WAVs (same seed within each pair) are
-available in the linked report; they have no transferred human verdict.
+available in the linked report. The [subsequent exact-file user assessment](../reports/astra-codebook-materialized-listening-20261203.json)
+finds12/14 normal/correct; both05 (anchor) and06 (selected) have a strongly
+attenuated final ка in му́ка. The syllable is present, not omitted. This is
+a shared audibility/tail defect, not evidence that the candidate caused it
+or that a fade was applied. Both Ладно. tracks are normal by listening
+despite the candidate's failed numerical c0 constraint. No acoustic advantage
+or formal equivalence is established; numerical admission remains failed.
+Current scoped human_listening=fail for05/06 tails; no verdict transfers to
+reverse/random controls, dynamic states or older artifacts.
 The [third window](../reports/astra-codebook-dynamic-cmp50hx-20261203.json)
 applied exactly the same vector dynamically: on мука́ the measured signed
 effect changes from −.002174 materialized to +.043825 dynamic; on му́ка it

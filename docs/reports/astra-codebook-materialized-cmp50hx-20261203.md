@@ -99,4 +99,27 @@ In the primary checkout, open
 му́ка, 07/08 мука́, 09/10 за́мок/замо́к, 11/12 плачу́, 13/14 natural
 ending. Odd = unchanged β=.35; even = candidate. Copies are byte-exact;
 no DSP. Check the word and stress, voice identity against 00, and whether
-the whole phrase ends naturally. No human assessment yet for this packet.
+the whole phrase ends naturally. The subsequent assessment is recorded below.
+
+### Subsequent human listening
+
+The [per-file assessment](astra-codebook-materialized-listening-20261203.json)
+now covers all14 generated tracks: the user listed only05/06 as problematic
+and explicitly called the remaining12 normal/correct. In **both**05
+(unchanged beta=.35) and06 (selected), final **ка** in му́ка is present on
+close listening but strongly attenuated, risking perception as only му.
+Record a final-syllable audibility/tail defect, not omitted text, a wrong
+stress, or a proven DSP/fade cause. There was no processing in this packet.
+
+Both Ладно. tracks03/04 were normal by this assessment even though the
+selected state's c0 NLL exceeded its preregistered constraint. That measured
+loss increase is not a demonstrated audible defect here. Conversely, normal
+listening on this small corpus does not satisfy the failed numerical
+admission or establish candidate superiority. No paired preference was given.
+
+The canonical listening status is **fail** for the shared05/06 final tail,
+with positive intelligibility/voice and other per-file criteria preserved.
+Reference00, reverse/random controls and dynamic states have no new verdict;
+sequential isolation remains unassessed. All23 canonical payloads and15
+source/copy WAV pairs were rehashed unchanged. Raw generation-time
+not_assessed fields remain historical snapshots. R1 stays NO-GO.
