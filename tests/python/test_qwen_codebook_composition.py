@@ -48,7 +48,8 @@ class FollowupTests(unittest.TestCase):
         self.temp = Path(self.stack.enter_context(tempfile.TemporaryDirectory()))
         self.model = torch.nn.Module()
         self.model.talker = torch.nn.Module()
-        self.model.talker.model = torch.nn.Linear(16, 16, bias=False)
+        self.layer = torch.nn.Linear(16, 16, bias=False)
+        self.model.talker.model = self.layer
         self.target = "talker.model.weight"
         self.basis = (torch.eye(16), torch.arange(16, 0, -1).float(), torch.eye(16))
         self.history = sys.modules["research_qwen_replay"].MatchedHistory
@@ -72,11 +73,12 @@ class FollowupTests(unittest.TestCase):
         self.stack.enter_context(
             patch.object(self.camp, "_teachers", return_value=teachers)
         )
+        zeros = torch.zeros
         self.stack.enter_context(
             patch.object(
                 self.camp,
                 "_hidden",
-                side_effect=lambda d, t, n: torch.zeros(n + 1, 1, 16),
+                side_effect=lambda d, t, n: zeros(n + 1, 1, 16),
             )
         )
         self.stack.enter_context(
@@ -158,7 +160,7 @@ class FollowupTests(unittest.TestCase):
         runner = SimpleNamespace(
             trajectory=Mock(side_effect=trajectory), artifact=lambda p: {"path": str(p)}
         )
-        ctx = dict(
+        ctx: dict[str, Any] = dict(
             tts=SimpleNamespace(model=self.model),
             root=self.temp,
             plan={},
@@ -201,8 +203,8 @@ class FollowupTests(unittest.TestCase):
             {k: r["history"] for k, r in diagnostics["scores"].items()},
             {k: r["history"] for k, r in prior.items()},
         )
-        self.assertFalse(self.model.talker.model._forward_hooks)
-        self.assertTrue(self.model.talker.model.weight.requires_grad)
+        self.assertFalse(self.layer._forward_hooks)
+        self.assertTrue(self.layer.weight.requires_grad)
         diagnostics["hooks_and_flags_restored"] = True
         for name in marks:
             self.assertEqual(
@@ -223,7 +225,7 @@ class FollowupTests(unittest.TestCase):
         self.assertEqual(list(movements), [self.target + "#s00"])
         # Materialize the exact spectral selection, using a toy BF16 parameter
         # and a local stand-in for the hash-bound development teacher.
-        layer = self.model.talker.model.to(torch.bfloat16)
+        layer = self.layer.to(torch.bfloat16)
         u, s, vh = self.basis
         base = torch.zeros_like(layer.weight.detach())
         anchor = self.follow.materialize(base, u * s, vh, 1, 0, self.basis, 0)

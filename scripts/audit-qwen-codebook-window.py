@@ -26,12 +26,34 @@ def audit(campaign: Path, *, listening: Path | None = None) -> dict:
     block = result.get("codebooks", result.get("codebook_followup"))
     if not block or block["status"] != "pass" or not block["hooks_and_flags_restored"]:
         raise ValueError("missing qualified derivatives or interventions")
+    # Bind each trace to the saved result, not just its payloads to the trace.
+    # This includes the reused no-op teacher rows from the earlier window.
+    bindings = {}
+
+    def check_bindings(node: object) -> None:
+        if isinstance(node, dict):
+            if {"path", "bytes", "sha256"} <= node.keys():
+                source = Path(node["path"])
+                if source not in bindings:
+                    bindings[source] = artifact(source)
+                if any(node[k] != bindings[source][k] for k in ("bytes", "sha256")):
+                    raise ValueError(f"source binding changed: {source}")
+            else:
+                for child in node.values():
+                    check_bindings(child)
+        elif isinstance(node, list):
+            for child in node:
+                check_bindings(child)
+
+    check_bindings(result)
     files = []
     row_count = 0
     payload_count = 0
     max_p_drift = 0.0
     free = {}
     for path in sorted(campaign.rglob("trace.json")):
+        if path.resolve() not in bindings and path.parent != campaign / "base-after":
+            raise ValueError(f"unexpected trajectory outside result inventory: {path}")
         run = trajectory["load_trajectory"](path.parent)
         trace = run["trace"]
         rows = trace["metrics"]
@@ -54,6 +76,7 @@ def audit(campaign: Path, *, listening: Path | None = None) -> dict:
         "source": artifact(campaign / "results.json"),
         "auditor": artifact(Path(__file__)),
         "verified_traces": files,
+        "result_bindings_checked": len(bindings),
         "payload_bindings_checked": payload_count,
         "raw_score_rows_verified": row_count,
         "max_probability_fp32_fp64_drift": max_p_drift,
