@@ -38,7 +38,8 @@ class DynamicTests(unittest.TestCase):
         self.dyn = sys.modules["qwen_codebook_dynamic"]
         self.w2 = sys.modules["qwen_codebook_candidate"]
         self.w1 = sys.modules["qwen_codebook_campaign"]
-        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        # Match the runner's resolved workspace even if TEMP uses a short alias.
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
 
     def test_only_substantial_opposing_mark_prediction_is_admitted(self):
         x, y = ("stress/" + m for m in self.w2.MARKS)
