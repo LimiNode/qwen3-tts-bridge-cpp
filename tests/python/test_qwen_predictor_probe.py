@@ -12,7 +12,7 @@ except ModuleNotFoundError:
     torch_module = None
 
 torch: Any = torch_module
-path = Path(__file__).resolve().parents[1] / "scripts/qwen_predictor_probe.py"
+path = Path(__file__).resolve().parents[2] / "scripts/qwen_predictor_probe.py"
 spec = importlib.util.spec_from_file_location("qwen_predictor_probe", path)
 assert spec and spec.loader
 probe = importlib.util.module_from_spec(spec)
