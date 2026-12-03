@@ -123,3 +123,26 @@ Reference00, reverse/random controls and dynamic states have no new verdict;
 sequential isolation remains unassessed. All23 canonical payloads and15
 source/copy WAV pairs were rehashed unchanged. Raw generation-time
 not_assessed fields remain historical snapshots. R1 stays NO-GO.
+
+### Exploratory Reverse follow-up (archived free WAVs)
+
+The original three-projection correction remains rejected; this does not
+exhaust other weight directions. Reverse sets its O0/O1/O2 strengths to
+.30/.25/.25, with the remaining 193 targets at .35. Its full-history
+му́ка/мука́ margins improve over the anchor and it meets the previously
+set **numerical** short-reply bounds. Both three-position margins and the
+separate плачу́ margin decline. These conflicting measures motivated a
+post-hoc comparison, not another candidate qualification.
+
+The [Reverse receipt](astra-codebook-reverse-cmp50hx-20261203.json)
+binds seven free anchor/Reverse pairs and the reference from the archived
+W2 run. The local packet is `run-002/listening-beta035-versus-reverse`
+under the same artifact root. Odd = global .35; even = Reverse. The pair
+numbers preserve the order above. No new generation/DSP; existing random
+controls are not included. Candidate quality is not inferred from EOS
+or from the likelihood metrics.
+
+On a fresh copy without the derived packet, reproduce by running
+`scripts/pack-qwen-reverse-listening.py --workspace <primary-checkout>`
+with Python 3.11+. The command verifies the frozen campaign, free traces,
+matched cases/prefill, and both source and copy WAV hashes.

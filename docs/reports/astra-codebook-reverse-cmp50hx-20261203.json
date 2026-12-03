@@ -1,0 +1,248 @@
+{
+  "schema_version": 2,
+  "acceptance_id": "astra-codebook-reverse-cmp50hx-20261203",
+  "recorded_at": "2026-12-03",
+  "model_family": "other",
+  "backend": "upstream",
+  "bridge_commit": "5931e39f9c5f1cd0470f4c394528c28a07c64c4c",
+  "model_revision": "Frozen W2 Qwen3-TTS 1.7B Base and RU-stress identities as in the paired materialization receipt: Base 38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c; RU LoRA 702338d0e81ef8d04715ebd19ebe5eaf43b83446c04ee37f1a9108a9235f2b99, scale=2.0. Global beta=.35 versus Reverse (O0/O1/O2 beta=.30/.25/.25; remaining targets .35). No exported checkpoint.",
+  "runtime_revision": {
+    "python": "3.11.9",
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "qwen_tts": "0.0.4",
+    "qwen_source_tree_sha256": "16e657ee613248707215e0af67f95460f2dbeda4360c7c45d34e37b477a01d55",
+    "transformers_sampler_sha256": "a20024b1e82ed5361a524d238d2197be5407abc91297dd9888c57e8284d63fef",
+    "lock_sha256": "dc61138db731c77aa53201fef992d2a260a784ce8dcaac8a975505007b175cdb",
+    "campaign_sha256": "4dc19c6f02d28227322781a5d2a42e1a7632e3e4067f0a578dff6ea44c0b2149",
+    "gradient_tape_sha256": "b4607dc35d776b0cdbe7b0076015e0be1666f65a6a3f2a20a68d8d76f7e75f84",
+    "predictor_probe_sha256": "927a8d16c7d0528b97823cb9b62075a2727334c0144064cf8b8b500179899392",
+    "materialization_runner_sha256": "6bed9fab90fcc996936b3a7c78163860c9c1e2aa3121b2fb93bb5ff9b89d9706"
+  },
+  "input_identity": {
+    "corpus_sha256": "ea99ba0df37886460723587d66069eaa2bcebb90929c5a47c2c8b1839ae2b485",
+    "status": "recorded",
+    "source": "Archived W2 campaign SHA-256 253a5305c987b7de5e5a1d8aae25d811800da949f7ee08c235639f4c514a783a. Seven matching text/seed/prefill pairs and the original reference. Bound complete source and trace identities in the packet manifest."
+  },
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "compute_capability": "7.5; BF16 supported by emulation, not natively",
+    "driver": "Not separately captured in the window-2 runtime probe",
+    "cuda": "12.8; isolated CUDA tensor operation passed",
+    "gpu_uuid": "GPU-40361931-6cb5-ac58-a059-5ba3e70986fb",
+    "gpu_uuid_status": "recorded"
+  },
+  "artifact_root": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203",
+  "artifacts": [
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/campaign/results.json",
+      "bytes": 656415,
+      "sha256": "253a5305c987b7de5e5a1d8aae25d811800da949f7ee08c235639f4c514a783a",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/manifest.json",
+      "bytes": 13806,
+      "sha256": "2339b64343c9a6d00189c387278f726ddebb66bc1a37f010f62ab1062e90ce38",
+      "kind": "manifest",
+      "availability": {
+        "status": "local",
+        "reason": "Frozen source/trace/copy identities for the exploratory packet."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/00-reference.wav",
+      "bytes": 844844,
+      "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/01-beta035-ru-no.wav",
+      "bytes": 53738,
+      "sha256": "1d350b82de698cc10297c46d1694f6aaa4aba708968f7f3fd9d15f56e696e251",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/02-reverse-ru-no.wav",
+      "bytes": 42232,
+      "sha256": "b78363247d9e8042806c4400b05bfbd60d9d6fabe2c394a576c8182d14b09a8d",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/03-beta035-ru-ladno.wav",
+      "bytes": 49904,
+      "sha256": "bcd452e341e4f46b8e11cf22b70e8e9490113183da7516bcec8124fc7ff597e1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/04-reverse-ru-ladno.wav",
+      "bytes": 49904,
+      "sha256": "308776067c3c40be73d5c6daafb6b79bd53d42af1d62379e2b7348fe4b5b90af",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/05-beta035-ru-muka-acute.wav",
+      "bytes": 115112,
+      "sha256": "25332c9317d7f249b51123627314e31769b2b7ec51d51e5644ce0ca4a3b1ffa6",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/06-reverse-ru-muka-acute.wav",
+      "bytes": 111276,
+      "sha256": "6ac6f132c7bf15c6f0639d51d907d655355b826845b42c3fcc0746d1451bf2c5",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/07-beta035-ru-muka-final.wav",
+      "bytes": 122784,
+      "sha256": "d54428239ea478cd2fb6401ecce45dfc01bd05d07b5386524c858245e6cb4d12",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/08-reverse-ru-muka-final.wav",
+      "bytes": 141966,
+      "sha256": "e6ece70cfdcc5ed4a354a9122d9807c69368328213fc9287c8ffc8d04e23d559",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/09-beta035-ru-stress-contrast.wav",
+      "bytes": 203350,
+      "sha256": "ae5d0ab66735239069b4cdb2b007c9ce6f6f73560d23f881dee4e78831837c96",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/10-reverse-ru-stress-contrast.wav",
+      "bytes": 214860,
+      "sha256": "fc4bcc1aee2c80f13d8623fb067c40e38580e26acec41b9ba59403c053820f77",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/11-beta035-ru-plachu-final.wav",
+      "bytes": 111276,
+      "sha256": "ce1306a906f4bfb6fbe7b9e31dc41e39516afae75590478a49ea5b5120e00514",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/12-reverse-ru-plachu-final.wav",
+      "bytes": 107440,
+      "sha256": "a201612a6da332db7ad083b7c832ec4e77af0cbb2cc9f16bdf931005071365b8",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/13-beta035-ru-natural-ending.wav",
+      "bytes": 257066,
+      "sha256": "2860e53601ed6ffc9d245cd5fd76554399ae91cb8aa624fa1b4b91db0d8f5a1b",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/14-reverse-ru-natural-ending.wav",
+      "bytes": 268578,
+      "sha256": "b0b99358f850bc54e729b5ae8e90cf033ecab78dae5b3f2cf5117eef24ef9da1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Source WAV and copy rehashed during exploratory packaging; no processing."
+      }
+    }
+  ],
+  "mechanical": {
+    "model_load": "pass",
+    "pcm": "pass",
+    "natural_eos": "pass",
+    "persistent_repeat": "not_run",
+    "restart": "not_run"
+  },
+  "human_listening": {
+    "status": "not_run",
+    "observer": "none",
+    "recorded_at": "2026-12-03",
+    "scope": "Fourteen generated WAVs (seven matched pairs) and one reference. This comparison was assembled after examining Reverse metrics. No Reverse listening verdict at packaging.",
+    "criteria": {
+      "intelligibility": "not_assessed",
+      "voice_or_instruction": "not_assessed",
+      "artifacts": "not_assessed",
+      "final_tail": "not_assessed",
+      "sequential_contamination": "not_assessed"
+    },
+    "notes": "Prior anchor listening remains bound to its exact files. No comparative verdict, transfer to Reverse, or independent qualification."
+  },
+  "release_status": "blocked",
+  "case_result": {
+    "status": "not_assessed",
+    "reason": "Repackaging W2 free outputs only. Text, seed, prefill, EOS and file identity verified; no independent repeat/restart or held-out test."
+  },
+  "listening_result": {
+    "status": "not_assessed",
+    "reason": "No comparative listening verdict for these seven anchor/Reverse pairs yet."
+  },
+  "release_disposition": {
+    "status": "blocked",
+    "reason": "Reverse is an exploratory post-hoc control. No qualified correction, held-out evidence, export or merge; R1 NO-GO."
+  },
+  "related_reports": [
+    "docs/reports/astra-codebook-materialized-cmp50hx-20261203.json",
+    "docs/reports/astra-codebook-materialized-cmp50hx-20261203.md",
+    "docs/reports/astra-codebook-materialized-cmp50hx-20261203-measurements.json"
+  ],
+  "notes": "Fourteen frozen free-generation WAVs and the reference copied byte-for-byte; source trace/WAV hashes, case identity and shared prefill verified. Reverse improves both full мука stress margins but not the sampled positions or the плачу́ development margin. No numerical claim about heard speech. Zero GPU work, zero new synthesis or PCM changes."
+}
