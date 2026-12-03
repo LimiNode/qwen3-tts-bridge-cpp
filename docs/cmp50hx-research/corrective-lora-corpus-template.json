@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "examples": [
+    {
+      "id": "recording-to-review",
+      "split": "train",
+      "purpose": "stress",
+      "origin": "real",
+      "text": "Я записал слово кру́жки.",
+      "wrong_text": "Я записал слово кружки́.",
+      "ref_text": "",
+      "voice_id": "",
+      "group": {
+        "text_family": "ru-kruzhki-mugs-clubs",
+        "source_work": ""
+      },
+      "audio": {
+        "path": "target.wav",
+        "sha256": ""
+      },
+      "reference": {
+        "path": "reference.wav",
+        "sha256": ""
+      },
+      "rights": {
+        "source_url": "",
+        "source_revision": "",
+        "source_item_id": "",
+        "reference_item_id": "",
+        "license": "",
+        "attribution": "",
+        "training_use": "pending",
+        "voice_use": "pending",
+        "reviewer": ""
+      },
+      "review": {
+        "observer": "",
+        "text_alignment": "pending",
+        "stress": "pending",
+        "final_tail": "pending",
+        "reference_alignment": "pending",
+        "same_speaker": "pending"
+      }
+    }
+  ]
+}

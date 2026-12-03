@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "status": "text_only_for_train_acquisition_not_audio_evidence",
+  "short": [
+    {"text_family": "ru-da", "text": "Да."},
+    {"text_family": "ru-net", "text": "Нет."},
+    {"text_family": "ru-ladno", "text": "Ладно."},
+    {"text_family": "ru-khorosho", "text": "Хорошо."},
+    {"text_family": "ru-verno", "text": "Верно."},
+    {"text_family": "ru-ponyatno", "text": "Понятно."},
+    {"text_family": "ru-mozhno", "text": "Можно."},
+    {"text_family": "ru-konechno", "text": "Конечно."}
+  ],
+  "contrast": [
+    {
+      "text_family": "ru-kruzhki-mugs-clubs",
+      "forms": [
+        {
+          "meaning_for_speaker": "Чашки с ручками",
+          "text": "Я записал слово кру́жки.",
+          "wrong_text": "Я записал слово кружки́.",
+          "context": "На полке стояли две глиняные кру́жки."
+        },
+        {
+          "meaning_for_speaker": "Регулярные занятия по интересам",
+          "text": "Я записал слово кружки́.",
+          "wrong_text": "Я записал слово кру́жки.",
+          "context": "Осенью школьные кружки́ снова начнут работу."
+        }
+      ]
+    },
+    {
+      "text_family": "ru-organ-musical-body",
+      "forms": [
+        {
+          "meaning_for_speaker": "Часть тела",
+          "text": "Я записал слово о́рган.",
+          "wrong_text": "Я записал слово орга́н.",
+          "context": "Сердце — это жизненно важный о́рган."
+        },
+        {
+          "meaning_for_speaker": "Музыкальный инструмент",
+          "text": "Я записал слово орга́н.",
+          "wrong_text": "Я записал слово о́рган.",
+          "context": "В старинном зале зазвучал орга́н."
+        }
+      ]
+    },
+    {
+      "text_family": "ru-polki-shelves-regiments",
+      "forms": [
+        {
+          "meaning_for_speaker": "Горизонтальные доски для хранения",
+          "text": "Я записал слово по́лки.",
+          "wrong_text": "Я записал слово полки́.",
+          "context": "В шкафу пустовали обе верхние по́лки."
+        },
+        {
+          "meaning_for_speaker": "Воинские части",
+          "text": "Я записал слово полки́.",
+          "wrong_text": "Я записал слово по́лки.",
+          "context": "На параде прошли пехотные полки́."
+        }
+      ]
+    }
+  ],
+  "natural": [
+    {
+      "text_family": "ru-sever-station-announcement",
+      "text": "Утром мы вышли на пустую платформу. Дежурная проверила расписание и показала нам соседнюю дорогу."
+    },
+    {
+      "text_family": "ru-greenhouse-watering",
+      "text": "После дождя я открыл теплицу и осмотрел молодые ростки. К вечеру мы польём только те растения, у которых земля осталась сухой."
+    }
+  ],
+  "scope": "Record authentic takes with explicit training/voice rights. For a contrast, meaning is an elicitation cue, not spoken input. Independently collect same-speaker references with unrelated texts. No development/held-out prompts are distributed here."
+}
