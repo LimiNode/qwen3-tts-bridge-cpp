@@ -3,6 +3,64 @@
 Status: research-only evidence and tools; no production defaults, model pins, ABI,
 QTB protocol, or release disposition are changed by this handoff.
 
+December 3 weight-space follow-up: the [first-window Jacobian and
+fit](../reports/astra-codebook-fit-cmp50hx-20261203.md) tested attention
+O across all 28 layers around .35. No strict single gate survived. The
+[actual three-weight BF16 comparison](../reports/astra-codebook-materialized-cmp50hx-20261203.md)
+rejects the proposed vector on its prespecified numerical criteria: the
+full final-stressed мука́ margin decreased and short Ладно. c0 NLL
+exceeded its allowed increase. This is not a new quality default. Seven
+pairs of **free** development/short WAVs (same seed within each pair) are
+available in the linked report. The [subsequent exact-file user assessment](../reports/astra-codebook-materialized-listening-20261203.json)
+finds12/14 normal/correct; both05 (anchor) and06 (selected) have a strongly
+attenuated final ка in му́ка. The syllable is present, not omitted. This is
+a shared audibility/tail defect, not evidence that the candidate caused it
+or that a fade was applied. Both Ладно. tracks are normal by listening
+despite the candidate's failed numerical c0 constraint. No acoustic advantage
+or formal equivalence is established; numerical admission remains failed.
+Current scoped human_listening=fail for05/06 tails; no verdict transfers to
+reverse/random controls, dynamic states or older artifacts.
+The [archived PCM/codec diagnostic](../reports/astra-final-syllable-cpu-20261203.md)
+found no wrapper tail trim on the tested histories; former seed-72
+control and W2 anchor 05 are the same signal. The separate
+[Reverse listening packet](../reports/astra-codebook-reverse-cmp50hx-20261203.json)
+is post-hoc, uses existing WAVs, and has no independent qualification.
+Its [actual user comparison](../reports/astra-codebook-reverse-listening-20261203.json)
+now finds clearer ка in06, but distorted замОек in10 and a weak extra ю
+in12. Pronunciation of мука in08 is correct; its emphasis on слово is less
+practical than calmer07. Short pairs01/02 and03/04 have only speed/timbre
+differences or sound very similar;13/14 are normal. No joint advantage;
+Reverse listening=fail. Close this finite-edit branch without claiming
+exhaustion of all weight methods. Corrective training remains separate
+research, not a result of these listening observations.
+The [third window](../reports/astra-codebook-dynamic-cmp50hx-20261203.json)
+applied exactly the same vector dynamically: on мука́ the measured signed
+effect changes from −.002174 materialized to +.043825 dynamic; on му́ка it
+changes from +.023509 to −.006219. Method of application matters, but the
+linear prediction was not reliable for both words in either method. Stop
+this correction branch. Three windows finished in 43m18.359s including
+preflights; no GPU authorization left. Keep global β=.35 as the practical
+research comparator, not a qualified release model. No final held-out
+run, new checkpoint, production change or merge.
+
+December 3 independent follow-up: the [matched-codebook study](../reports/astra-codebook-cpu-20261203.md)
+isolates the effect of archived Talker conditioning on the real frozen
+Predictor. Hybrid A/B reverse order on c0 vs residual-book KL at onset.
+The [method audit](../reports/astra-codebook-method-audit-20261203.md)
+checks the prior signed gradients and the training recipes. Paired fixed-c0
+WAVs are diagnostics, not a corrective model. The new CPU study does not
+supersede the prior free-speech listening failures.
+Subsequent [human assessment](../reports/astra-codebook-listening-20261203.json)
+finds all four requested samples03/04/07/08 intelligible and similar to the
+reference, approximately alike. A tentative preference for03 and08 is weak
+on these short phrases and favours different conditions, not one anchor.
+No clear acoustic degradation was reported despite numerical divergence.
+This limits a sufficient-cause claim for the isolated hidden swap under
+healthy fixed Base c0/history, not the role of Predictor in unrestricted
+generation. Other packet controls and dedicated tails/artifact/isolation
+criteria have no separate new rating. Current human_listening=partial_pass;
+aggregate qualification stays not_assessed and release blocked. No GPU rerun.
+
 December 2 subsequent window: [real materialized projection interventions](../reports/astra-targeted-interventions-cmp50hx-20261202.md)
 completed all six frozen states in22m32.687s, including CUDA preflight.
 Exact Base replacements of L1 Attention O and MLP gate, their pair, one

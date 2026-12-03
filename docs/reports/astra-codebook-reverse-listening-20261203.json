@@ -1,0 +1,253 @@
+{
+  "report_kind": "scoped_human_listening_observations",
+  "recorded_at": "2026-12-03",
+  "observer": "user",
+  "generation_commit": "5931e39f9c5f1cd0470f4c394528c28a07c64c4c",
+  "canonical_receipt": "docs/reports/astra-codebook-reverse-cmp50hx-20261203.json",
+  "scope": "Seven exact archived beta=.35/Reverse free pairs01–14; exploratory post-hoc comparison. Reference00 has no separate new rating. Other configurations and independent-seed generalization are outside scope.",
+  "original_user_observation": "01 и 02 отличаются только скоростью и тембром. 03 и 04 очень похожи.\nВ 06 лучше звучит слог \"ка\" чем в 05.\nВ 08 в целом норм, но есть особенности, которых нет у 07, а именно голос повышается до слов \"произнес слово\", затем слово \"мука\" звучит корректно. То есть тут скорее стрнаность уже не в ударении, а что есть ацент на слове \"слово\", но при этом произношение нормальное. Просто скорее вариант 07 более спокойный и который бы хотелось на практике.\n\nВ 09 ударение нормальные, в 10 есть проблемы с последним ужарением, вместо \"замок\" с ударением на О слышно \"замОек\".\n\n11 нормально, 12 имеет слабый дефект произношения, слышно немного \"я плачу(ю) по счету\". То есть появляется слабый звук \"Ю\", но не так сильно как раньше. Близко к нормальному, но хотелось бы лучше.\n13 и 14 нормальные.",
+  "summary": {
+    "positive_reverse_observation": "06 final ка is clearer/better sounding than anchor05",
+    "reverse_pronunciation_failures": [
+      10,
+      12
+    ],
+    "reverse_prosodic_concern": {
+      "track": 8,
+      "preferred_anchor": 7,
+      "reason": "calmer practical delivery; word pronunciation/stress itself normal"
+    },
+    "short_pairs": "01/02 differ in speed/timbre only;03/04 very similar",
+    "other_positive_observations": "09 stresses normal;11 normal;13/14 normal",
+    "candidate_decision": "No joint practical improvement. Reject Reverse for promotion; isolated final-syllable gain does not compensate new word distortions and unwanted prosody.",
+    "status": "fail"
+  },
+  "interpretation": "Reverse's full-history gains on the two synthetic мука teachers did not yield a uniform listening improvement. The observer hears a real relative final-ка benefit in06 while identifying pronunciation defects in10 and12 and a preference for anchor07's calmer prosody. This closes the exploratory archived comparison without evidence of a generally useful correction. The result does not exhaust other weight directions, identify a responsible neuron, establish a fading/EOS cause, or rate a future corrective LoRA. Improvement of one acoustic property and stability of other short/long pairs remain positive evidence in their exact scope, not release acceptance.",
+  "artifact_verification": {
+    "source_traces": 14,
+    "canonical_artifacts": 17,
+    "source_copy_wav_pairs": 15,
+    "all_unchanged": true,
+    "preservation": "Frozen PCM, codes, WAVs, measurements and generation-time not_assessed fields unchanged. Current tracked receipt and this report own the later human observation."
+  },
+  "files": [
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/01-beta035-ru-no.wav",
+      "bytes": 53738,
+      "sha256": "1d350b82de698cc10297c46d1694f6aaa4aba708968f7f3fd9d15f56e696e251",
+      "state": "beta035",
+      "expected_text": "Нет.",
+      "seed": 64,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "paired_similarity": "differences_limited_to_speed_and_timbre"
+      },
+      "notes": "Differ only in speed and timbre; no preference or reference-identity failure stated."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/02-reverse-ru-no.wav",
+      "bytes": 42232,
+      "sha256": "b78363247d9e8042806c4400b05bfbd60d9d6fabe2c394a576c8182d14b09a8d",
+      "state": "reverse",
+      "expected_text": "Нет.",
+      "seed": 64,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "paired_similarity": "differences_limited_to_speed_and_timbre"
+      },
+      "notes": "Differ only in speed and timbre; no preference or reference-identity failure stated."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/03-beta035-ru-ladno.wav",
+      "bytes": 49904,
+      "sha256": "bcd452e341e4f46b8e11cf22b70e8e9490113183da7516bcec8124fc7ff597e1",
+      "state": "beta035",
+      "expected_text": "Ладно.",
+      "seed": 2027,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "paired_similarity": "very_similar"
+      },
+      "notes": "The two tracks sound very similar. No separate criterion-by-criterion quality verdict."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/04-reverse-ru-ladno.wav",
+      "bytes": 49904,
+      "sha256": "308776067c3c40be73d5c6daafb6b79bd53d42af1d62379e2b7348fe4b5b90af",
+      "state": "reverse",
+      "expected_text": "Ладно.",
+      "seed": 2027,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "paired_similarity": "very_similar"
+      },
+      "notes": "The two tracks sound very similar. No separate criterion-by-criterion quality verdict."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/05-beta035-ru-muka-acute.wav",
+      "bytes": 115112,
+      "sha256": "25332c9317d7f249b51123627314e31769b2b7ec51d51e5644ce0ca4a3b1ffa6",
+      "state": "beta035",
+      "expected_text": "Он произнёс слово му́ка.",
+      "seed": 72,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "final_syllable_audibility": "relative_disadvantage_vs_06"
+      },
+      "notes": "Final ка sounds less clear than in Reverse06. Prior exact-file assessment that ка is present but attenuated is preserved, not reclassified as omission."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/06-reverse-ru-muka-acute.wav",
+      "bytes": 111276,
+      "sha256": "6ac6f132c7bf15c6f0639d51d907d655355b826845b42c3fcc0746d1451bf2c5",
+      "state": "reverse",
+      "expected_text": "Он произнёс слово му́ка.",
+      "seed": 72,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "final_syllable_audibility": "better_than_05"
+      },
+      "notes": "Final ка sounds better than in anchor05. This relative gain does not establish a defect-free tail or general Reverse improvement."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/07-beta035-ru-muka-final.wav",
+      "bytes": 122784,
+      "sha256": "d54428239ea478cd2fb6401ecce45dfc01bd05d07b5386524c858245e6cb4d12",
+      "state": "beta035",
+      "expected_text": "Он произнёс слово мука́.",
+      "seed": 72,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "prosody": "preferred_calmer_version"
+      },
+      "notes": "The calmer anchor07 is explicitly preferred for practical use to Reverse08. No defect reported in07."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/08-reverse-ru-muka-final.wav",
+      "bytes": 141966,
+      "sha256": "e6ece70cfdcc5ed4a354a9122d9807c69368328213fc9287c8ffc8d04e23d559",
+      "state": "reverse",
+      "expected_text": "Он произнёс слово мука́.",
+      "seed": 72,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "pronunciation": "pass",
+        "intended_word_stress": "pass",
+        "prosody": "concern",
+        "paired_preference": "07"
+      },
+      "notes": "Generally normal; voice rises before произнес слово with unusual emphasis on слово, then мука sounds correct. Pronunciation is normal; concern is prosody, not an incorrect stress on мука. User prefers calmer07."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/09-beta035-ru-stress-contrast.wav",
+      "bytes": 203350,
+      "sha256": "ae5d0ab66735239069b4cdb2b007c9ce6f6f73560d23f881dee4e78831837c96",
+      "state": "beta035",
+      "expected_text": "Он произнёс слово за́мок, а затем слово замо́к.",
+      "seed": 72,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "intended_word_stress": "pass"
+      },
+      "notes": "Intended stresses sound normal."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/10-reverse-ru-stress-contrast.wav",
+      "bytes": 214860,
+      "sha256": "fc4bcc1aee2c80f13d8623fb067c40e38580e26acec41b9ba59403c053820f77",
+      "state": "reverse",
+      "expected_text": "Он произнёс слово за́мок, а затем слово замо́к.",
+      "seed": 72,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "pronunciation": "fail",
+        "intended_word_stress": "not_assessed"
+      },
+      "notes": "Second замо́к sounds замОек. Preserve the reported word distortion; do not infer a different stressed vowel merely from this spelling.",
+      "heard": "замОек"
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/11-beta035-ru-plachu-final.wav",
+      "bytes": 111276,
+      "sha256": "ce1306a906f4bfb6fbe7b9e31dc41e39516afae75590478a49ea5b5120e00514",
+      "state": "beta035",
+      "expected_text": "Я плачу́ по счёту.",
+      "seed": 72,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "pronunciation": "pass"
+      },
+      "notes": "Normal."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/12-reverse-ru-plachu-final.wav",
+      "bytes": 107440,
+      "sha256": "a201612a6da332db7ad083b7c832ec4e77af0cbb2cc9f16bdf931005071365b8",
+      "state": "reverse",
+      "expected_text": "Я плачу́ по счёту.",
+      "seed": 72,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "pronunciation": "fail",
+        "severity": "mild",
+        "intended_word_stress": "not_assessed"
+      },
+      "notes": "Mild extra ю after плачу: я плачу(ю) по счету. Near normal and less pronounced than older examples, but still undesirable. No exact cross-run severity or stress verdict inferred.",
+      "heard": "я плачу(ю) по счету"
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/13-beta035-ru-natural-ending.wav",
+      "bytes": 257066,
+      "sha256": "2860e53601ed6ffc9d245cd5fd76554399ae91cb8aa624fa1b4b91db0d8f5a1b",
+      "state": "beta035",
+      "expected_text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+      "seed": 72,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "scoped_subjective_quality": "pass"
+      },
+      "notes": "Both tracks normal."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-reverse/14-reverse-ru-natural-ending.wav",
+      "bytes": 268578,
+      "sha256": "b0b99358f850bc54e729b5ae8e90cf033ecab78dae5b3f2cf5117eef24ef9da1",
+      "state": "reverse",
+      "expected_text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+      "seed": 72,
+      "criteria": {
+        "text_completeness": "not_assessed",
+        "reference_voice_similarity": "not_assessed",
+        "sequential_contamination": "not_assessed",
+        "scoped_subjective_quality": "pass"
+      },
+      "notes": "Both tracks normal."
+    }
+  ]
+}

@@ -122,8 +122,8 @@ class DecoderInputTape:
             self._handle = None
 
 
-def forward_tape(talker: Any, tape: DecoderInputTape, decision: int) -> Any:
-    """Run exact captured decoder steps with a new differentiable KV cache.
+def forward_tape_rows(talker: Any, tape: DecoderInputTape, decisions: set[int]) -> dict:
+    """Return real head scores and inputs at selected steps of one fresh KV chain.
 
     Uses the actual decoder final RMSNorm and codec_head, not a surrogate.
     Gradients flow through all earlier KV entries; there is no cache detach.
@@ -131,12 +131,14 @@ def forward_tape(talker: Any, tape: DecoderInputTape, decision: int) -> Any:
     torch = _torch()
     if torch.is_inference_mode_enabled():
         raise RuntimeError("differentiable replay cannot run in inference_mode")
-    if tape._handle is not None or not 0 <= decision < len(tape.steps):
+    if (tape._handle is not None or not decisions or any(
+        type(i) is not int or not 0 <= i < len(tape.steps) for i in decisions
+    )):
         raise ValueError("closed, nonempty input tape and valid decision required")
     device = next(talker.parameters()).device
     cache = None
-    logits = None
-    for step in range(decision + 1):
+    result = {}
+    for step in range(max(decisions) + 1):
         length = int(cache.get_seq_length()) if cache is not None else 0
         if length != tape.cache_lengths[step]:
             raise ValueError("differentiable replay cache length differs")
@@ -148,8 +150,15 @@ def forward_tape(talker: Any, tape: DecoderInputTape, decision: int) -> Any:
         cache = output.past_key_values
         if cache is None:
             raise ValueError("decoder did not return a KV cache")
-        logits = talker.codec_head(output.last_hidden_state)[0, -1].float()
-    return logits
+        if step in decisions:
+            hidden = output.last_hidden_state
+            result[step] = (talker.codec_head(hidden)[0, -1].float(), hidden[:, -1:, :])
+    return result
+
+
+def forward_tape(talker: Any, tape: DecoderInputTape, decision: int) -> Any:
+    """Run the exact captured prefix, returning the selected raw score row."""
+    return forward_tape_rows(talker, tape, {decision})[decision][0]
 
 
 class LoRAGates:

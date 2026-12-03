@@ -1,10 +1,12 @@
 """Synthetic CPU qualification; does not qualify Qwen's real differentiable path."""
 
 import importlib.util
+import sys
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
+from unittest.mock import patch
 
 try:
     import torch as torch_module  # type: ignore[import-not-found]
@@ -14,9 +16,9 @@ except ModuleNotFoundError:
 torch: Any = torch_module
 
 
-def load() -> Any:
-    path = Path(__file__).parents[2] / "scripts" / "research_qwen_gradients.py"
-    spec = importlib.util.spec_from_file_location("research_qwen_gradients", path)
+def load(name="research_qwen_gradients") -> Any:
+    path = Path(__file__).parents[2] / "scripts" / (name + ".py")
+    spec = importlib.util.spec_from_file_location(name, path)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -129,6 +131,75 @@ class DifferentiableResearchTests(unittest.TestCase):
                 negative = float(evaluate())
             self.assertAlmostEqual(float(derivative[0]), (positive - negative) / 0.02,
                                    delta=1e-3)
+
+    def test_multirow_tape_uses_one_kv_chain_and_exact_individual_jacobians(self):
+        decisions = {0, 1, 2}
+        with self.module.LoRAGates(self.model, self.factors, scale=2) as scope:
+            calls = []
+            observer = self.model.talker.model.register_forward_hook(
+                lambda _module, _args, _out: calls.append(1)
+            )
+            try:
+                shared = self.module.forward_tape_rows(
+                    self.model.talker, self.tape, decisions
+                )
+            finally:
+                observer.remove()
+            self.assertEqual(len(calls), 3)
+            for idx in sorted(decisions):
+                row, hidden = shared[idx]
+                single = self.module.forward_tape(self.model.talker, self.tape, idx)
+                self.assertTrue(torch.equal(row, single))
+                self.assertEqual(tuple(hidden.shape), (1, 1, 4))
+                joint, = torch.autograd.grad(
+                    row.logsumexp(0), scope.gates, retain_graph=idx < 2
+                )
+                separate, = torch.autograd.grad(single.logsumexp(0), scope.gates)
+                self.assertTrue(torch.equal(joint, separate))
+
+    def test_scoring_shared_tape_keeps_all_short_terms_and_terminal_separate(self):
+        campaign = load("qwen_codebook_campaign")
+        probe = load("qwen_predictor_probe")
+        talker = self.model.talker
+        talker.config = SimpleNamespace(
+            codec_eos_token_id=6, code_predictor_config=SimpleNamespace(vocab_size=4)
+        )
+        decisions = {0, 1, 2}
+        codes = torch.arange(32).view(2, 16) % 4
+        with torch.no_grad():
+            saved = self.module.forward_tape_rows(talker, self.tape, decisions)
+            hidden = torch.cat([saved[i][1] for i in sorted(decisions)], dim=0)
+
+        # A small deterministic residual head exercises the real aligned loss,
+        # donor KL, multi-position backwards and EOS branch (no residual label).
+        def sub(_talker, h, frame, **_):
+            return (h + 0.1 * frame[:, :1, None]).expand(-1, 15, -1)
+
+        with (
+            patch.dict(sys.modules, {"research_qwen_gradients": self.module,
+                                     "qwen_predictor_probe": probe}),
+            patch.object(probe, "predictor_logits", new=sub),
+            self.module.LoRAGates(self.model, self.factors, scale=2) as gates,
+        ):
+            limits = {
+                "parity_max_abs_logit": 0.5, "parity_max_abs_target_logprob": 0.25
+            }
+            args = (talker, codes, {"logits": self.logits}, hidden, limits)
+            _, donor = campaign._score(
+                *args, None, set(), None, None, float("inf"), check_fd=False
+            )
+            result, _ = campaign._score(
+                *args, donor, decisions, gates, self.tape, float("inf"), check_fd=False
+            )
+        self.assertEqual(len(result["frames"]), 3)
+        self.assertEqual(len(result["frames"][0]["residual_nll_by_book"]), 15)
+        for i in ("0", "1"):
+            self.assertEqual(set(result["derivatives"][i]), {
+                "continue_nll", "talker_audio_nll", "residual_nll", "residual_kl",
+                "audio_kl",
+            })
+            self.assertNotEqual(result["derivatives"][i]["residual_nll"]["signed"], [0])
+        self.assertEqual(set(result["derivatives"]["2"]), {"end_eos_nll"})
 
     def test_exceptions_restore_flags_hooks_and_baseline(self):
         flags = [p.requires_grad for p in self.model.parameters()]

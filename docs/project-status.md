@@ -82,6 +82,25 @@ replacement for the quality reference.
 
 ## Verified milestones
 
+### Sparse RU-stress correction at global β=.35 (2026-12-03)
+
+The [three-window research comparison](reports/astra-codebook-materialized-cmp50hx-20261203.md)
+measured 28 layer-wide attention O coefficients, selected a sparse triple,
+and compared its true BF16 weights against no-op, reverse and matched-random
+controls. It did not improve both marked teachers and exceeded a short-reply
+loss bound. Applying the same coefficients dynamically changed the signs of
+the stress effects but did not repair both. Subsequent
+[paired human listening](reports/astra-codebook-materialized-listening-20261203.json)
+finds12/14 tracks normal/correct and strongly attenuated final ка in both
+му́ка tracks (anchor and candidate); the syllable is present, not missing.
+No candidate-specific cause or superiority follows. The listening defect
+and failed numerical admission remain distinct; no model promotion.
+The [archived Reverse comparison](reports/astra-codebook-reverse-listening-20261203.json)
+improves final ка in one pair but adds замОек / a mild extra ю and unwanted
+prosody elsewhere. Reverse is not advanced; this finite weight-edit study
+does not establish impossibility of other corrections.
+R1 remains NO-GO.
+
 ### Research-only causal EOS campaign (2026-11-30)
 
 The [first bounded causal campaign](reports/astra-causal-stage1-20261130.md)

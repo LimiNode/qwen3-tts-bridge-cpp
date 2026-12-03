@@ -1,0 +1,247 @@
+{
+  "execution_commit": "5dcee7f3790b4623ab1cfa637b31cf1857320cf4",
+  "execution_source_and_protocol_sha256": {
+    "scripts/run-qwen-lora-hybrids.py": "b27a40c9356f92ec437050c84d10373fbac077a16df8ba631cac1de93ab4a111",
+    "scripts/run-qwen-causal-early.py": "bcb2217ae0ec2bb477557d17c298c065e7898b366d7c6cc58cd325b62473f3e8",
+    "scripts/run-qwen-causal-stage1.py": "7d615cd4b2ede9df63ac73aac1703057f2fa1a72471ddd2c5217c8a19abb891b",
+    "scripts/research_qwen_causal.py": "c869ff70dfaa395cf30c40998a41908b1f2fae2d9936168aae8c1469b0164b70",
+    "scripts/research_qwen_replay.py": "76b920d16ef3ba2b68740325e54a9a2c74843eb800a760776db94f7ed9e6a530",
+    "scripts/research_qwen_eos.py": "c70394d03d72818e3eb53697e177a79b824c207cf8135393148aba6cce6d782e",
+    "scripts/lora_beta_pilot.py": "ffb56b05fa7f88cc4952437f12ceaa796f52437c4a684109f18d1ea98d78d018",
+    "scripts/source_lab_identity.py": "1c8236dda69676bd8b93f09a0ebfdaf4e7685ee6d596674098966abe67714e10",
+    "scripts/qwen_codebook_dynamic.py": "89006e4279e641fa0e05bf1df795b48bb3e7b875a5b75363d2d2eb4609b25d4c",
+    "scripts/research_qwen_gradients.py": "b4607dc35d776b0cdbe7b0076015e0be1666f65a6a3f2a20a68d8d76f7e75f84",
+    "scripts/qwen_predictor_probe.py": "927a8d16c7d0528b97823cb9b62075a2727334c0144064cf8b8b500179899392",
+    "scripts/qwen_gradient_qualification.py": "df55967d5c2a96eb97c1ea94080abdfac3f538b05387fe30c9c82244fb9627c2",
+    "scripts/qwen_lora_refinement.py": "6486e8e4f5993a2b2f2423668d80f4c0258073519e2e29c0b41e39ccf82ca6f0",
+    "scripts/qwen_codebook_candidate.py": "6bed9fab90fcc996936b3a7c78163860c9c1e2aa3121b2fb93bb5ff9b89d9706",
+    "scripts/qwen_codebook_campaign.py": "4dc19c6f02d28227322781a5d2a42e1a7632e3e4067f0a578dff6ea44c0b2149",
+    "docs/cmp50hx-research/astra-codebook-window3-plan-20261203.json": "1bcce12d11af9c961fc1c724cca9d8435fec64ba2316df9afb7876d0bd5bdcda",
+    "docs/cmp50hx-research/astra-lora-refinement-development-20261201.json": "ea99ba0df37886460723587d66069eaa2bcebb90929c5a47c2c8b1839ae2b485"
+  },
+  "supervised_resources_per_window": [
+    {
+      "elapsed_seconds": 755.594000000041,
+      "peak_gpu_bytes": 8340373504,
+      "peak_rss_bytes": 5330800640,
+      "min_windows_commit_headroom_bytes": 25851904000
+    },
+    {
+      "elapsed_seconds": 1449.4529999997467,
+      "peak_gpu_bytes": 10364125184,
+      "peak_rss_bytes": 5124087808,
+      "min_windows_commit_headroom_bytes": 23619280896
+    },
+    {
+      "elapsed_seconds": 393.31199999991804,
+      "peak_gpu_bytes": 7333740544,
+      "peak_rss_bytes": 5104189440,
+      "min_windows_commit_headroom_bytes": 27004960768
+    }
+  ],
+  "cumulative_seconds_across_three_windows": 2598.3589999997057,
+  "window_result_sha256": [
+    "8d42ed39a00b3e2bcb9d3807891a73e249b5f7175bdda592a3534e933dbd4d2b",
+    "253a5305c987b7de5e5a1d8aae25d811800da949f7ee08c235639f4c514a783a",
+    "8a386694265f80ed1ae613f07e15fab9b643e43007917d54dba8d577dfb33bf7"
+  ],
+  "movements": {
+    "talker.model.layers.0.self_attn.o_proj.weight": 0.05,
+    "talker.model.layers.1.self_attn.o_proj.weight": 0.1,
+    "talker.model.layers.2.self_attn.o_proj.weight": 0.1
+  },
+  "w2_admission_sign_conflicts": [
+    "stress/ru-muka-final"
+  ],
+  "complete_states": [
+    "no-op",
+    "selected",
+    "reverse"
+  ],
+  "verified_forced_cells": 18,
+  "verified_decisions_including_forced_terminal": 435,
+  "same_full_codes_and_decoder_inputs_w1_w2_w3": true,
+  "six_zero_gate_trajectories_and_all_score_means_exact_to_anchor": true,
+  "free_base_after_restore_exact_to_historical": true,
+  "final_base_identity": {
+    "selected_targets_exact": 0,
+    "base_targets_exact": 196,
+    "non_targets_exact": 284
+  },
+  "method": "Each row uses identical 16-book codes, inputs and cache geometry. c0/EOS are independently recomputed from raw logits. Residual NLL comes from the bound runner scores, not an independent Predictor re-execution. The dynamic path adds FP32 projection deltas to a rounded anchor and casts activations back to resident dtype; it is not an end-to-end FP32 oracle.",
+  "gain_units": "nats; positive = lower short NLL or larger mark margin",
+  "central_columns": [
+    "W1 linear Jx",
+    "W3 dynamic half(+x minus -x)",
+    "W2 BF16 half(+x minus -x)"
+  ],
+  "matched_sample_central": {
+    "ru-no/talker_audio_nll": [
+      0.008903873277207217,
+      0.01093887041012448,
+      0.018725511928399385
+    ],
+    "ru-no/residual_nll": [
+      -0.003784783665711681,
+      -0.0027827090687222444,
+      -0.006212732526991616
+    ],
+    "ru-no/continue_nll": [
+      -0.00003118028974616513,
+      -0.00002849724023690214,
+      -0.000049764019460477954
+    ],
+    "ru-no/end_eos_nll": [
+      0.006424891576170922,
+      -0.02950155735015869,
+      0.03139448165893555
+    ],
+    "ru-ladno/talker_audio_nll": [
+      -0.011114285653457045,
+      -0.004580547412236569,
+      -0.02958956609169644
+    ],
+    "ru-ladno/residual_nll": [
+      -0.0010670091481491304,
+      0.0028621825906967047,
+      0.004650281535254486
+    ],
+    "ru-ladno/continue_nll": [
+      -3.5974638781984446e-7,
+      -3.8665582972422874e-7,
+      -4.306588010649648e-7
+    ],
+    "ru-ladno/end_eos_nll": [
+      0.009667330142110587,
+      -0.004864096641540527,
+      -0.028779029846191406
+    ],
+    "stress/ru-muka-acute": [
+      0.005640236053635212,
+      -0.006219466030597587,
+      0.023508995870749283
+    ],
+    "stress/ru-muka-final": [
+      0.001615850356950735,
+      0.04382522081335412,
+      -0.0021741844713688563
+    ]
+  },
+  "dynamic_selected_minus_noop_columns": [
+    "sampled",
+    "full"
+  ],
+  "dynamic_selected_minus_noop": {
+    "ru-no/talker_audio_nll": [
+      0.031144390503565544,
+      0.022042861038988337
+    ],
+    "ru-no/residual_nll": [
+      0.004795765876769664,
+      0.0007225081776125464
+    ],
+    "ru-no/continue_nll": [
+      -0.00004200744554812748,
+      -0.00008252047390752432
+    ],
+    "ru-no/end_eos_nll": [
+      -0.06403017044067383,
+      -0.06403017044067383
+    ],
+    "ru-ladno/talker_audio_nll": [
+      -0.04950784146785736,
+      -0.006274731208880668
+    ],
+    "ru-ladno/residual_nll": [
+      -0.00042169094085764414,
+      0.003949973980585497
+    ],
+    "ru-ladno/continue_nll": [
+      -5.427433649174417e-7,
+      0.0000452414581495475
+    ],
+    "ru-ladno/end_eos_nll": [
+      0.0023279190063476562,
+      0.0023279190063476562
+    ],
+    "stress/ru-muka-acute": [
+      -0.02462826291720044,
+      -0.011343179812033859
+    ],
+    "stress/ru-muka-final": [
+      0.00630920996268651,
+      0.014204346995268124
+    ]
+  },
+  "histories": {
+    "ru-no": {
+      "frames": 11,
+      "sha256": "5fa03710dfd1d6072f08ff3968c74538283a9f62906ad08fe3fbee8f273ae1b5",
+      "sampled_decisions": [
+        0,
+        1,
+        2
+      ]
+    },
+    "ru-ladno": {
+      "frames": 12,
+      "sha256": "ae07f43c982094fe9fb5f5ee073086ab2bbc226f26206c86326b52d95da7da26",
+      "sampled_decisions": [
+        0,
+        1,
+        2
+      ]
+    },
+    "ru-muka-acute-text-ru-muka-acute": {
+      "frames": 30,
+      "sha256": "228c19f6519506adfb3d3488f3707412188485257eb514ebe25853401c6ac1ef",
+      "sampled_decisions": [
+        22,
+        25,
+        28
+      ]
+    },
+    "ru-muka-acute-text-ru-muka-final": {
+      "frames": 30,
+      "sha256": "228c19f6519506adfb3d3488f3707412188485257eb514ebe25853401c6ac1ef",
+      "sampled_decisions": [
+        22,
+        25,
+        28
+      ]
+    },
+    "ru-muka-final-text-ru-muka-acute": {
+      "frames": 28,
+      "sha256": "c0b7fefa3483881f99ddfedc5a327e9172ad23b3149a20c843046ae25d22e9ff",
+      "sampled_decisions": [
+        20,
+        23,
+        26
+      ]
+    },
+    "ru-muka-final-text-ru-muka-final": {
+      "frames": 28,
+      "sha256": "c0b7fefa3483881f99ddfedc5a327e9172ad23b3149a20c843046ae25d22e9ff",
+      "sampled_decisions": [
+        20,
+        23,
+        26
+      ]
+    }
+  },
+  "full_absolute_mark_margins_by_state": {
+    "no-op": {
+      "stress/ru-muka-acute": 0.06998602946350965,
+      "stress/ru-muka-final": 0.11646225725965867
+    },
+    "selected": {
+      "stress/ru-muka-acute": 0.058642849651475794,
+      "stress/ru-muka-final": 0.1306666042549268
+    },
+    "reverse": {
+      "stress/ru-muka-acute": 0.07203374530126667,
+      "stress/ru-muka-final": 0.09243885192487929
+    }
+  },
+  "human_listening": "not_assessed"
+}

@@ -1,0 +1,268 @@
+{
+  "report_kind": "scoped_human_listening_observations",
+  "recorded_at": "2026-12-03",
+  "observer": "user",
+  "generation_commit": "5931e39f9c5f1cd0470f4c394528c28a07c64c4c",
+  "canonical_receipt": "docs/reports/astra-codebook-materialized-cmp50hx-20261203.json",
+  "scope": "All 14 generated tracks 01–14 in the seven anchor/selected pairs. The user had been invited to list only problematic tracks and explicitly calls the remainder normal/correct. Reference00 has no separate new rating. Reverse/random and W3 dynamic interventions are outside this listening scope.",
+  "original_user_observation": "05 и 06 слишком заглушают окончание слова \"ка\", из-за чего может быть слышно просто \"му\". Я прислушлася и \"ка\" там есть, но приглушенное. В осталлном треки нормальные, коррктные.",
+  "summary": {
+    "normal_tracks": 12,
+    "tracks_with_tail_concern": [
+      5,
+      6
+    ],
+    "spoken_final_syllable": "ка is present on close listening, but strongly attenuated in both му́ка recordings; could be heard as only му",
+    "text_omission": "not reported; do not label these files truncated or missing ка",
+    "stress_and_voice": "normal/correct under the requested listening scope apart from the shared syllable-audibility concern",
+    "reference00": "not separately newly assessed",
+    "overall_scope": "human_listening fail due to the two final-tail defects; positive criteria remain recorded separately"
+  },
+  "interpretation": "The same attenuated final syllable was reported in both the unmodified beta=.35 anchor05 and selected06, not only in the candidate. No candidate-specific cause, fade/DSP cause, clear acoustic superiority or formal equivalence follows. Other 12 tracks are normal/correct by the user's exception-only assessment, including both Ладно. tracks despite the candidate's failed numerical c0 constraint. The measured loss increase is therefore not a demonstrated audible defect for this packet; the preregistered numerical admission remains failed. This single paired corpus does not override historical beta=.35 failures, qualify the candidate for release, or rate reverse/random/dynamic states.",
+  "artifact_verification": {
+    "canonical_payload_bindings_rehashed": 23,
+    "source_copy_wav_pairs_rehashed": 15,
+    "all_unchanged": true,
+    "preservation": "WAV, codes, PCM, numerical diagnostics and frozen generation-time not_assessed fields remain unchanged; this tracked report and canonical receipt own the later human observation."
+  },
+  "files": [
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/01-beta035-ru-no.wav",
+      "bytes": 53738,
+      "sha256": "1d350b82de698cc10297c46d1694f6aaa4aba708968f7f3fd9d15f56e696e251",
+      "expected_text": "Нет.",
+      "weight_state": "beta035",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "pass",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "User explicitly assessed all unlisted generated tracks as normal/correct within the requested word, stress, reference-voice and ending scope."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/02-selected-ru-no.wav",
+      "bytes": 42232,
+      "sha256": "761be6d64d1015878e058f7027500e518c21c07d68dde52c02449ef013ab46fd",
+      "expected_text": "Нет.",
+      "weight_state": "selected",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "pass",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "User explicitly assessed all unlisted generated tracks as normal/correct within the requested word, stress, reference-voice and ending scope."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/03-beta035-ru-ladno.wav",
+      "bytes": 49904,
+      "sha256": "bcd452e341e4f46b8e11cf22b70e8e9490113183da7516bcec8124fc7ff597e1",
+      "expected_text": "Ладно.",
+      "weight_state": "beta035",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "pass",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "User explicitly assessed all unlisted generated tracks as normal/correct within the requested word, stress, reference-voice and ending scope."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/04-selected-ru-ladno.wav",
+      "bytes": 49904,
+      "sha256": "a2e0e5c83463552fbf039f673803b03d3774173a7fc39a1da3e2190e468bd0ba",
+      "expected_text": "Ладно.",
+      "weight_state": "selected",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "pass",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "User explicitly assessed all unlisted generated tracks as normal/correct within the requested word, stress, reference-voice and ending scope."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/05-beta035-ru-muka-acute.wav",
+      "bytes": 115112,
+      "sha256": "25332c9317d7f249b51123627314e31769b2b7ec51d51e5644ce0ca4a3b1ffa6",
+      "expected_text": "Он произнёс слово му́ка.",
+      "weight_state": "beta035",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "fail",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "Final ка is present but strongly attenuated; requires close listening and may be perceived as only му. Audibility/tail concern, not omitted text or a separately reported wrong stress."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/06-selected-ru-muka-acute.wav",
+      "bytes": 122784,
+      "sha256": "93428b958551e7a88f7cf4d7e44da9ada19d0a49536e41663791c7a0cfb59317",
+      "expected_text": "Он произнёс слово му́ка.",
+      "weight_state": "selected",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "fail",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "Final ка is present but strongly attenuated; requires close listening and may be perceived as only му. Audibility/tail concern, not omitted text or a separately reported wrong stress."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/07-beta035-ru-muka-final.wav",
+      "bytes": 122784,
+      "sha256": "d54428239ea478cd2fb6401ecce45dfc01bd05d07b5386524c858245e6cb4d12",
+      "expected_text": "Он произнёс слово мука́.",
+      "weight_state": "beta035",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "pass",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "User explicitly assessed all unlisted generated tracks as normal/correct within the requested word, stress, reference-voice and ending scope."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/08-selected-ru-muka-final.wav",
+      "bytes": 126620,
+      "sha256": "6e9e64b88f04b42a9f07a2844511111e63ed090cfb9827c020c0080ec2865834",
+      "expected_text": "Он произнёс слово мука́.",
+      "weight_state": "selected",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "pass",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "User explicitly assessed all unlisted generated tracks as normal/correct within the requested word, stress, reference-voice and ending scope."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/09-beta035-ru-stress-contrast.wav",
+      "bytes": 203350,
+      "sha256": "ae5d0ab66735239069b4cdb2b007c9ce6f6f73560d23f881dee4e78831837c96",
+      "expected_text": "Он произнёс слово за́мок, а затем слово замо́к.",
+      "weight_state": "beta035",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "pass",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "User explicitly assessed all unlisted generated tracks as normal/correct within the requested word, stress, reference-voice and ending scope."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/10-selected-ru-stress-contrast.wav",
+      "bytes": 211022,
+      "sha256": "befb93025ccad345c212733c00ed3ca8ded2f9b5ffc8f891cae998e4a239ef2e",
+      "expected_text": "Он произнёс слово за́мок, а затем слово замо́к.",
+      "weight_state": "selected",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "pass",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "User explicitly assessed all unlisted generated tracks as normal/correct within the requested word, stress, reference-voice and ending scope."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/11-beta035-ru-plachu-final.wav",
+      "bytes": 111276,
+      "sha256": "ce1306a906f4bfb6fbe7b9e31dc41e39516afae75590478a49ea5b5120e00514",
+      "expected_text": "Я плачу́ по счёту.",
+      "weight_state": "beta035",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "pass",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "User explicitly assessed all unlisted generated tracks as normal/correct within the requested word, stress, reference-voice and ending scope."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/12-selected-ru-plachu-final.wav",
+      "bytes": 118948,
+      "sha256": "a16db7e83123a8ab84db9df433e4253e23a5f5ee6d08837abfa84b1cfb99fee8",
+      "expected_text": "Я плачу́ по счёту.",
+      "weight_state": "selected",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "pass",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "User explicitly assessed all unlisted generated tracks as normal/correct within the requested word, stress, reference-voice and ending scope."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/13-beta035-ru-natural-ending.wav",
+      "bytes": 257066,
+      "sha256": "2860e53601ed6ffc9d245cd5fd76554399ae91cb8aa624fa1b4b91db0d8f5a1b",
+      "expected_text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+      "weight_state": "beta035",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "pass",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "User explicitly assessed all unlisted generated tracks as normal/correct within the requested word, stress, reference-voice and ending scope."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/14-selected-ru-natural-ending.wav",
+      "bytes": 264740,
+      "sha256": "ce37e6823f40ee4c1c9a6e51026557dcf8b65dd653f4367cc1175d9d4ce64437",
+      "expected_text": "Ладно, проверка завершена. Теперь можно спокойно завершить работу.",
+      "weight_state": "selected",
+      "criteria": {
+        "intelligibility": "pass",
+        "exact_text_completeness": "pass",
+        "intended_stress": "pass",
+        "reference_voice_similarity": "pass",
+        "final_tail": "pass",
+        "artifacts": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "notes": "User explicitly assessed all unlisted generated tracks as normal/correct within the requested word, stress, reference-voice and ending scope."
+    }
+  ]
+}
