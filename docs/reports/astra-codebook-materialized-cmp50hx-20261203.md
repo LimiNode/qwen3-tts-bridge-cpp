@@ -1,0 +1,88 @@
+# Finite BF16 test of the three-projection correction
+
+The measured candidate does **not** improve both marked teachers over
+global β=.35, and exceeds the protected short-case loss budget on Ладно.
+This rejects its numerical admission as a correction; it does not predict
+what a listener will hear. Free WAVs and teacher-forced scores answer
+different questions. No checkpoint is exported; R1 remains NO-GO.
+
+## What actually changed
+
+At source `5931e39f9c5f1cd0470f4c394528c28a07c64c4c`, the [frozen
+protocol](../cmp50hx-research/astra-codebook-window2-plan-20261203.json)
+bound the [first-window fit](astra-codebook-fit-cmp50hx-20261203.md).
+Starting from the original Base and RU adapter, let
+`ΔW_i = (B_i @ A_i) * (alpha / rank)`, computed in FP32. Every LoRA
+target uses `BF16(W_base_i.float() + (.35 + x_i) * ΔW_i)`. Only
+`talker.model.layers.{0,1,2}.self_attn.o_proj.weight` have nonzero
+`x_i = +.05, +.10, +.10` respectively. The other 193 adapter targets
+remain at .35; the other 284 model tensors stay unchanged. These are
+effective weights in a research process, not a released model.
+
+| O projection | Intended norm | Realized BF16 norm | Cosine to intended | Random-control relative norm error |
+|---|---:|---:|---:|---:|
+| Layer 0 | .01706 | .04015 | .441 | .63% |
+| Layer 1 | .04171 | .07484 | .580 | 1.87% |
+| Layer 2 | .03694 | .07258 | .541 | 1.35% |
+
+Reverse uses `-x`; the random control uses one seeded signed row/column
+permutation per selected matrix with the same design rank and proportional
+spectrum *before* rounding. It is not a claim about rank after rounding,
+or a null distribution over controls.
+
+## Did the fitted direction transfer?
+
+Scores below are wrong-minus-correct NLL, in nats, for c0 conditional on
+audio plus .3 times the **mean** of the 15 residual NLLs. Positive
+absolute margins prefer the intended mark; positive changes improve its
+preference. Each comparison uses both marks on the same complete teacher.
+The seeds and reference are fixed; the teachers are synthetic.
+
+| Mark | Whole utterance: anchor → candidate | Candidate gain on three positions | Predicted Jx on those positions | BF16 (selected − reverse)/2 |
+|---|---:|---:|---:|---:|
+| му́ка | +.069986 → +.069980 | +.024256 | +.005640 | +.023509 |
+| мука́ | +.116462 → +.104400 | −.030812 | +.001616 | −.002174 |
+
+The absolute margins remain positive for both. The first is essentially
+unchanged across the utterance; the second is worse. On the first three
+decisions of Ладно., c0 NLL **increases** by .059295 against a .015
+non-inferiority budget. On the separate development teacher плачу́, the
+whole-utterance combined margin is −.000122 at the anchor and −.004426 at
+the candidate: neither shows positive correct-mark preference. This third
+teacher was not used for fitting or for deciding which vector to retry.
+
+The final-stressed мука́ violates the preregistered sign comparison even
+on the *same* three decisions as the fit (both magnitudes ≥.001). This
+warrants one same-vector dynamic-vs-materialized diagnostic. It does not
+by itself identify rounding as the cause.
+
+The reverse control gives full margins +.074304 / +.122428, but its
+three-position margins *decrease* for both words. The random-direction
+control gives full margins +.064629 / +.098836. None of these controls was
+selected for promotion; one reverse or random draw is not evidence of
+generalization. In the actual finite candidate, the Ладно. c0 cost also
+exceeds .015 when averaged over **all** its emitted frames (+.02123).
+
+## Reproduction and listening
+
+The two sequential jobs on the CMP 50HX completed in **1,449.453 s**,
+including CUDA preflight. Peak monitored GPU 9.65 GiB, RSS 4.77 GiB;
+minimum Windows commit headroom 22.00 GiB. All four scoped states restored
+to the anchor. The final complete Base and original Base trajectory were
+verified. The CPU audit checked 220 payload bindings and 1,689 raw score rows
+across 55 trajectories, including the final Base repeat. See the [canonical
+receipt](astra-codebook-materialized-cmp50hx-20261203.json) and
+[full numerical comparison](astra-codebook-materialized-cmp50hx-20261203-measurements.json).
+To reproduce the numeric check without GPU:
+
+```powershell
+& $researchPython -E -s scripts/summarize-qwen-materialized.py $W1/campaign/results.json $W2/campaign/results.json
+```
+
+In the primary checkout, open
+`.tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate`.
+00 is the original reference. Compare 01/02 Нет., 03/04 Ладно., 05/06
+му́ка, 07/08 мука́, 09/10 за́мок/замо́к, 11/12 плачу́, 13/14 natural
+ending. Odd = unchanged β=.35; even = candidate. Copies are byte-exact;
+no DSP. Check the word and stress, voice identity against 00, and whether
+the whole phrase ends naturally. No human assessment yet for this packet.

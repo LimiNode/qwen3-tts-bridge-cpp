@@ -1,0 +1,650 @@
+{
+  "window1_result_sha256": "8d42ed39a00b3e2bcb9d3807891a73e249b5f7175bdda592a3534e933dbd4d2b",
+  "window2_result_sha256": "253a5305c987b7de5e5a1d8aae25d811800da949f7ee08c235639f4c514a783a",
+  "auditor_sha256": "23da97f2fd93d3bf0fefc5c780c686bb58b73a37e97f11073e70e7e00cd7d2ed",
+  "movements": {
+    "talker.model.layers.0.self_attn.o_proj.weight": 0.05,
+    "talker.model.layers.1.self_attn.o_proj.weight": 0.1,
+    "talker.model.layers.2.self_attn.o_proj.weight": 0.1
+  },
+  "status": "complete_mechanical_comparison_not_speech_acceptance",
+  "units": "nats; positive gains reduce short NLL or increase mark margin. Central=(selected-reverse)/2 along x.",
+  "evidence": "Free and forced payload hashes checked. c0 and EOS NLL reconstructed in FP64 from raw logits; residual NLL is the bound runner aggregate, not a rescore of the Predictor.",
+  "reused_noop_w1_teachers": 6,
+  "comparison": {
+    "ru-no/talker_audio_nll": {
+      "predicted_sampled_Jx": 0.008903873277207217,
+      "sampled": {
+        "selected": 0.023624276121457455,
+        "reverse": -0.013826747735341316,
+        "matched-random": -0.0010702858368555335
+      },
+      "full": {
+        "selected": 0.006312901323491937,
+        "reverse": 0.009067433124238855,
+        "matched-random": 0.013871340589089898
+      },
+      "sampled_bf16_central_half_difference": 0.018725511928399385
+    },
+    "ru-no/residual_nll": {
+      "predicted_sampled_Jx": -0.003784783665711681,
+      "sampled": {
+        "selected": -0.0009863509072207677,
+        "reverse": 0.011439114146762464,
+        "matched-random": 0.0033908976448895345
+      },
+      "full": {
+        "selected": -0.0030354590126968617,
+        "reverse": 0.0008560816446943065,
+        "matched-random": 0.0027558001604939264
+      },
+      "sampled_bf16_central_half_difference": -0.006212732526991616
+    },
+    "ru-no/continue_nll": {
+      "predicted_sampled_Jx": -3.118028974616513e-05,
+      "sampled": {
+        "selected": -7.066876984633078e-05,
+        "reverse": 2.885926907462514e-05,
+        "matched-random": -2.0988575518761835e-05
+      },
+      "full": {
+        "selected": -0.00022818776179437013,
+        "reverse": 6.651684711042431e-05,
+        "matched-random": -3.6254789062116315e-05
+      },
+      "sampled_bf16_central_half_difference": -4.9764019460477954e-05
+    },
+    "ru-no/end_eos_nll": {
+      "predicted_sampled_Jx": 0.006424891576170922,
+      "sampled": {
+        "selected": 0.060472965240478516,
+        "reverse": -0.002315998077392578,
+        "matched-random": -0.0027968883514404297
+      },
+      "full": {
+        "selected": 0.060472965240478516,
+        "reverse": -0.002315998077392578,
+        "matched-random": -0.0027968883514404297
+      },
+      "sampled_bf16_central_half_difference": 0.03139448165893555
+    },
+    "ru-ladno/talker_audio_nll": {
+      "predicted_sampled_Jx": -0.011114285653457045,
+      "sampled": {
+        "selected": -0.059294626116752625,
+        "reverse": -0.0001154939333597449,
+        "matched-random": -0.011825308203697205
+      },
+      "full": {
+        "selected": -0.02123102794090892,
+        "reverse": -0.01382601261138916,
+        "matched-random": -0.01169084633390094
+      },
+      "sampled_bf16_central_half_difference": -0.02958956609169644
+    },
+    "ru-ladno/residual_nll": {
+      "predicted_sampled_Jx": -0.0010670091481491304,
+      "sampled": {
+        "selected": -0.0016817013422656402,
+        "reverse": -0.010982264412774612,
+        "matched-random": -0.006550159719255433
+      },
+      "full": {
+        "selected": -0.004215089148944973,
+        "reverse": -0.007540386915206643,
+        "matched-random": -0.003935772677262861
+      },
+      "sampled_bf16_central_half_difference": 0.004650281535254486
+    },
+    "ru-ladno/continue_nll": {
+      "predicted_sampled_Jx": -3.5974638781984446e-07,
+      "sampled": {
+        "selected": -4.944238961949546e-07,
+        "reverse": 3.6689370593497494e-07,
+        "matched-random": -5.263699639120501e-08
+      },
+      "full": {
+        "selected": -0.00012737543787129813,
+        "reverse": 0.0001934776621572709,
+        "matched-random": -8.757516948243449e-05
+      },
+      "sampled_bf16_central_half_difference": -4.306588010649648e-07
+    },
+    "ru-ladno/end_eos_nll": {
+      "predicted_sampled_Jx": 0.009667330142110587,
+      "sampled": {
+        "selected": -0.0022513866424560547,
+        "reverse": 0.05530667304992676,
+        "matched-random": 0.057657718658447266
+      },
+      "full": {
+        "selected": -0.0022513866424560547,
+        "reverse": 0.05530667304992676,
+        "matched-random": 0.057657718658447266
+      },
+      "sampled_bf16_central_half_difference": -0.028779029846191406
+    },
+    "stress/ru-muka-acute": {
+      "predicted_sampled_Jx": 0.005640236053635212,
+      "sampled": {
+        "selected": 0.024255514939626244,
+        "reverse": -0.022762476801872322,
+        "matched-random": -0.021130496462185844
+      },
+      "full": {
+        "selected": -5.847141146514412e-06,
+        "reverse": 0.004318109316130539,
+        "matched-random": -0.0053573498924571195
+      },
+      "sampled_bf16_central_half_difference": 0.023508995870749283
+    },
+    "stress/ru-muka-final": {
+      "predicted_sampled_Jx": 0.001615850356950735,
+      "sampled": {
+        "selected": -0.030811819732189074,
+        "reverse": -0.02646345078945136,
+        "matched-random": -0.011532163023948439
+      },
+      "full": {
+        "selected": -0.012061811869165953,
+        "reverse": 0.005965397844889114,
+        "matched-random": -0.017626692498369192
+      },
+      "sampled_bf16_central_half_difference": -0.0021741844713688563
+    }
+  },
+  "short_selected_losses_beyond_fit_slack": {
+    "sampled": [
+      "ru-ladno/talker_audio_nll"
+    ],
+    "full": [
+      "ru-ladno/talker_audio_nll"
+    ]
+  },
+  "anchor_short_nll": {
+    "sampled": {
+      "ru-no/talker_audio_nll": 0.6131192346413931,
+      "ru-no/residual_nll": 4.339975317319234,
+      "ru-no/continue_nll": 7.049646001178189e-05,
+      "ru-no/end_eos_nll": 3.1781599521636963,
+      "ru-ladno/talker_audio_nll": 0.7325518627961477,
+      "ru-ladno/residual_nll": 4.059353223111894,
+      "ru-ladno/continue_nll": 6.772174051169108e-07,
+      "ru-ladno/end_eos_nll": 3.816185712814331
+    },
+    "full": {
+      "ru-no/talker_audio_nll": 0.7406618120995435,
+      "ru-no/residual_nll": 4.185601489832907,
+      "ru-no/continue_nll": 0.004998192152057031,
+      "ru-no/end_eos_nll": 3.1781599521636963,
+      "ru-ladno/talker_audio_nll": 1.0551725501815479,
+      "ru-ladno/residual_nll": 3.9675000434120498,
+      "ru-ladno/continue_nll": 0.0028171918076130473,
+      "ru-ladno/end_eos_nll": 3.816185712814331
+    }
+  },
+  "qualified_sampled_mark_sign_reversals": [
+    "stress/ru-muka-final"
+  ],
+  "wrong_minus_correct_by_teacher": {
+    "no-op": {
+      "sampled": {
+        "ru-muka-acute": {
+          "talker_audio_nll": 0.27345389127731323,
+          "residual_nll": 0.11377405325571655,
+          "continue_nll": 0.007704747890523814,
+          "end_eos_nll": 2.994504029629752e-06,
+          "combined": 0.3075861072540282
+        },
+        "ru-muka-final": {
+          "talker_audio_nll": 0.04657284418741847,
+          "residual_nll": -0.0023191293080646602,
+          "continue_nll": 0.00010686819206580841,
+          "end_eos_nll": -0.9858379364013672,
+          "combined": 0.045877105394999076
+        },
+        "ru-plachu-final": {
+          "talker_audio_nll": -0.004098442052641094,
+          "residual_nll": 0.013256357546135078,
+          "continue_nll": -4.702563579544474e-05,
+          "end_eos_nll": 1.0589428711682558e-06,
+          "combined": -0.0001215347888005704
+        }
+      },
+      "full": {
+        "ru-muka-acute": {
+          "talker_audio_nll": 0.05936313165972629,
+          "residual_nll": 0.03540965934594453,
+          "continue_nll": -0.00019504658200554872,
+          "end_eos_nll": 2.994504029629752e-06,
+          "combined": 0.06998602946350965
+        },
+        "ru-muka-final": {
+          "talker_audio_nll": 0.1075764032346862,
+          "residual_nll": 0.029619513416574872,
+          "continue_nll": 0.00028268685380704913,
+          "end_eos_nll": -0.9858379364013672,
+          "combined": 0.11646225725965867
+        },
+        "ru-plachu-final": {
+          "talker_audio_nll": -0.004098442052641094,
+          "residual_nll": 0.013256357546135078,
+          "continue_nll": -4.702563579544474e-05,
+          "end_eos_nll": 1.0589428711682558e-06,
+          "combined": -0.0001215347888005704
+        }
+      }
+    },
+    "selected": {
+      "sampled": {
+        "ru-muka-acute": {
+          "talker_audio_nll": 0.2960928877194723,
+          "residual_nll": 0.11916244824727373,
+          "continue_nll": 0.007414523083032995,
+          "end_eos_nll": 2.597589627839625e-06,
+          "combined": 0.33184162219365443
+        },
+        "ru-muka-final": {
+          "talker_audio_nll": 0.011034535864988815,
+          "residual_nll": 0.013435832659403957,
+          "continue_nll": 0.00011931376260114016,
+          "end_eos_nll": -0.8980889320373535,
+          "combined": 0.015065285662810003
+        },
+        "ru-plachu-final": {
+          "talker_audio_nll": -0.010877490043640137,
+          "residual_nll": 0.021504162380131753,
+          "continue_nll": 1.6340820942108017e-06,
+          "end_eos_nll": -2.0177772967144847e-05,
+          "combined": -0.004426241329600611
+        }
+      },
+      "full": {
+        "ru-muka-acute": {
+          "talker_audio_nll": 0.05996098350733514,
+          "residual_nll": 0.033397329383426655,
+          "continue_nll": 0.0010739524602683924,
+          "end_eos_nll": 2.597589627839625e-06,
+          "combined": 0.06998018232236314
+        },
+        "ru-muka-final": {
+          "talker_audio_nll": 0.09510603247742577,
+          "residual_nll": 0.030981376376889802,
+          "continue_nll": 0.0003205825864107372,
+          "end_eos_nll": -0.8980889320373535,
+          "combined": 0.10440044539049272
+        },
+        "ru-plachu-final": {
+          "talker_audio_nll": -0.010877490043640137,
+          "residual_nll": 0.021504162380131753,
+          "continue_nll": 1.6340820942108017e-06,
+          "end_eos_nll": -2.0177772967144847e-05,
+          "combined": -0.004426241329600611
+        }
+      }
+    },
+    "reverse": {
+      "sampled": {
+        "ru-muka-acute": {
+          "talker_audio_nll": 0.25149275362491613,
+          "residual_nll": 0.1111029227574658,
+          "continue_nll": 0.0075200328563151215,
+          "end_eos_nll": -6.536211003549397e-07,
+          "combined": 0.28482363045215586
+        },
+        "ru-muka-final": {
+          "talker_audio_nll": 0.018581325809160942,
+          "residual_nll": 0.00277442932128924,
+          "continue_nll": 0.00010665499274716457,
+          "end_eos_nll": -0.9020109176635742,
+          "combined": 0.019413654605547715
+        },
+        "ru-plachu-final": {
+          "talker_audio_nll": -0.006224572658538818,
+          "residual_nll": 0.017855350032288442,
+          "continue_nll": -4.634641440159177e-05,
+          "end_eos_nll": -2.0403735106810927e-05,
+          "combined": -0.000867967648852286
+        }
+      },
+      "full": {
+        "ru-muka-acute": {
+          "talker_audio_nll": 0.0648090397318204,
+          "residual_nll": 0.03165033015939933,
+          "continue_nll": -0.0005694277538387596,
+          "end_eos_nll": -6.536211003549397e-07,
+          "combined": 0.07430413877964019
+        },
+        "ru-muka-final": {
+          "talker_audio_nll": 0.11154052209375176,
+          "residual_nll": 0.03629044336932008,
+          "continue_nll": 0.00031782518256993317,
+          "end_eos_nll": -0.9020109176635742,
+          "combined": 0.12242765510454778
+        },
+        "ru-plachu-final": {
+          "talker_audio_nll": -0.006224572658538818,
+          "residual_nll": 0.017855350032288442,
+          "continue_nll": -4.634641440159177e-05,
+          "end_eos_nll": -2.0403735106810927e-05,
+          "combined": -0.000867967648852286
+        }
+      }
+    },
+    "matched-random": {
+      "sampled": {
+        "ru-muka-acute": {
+          "talker_audio_nll": 0.24749201039473218,
+          "residual_nll": 0.12987866799036718,
+          "continue_nll": 0.006559767504474697,
+          "end_eos_nll": 6.614427547901869e-06,
+          "combined": 0.28645561079184234
+        },
+        "ru-muka-final": {
+          "talker_audio_nll": 0.03447706997394562,
+          "residual_nll": -0.00044042534298327496,
+          "continue_nll": 0.00010694880143298965,
+          "end_eos_nll": -0.9563117027282715,
+          "combined": 0.03434494237105064
+        },
+        "ru-plachu-final": {
+          "talker_audio_nll": -0.017812293864065687,
+          "residual_nll": 0.017666022735898235,
+          "continue_nll": -2.0768973977886625e-05,
+          "end_eos_nll": -5.482809501700103e-05,
+          "combined": -0.012512487043296217
+        }
+      },
+      "full": {
+        "ru-muka-acute": {
+          "talker_audio_nll": 0.05484082940965895,
+          "residual_nll": 0.032626167204645284,
+          "continue_nll": 0.0008641345211983578,
+          "end_eos_nll": 6.614427547901869e-06,
+          "combined": 0.06462867957105253
+        },
+        "ru-muka-final": {
+          "talker_audio_nll": 0.09055816448692755,
+          "residual_nll": 0.02759133424787308,
+          "continue_nll": 0.00028262664389389666,
+          "end_eos_nll": -0.9563117027282715,
+          "combined": 0.09883556476128948
+        },
+        "ru-plachu-final": {
+          "talker_audio_nll": -0.017812293864065687,
+          "residual_nll": 0.017666022735898235,
+          "continue_nll": -2.0768973977886625e-05,
+          "end_eos_nll": -5.482809501700103e-05,
+          "combined": -0.012512487043296217
+        }
+      }
+    }
+  },
+  "actual_weight_displacement": {
+    "no-op": {
+      "talker.model.layers.0.self_attn.o_proj.weight": {
+        "realized_change_norm": 0.0,
+        "intended_norm": 0.0,
+        "cosine_realized_vs_requested": null,
+        "algebraic_design_rank_bound": 16
+      },
+      "talker.model.layers.1.self_attn.o_proj.weight": {
+        "realized_change_norm": 0.0,
+        "intended_norm": 0.0,
+        "cosine_realized_vs_requested": null,
+        "algebraic_design_rank_bound": 16
+      },
+      "talker.model.layers.2.self_attn.o_proj.weight": {
+        "realized_change_norm": 0.0,
+        "intended_norm": 0.0,
+        "cosine_realized_vs_requested": null,
+        "algebraic_design_rank_bound": 16
+      }
+    },
+    "selected": {
+      "talker.model.layers.0.self_attn.o_proj.weight": {
+        "realized_change_norm": 0.04015210270881653,
+        "intended_norm": 0.017063917592167854,
+        "cosine_realized_vs_requested": 0.44101608342140325,
+        "algebraic_design_rank_bound": 16
+      },
+      "talker.model.layers.1.self_attn.o_proj.weight": {
+        "realized_change_norm": 0.0748421847820282,
+        "intended_norm": 0.0417056605219841,
+        "cosine_realized_vs_requested": 0.5802931344131484,
+        "algebraic_design_rank_bound": 16
+      },
+      "talker.model.layers.2.self_attn.o_proj.weight": {
+        "realized_change_norm": 0.07258034497499466,
+        "intended_norm": 0.03693877160549164,
+        "cosine_realized_vs_requested": 0.5409618193879314,
+        "algebraic_design_rank_bound": 16
+      }
+    },
+    "reverse": {
+      "talker.model.layers.0.self_attn.o_proj.weight": {
+        "realized_change_norm": 0.040260255336761475,
+        "intended_norm": 0.017063917592167854,
+        "cosine_realized_vs_requested": 0.4465758937960749,
+        "algebraic_design_rank_bound": 16
+      },
+      "talker.model.layers.1.self_attn.o_proj.weight": {
+        "realized_change_norm": 0.0744859129190445,
+        "intended_norm": 0.0417056605219841,
+        "cosine_realized_vs_requested": 0.6021305014480792,
+        "algebraic_design_rank_bound": 16
+      },
+      "talker.model.layers.2.self_attn.o_proj.weight": {
+        "realized_change_norm": 0.0713881179690361,
+        "intended_norm": 0.03693877160549164,
+        "cosine_realized_vs_requested": 0.5716193223626842,
+        "algebraic_design_rank_bound": 16
+      }
+    },
+    "matched-random": {
+      "talker.model.layers.0.self_attn.o_proj.weight": {
+        "realized_change_norm": 0.04040438309311867,
+        "intended_norm": 0.02133031003177166,
+        "cosine_realized_vs_requested": 0.5108721073656155,
+        "algebraic_design_rank_bound": 16
+      },
+      "talker.model.layers.1.self_attn.o_proj.weight": {
+        "realized_change_norm": 0.07624084502458572,
+        "intended_norm": 0.05213112384080887,
+        "cosine_realized_vs_requested": 0.662490814779154,
+        "algebraic_design_rank_bound": 16
+      },
+      "talker.model.layers.2.self_attn.o_proj.weight": {
+        "realized_change_norm": 0.07160349935293198,
+        "intended_norm": 0.04617391899228096,
+        "cosine_realized_vs_requested": 0.6152408233186735,
+        "algebraic_design_rank_bound": 16
+      }
+    }
+  },
+  "free_trajectory_columns": [
+    "frames",
+    "wav_seconds",
+    "stop_reason",
+    "seed"
+  ],
+  "free_trajectories": {
+    "no-op": {
+      "ru-no": [
+        14,
+        1.118625,
+        "EOS",
+        64
+      ],
+      "ru-ladno": [
+        13,
+        1.03875,
+        "EOS",
+        2027
+      ],
+      "ru-muka-acute": [
+        30,
+        2.39725,
+        "EOS",
+        72
+      ],
+      "ru-muka-final": [
+        32,
+        2.5570833333333334,
+        "EOS",
+        72
+      ],
+      "ru-stress-contrast": [
+        53,
+        4.235541666666666,
+        "EOS",
+        72
+      ],
+      "ru-plachu-final": [
+        29,
+        2.3173333333333335,
+        "EOS",
+        72
+      ],
+      "ru-natural-ending": [
+        67,
+        5.354625,
+        "EOS",
+        72
+      ]
+    },
+    "selected": {
+      "ru-no": [
+        11,
+        0.8789166666666667,
+        "EOS",
+        64
+      ],
+      "ru-ladno": [
+        13,
+        1.03875,
+        "EOS",
+        2027
+      ],
+      "ru-muka-acute": [
+        32,
+        2.5570833333333334,
+        "EOS",
+        72
+      ],
+      "ru-muka-final": [
+        33,
+        2.637,
+        "EOS",
+        72
+      ],
+      "ru-stress-contrast": [
+        55,
+        4.395375,
+        "EOS",
+        72
+      ],
+      "ru-plachu-final": [
+        31,
+        2.4771666666666667,
+        "EOS",
+        72
+      ],
+      "ru-natural-ending": [
+        69,
+        5.5145,
+        "EOS",
+        72
+      ]
+    },
+    "reverse": {
+      "ru-no": [
+        11,
+        0.8789166666666667,
+        "EOS",
+        64
+      ],
+      "ru-ladno": [
+        13,
+        1.03875,
+        "EOS",
+        2027
+      ],
+      "ru-muka-acute": [
+        29,
+        2.3173333333333335,
+        "EOS",
+        72
+      ],
+      "ru-muka-final": [
+        37,
+        2.9567083333333333,
+        "EOS",
+        72
+      ],
+      "ru-stress-contrast": [
+        56,
+        4.475333333333333,
+        "EOS",
+        72
+      ],
+      "ru-plachu-final": [
+        28,
+        2.237416666666667,
+        "EOS",
+        72
+      ],
+      "ru-natural-ending": [
+        70,
+        5.594458333333334,
+        "EOS",
+        72
+      ]
+    },
+    "matched-random": {
+      "ru-no": [
+        11,
+        0.8789166666666667,
+        "EOS",
+        64
+      ],
+      "ru-ladno": [
+        15,
+        1.1985416666666666,
+        "EOS",
+        2027
+      ],
+      "ru-muka-acute": [
+        32,
+        2.5570833333333334,
+        "EOS",
+        72
+      ],
+      "ru-muka-final": [
+        28,
+        2.237416666666667,
+        "EOS",
+        72
+      ],
+      "ru-stress-contrast": [
+        50,
+        3.99575,
+        "EOS",
+        72
+      ],
+      "ru-plachu-final": [
+        26,
+        2.077583333333333,
+        "EOS",
+        72
+      ],
+      "ru-natural-ending": [
+        70,
+        5.594458333333334,
+        "EOS",
+        72
+      ]
+    }
+  },
+  "listening": "not_assessed"
+}

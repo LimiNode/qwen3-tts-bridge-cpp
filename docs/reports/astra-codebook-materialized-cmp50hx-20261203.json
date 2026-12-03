@@ -1,0 +1,308 @@
+{
+  "schema_version": 2,
+  "acceptance_id": "astra-codebook-materialized-cmp50hx-20261203",
+  "recorded_at": "2026-12-03",
+  "model_family": "other",
+  "backend": "upstream",
+  "bridge_commit": "5931e39f9c5f1cd0470f4c394528c28a07c64c4c",
+  "model_revision": "Qwen3-TTS 1.7B Base safetensors SHA-256 38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c with RU-stress LoRA safetensors SHA-256 702338d0e81ef8d04715ebd19ebe5eaf43b83446c04ee37f1a9108a9235f2b99, scale=2.0. Global beta=.35; compare no-op, selected O0/O1/O2 strengths .40/.45/.45, reverse and per-tensor realized-norm-matched random BF16 controls. No exported checkpoint.",
+  "runtime_revision": {
+    "python": "3.11.9",
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "qwen_tts": "0.0.4",
+    "qwen_source_tree_sha256": "16e657ee613248707215e0af67f95460f2dbeda4360c7c45d34e37b477a01d55",
+    "transformers_sampler_sha256": "a20024b1e82ed5361a524d238d2197be5407abc91297dd9888c57e8284d63fef",
+    "lock_sha256": "dc61138db731c77aa53201fef992d2a260a784ce8dcaac8a975505007b175cdb",
+    "campaign_sha256": "4dc19c6f02d28227322781a5d2a42e1a7632e3e4067f0a578dff6ea44c0b2149",
+    "gradient_tape_sha256": "b4607dc35d776b0cdbe7b0076015e0be1666f65a6a3f2a20a68d8d76f7e75f84",
+    "predictor_probe_sha256": "927a8d16c7d0528b97823cb9b62075a2727334c0144064cf8b8b500179899392",
+    "materialization_runner_sha256": "6bed9fab90fcc996936b3a7c78163860c9c1e2aa3121b2fb93bb5ff9b89d9706"
+  },
+  "input_identity": {
+    "corpus_sha256": "ea99ba0df37886460723587d66069eaa2bcebb90929c5a47c2c8b1839ae2b485",
+    "status": "recorded",
+    "source": "Frozen materialization plan SHA-256 5584e91597b02fe22fcb60c91a453b9e356f7d13cab0ba56b20acb665777f163, bound first-window results SHA-256 8d42ed39a00b3e2bcb9d3807891a73e249b5f7175bdda592a3534e933dbd4d2b. Two short and five development cases; identical free text/seed/prefill per control. Prompt reference SHA-256 90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1. Fixed teacher metrics use the same complete 16-codebook histories; these are not free listening candidates."
+  },
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "compute_capability": "7.5; BF16 supported by emulation, not natively",
+    "driver": "Not separately captured in the window-2 runtime probe",
+    "cuda": "12.8; isolated CUDA tensor operation passed",
+    "gpu_uuid": "GPU-40361931-6cb5-ac58-a059-5ba3e70986fb",
+    "gpu_uuid_status": "recorded"
+  },
+  "artifact_root": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203",
+  "artifacts": [
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/window-plan-002.json",
+      "bytes": 1879,
+      "sha256": "47903dfbab8665c8d08d1b185a62a43454a78698218cb63851230f69ad2f05ba",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/window.json",
+      "bytes": 1949,
+      "sha256": "2496fb6a7cc4b4d374a15965dc43bb2f53bb4d5e8e634e4b71d02588b06db43c",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/preflight-cuda.json",
+      "bytes": 4027,
+      "sha256": "889eab7be42d9946aca5cb43377721bc0f4dec0477021386576ce7de0e7b0548",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/campaign/base-identity.json",
+      "bytes": 166756,
+      "sha256": "16b4867f5ca4092b61b4a58807852ad8adcdc406c833118a26c69de5f84fe9fe",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/campaign/results.json",
+      "bytes": 656415,
+      "sha256": "253a5305c987b7de5e5a1d8aae25d811800da949f7ee08c235639f4c514a783a",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/campaign/codebook_followup/followup.json",
+      "bytes": 554418,
+      "sha256": "552886f7376cf1f432a94fa7c187d0bc5929be301a506e5fac21c614db8b13d1",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/postflight.json",
+      "bytes": 28487,
+      "sha256": "72a2e07d3ab0c0748fb1df7275a4b063277cafda857dda1b305a8a9e8be68aab",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/postflight-materialized-002.json",
+      "bytes": 19964,
+      "sha256": "61a74319c426bb2f7f7da60187a0bd96a3a45da555b96583218bf3257d749e45",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/00-reference.wav",
+      "bytes": 844844,
+      "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/01-beta035-ru-no.wav",
+      "bytes": 53738,
+      "sha256": "1d350b82de698cc10297c46d1694f6aaa4aba708968f7f3fd9d15f56e696e251",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/02-selected-ru-no.wav",
+      "bytes": 42232,
+      "sha256": "761be6d64d1015878e058f7027500e518c21c07d68dde52c02449ef013ab46fd",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/03-beta035-ru-ladno.wav",
+      "bytes": 49904,
+      "sha256": "bcd452e341e4f46b8e11cf22b70e8e9490113183da7516bcec8124fc7ff597e1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/04-selected-ru-ladno.wav",
+      "bytes": 49904,
+      "sha256": "a2e0e5c83463552fbf039f673803b03d3774173a7fc39a1da3e2190e468bd0ba",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/05-beta035-ru-muka-acute.wav",
+      "bytes": 115112,
+      "sha256": "25332c9317d7f249b51123627314e31769b2b7ec51d51e5644ce0ca4a3b1ffa6",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/06-selected-ru-muka-acute.wav",
+      "bytes": 122784,
+      "sha256": "93428b958551e7a88f7cf4d7e44da9ada19d0a49536e41663791c7a0cfb59317",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/07-beta035-ru-muka-final.wav",
+      "bytes": 122784,
+      "sha256": "d54428239ea478cd2fb6401ecce45dfc01bd05d07b5386524c858245e6cb4d12",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/08-selected-ru-muka-final.wav",
+      "bytes": 126620,
+      "sha256": "6e9e64b88f04b42a9f07a2844511111e63ed090cfb9827c020c0080ec2865834",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/09-beta035-ru-stress-contrast.wav",
+      "bytes": 203350,
+      "sha256": "ae5d0ab66735239069b4cdb2b007c9ce6f6f73560d23f881dee4e78831837c96",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/10-selected-ru-stress-contrast.wav",
+      "bytes": 211022,
+      "sha256": "befb93025ccad345c212733c00ed3ca8ded2f9b5ffc8f891cae998e4a239ef2e",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/11-beta035-ru-plachu-final.wav",
+      "bytes": 111276,
+      "sha256": "ce1306a906f4bfb6fbe7b9e31dc41e39516afae75590478a49ea5b5120e00514",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/12-selected-ru-plachu-final.wav",
+      "bytes": 118948,
+      "sha256": "a16db7e83123a8ab84db9df433e4253e23a5f5ee6d08837abfa84b1cfb99fee8",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/13-beta035-ru-natural-ending.wav",
+      "bytes": 257066,
+      "sha256": "2860e53601ed6ffc9d245cd5fd76554399ae91cb8aa624fa1b4b91db0d8f5a1b",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-002/listening-beta035-versus-candidate/14-selected-ru-natural-ending.wav",
+      "bytes": 264740,
+      "sha256": "ce37e6823f40ee4c1c9a6e51026557dcf8b65dd653f4367cc1175d9d4ce64437",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Rehashed after window 2 in the primary workspace."
+      }
+    }
+  ],
+  "mechanical": {
+    "model_load": "pass",
+    "pcm": "pass",
+    "natural_eos": "pass",
+    "persistent_repeat": "pass",
+    "restart": "not_run"
+  },
+  "human_listening": {
+    "status": "not_run",
+    "observer": "none",
+    "recorded_at": "2026-12-03",
+    "scope": "15-file listening packet: 00 is the reference, followed by seven consecutive anchor/selected pairs for the free short and development cases. Each generated track remains separately not_assessed for speech quality; no human rating for this packet at registration.",
+    "criteria": {
+      "intelligibility": "not_assessed",
+      "voice_or_instruction": "not_assessed",
+      "artifacts": "not_assessed",
+      "final_tail": "not_assessed",
+      "sequential_contamination": "not_assessed"
+    },
+    "notes": "Identity, size, duration, observed EOS and teacher likelihood do not supply a speech-quality or voice-stability verdict. Do not transfer earlier teacher or fixed-c0 listening."
+  },
+  "release_status": "blocked",
+  "case_result": {
+    "status": "not_assessed",
+    "reason": "The four-state development comparison completed with exact restore and repeated Base. Neither a release restart nor an independent held-out qualification was performed."
+  },
+  "listening_result": {
+    "status": "not_assessed",
+    "reason": "No human verdict for the exact 14 generated paired WAVs; the other file is the original reference."
+  },
+  "release_disposition": {
+    "status": "blocked",
+    "reason": "Research-only finite BF16 interventions. No qualified model or held-out listening, no export/merge; R1 remains NO-GO."
+  },
+  "related_reports": [
+    "docs/reports/astra-codebook-materialized-cmp50hx-20261203.md",
+    "docs/reports/astra-codebook-materialized-cmp50hx-20261203-measurements.json",
+    "docs/reports/astra-codebook-fit-cmp50hx-20261203.json"
+  ],
+  "notes": "Window 2 only. The 28 free trajectories are distinct from the fixed-history comparison. Postflight verified 55 trajectories, 220 payload bindings and 1689 raw EOS rows. Final state matched 196 Base target and 284 non-target tensors. See the measurement table for actual-versus-predicted gains, rank/norm controls and failed short-case constraints. The sampled finite mark gain for мука́ reversed relative to its fitted prediction, and the selected Ладно. c0 NLL loss exceeded the predefined slack on both sampled and full histories. All 18 bound protocol and source files matched the execution commit."
+}

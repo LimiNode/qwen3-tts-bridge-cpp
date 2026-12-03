@@ -23,8 +23,15 @@ def audit(campaign: Path, *, listening: Path | None = None) -> dict:
         or not result["base_restored"]
     ):
         raise ValueError("incomplete or unrestored window is not a qualified campaign")
-    block = result.get("codebooks", result.get("codebook_followup"))
-    if not block or block["status"] != "pass" or not block["hooks_and_flags_restored"]:
+    block = (
+        result.get("codebooks")
+        or result.get("codebook_followup")
+        or result.get("codebook_dynamic")
+    )
+    restored = (
+        "restored" if "codebook_dynamic" in result else "hooks_and_flags_restored"
+    )
+    if not block or block["status"] != "pass" or not block[restored]:
         raise ValueError("missing qualified derivatives or interventions")
     # Bind each trace to the saved result, not just its payloads to the trace.
     # This includes the reused no-op teacher rows from the earlier window.

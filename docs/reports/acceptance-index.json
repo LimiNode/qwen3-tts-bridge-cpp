@@ -3,6 +3,14 @@
   "generated_at": "2026-12-03",
   "canonical_receipts": [
     {
+      "acceptance_id": "astra-codebook-materialized-cmp50hx-20261203",
+      "receipt": "docs/reports/astra-codebook-materialized-cmp50hx-20261203.json",
+      "model_family": "other",
+      "backend": "upstream",
+      "human_listening": "not_run",
+      "release_status": "blocked"
+    },
+    {
       "acceptance_id": "astra-codebook-fit-cmp50hx-20261203",
       "receipt": "docs/reports/astra-codebook-fit-cmp50hx-20261203.json",
       "model_family": "other",
