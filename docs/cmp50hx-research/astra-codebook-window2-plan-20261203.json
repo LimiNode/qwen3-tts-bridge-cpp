@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "stage1_directory": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/campaign",
+  "stage1_results_sha256": "108d969c29a8fc001fee0c7d5eab22c5571f15572e36553f6ab0ee0de28a0ac5",
+  "history_directory": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign",
+  "history_results_sha256": "88f53ade274c2c2552908ee93dde3812306040318bf904fc5538fe5d332b216c",
+  "artifact_manifest": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/artifact-manifest-001.json",
+  "artifact_manifest_sha256": "d3f73e86b4585a123b8c6dae3b57250c8ed71db8422146f0c9b49500e9b19e3e",
+  "model_identities_sha256": "7a960e9647910ce4d848f871646ed5496dada8de28bb450c7cdabcb04b6520c1",
+  "cases": [
+    "ru-no",
+    "ru-ladno"
+  ],
+  "case_seeds": {
+    "ru-no": 64,
+    "ru-ladno": 2027
+  },
+  "frames": {
+    "ru-no": 3,
+    "ru-ladno": 2
+  },
+  "base_frames": {
+    "ru-no": 11,
+    "ru-ladno": 12
+  },
+  "limits": {
+    "seconds": 1800,
+    "soft_stop_seconds": 1620,
+    "gpu": "CMP 50HX",
+    "resident_model_processes": 1,
+    "max_vram_bytes": 19327352832,
+    "max_rss_bytes": 25769803776,
+    "max_output_bytes": 1073741824,
+    "min_free_disk_bytes": 2147483648,
+    "min_commit_headroom_bytes": 8589934592
+  },
+  "development_manifest": "docs/cmp50hx-research/astra-lora-refinement-development-20261201.json",
+  "development_manifest_sha256": "ea99ba0df37886460723587d66069eaa2bcebb90929c5a47c2c8b1839ae2b485",
+  "campaign": "all-codebooks-followup-v1",
+  "states": [],
+  "active_targets": {},
+  "development_cases": [],
+  "codebooks": {
+    "anchors": [
+      "base",
+      "beta035"
+    ],
+    "continued_decisions": [
+      0,
+      1,
+      2
+    ],
+    "gradient_layers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "gradient_projections": [
+      "self_attn.o_proj"
+    ],
+    "parity_max_abs_logit": 0.5,
+    "parity_max_abs_target_logprob": 0.25,
+    "stress_gradient_offsets_from_end": [
+      8,
+      5,
+      2
+    ],
+    "stress_donors": {
+      "ru-muka-acute": {
+        "directory": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-beta035-ru-muka-acute",
+        "trace_sha256": "59562bbefc1ab8bfdf3c0c0a23ed7e231451684f31a42956f9818540d7ba99f1",
+        "codes_sha256": "13836df7381b971c67ea80c7d151592e59b7bcfd30375c7c8c01d6b8d7e84370"
+      },
+      "ru-muka-final": {
+        "directory": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-beta035-ru-muka-final",
+        "trace_sha256": "0959c05d63064a52e3ab9e6d4c44a9ef3ef725b9e9002d385eade12928dc5cc1",
+        "codes_sha256": "e9424e978ebf00574d933fd0af3e80ae168295b2aa8016f7db0565c159875359"
+      }
+    }
+  },
+  "question": "Does sparse BF16 correction improve speech/stress versus beta=.35, its reverse and a realized-norm rank-matched design control?",
+  "scope": "Development only. No exports, held-out or automatic speech verdict.",
+  "stop_conditions": [
+    "Stop on identity, qualified-history, score or restore mismatch, degenerate directions or failed finite difference; enforce resource caps. No admitted direction ends this selection branch."
+  ],
+  "listening": "No inferred rating for new generations; original archived human assessments apply only to exact original bytes.",
+  "codebook_followup": {
+    "window1": {
+      "path": ".tmp/base-acceptance/astra-codebooks-cmp50hx-20261203/run-001/campaign/results.json",
+      "sha256": "8d42ed39a00b3e2bcb9d3807891a73e249b5f7175bdda592a3534e933dbd4d2b"
+    },
+    "window2": null,
+    "settings": {
+      "anchor": 0.35,
+      "step": 0.15,
+      "abs_gradient_floor": 1e-8,
+      "short_decisions": [
+        0,
+        1,
+        2
+      ],
+      "stress_sub_weight": 0.3,
+      "materialized_states": [
+        "no-op",
+        "selected",
+        "reverse",
+        "matched-random"
+      ],
+      "control_seed": 260312,
+      "realized_norm_rtol": 0.03,
+      "random_control": "signed row/column permutations; same rank and proportional spectrum before BF16, realized norm matched per matrix",
+      "optimization": {
+        "grid": [
+          -0.15,
+          -0.1,
+          -0.05,
+          0.05,
+          0.1,
+          0.15
+        ],
+        "informative_columns": 16,
+        "max_active": 3,
+        "l1_radius": 0.25,
+        "l2_penalty_nats": 0.04,
+        "short_case_slack_nats": {
+          "continuation_or_ending": 0.01,
+          "coarse_or_residual": 0.015
+        },
+        "maximize": "min(mark gains) + .25*mean(mark gains) - .04*sum(x^2)",
+        "spectral": "same solver on all 16 directions of at most one tensor"
+      },
+      "max_spectral_matrices": 1,
+      "spectral_rank": 16,
+      "free_cases": [
+        "ru-no",
+        "ru-ladno",
+        "ru-muka-acute",
+        "ru-muka-final",
+        "ru-stress-contrast",
+        "ru-plachu-final",
+        "ru-natural-ending"
+      ],
+      "development_free_seed": 72,
+      "validation_case": "ru-plachu-final",
+      "validation_seed": 65,
+      "validation_trace_sha256": "2ec0df36c17f3259127e98f19e7cac464f77d3f57dfdd02b908641dd6523526f",
+      "validation_codes_sha256": "d683f23cfac6460f53ee7034f941269d8bf96378eaa9a255f07a88667422fec1",
+      "constraints": [
+        "two case-wise audio NLL gains",
+        "two case-wise residual NLL gains",
+        "per-case continuation NLL",
+        "per-case natural EOS NLL",
+        "two wrong-minus-correct marked-audio margin gains"
+      ],
+      "rank": "bounded optimization; strict single-gate Pareto reported separately",
+      "fallback": "largest min opposing normalized speech/stress slope, then name",
+      "speech_quality": "not_assessed"
+    },
+    "mode": "materialize"
+  }
+}
