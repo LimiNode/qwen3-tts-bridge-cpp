@@ -1,0 +1,104 @@
+{
+  "report_kind": "scoped_human_listening_observations",
+  "recorded_at": "2026-12-03",
+  "observer": "user",
+  "generation_commit": "91c10a26cd0eabf635b428d727ff090dd5a204ff",
+  "canonical_receipt": "docs/reports/astra-codebook-cpu-20261203.json",
+  "scope": "Four requested paired samples 03/04 and 07/08 only. The wording 'all intelligible and similar to the reference' is applied to those pairs; no separate new rating is inferred for reference00 or original/redecode controls01/02/05/06.",
+  "original_user_observation": "Они звучат +\\- одинаково. Все разборчиво и похоже на референс. Ну м.б. 03 и 08 ближе, но это плохо слышно на таких коротких фаразах.",
+  "summary": {
+    "intelligibility": "pass_for_four_paired_tracks",
+    "reference_voice_similarity": "pass_for_four_paired_tracks",
+    "paired_difference": "approximately alike; no clear perceptual deterioration reported",
+    "weak_preference": {
+      "files": [
+        "03-ru-no-base-hidden.wav",
+        "08-ru-ladno-ru-hidden.wav"
+      ],
+      "dimension": "possibly closer to reference",
+      "certainty": "tentative; user explicitly notes short phrases make this difficult to judge",
+      "systematic_winner": "none; weak preference names different hidden-source conditions in the two pairs"
+    },
+    "other_packet_members": "not separately newly assessed",
+    "overall_scope": "partial_pass; no complete quality or release qualification"
+  },
+  "interpretation": "The measured conditional KL and changed residual IDs did not translate into a clear reported intelligibility or reference-voice loss in this fixed-c0/healthy-Base-history CPU experiment. This weakens the claim that replacing only hidden conditioning is sufficient to cause those perceptual defects in these conditions. It does not establish perceptual equivalence or rule out hidden/Predictor contributions during fully free BF16 generation, autoregressive feedback, other code histories or other texts. No improved weight candidate, restored EOS, stress retention or release acceptance follows.",
+  "artifact_verification": {
+    "canonical_payload_bindings_rehashed": 13,
+    "acoustic_manifest_files_rehashed": 22,
+    "all_unchanged": true,
+    "packet_manifest": {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/manifest.json",
+      "bytes": 4565,
+      "sha256": "21b8c1c18831109a959592481eec8fb3e78e934266c92ad7e940f9132197bbc3",
+      "kind": "manifest"
+    },
+    "preservation": "Frozen generation-time not_assessed fields, codes, PCM, WAV and numeric results remain unchanged; current tracked report and receipt own the later human observation."
+  },
+  "files": [
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/listening-fixed-c0/03-ru-no-base-hidden.wav",
+      "bytes": 42232,
+      "sha256": "3683c070ecee44776ae2d8e6b2926f53c3d33023344e65c8d05151786c034380",
+      "expected_text": "Нет.",
+      "talker_hidden_source": "base",
+      "criteria": {
+        "intelligibility": "pass",
+        "reference_voice_similarity": "pass",
+        "exact_text_completeness": "not_assessed",
+        "artifacts": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "scope": "User's group verdict on the two specifically requested pairs; short phrases limit strength of voice comparison."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/listening-fixed-c0/04-ru-no-ru-hidden.wav",
+      "bytes": 42232,
+      "sha256": "c7f6102c63dc19166ad37f513a582dd3779fec86b1646581bf6a221b70d6cb78",
+      "expected_text": "Нет.",
+      "talker_hidden_source": "ru-stress",
+      "criteria": {
+        "intelligibility": "pass",
+        "reference_voice_similarity": "pass",
+        "exact_text_completeness": "not_assessed",
+        "artifacts": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "scope": "User's group verdict on the two specifically requested pairs; short phrases limit strength of voice comparison."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/listening-fixed-c0/07-ru-ladno-base-hidden.wav",
+      "bytes": 46068,
+      "sha256": "48304200fd01a78b689640f06fab04d6b1356c6540c0c7bc0e49fa3d162e07ab",
+      "expected_text": "Ладно.",
+      "talker_hidden_source": "base",
+      "criteria": {
+        "intelligibility": "pass",
+        "reference_voice_similarity": "pass",
+        "exact_text_completeness": "not_assessed",
+        "artifacts": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "scope": "User's group verdict on the two specifically requested pairs; short phrases limit strength of voice comparison."
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/listening-fixed-c0/08-ru-ladno-ru-hidden.wav",
+      "bytes": 46068,
+      "sha256": "427d9c2337471e27d7de38d9e89b9ae17ef413355cca9093ed5bd3661299ac16",
+      "expected_text": "Ладно.",
+      "talker_hidden_source": "ru-stress",
+      "criteria": {
+        "intelligibility": "pass",
+        "reference_voice_similarity": "pass",
+        "exact_text_completeness": "not_assessed",
+        "artifacts": "not_assessed",
+        "final_tail": "not_assessed",
+        "sequential_contamination": "not_assessed"
+      },
+      "scope": "User's group verdict on the two specifically requested pairs; short phrases limit strength of voice comparison."
+    }
+  ]
+}

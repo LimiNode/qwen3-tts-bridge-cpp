@@ -10,6 +10,16 @@ The [method audit](../reports/astra-codebook-method-audit-20261203.md)
 checks the prior signed gradients and the training recipes. Paired fixed-c0
 WAVs are diagnostics, not a corrective model. The new CPU study does not
 supersede the prior free-speech listening failures.
+Subsequent [human assessment](../reports/astra-codebook-listening-20261203.json)
+finds all four requested samples03/04/07/08 intelligible and similar to the
+reference, approximately alike. A tentative preference for03 and08 is weak
+on these short phrases and favours different conditions, not one anchor.
+No clear acoustic degradation was reported despite numerical divergence.
+This limits a sufficient-cause claim for the isolated hidden swap under
+healthy fixed Base c0/history, not the role of Predictor in unrestricted
+generation. Other packet controls and dedicated tails/artifact/isolation
+criteria have no separate new rating. Current human_listening=partial_pass;
+aggregate qualification stays not_assessed and release blocked. No GPU rerun.
 
 December 2 subsequent window: [real materialized projection interventions](../reports/astra-targeted-interventions-cmp50hx-20261202.md)
 completed all six frozen states in22m32.687s, including CUDA preflight.

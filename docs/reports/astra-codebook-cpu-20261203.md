@@ -3,7 +3,10 @@
 Independent research from PR #339 at `212eafa1`. No corrective weight
 configuration is qualified. This CPU result uses real Predictor weights,
 saved Talker states and matched codec histories. It is not a GPU repeat,
-a free synthesis test or a listening verdict. **R1 NO-GO.**
+a free synthesis test or a model qualification. Subsequent
+[human listening](astra-codebook-listening-20261203.json) confirms intelligibility
+and reference-voice similarity in the four paired samples, with no clear
+perceptual deterioration. **R1 NO-GO.**
 
 Read alongside the [independent method audit](astra-codebook-method-audit-20261203.md),
 [spectral BF16 measurement](astra-codebook-spectral-cpu-20261203.json) and
@@ -67,7 +70,29 @@ control is **not** PCM-exact to the original CMP output: correlations are
 .9853/.9784 respectively. Codec computation and reference encoding were
 performed on CPU. Reference prepending and proportional trimming follow
 pinned Qwen; there is no additional fade, normalization or postprocessing.
-No new human verdict or objective voice-identity score at publication.
+The original publication had no human verdict. Subsequent user listening
+for the requested pairs03/04 and07/08 reports all four intelligible and
+similar to the reference, sounding approximately alike. A possible preference
+for03 (Base hidden, Нет.) and08 (RU hidden, Ладно.) is explicitly uncertain
+because the phrases are so short. There is no consistent preference for
+Base or RU, no equivalence test and no separate new rating of00/01/02/05/06
+or dedicated full-text/artifact/tail/isolation criteria. The current
+[scoped report](astra-codebook-listening-20261203.json) binds the exact WAVs;
+the canonical receipt now records partial_pass, not overall qualification.
+
+The hidden swap's changed residual IDs and measured KL did **not** produce
+a clear reported intelligibility or reference-voice loss in this controlled
+setting. This weakens a sufficient-cause explanation based on that swap
+alone under healthy Base c0/history. It does not exclude contributions
+during fully free generation: coarse codes, Talker feedback, histories,
+runtime precision and stopping were constrained here. Neither a speech
+repair nor restoration of natural EOS is demonstrated. Previous free-RU
+listening failures remain valid for their own artifacts.
+
+All13 canonical payload bindings and22 acoustic-manifest files were rehashed
+unchanged when recording listening. No new synthesis, GPU, DSP or numerical
+evidence change. Frozen local not_assessed fields remain generation-time
+snapshots; the tracked listening report owns the current human observations.
 
 ## Reproducibility and scope
 
