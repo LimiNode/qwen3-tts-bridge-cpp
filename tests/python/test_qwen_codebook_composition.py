@@ -216,7 +216,7 @@ class FollowupTests(unittest.TestCase):
         return self.follow.select(diagnostics)
 
     def test_spectral_margins_and_selected_direction_reach_real_bf16_edits(self):
-        import numpy as np
+        import numpy as np  # type: ignore[import-not-found]  # research runtime only
 
         assert torch is not None
         screen = self.spectral()
