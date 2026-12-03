@@ -169,6 +169,8 @@ def completion_status(result: dict[str, Any]) -> str:
     if ("targeted_interventions" in result
             and result["targeted_interventions"].get("status") != "pass"):
         return "incomplete_targeted_interventions"
+    if "codebooks" in result and result["codebooks"].get("status") != "pass":
+        return "incomplete_codebook_diagnostics"
     counts = result.get("expected_counts", {"free": 8, "forced": 16})
     if (
         not counts
@@ -339,6 +341,7 @@ def main() -> None:
             "selective-refinement-v1": "qwen_lora_refinement.py",
             "attention-localization-v1": "qwen_attention_localization.py",
             "targeted-interventions-v1": "qwen_targeted_interventions.py",
+            "all-codebooks-v1": "qwen_codebook_campaign.py",
         }.get(plan.get("campaign"))
         refinement = load_script(helper_name) if helper_name else None
         cases = (
@@ -354,6 +357,14 @@ def main() -> None:
                 Path(__file__).parents[1] / plan["development_manifest"]
             )
         paired_controls = {}
+        if plan.get("campaign") == "all-codebooks-v1":
+            result["codebooks"] = {"status": "not_run"}
+            result["scripts"].extend(
+                runner.artifact(Path(__file__).with_name(name)) for name in (
+                    "research_qwen_gradients.py", "qwen_predictor_probe.py",
+                    "qwen_gradient_qualification.py", "qwen_lora_refinement.py",
+                )
+            )
         if plan.get("campaign") == "attention-localization-v1":
             assert refinement is not None
             paired_controls = refinement.verify_controls(plan, root, sha256_file)
@@ -559,6 +570,17 @@ def main() -> None:
                 break
         pilot.restore_and_verify()
         result["base_restored"] = True
+        if plan.get("campaign") == "all-codebooks-v1":
+            assert refinement is not None
+            result["codebooks"] = refinement.run_campaign(
+                root=root, tts=tts, pilot=pilot, runner=runner, early=early,
+                legacy=sys.modules[__name__], prompt=prompt, cases=cases,
+                generation=original["generation"], histories=histories,
+                controls=controls, configs=configs, identities=identities,
+                plan=plan, output=output / "codebooks",
+                deadline=started + plan["limits"]["soft_stop_seconds"],
+            )
+            runner.write_json(output / "results.json", result)
         if plan.get("campaign") == "targeted-interventions-v1":
             assert refinement is not None
             result["targeted_interventions"] = refinement.run_interventions(
