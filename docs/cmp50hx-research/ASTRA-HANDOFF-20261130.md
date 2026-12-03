@@ -3,6 +3,14 @@
 Status: research-only evidence and tools; no production defaults, model pins, ABI,
 QTB protocol, or release disposition are changed by this handoff.
 
+December 3 independent follow-up: the [matched-codebook study](../reports/astra-codebook-cpu-20261203.md)
+isolates the effect of archived Talker conditioning on the real frozen
+Predictor. Hybrid A/B reverse order on c0 vs residual-book KL at onset.
+The [method audit](../reports/astra-codebook-method-audit-20261203.md)
+checks the prior signed gradients and the training recipes. Paired fixed-c0
+WAVs are diagnostics, not a corrective model. The new CPU study does not
+supersede the prior free-speech listening failures.
+
 December 2 subsequent window: [real materialized projection interventions](../reports/astra-targeted-interventions-cmp50hx-20261202.md)
 completed all six frozen states in22m32.687s, including CUDA preflight.
 Exact Base replacements of L1 Attention O and MLP gate, their pair, one

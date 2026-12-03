@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-03",
+  "scope": "Static CPU qualification of three existing BF16 weights only. No synthesis, listening, candidate selection, model export or release verdict.",
+  "inputs": {
+    "reviewed_commit": "212eafa1a593dff883bf717b3e01c1bda547f721",
+    "qualification_source_sha256": "644e8cf7eae95ec6718da7412704d756623c75b99a872b8dfef73f3b152032f1",
+    "candidate_file_snapshot_sha256_before_run": "e1be1c666ada7d1568f328f666788b8279aafcacf8caa9690ff41f7ad45b61a5",
+    "exact_cpu_repetition": "All three target records, including floats, matched on repetition. Function syntax tree SHA-256 (Python 3.11 ast.dump, include_attributes=False, UTF-8) was checked before and after the repetition.",
+    "spectral_basis_ast_sha256": "9f83404cb39405d219a2de41b56ec3f5403c70f0af3dc4cd589939f60b5986ce",
+    "materialize_ast_sha256": "4901295ee3908315241c2ac3fd189fcb69f3dddd5324cdd209dcf06ab8533e52",
+    "adapter": "702338d0e81ef8d04715ebd19ebe5eaf43b83446c04ee37f1a9108a9235f2b99",
+    "inventory": "f9723e464c6c6abc145cb982575f63b2fd0a2e3a4eeab1cbc8daafd781dfa2eb",
+    "base_manifest": "7a960e9647910ce4d848f871646ed5496dada8de28bb450c7cdabcb04b6520c1"
+  },
+  "protocol": {
+    "layers": [
+      1,
+      14,
+      27
+    ],
+    "projection": "self_attn.o_proj.weight",
+    "device": "CPU",
+    "threads": {
+      "OMP_NUM_THREADS": 2,
+      "MKL_NUM_THREADS": 2
+    },
+    "dtype": "Base BF16; FP64 reduced QR / rank-core SVD; FP32 factors and materialization with one final BF16 cast.",
+    "alternatives": "Top, second, reverse-top. Equal continuous target norm = 0.10 * scaled sigma[1]; no matching assertion for realized quantized norms.",
+    "anchor": "W(.35) = BF16(Wbase.float() + ((B.float() @ A.float()) * (alpha/r)) * .35)."
+  },
+  "targets": {
+    "talker.model.layers.1.self_attn.o_proj.weight": {
+      "shape": [
+        2048,
+        2048
+      ],
+      "rank_at_fp32_resolution": 16,
+      "top_two_singular_values_scaled": [
+        0.3260946273803711,
+        0.16222307085990906
+      ],
+      "reconstruction_relative_frobenius": 1.1032149416223547e-7,
+      "left_right_relative_residuals": [
+        1.1052432569158555e-7,
+        9.671797585042441e-8
+      ],
+      "anchor_tensor_exact": true,
+      "alternatives": {
+        "top": {
+          "index": 0,
+          "coefficient_change": 0.04974723928707211,
+          "fp32_design_norm": 0.016222307458519936,
+          "bf16_realized_norm": 0.04040328785777092,
+          "cosine_realized_vs_requested": 0.40809533014311555,
+          "elements_changed_vs_anchor": 672381
+        },
+        "second": {
+          "index": 1,
+          "coefficient_change": 0.10000000229639981,
+          "fp32_design_norm": 0.016222307458519936,
+          "bf16_realized_norm": 0.0391017347574234,
+          "cosine_realized_vs_requested": 0.4200007676937411,
+          "elements_changed_vs_anchor": 670173
+        },
+        "reverse": {
+          "index": 0,
+          "coefficient_change": -0.04974723928707211,
+          "fp32_design_norm": 0.016222307458519936,
+          "bf16_realized_norm": 0.040264662355184555,
+          "cosine_realized_vs_requested": 0.4116969398851612,
+          "elements_changed_vs_anchor": 673407
+        }
+      }
+    },
+    "talker.model.layers.14.self_attn.o_proj.weight": {
+      "shape": [
+        2048,
+        2048
+      ],
+      "rank_at_fp32_resolution": 16,
+      "top_two_singular_values_scaled": [
+        0.32583537697792053,
+        0.16141922771930695
+      ],
+      "reconstruction_relative_frobenius": 1.0690448704053779e-7,
+      "left_right_relative_residuals": [
+        1.0921300486188557e-7,
+        9.440692849693733e-8
+      ],
+      "anchor_tensor_exact": true,
+      "alternatives": {
+        "top": {
+          "index": 0,
+          "coefficient_change": 0.049540118369508855,
+          "fp32_design_norm": 0.016141923144459724,
+          "bf16_realized_norm": 0.037865541875362396,
+          "cosine_realized_vs_requested": 0.42929319281149064,
+          "elements_changed_vs_anchor": 681163
+        },
+        "second": {
+          "index": 1,
+          "coefficient_change": 0.10000000230783554,
+          "fp32_design_norm": 0.016141923144459724,
+          "bf16_realized_norm": 0.03796220198273659,
+          "cosine_realized_vs_requested": 0.4270554554126474,
+          "elements_changed_vs_anchor": 689901
+        },
+        "reverse": {
+          "index": 0,
+          "coefficient_change": -0.049540118369508855,
+          "fp32_design_norm": 0.016141923144459724,
+          "bf16_realized_norm": 0.03791514411568642,
+          "cosine_realized_vs_requested": 0.4295102252994382,
+          "elements_changed_vs_anchor": 681054
+        }
+      }
+    },
+    "talker.model.layers.27.self_attn.o_proj.weight": {
+      "shape": [
+        2048,
+        2048
+      ],
+      "rank_at_fp32_resolution": 16,
+      "top_two_singular_values_scaled": [
+        0.254440039396286,
+        0.1509684920310974
+      ],
+      "reconstruction_relative_frobenius": 1.0713795717265384e-7,
+      "left_right_relative_residuals": [
+        1.0838086694775484e-7,
+        9.427659364291685e-8
+      ],
+      "anchor_tensor_exact": true,
+      "alternatives": {
+        "top": {
+          "index": 0,
+          "coefficient_change": 0.059333624525934776,
+          "fp32_design_norm": 0.015096849761903286,
+          "bf16_realized_norm": 0.036649126559495926,
+          "cosine_realized_vs_requested": 0.4147844937225929,
+          "elements_changed_vs_anchor": 685536
+        },
+        "second": {
+          "index": 1,
+          "coefficient_change": 0.10000000370139184,
+          "fp32_design_norm": 0.015096849761903286,
+          "bf16_realized_norm": 0.03588855639100075,
+          "cosine_realized_vs_requested": 0.4213714563363056,
+          "elements_changed_vs_anchor": 684144
+        },
+        "reverse": {
+          "index": 0,
+          "coefficient_change": -0.059333624525934776,
+          "fp32_design_norm": 0.015096849761903286,
+          "bf16_realized_norm": 0.036437224596738815,
+          "cosine_realized_vs_requested": 0.4201274754017599,
+          "elements_changed_vs_anchor": 686048
+        }
+      }
+    }
+  }
+}

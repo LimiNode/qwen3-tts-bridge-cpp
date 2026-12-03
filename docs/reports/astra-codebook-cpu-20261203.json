@@ -1,0 +1,204 @@
+{
+  "schema_version": 2,
+  "acceptance_id": "astra-codebook-cpu-20261203",
+  "recorded_at": "2026-12-03",
+  "model_family": "other",
+  "backend": "upstream",
+  "bridge_commit": "91c10a26cd0eabf635b428d727ff090dd5a204ff",
+  "model_revision": "Pinned 1.7B Base 38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c; archived RU 9742ba7f6ca86732875c4a910f8f60988183c525c84e99dd724f02424ee88fe0 and CF 3bd0eb6fe97120d8039a138032f72d238f366f57392a6f99a849103c3839f51b. Predictor and c0 embedding checked tensorwise across states; no edited checkpoint emitted.",
+  "runtime_revision": {
+    "python": "3.11.9",
+    "torch": "2.10.0+cu128, CPU only",
+    "qwen_tts": "0.0.4",
+    "transformers": "4.57.3",
+    "modeling_qwen3_tts_sha256": "9c5b54d9435604c6cbfda0fbbaeb77d4c959b0f95592b00f40c507f5364ede38",
+    "scope": "Four CPU threads on Windows; FP32 eager. Archived hidden and weights BF16. Code commit reproduced all numerical rows and acoustic manifest after the initial execution."
+  },
+  "input_identity": {
+    "status": "recorded",
+    "source": "Inputs from the source-bound stage1 corpus and hybrid manifests. Only Нет. seed64 and Ладно. seed2027; original aligned ICL, ref WAV SHA-256 90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1.",
+    "corpus_sha256": "5db3566d3d7be68336347513a85e3c54050525added4afd5d4bf0874e06a503f"
+  },
+  "hardware": {
+    "gpu": "CPU only: Intel Xeon E5-2696 v3. CMP 50HX produced the historical input traces; was not used for this new study.",
+    "compute_capability": "not applicable for this CPU run",
+    "driver": "not used",
+    "cuda": "hidden with CUDA_VISIBLE_DEVICES=-1",
+    "gpu_uuid_status": "unavailable",
+    "gpu_uuid_reason": "hardware_not_exposed"
+  },
+  "artifact_root": ".tmp/base-acceptance/astra-codebook-cpu-20261203",
+  "artifacts": [
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-001/archived-predictor.json",
+      "bytes": 90701,
+      "sha256": "294b74aebabc3f7f8826937a021efef0eb4de5275848b6dc9b96b8de9d37a28a",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Verified against the primary workspace payload."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/manifest.json",
+      "bytes": 4565,
+      "sha256": "21b8c1c18831109a959592481eec8fb3e78e934266c92ad7e940f9132197bbc3",
+      "kind": "manifest",
+      "availability": {
+        "status": "local",
+        "reason": "Verified against the primary workspace payload."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-003/archived-predictor.json",
+      "bytes": 90692,
+      "sha256": "e6cf5f8ba746ada215419c7a1251f8b51edac5ebaae922302f979ed000f0e00c",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Verified against the primary workspace payload."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-004/manifest.json",
+      "bytes": 4565,
+      "sha256": "21b8c1c18831109a959592481eec8fb3e78e934266c92ad7e940f9132197bbc3",
+      "kind": "manifest",
+      "availability": {
+        "status": "local",
+        "reason": "Verified against the primary workspace payload."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/listening-fixed-c0/00-reference.wav",
+      "bytes": 844844,
+      "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Verified against the primary workspace payload."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/listening-fixed-c0/01-ru-no-original.wav",
+      "bytes": 42232,
+      "sha256": "056828653413cbff46e655fff6a86368a2443538d9b4bfb90b451b25070c58ed",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Verified against the primary workspace payload."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/listening-fixed-c0/02-ru-no-same-codes-decode.wav",
+      "bytes": 42232,
+      "sha256": "97a7e6ed63240297325fe0f6d4b5f83e05d088017724a9ecf698b23b1f38c2ef",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Verified against the primary workspace payload."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/listening-fixed-c0/03-ru-no-base-hidden.wav",
+      "bytes": 42232,
+      "sha256": "3683c070ecee44776ae2d8e6b2926f53c3d33023344e65c8d05151786c034380",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Verified against the primary workspace payload."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/listening-fixed-c0/04-ru-no-ru-hidden.wav",
+      "bytes": 42232,
+      "sha256": "c7f6102c63dc19166ad37f513a582dd3779fec86b1646581bf6a221b70d6cb78",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Verified against the primary workspace payload."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/listening-fixed-c0/05-ru-ladno-original.wav",
+      "bytes": 46068,
+      "sha256": "02ea5d52a56f602d43764c4e0df59b77873c7f6f4dc971ff4735f39b79a38086",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Verified against the primary workspace payload."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/listening-fixed-c0/06-ru-ladno-same-codes-decode.wav",
+      "bytes": 46068,
+      "sha256": "b3a281699d7741c46c9b1df3848d43223046ceb55a13659c5489891440f07942",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Verified against the primary workspace payload."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/listening-fixed-c0/07-ru-ladno-base-hidden.wav",
+      "bytes": 46068,
+      "sha256": "48304200fd01a78b689640f06fab04d6b1356c6540c0c7bc0e49fa3d162e07ab",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Verified against the primary workspace payload."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-codebook-cpu-20261203/run-002/listening-fixed-c0/08-ru-ladno-ru-hidden.wav",
+      "bytes": 46068,
+      "sha256": "427d9c2337471e27d7de38d9e89b9ae17ef413355cca9093ed5bd3661299ac16",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Verified against the primary workspace payload."
+      }
+    }
+  ],
+  "mechanical": {
+    "model_load": "pass",
+    "pcm": "pass",
+    "natural_eos": "not_run",
+    "persistent_repeat": "pass",
+    "restart": "not_run"
+  },
+  "human_listening": {
+    "status": "not_run",
+    "observer": "none",
+    "recorded_at": "2026-12-03",
+    "scope": "No new rating for the CPU paired render. Historical listening observations apply only to their source artifacts.",
+    "criteria": {
+      "intelligibility": "not_assessed",
+      "voice_or_instruction": "not_assessed",
+      "artifacts": "not_assessed",
+      "final_tail": "not_assessed",
+      "sequential_contamination": "not_assessed"
+    },
+    "notes": "These are forced-c0 diagnostic samples, not unrestricted voice clone synthesis."
+  },
+  "release_status": "blocked",
+  "case_result": {
+    "status": "not_assessed",
+    "reason": "The matched numerical experiment and the controlled CPU render completed; this was not a restart or free-generation qualification. Repetition in a second process is a reproducibility check only."
+  },
+  "listening_result": {
+    "status": "not_assessed",
+    "reason": "The matched diagnostic packet is available; no new human assessment is recorded."
+  },
+  "release_disposition": {
+    "status": "blocked",
+    "reason": "No qualified correction and no held-out or production evaluation. R1 NO-GO."
+  },
+  "related_reports": [
+    "docs/reports/astra-codebook-cpu-20261203.md",
+    "docs/reports/astra-codebook-method-audit-20261203.md",
+    "docs/reports/astra-codebook-spectral-cpu-20261203.json",
+    "docs/reports/astra-targeted-interventions-cmp50hx-20261202.json"
+  ],
+  "notes": "32 matched cells / 140 frames / 2100 residual predictions / 172 Talker rows. All 22 acoustic packet artifacts repeated byte-for-byte; all numerical rows repeated exactly. No new GPU experiment in this receipt; no prior failure is superseded."
+}
