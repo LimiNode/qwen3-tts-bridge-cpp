@@ -52,19 +52,15 @@
     ],
     "gradient_layers": [
       0,
-      1,
-      7,
-      14,
-      21,
-      27
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
+      14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27
     ],
     "gradient_projections": [
-      "self_attn.o_proj",
-      "mlp.gate_proj"
+      "self_attn.o_proj"
     ],
     "parity_max_abs_logit": 0.5,
     "parity_max_abs_target_logprob": 0.25,
-    "stress_gradient_from_end": 5,
+    "stress_gradient_offsets_from_end": [8, 5, 2],
     "stress_donors": {
       "ru-muka-acute": {
         "directory": ".tmp/base-acceptance/astra-lora-refinement-cmp50hx-20261201/run-001/campaign/development-beta035-ru-muka-acute",
@@ -79,7 +75,7 @@
     }
   },
   "question": "Do signed local gates near materialized beta=.35 distinguish stress-mark benefit from short-speech cost across Talker and frozen Predictor?",
-  "scope": "Research only. Base first-book and residual NLL/conditional KL are diagnostic teachers on unmarked healthy histories, not acoustic targets for stress. Compare right/wrong marks on identical listener-qualified audio in both directions. No held-out use, no release verdict.",
+  "scope": "Research only. Jointly rank the O matrix in every Talker layer (28 of 196 LoRA targets; this does not rank whole layers). Prior O edits changed both EOS and audio scores. Sampling one projection family avoids 196 dynamic branches per decoder step. Base first-book and residual NLL/conditional KL are diagnostic teachers on unmarked healthy histories, not acoustic targets for stress. Both synthetic beta=.35 teacher sentences end with the marked word. Compare right/wrong marks on the same full audio; use tail offsets 8/5/2 as a bounded spread, not a phoneme alignment. Retain all-frame losses, signed per-position Jacobians and their pairwise rank correlation. No held-out use, no release verdict.",
   "stop_conditions": [
     "Stop on source, prompt, frame or tensor identity mismatch; incorrect teacher shift, failed detached/gradient forward or Predictor parity; failed historical repeat or restoration; nonfinite results; resource cap/soft deadline. Never count truncated cases as complete."
   ],

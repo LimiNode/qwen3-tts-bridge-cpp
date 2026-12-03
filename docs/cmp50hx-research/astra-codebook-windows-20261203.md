@@ -12,26 +12,35 @@ CPU results](../reports/astra-codebook-cpu-20261203.md) first.
    holding the entire audio fixed while swapping just the mark. Report
    continuing-frame c0 NLL, residual NLL/conditional KL, end EOS and
    signed gradients. Do not select by EOS or frame count alone.
-   The initial screen is 12 gates (O and gate projections at layers
-   0/1/7/14/21/27), **not** all 196. Stress metrics cover full words;
-   stress derivatives use one decision five frames from the end, not a
-   verified phoneme boundary. An exploratory finite difference is not a
-   guarantee of ranking accuracy at all gates.
-2. **Select or stop.** Freeze the next plan against the *completed*
-   window 1 receipt. Require a signed move to protect both short texts'
-   coarse and residual NLL, pooled continuation, natural ending, and the
-   wrong-minus-correct mark margin for each donor. Rank eligible moves by
-   worst then mean normalized gain. If no scalar qualifies, test the 16
-   singular directions of **one** matrix only if it exhibits a speech/mark
-   trade-off. Stop if none warrants testing. No search of 3,136 directions.
-3. **Test realized weights.** Only for an admitted scalar or direction:
-   compare β=.35 no-op, +/− signed step and a same-tensor realized-norm
-   random control. For one direction the proposed materialization is
-   `BF16(W_base.float() + .35 ΔW + d σ_k u_k v_kᵀ)`, `d = ±.15`;
-   for a whole projection use the scalar-gated ΔW instead. Every other
-   weight retains its verified anchor. Generate *free* short and development
-   WAVs and separately test the reserved development stress teacher.
-   Advancement is not automatic. No final held-out or checkpoint export.
+   The revised screen covers one attention output projection at **each of
+   the 28 layers**, not all 196 individual matrices. This gives layer-wide
+   coverage of a projection implicated by the earlier controlled edits,
+   while sharing a forward across gate coordinates. Stress likelihoods
+   cover the whole utterance; derivatives sample decisions 8, 5 and 2
+   frames before the end of both word-final synthetic teachers. These
+   positions do not establish phoneme boundaries. Inspect rank agreement
+   across positions, as well as mean signed slopes. An exploratory finite
+   difference is not a guarantee of ranking accuracy at every gate.
+2. **Select a bounded correction.** Freeze the follow-up from the
+   *completed*, hash-bound first campaign. Retain the single-gate screen
+   for comparison, but also examine sparse signed combinations that can
+   compensate one another within explicit speech and ending limits. Use
+   both mark contrasts and regularize the size of the move around .35.
+   Only a trade-off in a specific tensor warrants the 16-direction
+   spectral fallback. The selection settings in the follow-up plan are
+   frozen before materialization. No search of 3,136 directions.
+3. **Test realized weights.** Compare the exact β=.35 anchor, the
+   selected correction, its reverse, and a matched control. Compute
+   finite changes from the actual BF16 weights: a dynamic slope need not
+   survive rounding. For whole-matrix gates use
+   `BF16(W_base.float() + (.35 + x_i) ΔW_i)`; for a spectral edit, add
+   the signed combination of singular components to the unrounded .35
+   merge before casting. All unselected weights stay at the anchor.
+   Report positive wrong-minus-correct margins separately from mere
+   improvements of negative margins. Generate *free* short/development
+   WAVs. The two synthetic teachers are not independent human recordings;
+   the additional teacher is development, not final held-out. No
+   automatic listening verdict, checkpoint export, or release promotion.
 
 At most three separately frozen windows of 1,800 s and at most 5,400 s
 total; only CMP 50HX UUID `GPU-40361931-6cb5-ac58-a059-5ba3e70986fb`.

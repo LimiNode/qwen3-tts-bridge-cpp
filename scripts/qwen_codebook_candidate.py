@@ -1,9 +1,9 @@
 """Preregistered multi-objective selection around beta=.35 (research only).
 
-Positive gain means lower mean teacher-forced loss or greater correct-mark
-preference. No scalarized loss can buy a worse short speech or stress axis.
-Gradients screen candidates; finite materialized edits and listening are
-independent gates. One spectral fallback, no checkpoint export or held-out use.
+Positive gain means lower teacher-forced loss or greater correct-mark
+preference. A sparse combination may trade bounded short-case NLL slack for
+predicted gains on both mark contrasts. Realized BF16 objectives and free
+listening are separate tests. No checkpoint export or held-out use.
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ import json
 import math
 import time
 from contextlib import contextmanager
+from itertools import combinations, product
 from pathlib import Path
 from statistics import fmean
 from types import SimpleNamespace
@@ -25,10 +26,89 @@ STEP = 0.15
 EPS = 1e-8
 CONTROL_SEED = 260312
 EXPECTED_COUNTS = {"free": 0, "development": 0}
+GRID = (-0.15, -0.10, -0.05, 0.05, 0.10, 0.15)
+SHORTLIST = 16
+MAX_ACTIVE = 3
+L1_RADIUS = 0.25
+L2_COST = 0.04  # nats per squared coefficient, not a loss-unit normalization
+
+
+def _slack(axis: str) -> float:
+    return 0.01 if axis.endswith(("/end_eos_nll", "/continue_nll")) else 0.015
+
+
+def optimize(names: list, axes: dict) -> dict:
+    """Solve a small discrete, regularized trust-region problem on the Jacobian.
+
+    All gates are ranked, but the sparse grid is intentionally not an exhaustive
+    search of all possible supports in the network. No model calls or test set.
+    """
+    mark_keys = [key for key in axes if key.startswith("stress/")]
+    protected = [key for key in axes if key not in mark_keys]
+    if len(mark_keys) != 2 or not protected:
+        raise ValueError("two mark margins and explicit protective axes required")
+    # Round-robin top absolute influences on each axis, keeping BOTH signs
+    # available to optimization. Include the jointly useful stress direction.
+    signals = [axes[key] for key in mark_keys + protected]
+    signals = [[a + b for a, b in zip(*signals[:2], strict=True)], *signals]
+    ranks = [
+        sorted(range(len(names)), key=lambda i: (-abs(v[i]), names[i])) for v in signals
+    ]
+    pool: dict[int, None] = {}
+    for level in zip(*ranks, strict=True):
+        for i in level:
+            pool[i] = None
+            if len(pool) == min(len(names), SHORTLIST):
+                break
+        if len(pool) == min(len(names), SHORTLIST):
+            break
+    order = [*mark_keys, *protected]
+    # Precompute J_i x_i once. The exhaustive grid is tiny (no optimizer
+    # dependency in research-plan tooling or CI).
+    contributions = {
+        i: {d: tuple(axes[key][i] * d for key in order) for d in GRID} for i in pool
+    }
+    limits = [_slack(k) for k in protected]
+    best: dict | None = None
+    best_rank = None
+    evaluated = feasible = 0
+    for size in range(1, min(len(pool), MAX_ACTIVE) + 1):
+        for ids in combinations(sorted(pool, key=lambda i: names[i]), size):
+            for ds in product(GRID, repeat=size):
+                if sum(map(abs, ds)) > L1_RADIUS + 1e-12:
+                    continue
+                evaluated += 1
+                cols = [contributions[i][d] for i, d in zip(ids, ds, strict=True)]
+                v = tuple(map(sum, zip(*cols, strict=True)))
+                if min(v[:2]) <= EPS or any(
+                    -x > limit for x, limit in zip(v[2:], limits, strict=True)
+                ):
+                    continue
+                l2 = sum(d * d for d in ds)
+                score = min(v[:2]) + 0.25 * fmean(v[:2]) - L2_COST * l2
+                if score <= EPS:
+                    continue
+                feasible += 1
+                rank = (score, -l2, -size, min(v[2:]))
+                if best_rank is None or rank > best_rank:
+                    best_rank = rank
+                    best = {
+                        "movements": {
+                            names[i]: d for i, d in zip(ids, ds, strict=True)
+                        },
+                        "predicted_gains": dict(zip(order, v, strict=True)),
+                        "regularized_score": score,
+                    }
+    return {
+        "selected": best,
+        "shortlist": [names[i] for i in pool],
+        "evaluated": evaluated,
+        "feasible": feasible,
+    }
 
 
 def select(probe: dict) -> dict:
-    """Return all signed alternatives, the Pareto survivor or one fallback lead."""
+    """Report the single-gate screen, bounded optimum and one fallback lead."""
     names = probe["signed_gate_order"]
     if (
         probe["status"] != "pass"
@@ -51,14 +131,11 @@ def select(probe: dict) -> dict:
         ]
 
     for case in SHORT:
-        for key in ("talker_audio_nll", "residual_nll"):
+        for key in ("talker_audio_nll", "residual_nll", "continue_nll"):
             axes[case + "/" + key] = vector(row(case, i, key) for i in range(3))
-    axes["continue_nll"] = vector(
-        row(case, i, "continue_nll") for case in SHORT for i in range(3)
-    )
-    axes["end_eos_nll"] = vector(
-        row(case, {"ru-no": 11, "ru-ladno": 12}[case], "end_eos_nll") for case in SHORT
-    )
+        axes[case + "/end_eos_nll"] = vector(
+            [row(case, {"ru-no": 11, "ru-ladno": 12}[case], "end_eos_nll")]
+        )
     for case in MARKS:
         margins = probe["stress_margin_wrong_minus_correct"][case]
         a = margins["talker_audio_nll_signed_margin"]
@@ -108,14 +185,26 @@ def select(probe: dict) -> dict:
         ),
     )
     lead = min(screen, key=lambda r: (-r["speech_stress_conflict"], r["name"]))
+    optimized = optimize(names, axes)
+    chosen = optimized["selected"]
+    if chosen is not None:
+        # A representative identity is metadata only; execution uses every movement.
+        first = next(iter(chosen["movements"]))
+        chosen = {
+            **chosen,
+            "name": first,
+            "sign": 1 if chosen["movements"][first] > 0 else -1,
+        }
     return {
         "axes": list(axes),
         "scales": scales,
         "screen": screen,
-        "selected": ranked[0] if ranked else None,
+        "strict_single_pareto": ranked[0] if ranked else None,
+        "optimization": optimized,
+        "selected": chosen,
         "fallback_projection": (
             lead["name"]
-            if not ranked and lead["speech_stress_conflict"] > EPS
+            if not chosen and lead["speech_stress_conflict"] > EPS
             else None
         ),
         "step": STEP,
@@ -248,14 +337,30 @@ def settings() -> dict:
         "step": STEP,
         "abs_gradient_floor": EPS,
         "short_decisions": [0, 1, 2],
-        "stress_from_end": 5,
         "stress_sub_weight": 0.3,
         "materialized_states": ["no-op", "selected", "reverse", "matched-random"],
         "control_seed": CONTROL_SEED,
         "realized_norm_rtol": 0.03,
+        "random_control": (
+            "signed row/column permutations; same rank and proportional "
+            "spectrum before BF16, realized norm matched per matrix"
+        ),
+        "optimization": {
+            "grid": list(GRID),
+            "informative_columns": SHORTLIST,
+            "max_active": MAX_ACTIVE,
+            "l1_radius": L1_RADIUS,
+            "l2_penalty_nats": L2_COST,
+            "short_case_slack_nats": {
+                "continuation_or_ending": 0.01,
+                "coarse_or_residual": 0.015,
+            },
+            "maximize": "min(mark gains) + .25*mean(mark gains) - .04*sum(x^2)",
+            "spectral": "same solver on all 16 directions of at most one tensor",
+        },
         "max_spectral_matrices": 1,
         "spectral_rank": 16,
-        "free_cases": [*SHORT, *FREE_DEV],
+        "free_cases": [*SHORT, *MARKS, *FREE_DEV],
         "development_free_seed": 72,
         "validation_case": "ru-plachu-final",
         "validation_seed": 65,
@@ -268,11 +373,11 @@ def settings() -> dict:
         "constraints": [
             "two case-wise audio NLL gains",
             "two case-wise residual NLL gains",
-            "pooled continuation NLL gain",
-            "pooled natural EOS NLL gain",
+            "per-case continuation NLL",
+            "per-case natural EOS NLL",
             "two wrong-minus-correct marked-audio margin gains",
         ],
-        "rank": "max worst normalized gain, mean normalized gain, name then sign",
+        "rank": "bounded optimization; strict single-gate Pareto reported separately",
         "fallback": "largest min opposing normalized speech/stress slope, then name",
         "speech_quality": "not_assessed",
     }
@@ -305,13 +410,23 @@ def _resolve(root: Path, plan: dict) -> tuple:
     _, w1 = _bound(root, settings_["window1"])
     w1_score = w1["codebooks"]
     old_plan = Path(w1["plan"]["path"])
-    if (sha256_file(old_plan) != w1["plan"]["sha256"]
-            or json.loads(old_plan.read_text("utf-8")) != json.loads(
-                (Path(__file__).parents[1] / "docs/cmp50hx-research"
-                 / "astra-codebook-window1-plan-20261203.json").read_text("utf-8"))
-            or w1_score["signed_gate_order"] != sorted(
-                f"talker.model.layers.{layer}.{proj}.weight"
-                for layer in LAYERS for proj in PROJECTIONS)):
+    if (
+        sha256_file(old_plan) != w1["plan"]["sha256"]
+        or json.loads(old_plan.read_text("utf-8"))
+        != json.loads(
+            (
+                Path(__file__).parents[1]
+                / "docs/cmp50hx-research"
+                / "astra-codebook-window1-plan-20261203.json"
+            ).read_text("utf-8")
+        )
+        or w1_score["signed_gate_order"]
+        != sorted(
+            f"talker.model.layers.{layer}.{proj}.weight"
+            for layer in LAYERS
+            for proj in PROJECTIONS
+        )
+    ):
         raise ValueError("unrecognized first window protocol or signed matrix order")
     result = select(w1_score)
     pick = result["selected"]
@@ -336,7 +451,7 @@ def _resolve(root: Path, plan: dict) -> tuple:
         result = select(probe)
         pick = result["selected"]
         if pick is not None:
-            direction = probe["signed_gate_order"].index(pick["name"])
+            direction = [probe["signed_gate_order"].index(k) for k in pick["movements"]]
     if target is None or (settings_["mode"] == "materialize") != (pick is not None):
         raise ValueError("no preregistered admission for requested GPU operation")
     return target, direction, pick, result, expected_basis, w1_score
@@ -349,10 +464,11 @@ def _spectral(ctx: dict, target: str, basis: tuple, w1: dict, result: dict) -> N
         _hidden,
         _replay_hidden,
         _teachers,
+        stress_indices,
         stress_margin,
     )
     from qwen_predictor_probe import predictor_logits, residual_nll
-    from research_qwen_gradients import DecoderInputTape
+    from research_qwen_gradients import DecoderInputTape, forward_tape_rows
 
     tts, talker = ctx["tts"], ctx["tts"].model.talker
     teachers = _teachers(ctx["root"], ctx["plan"])
@@ -374,6 +490,11 @@ def _spectral(ctx: dict, target: str, basis: tuple, w1: dict, result: dict) -> N
     result["diagnostics"] = diagnostics
     for label, case, history in cells:
         ctx["admit"]()
+        key = "beta035/" + label
+        prior = w1["scores"][key]
+        identity = history.summary()
+        if identity != prior["history"]:
+            raise ValueError(f"{label}: full 16-codebook history differs from window 1")
         directory = ctx["output"] / ("fixed-beta035-" + label)
         with DecoderInputTape(talker, max_calls=history.frames + 1) as tape:
             run = ctx["runner"].trajectory(
@@ -385,17 +506,19 @@ def _spectral(ctx: dict, target: str, basis: tuple, w1: dict, result: dict) -> N
                 observed=True,
                 history=history,
             )
-        prior = w1["scores"]["beta035/" + label]
         ctx["early"].require_saved_equal(directory, Path(prior["trace"]["path"]).parent)
         hidden = _hidden(directory, talker, history.frames)
         codes = history.values.long()
         expected_indices = (
-            {0, 1, 2, history.frames} if label in SHORT else {history.frames - 5}
+            {0, 1, 2, history.frames}
+            if label in SHORT
+            else stress_indices(history.frames)
         )
         if expected_indices != {int(k) for k in prior["derivatives"]}:
             raise ValueError("spectral contexts differ from the qualified screen")
         with directional_gates(tts.model, target, basis) as gates:
             records = {}
+            shared = forward_tape_rows(talker, tape, expected_indices)
             for idx in sorted(expected_indices):
                 ctx["admit"]()
                 frame = codes[idx : idx + 1].to(next(talker.parameters()).device)
@@ -416,6 +539,8 @@ def _spectral(ctx: dict, target: str, basis: tuple, w1: dict, result: dict) -> N
                     expected,
                     None,
                     None,
+                    shared_row=shared.pop(idx),
+                    retain_shared=bool(shared),
                 )
             if label == SHORT[0]:
                 axis = records["0"]["residual_nll"]["signed"]
@@ -450,7 +575,8 @@ def _spectral(ctx: dict, target: str, basis: tuple, w1: dict, result: dict) -> N
                     raise ValueError(
                         "spectral finite difference exceeds exploratory tolerance"
                     )
-        scores["beta035/" + label] = {
+        scores[key] = {
+            "history": identity,
             "derivatives": records,
             "trace": ctx["runner"].artifact(directory / "trace.json"),
         }
@@ -467,42 +593,173 @@ def _spectral(ctx: dict, target: str, basis: tuple, w1: dict, result: dict) -> N
     diagnostics["status"] = "pass"
 
 
+def _weight_values(
+    pilot: Any, movements: dict, basis: tuple | None, state: str, anchor: dict
+) -> tuple[dict, dict]:
+    """Construct a sparse edit from pristine weights and round once per tensor."""
+    import torch  # type: ignore[import-not-found]
+    from source_lab_identity import resident_tensor_identity
+
+    if (
+        not movements
+        or len(movements) > MAX_ACTIVE
+        or state not in settings()["materialized_states"]
+    ):
+        raise ValueError("unapproved edit support or state")
+    grouped: dict[str, dict] = {}
+    for key, d in movements.items():
+        target, separator, idx = key.partition("#s")
+        if (
+            d not in GRID
+            or target not in pilot._factors
+            or bool(separator) != (basis is not None)
+        ):
+            raise ValueError("unrecognized coefficient or directional basis")
+        grouped.setdefault(target, {})[int(idx) if separator else None] = d
+    if sum(map(abs, movements.values())) > L1_RADIUS + 1e-12 or (
+        basis and len(grouped) != 1
+    ):
+        raise ValueError("materialization exceeds qualified trust region")
+    edits, details = {}, {}
+    for order, (key, coefficients) in enumerate(sorted(grouped.items())):
+        b, a = pilot._factors[key]
+        base = pilot._originals[key]
+        delta = (b.float() @ a.float()) * pilot.provenance["scale"]
+        center = base.float() + ANCHOR * delta
+        no_op = center.to(base.dtype)
+        if resident_tensor_identity(no_op) != anchor[key]:
+            raise ValueError("materialization did not recover exact beta=.35 anchor")
+        if basis is None:
+            d = coefficients[None]
+            intended = d * delta
+            selected = (base.float() + (ANCHOR + d) * delta).to(base.dtype)
+            reverse = (base.float() + (ANCHOR - d) * delta).to(base.dtype)
+        else:
+            u, s, vh = basis
+            indices = sorted(coefficients)
+            if any(not 0 <= i < len(s) for i in indices):
+                raise ValueError("spectral coordinate outside basis")
+            coeff = s[indices] * s.new_tensor([coefficients[i] for i in indices])
+            intended = (u[:, indices] * coeff) @ vh[indices]
+            selected = (center + intended).to(base.dtype)
+            reverse = (center - intended).to(base.dtype)
+        realized = selected.float() - no_op.float()
+        wanted = float(realized.norm())
+        if not math.isfinite(wanted) or wanted <= 0:
+            raise ValueError(
+                "selected correction vanishes or is nonfinite in resident dtype"
+            )
+        info: dict[str, Any] = {
+            "algebraic_design_rank_bound": a.shape[0]
+            if basis is None
+            else len(coefficients)
+        }
+        if state == "matched-random":
+            # Orthogonal signs/permutations preserve rank and singular values
+            # of the unrounded edit; only a scalar is fitted, to realized norm.
+            gen = torch.Generator(device="cpu").manual_seed(CONTROL_SEED + order)
+            rows, cols = intended.shape
+            perm = intended[torch.randperm(rows, generator=gen)][
+                :, torch.randperm(cols, generator=gen)
+            ]
+            perm *= 2 * torch.randint(2, (rows, 1), generator=gen) - 1
+            perm *= 2 * torch.randint(2, (1, cols), generator=gen) - 1
+            low, high, scale = 0.0, None, 1.0
+            for _ in range(48):
+                value = (center + scale * perm).to(base.dtype)
+                norm = float((value.float() - no_op.float()).norm())
+                if abs(norm / wanted - 1) <= 0.03:
+                    break
+                if norm < wanted:
+                    low = scale
+                else:
+                    high = scale
+                scale = 2 * scale if high is None else (low + high) / 2
+            else:
+                raise ValueError(
+                    "rank-matched random BF16 edit outside realized norm tolerance"
+                )
+            intended = scale * perm
+            info.update(
+                seed=CONTROL_SEED + order,
+                control_scale=scale,
+                relative_norm_error=abs(norm / wanted - 1),
+            )
+        elif state == "reverse":
+            value, intended = reverse, -intended
+        elif state == "selected":
+            value = selected
+        else:
+            value = no_op
+            intended = torch.zeros_like(intended)
+        actual = value.float() - no_op.float()
+        n, m = float(actual.norm()), float(intended.norm())
+        info.update(
+            weight=resident_tensor_identity(value),
+            selected_reference_norm=wanted,
+            realized_change_norm=n,
+            intended_norm=m,
+            cosine_realized_vs_requested=float((actual * intended).sum()) / (n * m)
+            if n * m
+            else None,
+        )
+        edits[key], details[key] = value, info
+    return edits, details
+
+
+def _means(frames: list, indices: list) -> dict:
+    if (
+        not indices
+        or len(set(indices)) != len(indices)
+        or min(indices) < 0
+        or max(indices) >= len(frames) - 1
+    ):
+        raise ValueError("emitted-frame indices required")
+    values = {
+        "talker_audio_nll": fmean(frames[i]["talker_audio_nll"] for i in indices),
+        "residual_nll": fmean(
+            fmean(frames[i]["residual_nll_by_book"]) for i in indices
+        ),
+        "continue_nll": fmean(frames[i]["continue_nll"] for i in indices),
+        "end_eos_nll": frames[-1]["end_eos_nll"],
+    }
+    if not all(map(math.isfinite, values.values())):
+        raise ValueError("nonfinite realized BF16 evaluation")
+    return values
+
+
+def _realized_axes(metrics: dict, aggregation: str) -> dict:
+    """Axes oriented to match signed gains; report margins, not just deltas."""
+    axes = {}
+    for case in SHORT:
+        axes.update(
+            {case + "/" + key: -x for key, x in metrics[case][aggregation].items()}
+        )
+    for idx, name in enumerate(MARKS):
+        right, wrong = (
+            metrics[name + "-text-" + m][aggregation] for m in (name, MARKS[1 - idx])
+        )
+        axes["stress/" + name] = (
+            wrong["talker_audio_nll"] - right["talker_audio_nll"]
+        ) + 0.3 * (wrong["residual_nll"] - right["residual_nll"])
+    return axes
+
+
 def _materialized(
-    ctx: dict,
-    target: str,
-    direction: int | None,
-    sign: int,
-    basis: tuple | None,
-    w1: dict,
-    result: dict,
+    ctx: dict, movements: dict, basis: tuple | None, w1: dict, result: dict
 ) -> None:
     import numpy as np
-    import torch  # type: ignore[import-not-found]
     from lora_beta_pilot import sha256_file
-    from qwen_codebook_campaign import _hidden, _score
-    from qwen_targeted_interventions import (
-        norm_matched_replacement,
-        verify_scoped_weights,
-    )
+    from qwen_codebook_campaign import _hidden, _score, _teachers
+    from qwen_targeted_interventions import verify_scoped_weights
     from research_qwen_interventions import ReversibleWeightEdit
     from research_qwen_replay import MatchedHistory
     from source_lab_identity import resident_tensor_identity
 
     pilot = ctx["pilot"]
-    b, a = pilot._factors[target]
-    base = pilot._originals[target]
-    scale = pilot.provenance["scale"]
     model = ctx["tts"].model
     anchor = {k: resident_tensor_identity(v) for k, v in model.state_dict().items()}
-    no_op = materialize(base, b, a, scale, 0, basis, direction)
-    if resident_tensor_identity(no_op) != anchor[target]:
-        raise ValueError(
-            "direct materialization does not recover the exact beta=.35 anchor"
-        )
-    selected = materialize(base, b, a, scale, sign * STEP, basis, direction)
-    change = selected.float() - no_op.float()
-    if not torch.isfinite(change).all() or not change.norm().item() > 0:
-        raise ValueError("proposed edit is nonfinite or vanishes after BF16 rounding")
+    result["movements"] = movements
     check = settings()
     directory = (
         ctx["root"]
@@ -521,6 +778,20 @@ def _materialized(
         raise ValueError("unexpected independent stress teacher text")
     wrong = {**good, "text": "Я пла́чу по счёту."}
     hist = MatchedHistory(np.load(code_path, allow_pickle=False))
+    teachers = _teachers(ctx["root"], ctx["plan"])
+    cells = [
+        (case["name"], case, ctx["histories"]["base", case["name"]])
+        for case in ctx["cases"]
+    ]
+    cells += [
+        (name + "-text-" + mark, teachers[mark][0], teachers[name][2])
+        for name in MARKS
+        for mark in MARKS
+    ]
+    cells += [
+        ("validation-" + label, case, hist)
+        for label, case in (("correct", good), ("wrong", wrong))
+    ]
     corpus = json.loads(
         (Path(__file__).parents[1] / ctx["plan"]["development_manifest"]).read_text(
             "utf-8"
@@ -528,7 +799,7 @@ def _materialized(
     )
     cases = ctx["cases"] + [
         {**next(c for c in corpus if c["name"] == name), "seed": 72}
-        for name in FREE_DEV
+        for name in (*MARKS, *FREE_DEV)
     ]
     prefill: dict = {}
     oracle = {
@@ -547,21 +818,13 @@ def _materialized(
             "listening": "not_assessed",
         }
         states[state] = record
-        if state == "matched-random":
-            value, record["norm_control"] = norm_matched_replacement(
-                no_op, change, seed=CONTROL_SEED, tolerance=0.03
-            )
-        elif state == "reverse":
-            value = materialize(base, b, a, scale, -sign * STEP, basis, direction)
-        else:
-            value = no_op if state == "no-op" else selected
-        record["tensor"] = target
-        record["weight"] = resident_tensor_identity(value)
-        record["realized_change_norm"] = float((value.float() - no_op.float()).norm())
+        edits, record["weights"] = _weight_values(
+            pilot, movements, basis, state, anchor
+        )
         with ReversibleWeightEdit(
-            model, {target: value}, mode="replace", max_backup_bytes=64 * 1024**2
+            model, edits, mode="replace", max_backup_bytes=128 * 1024**2
         ) as edit:
-            record["verified"] = verify_scoped_weights(model, anchor, {target: value})
+            record["verified"] = verify_scoped_weights(model, anchor, edits)
             for case in cases:
                 ctx["admit"]()
                 name = case["name"]
@@ -589,51 +852,69 @@ def _materialized(
                     }
                 )
                 ctx["save"]()
-            for label, case in (("correct", good), ("wrong", wrong)):
+            for label, case, history in cells:
                 ctx["admit"]()
-                path = ctx["output"] / f"validation-{state}-{label}"
-                run = ctx["runner"].trajectory(
-                    ctx["tts"],
-                    ctx["prompt"],
-                    case,
-                    ctx["generation"],
-                    path,
-                    observed=True,
-                    history=hist,
+                old = w1["scores"].get("beta035/" + label)
+                if old is not None and old["history"] != history.summary():
+                    raise ValueError(
+                        "materialized objective is not on the original complete audio"
+                    )
+                if old is None and not label.startswith("validation-"):
+                    raise ValueError("screened audio absent from window 1")
+                if state == "no-op" and old is not None:
+                    # The complete beta anchor was checked above; reuse its
+                    # hash-bound full scores, not values from another model.
+                    frames = old["frames"]
+                    identity = old["trace"]
+                else:
+                    path = ctx["output"] / f"fixed-{state}-{label}"
+                    run = ctx["runner"].trajectory(
+                        ctx["tts"],
+                        ctx["prompt"],
+                        case,
+                        ctx["generation"],
+                        path,
+                        observed=True,
+                        history=history,
+                    )
+                    if state == "no-op" and label == "validation-correct":
+                        ctx["early"].require_saved_equal(path, directory)
+                    rows, _ = _score(
+                        talker,
+                        history.values.long(),
+                        run,
+                        _hidden(path, talker, history.frames),
+                        ctx["plan"]["codebooks"],
+                        None,
+                        set(),
+                        None,
+                        None,
+                        ctx["deadline"],
+                        check_fd=False,
+                    )
+                    frames = rows["frames"]
+                    identity = ctx["runner"].artifact(path / "trace.json")
+                indices = (
+                    list(range(3))
+                    if label in SHORT
+                    else sorted(int(i) for i in old["derivatives"])
+                    if old
+                    else list(range(history.frames))
                 )
-                if state == "no-op" and label == "correct":
-                    ctx["early"].require_saved_equal(path, directory)
-                rows, _ = _score(
-                    talker,
-                    hist.values.long(),
-                    run,
-                    _hidden(path, talker, hist.frames),
-                    ctx["plan"]["codebooks"],
-                    None,
-                    set(),
-                    None,
-                    None,
-                    ctx["deadline"],
-                    check_fd=False,
-                )
-                frames = rows["frames"]
                 record["validation"][label] = {
                     "case": case,
-                    "forced_history": hist.summary(),
-                    "trace": ctx["runner"].artifact(path / "trace.json"),
-                    "parity": rows["parity"],
-                    "talker_audio_nll": fmean(
-                        f["talker_audio_nll"] for f in frames[:-1]
-                    ),
-                    "residual_nll": fmean(
-                        fmean(f["residual_nll_by_book"]) for f in frames[:-1]
-                    ),
-                    "continue_nll": fmean(f["continue_nll"] for f in frames[:-1]),
-                    "end_eos_nll": frames[-1]["end_eos_nll"],
+                    "forced_history": history.summary(),
+                    "trace": identity,
+                    "reused_w1": state == "no-op" and old is not None,
+                    "sampled_decisions": indices,
+                    "sampled": _means(frames, indices),
+                    "full": _means(frames, list(range(history.frames))),
                 }
+                ctx["save"]()
             v = record["validation"]
             record["wrong_minus_correct_margin"] = {
-                name: v["wrong"][name] - v["correct"][name]
+                name: v["validation-wrong"]["full"][name]
+                - v["validation-correct"]["full"][name]
                 for name in (
                     "talker_audio_nll",
                     "residual_nll",
@@ -641,6 +922,25 @@ def _materialized(
                     "end_eos_nll",
                 )
             }
+            axes = record["axes"] = {
+                scope: _realized_axes(v, scope) for scope in ("full", "sampled")
+            }
+            record["actual_gains"] = {
+                scope: {
+                    k: x - states["no-op"]["axes"][scope][k] for k, x in vals.items()
+                }
+                for scope, vals in axes.items()
+            }
+            held = record["wrong_minus_correct_margin"]
+            record["all_three_positive_full_mark_margins"] = (
+                all(axes["full"]["stress/" + m] > 0 for m in MARKS)
+                and held["talker_audio_nll"] + 0.3 * held["residual_nll"] > 0
+            )
+            if state == "reverse":
+                result["actual_central_half_difference_along_selected_vector"] = {
+                    k: (x - axes["sampled"][k]) / 2
+                    for k, x in states["selected"]["axes"]["sampled"].items()
+                }
         if not edit.restored:
             raise ValueError(
                 "selected weight not restored on leaving materialized scope"
@@ -655,7 +955,8 @@ def run_campaign(**ctx: Any) -> dict:
     from source_lab_identity import resident_tensor_identity
 
     target, direction, pick, selection, previous_basis, w1 = _resolve(
-        ctx["root"], ctx["plan"])
+        ctx["root"], ctx["plan"]
+    )
     spec = ctx["plan"]["codebook_followup"]
     pilot, model = ctx["pilot"], ctx["tts"].model
     hooks = hook_inventory(model)
@@ -690,8 +991,10 @@ def run_campaign(**ctx: Any) -> dict:
                 raise ValueError("expected rank 16")
             result["singular_values"] = basis[1].tolist()
             result["spectral_basis"] = [resident_tensor_identity(v) for v in basis]
-            if (previous_basis is not None
-                    and result["spectral_basis"] != previous_basis):
+            if (
+                previous_basis is not None
+                and result["spectral_basis"] != previous_basis
+            ):
                 raise ValueError("CPU spectral basis differs from the frozen probe")
         with pilot.selective(default=ANCHOR):
             result["beta_identity"] = ctx["legacy"].verify_weight_state(
@@ -701,7 +1004,7 @@ def run_campaign(**ctx: Any) -> dict:
                 assert basis is not None
                 _spectral(ctx, target, basis, w1, result)
             else:
-                _materialized(ctx, target, direction, pick["sign"], basis, w1, result)
+                _materialized(ctx, pick["movements"], basis, w1, result)
         result["status"] = "pass"
     except TimeoutError as exc:
         result.update(status="partial_soft_deadline", error=str(exc))
@@ -756,8 +1059,10 @@ def build_plan(
     }
     _, previous = _bound(root, spec["window1"])
     executed_plan = Path(previous["plan"]["path"])
-    if (previous["plan"]["sha256"] != sha256_file(executed_plan)
-            or json.loads(executed_plan.read_text("utf-8")) != plan):
+    if (
+        previous["plan"]["sha256"] != sha256_file(executed_plan)
+        or json.loads(executed_plan.read_text("utf-8")) != plan
+    ):
         raise ValueError("unrecognized first window protocol")
     selection = select(previous["codebooks"])
     if window2 is not None:
@@ -772,12 +1077,16 @@ def build_plan(
         selection = select(second["codebook_followup"]["diagnostics"])
     if selection["selected"] is not None:
         mode = "materialize"
-        question = ("Does one materialized edit improve speech/stress versus beta=.35, "
-                    "its reverse and a realized-norm random control?")
+        question = (
+            "Does sparse BF16 correction improve speech/stress versus beta=.35, "
+            "its reverse and a realized-norm rank-matched design control?"
+        )
     elif window2 is None and selection["fallback_projection"] is not None:
         mode = "spectral"
-        question = ("Do 16 singular directions of the one selected trade-off tensor "
-                    "separate healthy speech and marked-audio objectives?")
+        question = (
+            "Do 16 singular directions of the one selected trade-off tensor "
+            "separate healthy speech and marked-audio objectives?"
+        )
     else:
         return selection, None
     spec["mode"] = mode

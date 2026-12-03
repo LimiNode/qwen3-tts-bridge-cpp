@@ -8,7 +8,9 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
+from unittest.mock import patch
 
 try:
     import torch as torch_module  # type: ignore[import-not-found]
@@ -62,19 +64,19 @@ class SelectionTests(unittest.TestCase):
         previous = fixture()
         names = sorted(
             f"talker.model.layers.{layer}.{proj}.weight"
-            for layer in (0, 1, 7, 14, 21, 27)
-            for proj in ("self_attn.o_proj", "mlp.gate_proj")
+            for layer in range(28)
+            for proj in ("self_attn.o_proj",)
         )
         previous["signed_gate_order"] = names
         for score in previous["scores"].values():
             for step in score["derivatives"].values():
                 for metric in step.values():
-                    metric["signed"] = [metric["signed"][0]] + [
-                        metric["signed"][1]
-                    ] * 11
+                    metric["signed"] = [metric["signed"][0]] + [metric["signed"][1]] * (
+                        len(names) - 1
+                    )
         for margins in previous["stress_margin_wrong_minus_correct"].values():
             for key, values in margins.items():
-                margins[key] = [values[0]] + [values[1]] * 11
+                margins[key] = [values[0]] + [values[1]] * (len(names) - 1)
         source = {
             "status": "completed_hybrid_lora_campaign_not_speech_acceptance",
             "plan": {
@@ -115,7 +117,13 @@ class SelectionTests(unittest.TestCase):
             )
             for margins in previous["stress_margin_wrong_minus_correct"].values():
                 for values in margins.values():
-                    values[0] *= -1
+                    # Stress exactly opposes short-speech improvement on both
+                    # teachers; each minimum grid move exceeds allowed slack.
+                    values[:] = [-2.0] * len(names)
+            for score in previous["scores"].values():
+                for step in score["derivatives"].values():
+                    for metric in step.values():
+                        metric["signed"] = [-1.0] * len(names)
             process = invoke()
             self.assertEqual(process.returncode, 0, process.stderr)
             self.assertEqual(
@@ -133,9 +141,12 @@ class SelectionTests(unittest.TestCase):
         sample["scores"]["beta035/ru-no"]["derivatives"]["11"]["end_eos_nll"]["signed"][
             0
         ] = 2.0
-        self.assertIsNone(
-            m.select(sample)["selected"]
-        )  # no EOS-instead-of-speech bargain
+        revised = m.select(sample)
+        self.assertIsNone(revised["strict_single_pareto"])
+        if revised["selected"] is not None:
+            self.assertGreaterEqual(
+                revised["selected"]["predicted_gains"]["ru-no/end_eos_nll"], -0.01
+            )
         sample["scores"]["beta035/ru-no"]["derivatives"]["0"]["residual_nll"]["signed"][
             0
         ] = float("nan")
@@ -146,7 +157,7 @@ class SelectionTests(unittest.TestCase):
         sample = fixture()
         for case in m.MARKS:
             for values in sample["stress_margin_wrong_minus_correct"][case].values():
-                values[0] = -0.4
+                values[:] = [-2.0, -1.0]
         report = m.select(sample)
         self.assertIsNone(report["selected"])
         self.assertIn(report["fallback_projection"], ("left", "right"))
@@ -156,6 +167,21 @@ class SelectionTests(unittest.TestCase):
         report = m.select(sample)
         self.assertIsNone(report["selected"])
         self.assertIsNone(report["fallback_projection"])
+
+    def test_combine_conflicted_columns_without_sacrificing_short_ending(self):
+        axes = {
+            "stress/a": [1.0, -0.1],
+            "stress/b": [-0.2, 1.0],
+            "short/end_eos_nll": [0.5, -0.4],
+        }
+        result = m.optimize(["left", "right"], axes)
+        chosen = result["selected"]
+        self.assertEqual(set(chosen["movements"]), {"left", "right"})
+        self.assertGreater(
+            min(chosen["predicted_gains"][k] for k in ("stress/a", "stress/b")), 0
+        )
+        self.assertGreaterEqual(chosen["predicted_gains"]["short/end_eos_nll"], -0.01)
+        self.assertLessEqual(sum(map(abs, chosen["movements"].values())), 0.25)
 
 
 @unittest.skipIf(torch is None, "optional research Torch unavailable")
@@ -195,6 +221,61 @@ class SpectralTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             m.spectral_basis(torch.eye(4), torch.eye(4), 1.0)
+
+    def test_multi_tensor_and_multi_direction_controls_are_actual_rounded_edits(self):
+        source = importlib.util.spec_from_file_location(
+            "source_lab_identity", path.with_name("source_lab_identity.py")
+        )
+        assert source and source.loader
+        identities = importlib.util.module_from_spec(source)
+        source.loader.exec_module(identities)
+        names = ["left.weight", "right.weight"]
+        pilot = SimpleNamespace(
+            _originals=dict.fromkeys(names, self.base),
+            provenance={"scale": self.scale},
+            _factors=dict.fromkeys(names, (self.b, self.a)),
+        )
+        anchor = m.materialize(self.base, self.b, self.a, self.scale, 0, None, None)
+        manifest = dict.fromkeys(names, identities.resident_tensor_identity(anchor))
+        with patch.dict(sys.modules, {"source_lab_identity": identities}):
+            for moves, basis in (
+                (dict(zip(names, (0.10, -0.15), strict=True)), None),
+                ({"left.weight#s00": 0.1, "left.weight#s01": -0.05}, self.basis),
+            ):
+                expected_keys = {k.split("#")[0] for k in moves}
+                noop, _ = m._weight_values(pilot, moves, basis, "no-op", manifest)
+                chosen, info = m._weight_values(
+                    pilot, moves, basis, "selected", manifest
+                )
+                reverse, _ = m._weight_values(pilot, moves, basis, "reverse", manifest)
+                random, controls = m._weight_values(
+                    pilot, moves, basis, "matched-random", manifest
+                )
+                self.assertEqual(set(noop), expected_keys)
+                for k, w in chosen.items():
+                    self.assertTrue(torch.equal(noop[k], anchor))
+                    self.assertFalse(torch.equal(w, reverse[k]))
+                    self.assertFalse(torch.equal(w, random[k]))
+                    self.assertLessEqual(controls[k]["relative_norm_error"], 0.03)
+                    self.assertEqual(
+                        controls[k]["algebraic_design_rank_bound"], 2 if basis else 4
+                    )
+                    self.assertGreater(info[k]["cosine_realized_vs_requested"], 0)
+                    if basis is None:
+                        expected = m.materialize(
+                            self.base, self.b, self.a, self.scale, moves[k], None, None
+                        )
+                    else:
+                        u, s, vh = basis
+                        expected = (
+                            self.base.float()
+                            + 0.35 * ((self.b @ self.a) * self.scale)
+                            + (
+                                0.1 * s[0] * torch.outer(u[:, 0], vh[0])
+                                - 0.05 * s[1] * torch.outer(u[:, 1], vh[1])
+                            )
+                        ).bfloat16()
+                    self.assertTrue(torch.equal(w, expected))
 
     def test_live_singular_gates_have_correct_gradient_and_restore_on_exception(self):
         model = torch.nn.Sequential(torch.nn.Linear(17, 19, bias=False))

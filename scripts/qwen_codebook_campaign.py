@@ -15,8 +15,16 @@ from typing import Any
 EXPECTED_COUNTS = {"free": 0, "development": 0}  # this module owns its schedule
 STRESS = ("ru-muka-acute", "ru-muka-final")
 ANCHORS = ["base", "beta035"]
-LAYERS = [0, 1, 7, 14, 21, 27]
-PROJECTIONS = ["self_attn.o_proj", "mlp.gate_proj"]
+LAYERS = list(range(28))
+PROJECTIONS = ["self_attn.o_proj"]
+STRESS_OFFSETS = [8, 5, 2]
+
+
+def stress_indices(frames: int) -> set[int]:
+    """Three separated tail positions; these are not aligned phoneme labels."""
+    if frames < max(STRESS_OFFSETS):
+        raise ValueError("stress teacher is too short for the frozen tail sample")
+    return {frames - offset for offset in STRESS_OFFSETS}
 
 
 def configurations(keys: Any, groups: dict) -> dict:
@@ -54,7 +62,7 @@ def validate_plan(plan: dict, original: dict, legacy: Any) -> list:
         or spec["gradient_projections"] != PROJECTIONS
         or spec["parity_max_abs_logit"] != 0.5
         or spec["parity_max_abs_target_logprob"] != 0.25
-        or spec["stress_gradient_from_end"] != 5
+        or spec["stress_gradient_offsets_from_end"] != STRESS_OFFSETS
         or set(spec["stress_donors"]) != set(STRESS)
     ):
         raise ValueError("all-codebook protocol differs from frozen diagnostic scope")
@@ -94,22 +102,9 @@ def _nll_terms(row: Any, eos: int, vocab: int, target: int | None) -> dict:
 
 
 def _replay_hidden(talker: Any, tape: Any, index: int) -> tuple:
-    # Capture the exact differentiable head input (after final RMSNorm).
-    from research_qwen_gradients import forward_tape
+    from research_qwen_gradients import forward_tape_rows
 
-    current: list = []
-
-    def observe(_module: Any, args: Any) -> None:
-        current[:] = [args[0][:, -1:, :]]
-
-    hook = talker.codec_head.register_forward_pre_hook(observe)
-    try:
-        row = forward_tape(talker, tape, index)
-    finally:
-        hook.remove()
-    if len(current) != 1:
-        raise ValueError("no differentiable pre-c0 hidden captured")
-    return row, current[0]
+    return forward_tape_rows(talker, tape, {index})[index]
 
 
 def _derivatives(
@@ -124,13 +119,16 @@ def _derivatives(
     donor_sub: Any,
     donor_row: Any,
     *,
-    check_fd: bool = False,
+    shared_row: tuple | None = None,
+    retain_shared: bool = False,
 ) -> dict:
     import torch
     from qwen_predictor_probe import predictor_logits, residual_kl, residual_nll
     from research_qwen_gradients import audio_kl
 
-    row, h = _replay_hidden(talker, tape, index)
+    row, h = (
+        shared_row if shared_row is not None else _replay_hidden(talker, tape, index)
+    )
     if not torch.equal(row.detach().cpu(), raw) or not torch.equal(
         h.detach().cpu(), hidden.reshape_as(h).cpu()
     ):
@@ -151,44 +149,49 @@ def _derivatives(
     result: dict[str, Any] = {}
     for j, (name, loss) in enumerate(losses.items()):
         (grad,) = torch.autograd.grad(
-            loss, gates.gates, retain_graph=j < len(losses) - 1
+            loss, gates.gates, retain_graph=retain_shared or j < len(losses) - 1
         )
         if not torch.isfinite(grad).all() or not torch.isfinite(loss):
             raise ValueError("nonfinite all-codebook loss/derivative")
         result[name] = {"value": float(loss.detach()), "signed": grad.detach().tolist()}
-    if check_fd:
-        # A non-EOS objective with a real gradient through the frozen Predictor.
-        pos = gates.names.index("talker.model.layers.1.mlp.gate_proj.weight")
-        step = 0.25
-        try:
-            with torch.no_grad():
-                values = []
-                for sign in (-1, 1):
-                    gates.gates[pos] = sign * step
-                    _, h = _replay_hidden(talker, tape, index)
-                    values.append(
-                        float(
-                            residual_nll(
-                                predictor_logits(talker, h, frame), frame
-                            ).mean()
-                        )
-                    )
-        finally:
-            with torch.no_grad():
-                gates.gates.zero_()
-        fd = (values[1] - values[0]) / (2 * step)
-        ad = result["residual_nll"]["signed"][pos]
-        result["finite_difference"] = {
-            "metric": "residual_nll",
-            "tensor": gates.names[pos],
-            "step": step,
-            "negative_positive": values,
-            "central": fd,
-            "autograd": ad,
-            "within_exploratory_tolerance": abs(fd - ad)
-            <= 0.25 + 0.30 * max(abs(fd), abs(ad)),
-        }
     return result
+
+
+def _residual_fd(
+    talker: Any, tape: Any, gates: Any, codes: Any, ad_vector: list
+) -> dict:
+    """Real dynamic FD run after the shared graph has been consumed."""
+    import torch
+    from qwen_predictor_probe import predictor_logits, residual_nll
+
+    pos = gates.names.index("talker.model.layers.1.self_attn.o_proj.weight")
+    step = 0.25
+    frame = codes[:1].to(next(talker.parameters()).device)
+    values = []
+    with torch.no_grad():
+        try:
+            for sign in (-1, 1):
+                gates.gates[pos] = sign * step
+                _, h = _replay_hidden(talker, tape, 0)
+                values.append(
+                    float(
+                        residual_nll(predictor_logits(talker, h, frame), frame).mean()
+                    )
+                )
+        finally:
+            gates.gates.zero_()
+    fd = (values[1] - values[0]) / (2 * step)
+    ad = ad_vector[pos]
+    return {
+        "metric": "residual_nll",
+        "tensor": gates.names[pos],
+        "step": step,
+        "negative_positive": values,
+        "central": fd,
+        "autograd": ad,
+        "within_exploratory_tolerance": abs(fd - ad)
+        <= 0.25 + 0.30 * max(abs(fd), abs(ad)),
+    }
 
 
 def _score(
@@ -212,13 +215,16 @@ def _score(
         residual_kl,
         residual_nll,
     )
-    from research_qwen_gradients import audio_kl
+    from research_qwen_gradients import audio_kl, forward_tape_rows
 
     device = next(talker.parameters()).device
     vocab = talker.config.code_predictor_config.vocab_size
     eos = talker.config.codec_eos_token_id
     result: dict[str, Any] = {"frames": [], "derivatives": {}, "parity": None}
     baseline = {"sub": [], "row": run["logits"], "hidden": hidden}
+    shared = (
+        forward_tape_rows(talker, tape, gradient_indices) if gradient_indices else {}
+    )
     for i, raw in enumerate(run["logits"]):
         if time.monotonic() >= deadline:
             raise TimeoutError("codebook diagnostics soft deadline")
@@ -285,8 +291,14 @@ def _score(
                 sub_cpu,
                 donor["sub"][i] if donor is not None and len(frame) else None,
                 donor["row"][i] if donor is not None and len(frame) else None,
-                check_fd=check_fd and i == 0,
+                shared_row=shared.pop(i),
+                retain_shared=bool(shared),
             )
+    if check_fd:
+        first = result["derivatives"]["0"]
+        first["finite_difference"] = _residual_fd(
+            talker, tape, gates, codes, first["residual_nll"]["signed"]
+        )
     return result, baseline
 
 
@@ -299,6 +311,12 @@ def _teachers(root: Path, plan: dict) -> dict:
         (Path(__file__).parents[1] / plan["development_manifest"]).read_text("utf-8")
     )
     cases = {case["name"]: case for case in corpus}
+    marked_words = ("му\u0301ка", "мука\u0301")
+    if any(
+        cases[name]["text"] != f"Он произнёс слово {word}."
+        for name, word in zip(STRESS, marked_words, strict=True)
+    ):
+        raise ValueError("stress counterfactual must move only the U+0301 mark")
     teachers = {}
     for name in STRESS:
         source = plan["codebooks"]["stress_donors"][name]
@@ -332,7 +350,7 @@ def stress_margin(correct: dict, wrong: dict) -> dict:
         raise ValueError("stress counterfactuals use different target audio")
     if len(a) < 2 or len(a) != len(b):
         raise ValueError("stress contrast requires identical nonempty history lengths")
-    frame_terms = {}
+    frame_terms: dict[str, Any] = {}
     for key in ("talker_audio_nll", "continue_nll", "residual_nll_by_book"):
 
         def mean(value: Any) -> float:
@@ -344,23 +362,65 @@ def stress_margin(correct: dict, wrong: dict) -> dict:
         if not all(map(math.isfinite, diff)):
             raise ValueError("nonfinite stress likelihood margin")
         frame_terms[key] = sum(diff) / len(diff)
+    frame_terms["end_eos_nll"] = b[-1]["end_eos_nll"] - a[-1]["end_eos_nll"]
     if (
-        len(correct["derivatives"]) != 1
+        not correct["derivatives"]
         or correct["derivatives"].keys() != wrong["derivatives"].keys()
     ):
         raise ValueError("unmatched stress derivative decision")
-    idx = next(iter(correct["derivatives"]))
-    frame_terms["gradient_decision"] = int(idx)
+    decisions = sorted(int(k) for k in correct["derivatives"])
+    if not all(0 <= i < len(a) - 1 for i in decisions):
+        raise ValueError("stress decision is outside emitted frames")
+    frame_terms["gradient_decisions"] = decisions
+    by_position: dict[str, list] = {}
     for key in ("talker_audio_nll", "continue_nll", "residual_nll"):
-        left = correct["derivatives"][idx][key]["signed"]
-        right = wrong["derivatives"][idx][key]["signed"]
+        rows = by_position[key] = []
+        for i in decisions:
+            left = correct["derivatives"][str(i)][key]["signed"]
+            right = wrong["derivatives"][str(i)][key]["signed"]
+            row = [y - x for x, y in zip(left, right, strict=True)]
+            if not row or not all(map(math.isfinite, row)):
+                raise ValueError("invalid stress derivative margin")
+            rows.append(row)
         frame_terms[key + "_signed_margin"] = [
-            y - x for x, y in zip(left, right, strict=True)
+            sum(column) / len(rows) for column in zip(*rows, strict=True)
         ]
+    # Signed rank correlation of the very objective being screened. A tied or
+    # constant ranking carries no direction evidence; report null, not zero.
+    combined = [
+        [x + 0.3 * y for x, y in zip(coarse, residual, strict=True)]
+        for coarse, residual in zip(
+            by_position["talker_audio_nll"], by_position["residual_nll"], strict=True
+        )
+    ]
+
+    def centered_ranks(row: list) -> list:
+        return [sum((v < x) - (v > x) for v in row) / 2 for x in row]
+
+    ranks = [centered_ranks(row) for row in combined]
+    stability = []
+    for j, rj in enumerate(ranks):
+        for k in range(j):
+            rk = ranks[k]
+            scale = math.hypot(*rk) * math.hypot(*rj)
+            stability.append(
+                {
+                    "decisions": [decisions[k], decisions[j]],
+                    "signed_spearman": (
+                        sum(x * y for x, y in zip(rk, rj, strict=True)) / scale
+                        if scale
+                        else None
+                    ),
+                }
+            )
+    frame_terms["per_position_combined_slopes"] = combined
+    frame_terms["pairwise_position_ranking"] = stability
     return frame_terms
 
 
-def _compare_geometry(source: list, swapped: list) -> list[int]:
+def _compare_geometry(
+    source: list, swapped: list, *, mark_changed: bool = True
+) -> list[int]:
     """Same fixed audio and mark placement differ only in text conditioning."""
     changed = []
     for i, (a, b) in enumerate(zip(source, swapped, strict=True)):
@@ -379,6 +439,8 @@ def _compare_geometry(source: list, swapped: list) -> list[int]:
             raise ValueError("mark swap changed matched attention/cache geometry")
         if a["inputs_embeds"]["sha256"] != b["inputs_embeds"]["sha256"]:
             changed.append(i)
+    if bool(changed) != mark_changed:
+        raise ValueError("actual conditioning change does not match the mark contrast")
     return changed
 
 
@@ -521,17 +583,21 @@ def run_campaign(
                         geometry = _compare_geometry(
                             json.loads(teacher_trace.read_text("utf-8"))["inputs"],
                             run["inputs"],
+                            mark_changed=case["name"] != target,
                         )
                     normalized = _hidden(directory, talker, history.frames)
                     gate_indices: set[int] = set()
                     if state == "beta035":
                         gate_indices = (
-                            {history.frames - spec["stress_gradient_from_end"]}
+                            stress_indices(history.frames)
                             if stress
                             else {*spec["continued_decisions"], history.frames}
                         )
                     with LoRAGates(
-                        tts.model, factors, scale=pilot.provenance["scale"]
+                        tts.model,
+                        factors,
+                        scale=pilot.provenance["scale"],
+                        max_targets=len(LAYERS),
                     ) as gates:
                         scored, baseline = _score(
                             talker,

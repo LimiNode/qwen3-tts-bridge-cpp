@@ -47,7 +47,7 @@ class CodebookCampaignTests(unittest.TestCase):
 
         good, bad = result([1.0, 3.0]), result([3.0, 4.0])
         diff = helper.stress_margin(good, bad)
-        self.assertEqual(diff["gradient_decision"], 1)
+        self.assertEqual(diff["gradient_decisions"], [1])
         self.assertEqual(diff["residual_nll_by_book"], 1.5)
         self.assertEqual(diff["continue_nll"], 0)
         self.assertEqual(diff["residual_nll_signed_margin"], [2, -2])
@@ -55,6 +55,41 @@ class CodebookCampaignTests(unittest.TestCase):
             helper.stress_margin(good, result([2.0]))
         with self.assertRaisesRegex(ValueError, "different target audio"):
             helper.stress_margin(good, {**bad, "history": {"sha256": "other"}})
+
+    def test_tail_sample_signed_means_and_disagreeing_gate_rank(self):
+        helper = load("qwen_codebook_campaign")
+        self.assertEqual(helper.stress_indices(30), {22, 25, 28})
+        with self.assertRaises(ValueError):
+            helper.stress_indices(7)
+        names = ("talker_audio_nll", "residual_nll", "continue_nll")
+
+        def score(vectors):
+            return {
+                "history": {"frames": 30, "sha256": "same"},
+                "frames": [
+                    {
+                        "talker_audio_nll": 1.0,
+                        "residual_nll_by_book": [1.0] * 15,
+                        "continue_nll": 1.0,
+                    }
+                ]
+                * 30
+                + [{"end_eos_nll": 2.0}],
+                "derivatives": {
+                    str(i): {k: {"signed": v} for k in names}
+                    for i, v in zip((22, 25, 28), vectors, strict=True)
+                },
+            }
+
+        good = score([[0, 0, 0]] * 3)
+        bad = score([[3, 2, 1], [1, 2, 3], [0, 0, 0]])
+        margin = helper.stress_margin(good, bad)
+        self.assertEqual(margin["gradient_decisions"], [22, 25, 28])
+        self.assertEqual(margin["end_eos_nll"], 0)
+        self.assertEqual(margin["residual_nll_signed_margin"], [4 / 3] * 3)
+        agreement = [p["signed_spearman"] for p in margin["pairwise_position_ranking"]]
+        self.assertAlmostEqual(agreement[0], -1.0)
+        self.assertEqual(agreement[1:], [None, None])
 
     def test_swapping_mark_is_not_permission_to_change_icl_geometry(self):
         helper = load("qwen_codebook_campaign")
@@ -67,6 +102,11 @@ class CodebookCampaignTests(unittest.TestCase):
         }
         changed = {**original, "inputs_embeds": {"shape": [1, 3, 5], "sha256": "swap"}}
         self.assertEqual(helper._compare_geometry([original], [changed]), [0])
+        self.assertEqual(
+            helper._compare_geometry([original], [original], mark_changed=False), []
+        )
+        with self.assertRaisesRegex(ValueError, "conditioning change"):
+            helper._compare_geometry([original], [original])
         with self.assertRaisesRegex(ValueError, "geometry"):
             helper._compare_geometry([original], [{**changed, "position_ids": "other"}])
 
