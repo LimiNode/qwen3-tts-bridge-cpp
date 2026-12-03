@@ -14,7 +14,7 @@ M = runpy.run_path(
 class PostflightTests(unittest.TestCase):
     def test_raw_c0_and_eos_scope_and_terminal_are_independently_reconstructed(self):
         try:
-            import numpy as np
+            import numpy as np  # type: ignore[import-not-found]
         except ImportError:
             self.skipTest("optional research NumPy unavailable")
         # Audio tokens 0/1, EOS 2; 3 is an invalid/non-audio token with a large
