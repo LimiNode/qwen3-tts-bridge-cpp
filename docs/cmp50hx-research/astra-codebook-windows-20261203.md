@@ -75,3 +75,29 @@ frozen plan on CPU (stdout is JSON):
 If selection emits `stop_no_admission`, do not start a GPU job. Freeze any
 nonempty next plan and budget before launching. End the branch when no
 direction qualifies; a blocked release is a meaningful result.
+
+### If the second window already materializes a sparse correction
+
+The three windows are a ceiling, not a required number of runs. Compare
+the proposed vector to its **observed** positive/reverse BF16 half-difference
+on the *same* sampled decisions as the Jacobian. Compare signs on both
+marked teachers; separately check the two full-utterance margins and short
+continuation/ending costs. Random control is a comparator, not another
+candidate. Do not select or refit on the additional development word or a
+final held-out set.
+
+- If the measured family of controls supports the correction, stop and give
+  the reviewer paired free WAVs. An improvement from a negative to a less
+  negative margin is not correct-mark preference.
+- If an intended mark gain changes sign in the BF16 central comparison
+  (both absolute effects at least 0.001 nat on the matched samples), the
+  *same* signed vector applied dynamically in FP32 on the verified .35
+  anchor can distinguish a local-linear prediction error from sensitivity
+  to how the change is applied. Test no new coefficient: compare the two
+  short histories and the two mark contrasts against no-op and reverse.
+  Forward activations are still cast to the resident dtype. This test is
+  diagnostic; it does not produce a deployable FP32 model.
+- If sampled and full results disagree but there is no sign contradiction
+  with BF16 on matched sampled positions, rounding is not diagnosed by that
+  discrepancy. Report positional limitations and give the free WAVs before
+  any new tuning. If a window is partial, do not claim a completed control.
