@@ -213,18 +213,18 @@
     "restart": "not_run"
   },
   "human_listening": {
-    "status": "not_run",
-    "observer": "none",
+    "status": "fail",
+    "observer": "user",
     "recorded_at": "2026-12-03",
-    "scope": "Fourteen generated WAVs (seven matched pairs) and one reference. This comparison was assembled after examining Reverse metrics. No Reverse listening verdict at packaging.",
+    "scope": "Seven exact free beta=.35/Reverse pairs01–14. User compares every pair:06 has better final ка;08 has unwanted prosodic emphasis compared with preferred calmer07;10 and12 have word/phoneme distortions. No separate new reference00, isolation or independent-seed rating.",
     "criteria": {
       "intelligibility": "not_assessed",
       "voice_or_instruction": "not_assessed",
-      "artifacts": "not_assessed",
+      "artifacts": "fail",
       "final_tail": "not_assessed",
       "sequential_contamination": "not_assessed"
     },
-    "notes": "Prior anchor listening remains bound to its exact files. No comparative verdict, transfer to Reverse, or independent qualification."
+    "notes": "Reverse06 improves final-ка audibility relative to anchor05, but no absolute defect-free tail verdict. Reverse08 pronounces мука correctly; rising voice/emphasis on слово is a prosodic concern, not a wrong word stress. Reverse10 sounds замОек for final замо́к;12 has a mild extra ю after плачу. Anchor09 stresses and11 pronunciation normal;13/14 normal.01/02 differ only in speed/timbre and03/04 are very similar; no reference-identity verdict is inferred. All17 canonical artifacts,15 source/copy WAV pairs and14 source traces rehashed unchanged. See exact per-file report."
   },
   "release_status": "blocked",
   "case_result": {
@@ -232,17 +232,18 @@
     "reason": "Repackaging W2 free outputs only. Text, seed, prefill, EOS and file identity verified; no independent repeat/restart or held-out test."
   },
   "listening_result": {
-    "status": "not_assessed",
-    "reason": "No comparative listening verdict for these seven anchor/Reverse pairs yet."
+    "status": "fail",
+    "reason": "Reverse has pronunciation defects in10 (замОек) and12 (weak extra ю), plus unwanted prosody in08; clearer ка in06 is a scoped relative benefit, not a joint correction."
   },
   "release_disposition": {
     "status": "blocked",
-    "reason": "Reverse is an exploratory post-hoc control. No qualified correction, held-out evidence, export or merge; R1 NO-GO."
+    "reason": "Exploratory post-hoc listening did not establish joint speech/stress/voice improvement. No qualified correction, held-out evidence, export or merge; R1 NO-GO."
   },
   "related_reports": [
+    "docs/reports/astra-codebook-reverse-listening-20261203.json",
     "docs/reports/astra-codebook-materialized-cmp50hx-20261203.json",
     "docs/reports/astra-codebook-materialized-cmp50hx-20261203.md",
     "docs/reports/astra-codebook-materialized-cmp50hx-20261203-measurements.json"
   ],
-  "notes": "Fourteen frozen free-generation WAVs and the reference copied byte-for-byte; source trace/WAV hashes, case identity and shared prefill verified. Reverse improves both full мука stress margins but not the sampled positions or the плачу́ development margin. No numerical claim about heard speech. Zero GPU work, zero new synthesis or PCM changes."
+  "notes": "Frozen W2 audio, no new synthesis/processing. Subsequent user comparison closes this exploratory Reverse branch: relative final-syllable benefit but new pronunciation defects, no general acoustic advantage. Numerical full-history stress margins remain historical measurements, not speech-quality verdicts. Does not exhaust all weight directions."
 }

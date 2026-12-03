@@ -95,6 +95,10 @@ finds12/14 tracks normal/correct and strongly attenuated final ка in both
 му́ка tracks (anchor and candidate); the syllable is present, not missing.
 No candidate-specific cause or superiority follows. The listening defect
 and failed numerical admission remain distinct; no model promotion.
+The [archived Reverse comparison](reports/astra-codebook-reverse-listening-20261203.json)
+improves final ка in one pair but adds замОек / a mild extra ю and unwanted
+prosody elsewhere. Reverse is not advanced; this finite weight-edit study
+does not establish impossibility of other corrections.
 R1 remains NO-GO.
 
 ### Research-only causal EOS campaign (2026-11-30)

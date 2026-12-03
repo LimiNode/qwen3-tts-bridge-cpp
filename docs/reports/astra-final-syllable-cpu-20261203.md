@@ -42,6 +42,12 @@ listened/annotated boundary for /k/ and the following vowel in each track;
 the archive has no such alignment. Reverse's numbers do not predict how
 clear its syllable sounds.
 
+Subsequent [exact-file Reverse listening](astra-codebook-reverse-listening-20261203.json)
+does find final ка clearer in Reverse06 than anchor05. This supplies the
+previously missing acoustic comparison; it does not turn the envelope
+measurements into syllable boundaries or identify their cause. Reverse also
+introduces pronunciation defects in other phrases and unwanted emphasis.
+
 ## What the public codec actually trimmed
 
 With the locked Qwen-TTS source and verified Base speech-tokenizer assets,

@@ -153,3 +153,27 @@ On a fresh copy without the derived packet, reproduce by running
 `scripts/pack-qwen-reverse-listening.py --workspace <primary-checkout>`
 with Python 3.11+. The command verifies the frozen campaign, free traces,
 matched cases/prefill, and both source and copy WAV hashes.
+
+The [subsequent Reverse listening assessment](astra-codebook-reverse-listening-20261203.json)
+closes this post-hoc comparison without a joint correction. In pair01/02,
+only speed/timbre differ;03/04 sound very similar. **Reverse06 improves
+the audible final ка** relative to anchor05, but this is not an absolute
+defect-free ending verdict. Reverse08 pronounces мука correctly, yet raises
+the voice before произнес слово and emphasizes слово; the user prefers
+the calmer anchor07 for practical use. Treat this as prosody, not an
+incorrect word stress or proven reference-voice loss.
+
+Anchor09 has normal stresses, whereas **Reverse10** renders the second
+замо́к as **замОек**. Anchor11 is normal; **Reverse12** adds a weak **ю**
+after плачу, near normal but still undesirable. The observer notes it is
+less pronounced than older examples; this is not an exact cross-run severity
+measurement. Both13/14 are normal. No reference00 or sequential-isolation
+rating was given. The reported stress problem in10 includes a distorted
+word; do not infer a different stressed vowel from its transcription.
+
+The relative benefit in06 does not compensate these pronunciation defects
+or the unwanted prosody in08. Do not advance Reverse to a qualified model.
+This is a negative result for this finite correction/control pair, not
+proof that all weight-space methods are exhausted. All17 canonical
+artifacts,15 source/copy WAV pairs and14 source traces were rehashed
+unchanged. No GPU, new audio generation, fade or other DSP was performed.

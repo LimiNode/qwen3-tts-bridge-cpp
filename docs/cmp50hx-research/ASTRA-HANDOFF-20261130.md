@@ -25,6 +25,14 @@ found no wrapper tail trim on the tested histories; former seed-72
 control and W2 anchor 05 are the same signal. The separate
 [Reverse listening packet](../reports/astra-codebook-reverse-cmp50hx-20261203.json)
 is post-hoc, uses existing WAVs, and has no independent qualification.
+Its [actual user comparison](../reports/astra-codebook-reverse-listening-20261203.json)
+now finds clearer ка in06, but distorted замОек in10 and a weak extra ю
+in12. Pronunciation of мука in08 is correct; its emphasis on слово is less
+practical than calmer07. Short pairs01/02 and03/04 have only speed/timbre
+differences or sound very similar;13/14 are normal. No joint advantage;
+Reverse listening=fail. Close this finite-edit branch without claiming
+exhaustion of all weight methods. Corrective training remains separate
+research, not a result of these listening observations.
 The [third window](../reports/astra-codebook-dynamic-cmp50hx-20261203.json)
 applied exactly the same vector dynamically: on мука́ the measured signed
 effect changes from −.002174 materialized to +.043825 dynamic; on му́ка it
