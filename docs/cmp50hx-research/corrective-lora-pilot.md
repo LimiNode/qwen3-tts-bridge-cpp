@@ -85,8 +85,16 @@ and listening support it.
 
 Existing CMP 50HX observations are calibration only: the W1 signed-gate
 study recorded a 7.77 GiB monitored peak; W2 scoped BF16 evaluation peaked
-at 9.65 GiB. Neither was a training step. For a first one-lane, at most
-384-prefill/64-target-frame step, reserve the full prior **18 GiB ceiling**
+at 9.65 GiB. Neither was a training step. For the first one-lane marked
+step at W1-like geometry (at most about 230 prefill tokens and 30 target
+frames), a planning estimate is **about 12 GiB before contingency**:
+3.59 GiB for the frozen weight payload plus twice the W1 difference
+`7.77 - 3.59 GiB` as a proxy for retaining the right and wrong graphs.
+This intentionally double-counts some shared overhead, while new batched
+Predictor activations or unfused backward work can exceed the proxy.
+Allow about 2 GiB contingency (~14 GiB planning figure) and do not assume
+it covers the implementation cap of 384 prefill / 64 target frames.
+Reserve the full prior **18 GiB ceiling**
 for planning purposes; this is a guard, not a predicted peak. Use one
 resident model; record allocated, reserved and NVML VRAM, RSS, system commit,
 elapsed time and actual batch geometry. Do not extrapolate to another rank,
@@ -155,3 +163,46 @@ fresh tape reproduces row logits and hidden states. It skips codec decode
 and emits no WAV. The train runner verifies the same Base/adapter and
 revalidates the compiled payload before fitting. It writes only a local
 adapter and smoke report; it never serializes a merged checkpoint.
+
+The locked CPU test set passed on small, randomly initialized instances of
+the pinned Talker and Predictor, not a trained voice. The 18-update
+rank-8 fixture (one O projection, two-frame synthetic teachers) reduced
+the weighted stress objective from 10.692810 to 10.672578 and the short
+objective from 10.405434 to 10.382788; preservation KL ended at about
+0.000002. Tests verify label masks including terminal EOS, nonzero
+residual-only gradient through Predictor, frozen residents and hook restore,
+and adapter-only save/reload/effective-weight equality. The independent
+compiler test checks both marks on the same codes through the pinned
+aligned-ICL source. A trained-voice correction or training-step VRAM
+measurement does not follow from these checks.
+
+### Real-anchor CPU capture check
+
+Separately, on Windows with CUDA hidden and four Torch CPU threads, loaded
+the verified sharded 1.7B Base and in-memory materialized global β=.35.
+Used only the frozen W2 no-op `ru-ladno` seed-2027 **code history**, with
+the matching reference WAV and exact transcript. Rehashed the W2 result
+(`253a5305c987b7de5e5a1d8aae25d811800da949f7ee08c235639f4c514a783a`),
+the bound trace and source codec matrix
+(`08b3922c2b2a3c62a2b19aba0a1fd5a8afea335c73158e33bc4f9aac93c76afe`).
+The reference WAV identity is
+`90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1`.
+
+The compiler's capture function reproduced all **13 × 16 codec IDs**,
+14 raw decision/hidden rows (including the terminal row) exactly on a
+fresh tape, with 230 prefill positions and 1,026,676 tape bytes.
+Restoration to the full verified Base succeeded. The CPU check took
+560.953 s including validation, load, reference encoding and restore,
+and peaked at 9,097,760,768 bytes of Windows working set. CUDA was not
+initialized. This measures a **capture check**, not training, acoustic
+parity with GPU, or training-step VRAM. The archived synthetic example
+was not added to a train cohort. No PCM, adapter or checkpoint was written.
+
+To repeat the check without enrolling the sample, call `cpu_anchor(primary)`
+from `qwen_corrective_lora.py`, use the W2 result's reference and exact
+`reference_text` to call the upstream `create_voice_clone_prompt`, and
+pass the resulting prompt, bound case text and
+`MatchedHistory(np.load(complete-codes.npy, allow_pickle=False))` to
+`capture` in `scripts/compile-qwen-corrective-teachers.py`. Use the
+no-op trace from `run-002/campaign/codebook_followup/free-no-op-ru-ladno`;
+this path does not use or write a compiled training manifest.
