@@ -3,6 +3,25 @@
 Status: research-only evidence and tools; no production defaults, model pins, ABI,
 QTB protocol, or release disposition are changed by this handoff.
 
+December 3 weight-space follow-up: the [first-window Jacobian and
+fit](../reports/astra-codebook-fit-cmp50hx-20261203.md) tested attention
+O across all 28 layers around .35. No strict single gate survived. The
+[actual three-weight BF16 comparison](../reports/astra-codebook-materialized-cmp50hx-20261203.md)
+rejects the proposed vector on its prespecified numerical criteria: the
+full final-stressed мука́ margin decreased and short Ладно. c0 NLL
+exceeded its allowed increase. This is not a new quality default. Seven
+pairs of **free** development/short WAVs (same seed within each pair) are
+available in the linked report; they have no transferred human verdict.
+The [third window](../reports/astra-codebook-dynamic-cmp50hx-20261203.json)
+applied exactly the same vector dynamically: on мука́ the measured signed
+effect changes from −.002174 materialized to +.043825 dynamic; on му́ка it
+changes from +.023509 to −.006219. Method of application matters, but the
+linear prediction was not reliable for both words in either method. Stop
+this correction branch. Three windows finished in 43m18.359s including
+preflights; no GPU authorization left. Keep global β=.35 as the practical
+research comparator, not a qualified release model. No final held-out
+run, new checkpoint, production change or merge.
+
 December 3 independent follow-up: the [matched-codebook study](../reports/astra-codebook-cpu-20261203.md)
 isolates the effect of archived Talker conditioning on the real frozen
 Predictor. Hybrid A/B reverse order on c0 vs residual-book KL at onset.

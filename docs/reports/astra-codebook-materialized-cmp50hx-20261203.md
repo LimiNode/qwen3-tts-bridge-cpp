@@ -56,6 +56,20 @@ on the *same* three decisions as the fit (both magnitudes ≥.001). This
 warrants one same-vector dynamic-vs-materialized diagnostic. It does not
 by itself identify rounding as the cause.
 
+The [completed third window](astra-codebook-dynamic-cmp50hx-20261203.json)
+reused exactly the same vector and 18 fully forced runs, with no new
+free candidate. Dynamic FP32 delta accumulation still casts activations
+to the resident dtype. On the same sampled positions its central effect
+is **+.043825** on мука́ versus **−.002174** for the materialized edit;
+on му́ка it is **−.006219** versus **+.023509**. Thus changing how the
+edit is applied changes the sign, but neither approach recovers both
+linear predictions. Dynamic selected full-utterance margins are +.058643
+and +.130667: one worsens even as the other improves. Six no-ops and the
+final free Base repeat were exact. See the [independent comparison of all
+ten axes](astra-codebook-dynamic-cmp50hx-20261203-measurements.json).
+Stop this sparse candidate; the results do not rule out other targets or
+prove that BF16 rounding alone explains the original synthesis failures.
+
 The reverse control gives full margins +.074304 / +.122428, but its
 three-position margins *decrease* for both words. The random-direction
 control gives full margins +.064629 / +.098836. None of these controls was

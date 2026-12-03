@@ -82,6 +82,16 @@ replacement for the quality reference.
 
 ## Verified milestones
 
+### Sparse RU-stress correction at global β=.35 (2026-12-03)
+
+The [three-window research comparison](reports/astra-codebook-materialized-cmp50hx-20261203.md)
+measured 28 layer-wide attention O coefficients, selected a sparse triple,
+and compared its true BF16 weights against no-op, reverse and matched-random
+controls. It did not improve both marked teachers and exceeded a short-reply
+loss bound. Applying the same coefficients dynamically changed the signs of
+the stress effects but did not repair both. No model promotion; the paired
+free WAVs await their own listening verdict. R1 remains NO-GO.
+
 ### Research-only causal EOS campaign (2026-11-30)
 
 The [first bounded causal campaign](reports/astra-causal-stage1-20261130.md)
