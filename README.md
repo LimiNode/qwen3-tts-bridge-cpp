@@ -992,3 +992,10 @@ CMP 50HX Base-profile latency and cadence evidence is maintained separately:
 - Qwen3-TTS streaming fork: https://github.com/LimiNode/Qwen3-TTS-streaming
 - Qwen3-TTS documentation and streaming examples: https://github.com/QwenLM/Qwen3-TTS#quick-start
 - Nuitka user manual: https://nuitka.net/user-documentation/user-manual.html
+
+
+## LimiNode Lab
+
+[Lab website](https://liminode.github.io/) · [Project page](https://liminode.github.io/projects/qwen3-tts-bridge-cpp/) · [Support the lab](https://liminode.github.io/support/)
+
+[Qwen3-TTS research](https://liminode.github.io/journal/qwen3-tts-research/)
