@@ -174,8 +174,13 @@ def completion_status(result: dict[str, Any]) -> str:
     if ("codebook_followup" in result
             and result["codebook_followup"].get("status") != "pass"):
         return "incomplete_codebook_followup"
-    if "codebook_dynamic" in result and result["codebook_dynamic"].get("status") != "pass":
+    if ("codebook_dynamic" in result
+            and result["codebook_dynamic"].get("status") != "pass"):
         return "incomplete_dynamic_comparison"
+    if "adaptive_beta" in result and result["adaptive_beta"].get("status") not in {
+        "screen_complete", "qualified_partial",
+    }:
+        return "incomplete_adaptive_beta_screen"
     counts = result.get("expected_counts", {"free": 8, "forced": 16})
     if (
         not counts
@@ -187,7 +192,10 @@ def completion_status(result: dict[str, Any]) -> str:
     return "completed_hybrid_lora_campaign_not_speech_acceptance"
 
 
-def verify_weight_state(pilot: Any, config: dict, identities: dict) -> dict[str, int]:
+def verify_weight_state(
+    pilot: Any, config: dict, identities: dict,
+    *, target_digests: dict[str, str] | None = None,
+) -> dict[str, int]:
     """Bind every resident tensor to its exact materialized weight state.
 
     Hash bounded CPU chunks, never a second monolithic checkpoint or full
@@ -221,8 +229,11 @@ def verify_weight_state(pilot: Any, config: dict, identities: dict) -> dict[str,
                 expected = resident_tensor_identity(merged)
                 del merged
             fractional += 1
-        if resident_tensor_identity(tensor) != expected:
+        actual = resident_tensor_identity(tensor)
+        if actual != expected:
             raise ValueError(f"resident hybrid tensor identity differs: {key}")
+        if target_digests is not None and key in pilot._originals:
+            target_digests[key] = actual["sha256"]
         selected += int(beta != 0.0)
     if selected != config["active_target_count"]:
         raise ValueError("actual selected target count differs")
@@ -349,6 +360,7 @@ def main() -> None:
             "all-codebooks-v1": "qwen_codebook_campaign.py",
             "all-codebooks-followup-v1": "qwen_codebook_candidate.py",
             "all-codebooks-dynamic-v1": "qwen_codebook_dynamic.py",
+            "adaptive-global-beta-v1": "qwen_adaptive_beta.py",
         }.get(plan.get("campaign"))
         refinement = load_script(helper_name) if helper_name else None
         cases = (
@@ -368,9 +380,11 @@ def main() -> None:
             "all-codebooks-v1": "codebooks",
             "all-codebooks-followup-v1": "codebook_followup",
             "all-codebooks-dynamic-v1": "codebook_dynamic",
+            "adaptive-global-beta-v1": "adaptive_beta",
         }.get(plan.get("campaign"))
         if codebook_result:
             result[codebook_result] = {"status": "not_run"}
+        if codebook_result and codebook_result != "adaptive_beta":
             result["scripts"].extend(
                 runner.artifact(Path(__file__).with_name(name)) for name in (
                     "research_qwen_gradients.py", "qwen_predictor_probe.py",
@@ -390,6 +404,10 @@ def main() -> None:
                         "qwen_codebook_candidate.py", "qwen_codebook_campaign.py",
                     )
                 )
+        if codebook_result == "adaptive_beta":
+            result["scripts"].append(runner.artifact(
+                Path(__file__).with_name("qwen_beta_search.py")
+            ))
         if plan.get("campaign") == "attention-localization-v1":
             assert refinement is not None
             paired_controls = refinement.verify_controls(plan, root, sha256_file)
@@ -426,6 +444,9 @@ def main() -> None:
             raise ValueError("reference WAV differs")
         if not previous["reference_text"].endswith("\n"):
             raise ValueError("historical reference text lost its terminal LF")
+        if codebook_result == "adaptive_beta":
+            assert refinement is not None
+            refinement.validate_transcript(plan, previous["reference_text"])
         result["reference"] = runner.artifact(reference)
         result["reference_text"] = previous["reference_text"]
         result["previous_results"] = [
@@ -484,6 +505,14 @@ def main() -> None:
             ref_text=previous["reference_text"],
             x_vector_only_mode=False,
         )
+        if codebook_result == "adaptive_beta":
+            before = output / "base-before"
+            runner.trajectory(
+                tts, prompt, cases[0], original["generation"], before, observed=True
+            )
+            early.require_saved_equal(before, controls["base", "ru-no"])
+            result["baseline_before_adaptive_exact"] = True
+            runner.write_json(output / "results.json", result)
         schedule = (
             refinement.trajectory_schedule(cases, plan["development_cases"])
             if refinement else trajectory_schedule(cases)

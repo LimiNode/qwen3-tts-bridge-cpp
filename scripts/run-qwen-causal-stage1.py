@@ -75,6 +75,7 @@ def trajectory(
     observed: bool = False,
     targets: Any = (),
     intervention: Any = None,
+    compact: bool = False,
 ) -> dict[str, Any]:
     """Run one original generate_voice_clone call with scoped research hooks."""
     destination.mkdir(parents=True, exist_ok=False)
@@ -82,6 +83,8 @@ def trajectory(
     np.random.seed(case["seed"])
     torch.manual_seed(case["seed"])
     talker = tts.model.talker
+    if compact and (history is not None or targets or not observed):
+        raise ValueError("compact capture is only for observed free trajectories")
     audit = ForwardAudit(talker)
     observation = TalkerObservation(talker, enabled=observed and history is None)
     collector = (
@@ -109,8 +112,10 @@ def trajectory(
         )
     codes = observation.codes.numpy()
     pcm = np.asarray(wavs[0])
-    if not codes.size or not pcm.size or not audit.logits:
+    if (not compact and (not codes.size or not pcm.size)) or not audit.logits:
         raise RuntimeError("empty real-model trajectory evidence")
+    if not np.isfinite(pcm).all():
+        raise RuntimeError("nonfinite PCM is not valid trajectory evidence")
     if history is not None and not np.array_equal(codes, history.values.numpy()):
         raise RuntimeError("returned codec history differs from the forced history")
     raw = replay.raw if replay else observation.raw
@@ -121,16 +126,20 @@ def trajectory(
     ):
         raise RuntimeError("sampler raw scores differ from actual codec_head logits")
     np.save(destination / "complete-codes.npy", codes, allow_pickle=False)
-    np.save(destination / "pcm.npy", pcm, allow_pickle=False)
+    if not compact:
+        np.save(destination / "pcm.npy", pcm, allow_pickle=False)
     sf.write(destination / "audio.wav", pcm, rate)
-    np.savez_compressed(
-        destination / "scores.npz",
-        raw_logits=torch.stack(audit.logits).numpy(),
-        effective_scores=torch.stack(effective).numpy()
-        if effective
-        else np.empty((0, 0)),
-        normalized_hidden=torch.stack(audit.normalized).view(torch.uint8).numpy(),
-    )
+    scores = {
+        "raw_logits": torch.stack(audit.logits).numpy(),
+        "effective_scores": (
+            torch.stack(effective).numpy() if effective else np.empty((0, 0))
+        ),
+    }
+    if not compact:
+        scores["normalized_hidden"] = (
+            torch.stack(audit.normalized).view(torch.uint8).numpy()
+        )
+    np.savez_compressed(destination / "scores.npz", **scores)
     continuation = range(int(talker.config.code_predictor_config.vocab_size))
     metrics = [
         eos_metrics(row, talker.config.codec_eos_token_id, continuation)
