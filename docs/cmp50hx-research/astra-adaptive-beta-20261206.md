@@ -16,6 +16,10 @@ others. The experiments neither establish .35 as optimal nor exhaust
 spectral and other selective edits on the real model. Corrective training
 remains an option, not an established requirement.
 
+[Window 1 result](astra-adaptive-beta-window1-20261206.md): the Windows
+commit guard stopped the run before the first point completed. This
+protocol remains the basis for a separately approved continuation.
+
 ## What this window can establish
 
 - **A — coarse screen:** independently test .35, .40, .45 and .50 in the
