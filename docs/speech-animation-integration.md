@@ -114,7 +114,8 @@ tts-front-cpp / pronunciation provider
     -> presentation adapter (future)
 ```
 
-The current pin establishes the contract and deterministic planner only. It
+The current pin establishes the contract, deterministic planner and acoustic
+timing hints. It
 does not add a Russian phonemizer, forced alignment, playback look-ahead,
 Qwen-specific codec mapping, or Unity/Godot/VRM integration. The optional
 [warm session probe](#warm-local-playback-session) composes a pronunciation
@@ -241,8 +242,11 @@ and `predicted_pronunciation` evidence. Check `prediction_timing` on `ready`:
   nominal text timing starts at sample zero and does not track pauses.
 - `none`: no frontend was compiled in.
 
-To use the new timing before the submodule pin is updated, configure
-`QWEN_TTS_BRIDGE_SPEECH_ANIMATION_DIR` to a speech-animation checkout that
-provides `SPEECH_ANIMATION_HAS_ACOUSTIC_HOPS`, then rebuild the probe.
+The speech-animation dependency is pinned to `0d124a1` (PR
+[speech-animation#11](https://github.com/LimiNode/speech-animation/pull/11))
+for the absolute activity gate, raw hop RMS and acoustic timing API. This
+enables `acoustic_hops` by default when tts-front is built. To test a different
+core, set `QWEN_TTS_BRIDGE_SPEECH_ANIMATION_DIR` explicitly and rebuild;
+older cores without `SPEECH_ANIMATION_HAS_ACOUSTIC_HOPS` retain duration priors.
 Audio and `audio_span` records are available for the audio-reactive fallback,
 including ranges that have no prediction and builds without tts-front.
