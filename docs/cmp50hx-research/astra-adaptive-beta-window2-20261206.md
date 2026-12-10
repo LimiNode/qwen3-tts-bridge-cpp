@@ -21,7 +21,12 @@ The blinded packet is:
 
 .tmp/base-acceptance/astra-adaptive-beta-cmp50hx-20261206/run-002/listening-quality/
 
-It contains the reference and eight randomized phrase pairs. The beta mapping is kept in the adjacent ignored .key.json; the listener sees only track numbers. New WAVs are not_assessed until human listening.
+It contains the reference and eight randomized phrase pairs. The beta mapping
+was kept in the adjacent ignored key for listening. The user reported no
+issues on 6/8 .49 tracks versus 3/8 .35 tracks. Both strengths had issues;
+the exact notes and WAV hashes are in the canonical receipt. Continue with
+the [interior quality protocol](astra-adaptive-beta-quality-20261211.md), not
+another upper-bound sweep.
 
 The run is research-only. No held-out tuning, training, checkpoint export, production change or R1 promotion was performed. See the canonical receipt at docs/reports/astra-adaptive-beta-cmp50hx-20261206-run-002.json.
 
