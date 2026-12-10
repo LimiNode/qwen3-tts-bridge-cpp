@@ -1,7 +1,23 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03",
+  "generated_at": "2026-12-06",
   "canonical_receipts": [
+    {
+      "acceptance_id": "astra-adaptive-beta-cmp50hx-20261206-run-002",
+      "receipt": "docs/reports/astra-adaptive-beta-cmp50hx-20261206-run-002.json",
+      "model_family": "other",
+      "backend": "upstream",
+      "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "astra-adaptive-beta-cmp50hx-20261206-run-001",
+      "receipt": "docs/reports/astra-adaptive-beta-cmp50hx-20261206-run-001.json",
+      "model_family": "other",
+      "backend": "upstream",
+      "human_listening": "not_run",
+      "release_status": "blocked"
+    },
     {
       "acceptance_id": "astra-codebook-reverse-cmp50hx-20261203",
       "receipt": "docs/reports/astra-codebook-reverse-cmp50hx-20261203.json",
