@@ -220,12 +220,7 @@ def verify_session_probe(args: argparse.Namespace, diagnostics: Path) -> None:
             )
             timing = ready["prediction_timing"]
             require(
-                timing
-                in (
-                    ("acoustic_hops", "duration_priors")
-                    if args.expect_predictions
-                    else ("none",)
-                ),
+                timing == ("acoustic_hops" if args.expect_predictions else "none"),
                 "session advertised incorrect timing capability",
             )
             for request_id, phrase in enumerate(

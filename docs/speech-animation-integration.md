@@ -228,8 +228,10 @@ ends the session. File capture and launch-time text belong to the one-shot
 probe modes.
 
 A build with `QWEN_TTS_BRIDGE_BUILD_TTS_FRONT=ON` prepares each request once.
-The probe maps its prepared pronunciation spelling to approximate English
-and Russian visemes through the online speech-animation planner. Each
+The probe passes prepared pronunciation spelling to the shared
+`speech_animation::pronunciation_from_spelling()` approximation and then
+the online speech-animation planner. It owns no English/Russian letter
+mapping, so live and recorded-input consumers use the same frontend. Each
 `viseme` record carries the request and sample range, a shape, confidence,
 and `predicted_pronunciation` evidence. Check `prediction_timing` on `ready`:
 
@@ -238,15 +240,14 @@ and `predicted_pronunciation` evidence. Check `prediction_timing` on `ready`:
   envelope guide the timing of upcoming expected vowels; published records never
   move. This is not phoneme recognition or acoustic alignment. PCM is streamed
   before the predictions that refer to it; playback must not wait for either.
-- `duration_priors`: compatibility with an older speech-animation dependency;
-  nominal text timing starts at sample zero and does not track pauses.
 - `none`: no frontend was compiled in.
 
-The speech-animation dependency is pinned to `0d124a1` (PR
-[speech-animation#11](https://github.com/LimiNode/speech-animation/pull/11))
-for the absolute activity gate, raw hop RMS and acoustic timing API. This
-enables `acoustic_hops` by default when tts-front is built. To test a different
-core, set `QWEN_TTS_BRIDGE_SPEECH_ANIMATION_DIR` explicitly and rebuild;
-older cores without `SPEECH_ANIMATION_HAS_ACOUSTIC_HOPS` retain duration priors.
+The speech-animation dependency must provide the shared spelling frontend,
+absolute activity gate, raw hop RMS and acoustic timing API. This enables
+`acoustic_hops` by default when tts-front is built. To test a different
+core, set `QWEN_TTS_BRIDGE_SPEECH_ANIMATION_DIR` explicitly and rebuild.
+Older cores without `speech_animation/spelling.hpp` are not supported by
+this probe; keeping a second spelling implementation would let live and
+recorded-input predictions diverge again.
 Audio and `audio_span` records are available for the audio-reactive fallback,
 including ranges that have no prediction and builds without tts-front.

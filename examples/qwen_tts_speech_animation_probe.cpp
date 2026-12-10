@@ -884,10 +884,8 @@ int run_session(Options options) {
     SpeechAnimationStream output;
 #if !defined(QWEN_TTS_BRIDGE_HAS_TTS_FRONT)
     constexpr auto timing = "none";
-#elif defined(SPEECH_ANIMATION_HAS_ACOUSTIC_HOPS)
-    constexpr auto timing = "acoustic_hops";
 #else
-    constexpr auto timing = "duration_priors";
+    constexpr auto timing = "acoustic_hops";
 #endif
     output.send({{"kind", "ready"}, {"schema_version", 1}, {"prediction_timing", timing}});
     if (output.failed()) return EXIT_FAILURE;
