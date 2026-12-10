@@ -181,6 +181,13 @@ def completion_status(result: dict[str, Any]) -> str:
         "screen_complete", "qualified_partial",
     }:
         return "incomplete_adaptive_beta_screen"
+    if "adaptive_beta_quality" in result:
+        quality_status = result["adaptive_beta_quality"].get("status")
+        if (
+            quality_status not in {"quality_complete", "quality_partial"}
+            or result.get("baseline_before_adaptive_exact") is not True
+        ):
+            return "incomplete_adaptive_beta_quality"
     counts = result.get("expected_counts", {"free": 8, "forced": 16})
     if (
         not counts
@@ -361,6 +368,7 @@ def main() -> None:
             "all-codebooks-followup-v1": "qwen_codebook_candidate.py",
             "all-codebooks-dynamic-v1": "qwen_codebook_dynamic.py",
             "adaptive-global-beta-v1": "qwen_adaptive_beta.py",
+            "adaptive-global-beta-quality-v1": "qwen_adaptive_beta_quality.py",
         }.get(plan.get("campaign"))
         refinement = load_script(helper_name) if helper_name else None
         cases = (
@@ -381,10 +389,12 @@ def main() -> None:
             "all-codebooks-followup-v1": "codebook_followup",
             "all-codebooks-dynamic-v1": "codebook_dynamic",
             "adaptive-global-beta-v1": "adaptive_beta",
+            "adaptive-global-beta-quality-v1": "adaptive_beta_quality",
         }.get(plan.get("campaign"))
+        adaptive = codebook_result in {"adaptive_beta", "adaptive_beta_quality"}
         if codebook_result:
             result[codebook_result] = {"status": "not_run"}
-        if codebook_result and codebook_result != "adaptive_beta":
+        if codebook_result and not adaptive:
             result["scripts"].extend(
                 runner.artifact(Path(__file__).with_name(name)) for name in (
                     "research_qwen_gradients.py", "qwen_predictor_probe.py",
@@ -404,10 +414,14 @@ def main() -> None:
                         "qwen_codebook_candidate.py", "qwen_codebook_campaign.py",
                     )
                 )
-        if codebook_result == "adaptive_beta":
-            result["scripts"].append(runner.artifact(
-                Path(__file__).with_name("qwen_beta_search.py")
-            ))
+        if adaptive:
+            dependencies = ["qwen_beta_search.py"]
+            if codebook_result == "adaptive_beta_quality":
+                dependencies.append("qwen_adaptive_beta.py")
+            result["scripts"].extend(
+                runner.artifact(Path(__file__).with_name(name))
+                for name in dependencies
+            )
         if plan.get("campaign") == "attention-localization-v1":
             assert refinement is not None
             paired_controls = refinement.verify_controls(plan, root, sha256_file)
@@ -444,7 +458,7 @@ def main() -> None:
             raise ValueError("reference WAV differs")
         if not previous["reference_text"].endswith("\n"):
             raise ValueError("historical reference text lost its terminal LF")
-        if codebook_result == "adaptive_beta":
+        if adaptive:
             assert refinement is not None
             refinement.validate_transcript(plan, previous["reference_text"])
         result["reference"] = runner.artifact(reference)
@@ -505,7 +519,7 @@ def main() -> None:
             ref_text=previous["reference_text"],
             x_vector_only_mode=False,
         )
-        if codebook_result == "adaptive_beta":
+        if adaptive:
             before = output / "base-before"
             runner.trajectory(
                 tts, prompt, cases[0], original["generation"], before, observed=True

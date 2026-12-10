@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 _ANCHOR = Decimal("0.35")
+_QUALITY_CONTROLS = {_ANCHOR, Decimal("0.49")}
 _OUTER_COMPLETE = "completed_hybrid_lora_campaign_not_speech_acceptance"
 _PHASES = ("quality", "screen")
 _ROW_FIELDS = {"trace", "wav", "case", "assessment"}
@@ -87,6 +88,22 @@ def _beta(label: str) -> Decimal:
     return beta
 
 
+def _case_id(row: dict) -> str:
+    if not _ROW_FIELDS <= row.keys() or row["assessment"].get("status") not in {
+        "clear",
+        "suspect",
+    }:
+        raise ValueError("completed case missing evidence or mechanical assessment")
+    case = row["case"]
+    if (
+        not {"name", "text", "seed", "language", "max_new_tokens"} <= case.keys()
+        or type(case["seed"]) is not int
+        or not case["text"]
+    ):
+        raise ValueError("completed case lacks exact text/seed/language binding")
+    return f"{case['name']}-{case['seed']}"
+
+
 def _pairs(
     rows: list,
     phase: str,
@@ -100,19 +117,7 @@ def _pairs(
         beta = _beta(row["beta"])
         if eligible is not None and beta not in eligible:
             continue
-        if not _ROW_FIELDS <= row.keys() or row["assessment"].get("status") not in {
-            "clear",
-            "suspect",
-        }:
-            raise ValueError("completed case missing evidence or mechanical assessment")
-        case = row["case"]
-        if (
-            not {"name", "text", "seed", "language", "max_new_tokens"} <= case.keys()
-            or type(case["seed"]) is not int
-            or not case["text"]
-        ):
-            raise ValueError("completed case lacks exact text/seed/language binding")
-        key = f"{case['name']}-{case['seed']}"
+        key = _case_id(row)
         beta_rows = points.setdefault(beta, {})
         if key in beta_rows:
             raise ValueError(f"duplicate utterance at one beta/phase: {key}")
@@ -135,6 +140,51 @@ def _pairs(
                 raise ValueError(f"the same case ID has different settings: {case_id}")
             pairs.append((case_id, anchor, row))
     return pairs
+
+
+def _quality_groups(adaptive: dict) -> list:
+    """Keep both controls once per case, and only compare complete suites."""
+    completed = [_beta(value) for value in adaptive["quality_betas_completed"]]
+    betas = set(completed)
+    if not (_QUALITY_CONTROLS < betas and len(betas) == len(completed)):
+        raise ValueError("quality comparison requires both controls and a new suite")
+    if max(betas) != Decimal("0.49"):
+        raise ValueError("quality comparison is bounded by the .35 and .49 controls")
+    planned = {_beta(value) for value in adaptive["quality_betas_planned"]}
+    new_betas = betas - _QUALITY_CONTROLS
+    if not new_betas <= planned or (
+        adaptive["status"] == "quality_complete" and new_betas != planned
+    ):
+        raise ValueError("selected beta suites do not match the quality plan")
+    case_ids = adaptive["quality_case_ids"]
+    expected_cases = set(case_ids)
+    if not expected_cases or len(case_ids) != len(expected_cases):
+        raise ValueError("quality corpus case IDs must be nonempty and unique")
+
+    points: dict[Decimal, dict[str, dict]] = {b: {} for b in betas}
+    for row in adaptive["rows"]:
+        if row.get("phase") != "quality" or row.get("status") != "completed":
+            continue
+        beta = _beta(row["beta"])
+        if beta not in points:
+            continue  # Preserve incomplete points in results, not in the comparison.
+        source = "archived_control" if beta in _QUALITY_CONTROLS else "generated"
+        if row.get("source") != source:
+            raise ValueError(f"unexpected quality row source for beta={beta}")
+        case_id = _case_id(row)
+        if case_id in points[beta]:
+            raise ValueError(f"duplicate utterance at one beta: {case_id}")
+        points[beta][case_id] = row
+    if any(cases.keys() != expected_cases for cases in points.values()):
+        raise ValueError("every selected beta must cover the exact quality corpus")
+
+    groups = []
+    for case_id in sorted(expected_cases):
+        members = [points[beta][case_id] for beta in sorted(betas)]
+        if any(row["case"] != members[0]["case"] for row in members[1:]):
+            raise ValueError(f"the same case ID has different settings: {case_id}")
+        groups.append((case_id, *members))
+    return groups
 
 
 def _write(path: Path, obj: dict) -> None:
@@ -175,7 +225,14 @@ def pack(
         raise ValueError("choose a valid phase and integer shuffle seed")
     result_id = _identity(workspace, results_path, _fingerprint(results_path))
     result = json.loads(results_path.read_text(encoding="utf-8"))
-    adaptive = result["adaptive_beta"]
+    followup = "adaptive_beta_quality" in result
+    if followup and phase == "screen":
+        raise ValueError("quality follow-up results have no screen phase")
+    adaptive = result["adaptive_beta_quality" if followup else "adaptive_beta"]
+    permitted = (
+        {"quality_complete", "quality_partial"}
+        if followup else {"screen_complete", "qualified_partial"}
+    )
     if (
         result["status"]
         not in {
@@ -185,27 +242,32 @@ def pack(
         }
         or result.get("base_restored") is not True
         or result.get("baseline_after_restore_exact") is not True
-        or adaptive.get("status") not in {"screen_complete", "qualified_partial"}
+        or (followup and result.get("baseline_before_adaptive_exact") is not True)
+        or adaptive.get("status") not in permitted
     ):
         raise ValueError("campaign did not qualify exact Base restoration")
-    for name in _PHASES if phase == "auto" else (phase,):
-        eligible = (
-            {_beta(value) for value in adaptive.get("quality_betas_completed", [])}
-            if phase == "auto" and name == "quality"
-            else None
-        )
-        quality_case_ids = adaptive.get("quality_case_ids")
-        full_suite = (
-            set(quality_case_ids)
-            if eligible is not None and quality_case_ids is not None
-            else None
-        )
-        pairs = _pairs(adaptive["rows"], name, eligible, full_suite)
-        if pairs:
-            phase = name
-            break
+    if followup:
+        groups = _quality_groups(adaptive)
+        phase = "quality"
     else:
-        raise ValueError("no complete same-case/same-seed pair with beta=.35")
+        for name in _PHASES if phase == "auto" else (phase,):
+            eligible = (
+                {_beta(value) for value in adaptive.get("quality_betas_completed", [])}
+                if phase == "auto" and name == "quality"
+                else None
+            )
+            quality_case_ids = adaptive.get("quality_case_ids")
+            full_suite = (
+                set(quality_case_ids)
+                if eligible is not None and quality_case_ids is not None
+                else None
+            )
+            groups = _pairs(adaptive["rows"], name, eligible, full_suite)
+            if groups:
+                phase = name
+                break
+        else:
+            raise ValueError("no complete same-case/same-seed pair with beta=.35")
     reference = _bound(tree, result["reference"])
     with wave.open(str(reference), "rb") as ref:
         if not ref.getnframes():
@@ -215,9 +277,10 @@ def pack(
     # candidates can share exactly the same control utterance.
     cached: dict[int, tuple] = {}
     plan = []
-    for case_id, *members in pairs:
+    for case_id, *members in groups:
         outgoing = []
         prefill = None
+        used_traces = set()
         for row in members:
             row_id = id(row)
             if row_id not in cached:
@@ -226,9 +289,10 @@ def pack(
             if prefill is not None and prefill != first:
                 raise ValueError(f"unpaired prefill: {case_id}")
             prefill = first
+            if trace in used_traces:
+                raise ValueError(f"same free trace used for differing beta: {case_id}")
+            used_traces.add(trace)
             outgoing.append((row, trace, source))
-        if outgoing[0][-2] == outgoing[1][-2]:
-            raise ValueError(f"same free trace used for differing beta: {case_id}")
         plan.append((case_id, outgoing))
     if _identity(workspace, results_path, _fingerprint(results_path)) != result_id:
         raise ValueError("campaign result changed while packaging")
@@ -259,16 +323,24 @@ def pack(
     ref_id = copy(reference, ref_name, result["reference"])
     public = []
     answers = []
-    for i, (case_id, pair) in enumerate(plan, 1):
-        rng.shuffle(pair)
+    unit = "group" if followup else "pair"
+    intro = (
+        "Compare tracks within each group for "
+        if followup
+        else "Pairs with the same phrase are grouped. Compare each pair for "
+    )
+    next_track = 1
+    for i, (case_id, members) in enumerate(plan, 1):
+        rng.shuffle(members)
         tracks = []
-        for j, (row, trace, source) in enumerate(pair, 2 * i - 1):
-            name = f"{j:02d}.wav"
+        for row, trace, source in members:
+            name = f"{next_track:02d}.wav"
+            next_track += 1
             artifact = copy(source, name, row["wav"])
             tracks.append(name)
             answers.append(
                 {
-                    "pair": i,
+                    unit: i,
                     "track": name,
                     "beta": row["beta"],
                     "case_id": case_id,
@@ -282,17 +354,16 @@ def pack(
                 }
             )
         public.append(
-            {"pair": i, "tracks": tracks, "expected_text": pair[0][0]["case"]["text"]}
+            {unit: i, "tracks": tracks, "expected_text": members[0][0]["case"]["text"]}
         )
     _write(
         output / "index.json",
         {
             "reference": ref_name,
-            "pairs": public,
+            f"{unit}s": public,
             "instructions": (
-                "Pairs with the same phrase are grouped. Compare each pair for "
-                "intelligibility, exact words and stress, extra sounds, pacing, "
-                "final syllables, natural ending, and voice similarity to "
+                f"{intro}intelligibility, exact words and stress, extra sounds, "
+                "pacing, final syllables, natural ending, and voice similarity to "
                 "00-reference.wav. "
                 "Use only the track numbers. Report no preference if they sound alike."
             ),

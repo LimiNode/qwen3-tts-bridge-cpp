@@ -226,3 +226,70 @@ class PacketTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unpaired prefill"):
             self.run_pack()
         self.assertFalse(self.output.exists())
+
+    def followup(self, *, status: str = "quality_complete") -> dict:
+        nested = self.result.pop("adaptive_beta")
+        for row in nested["rows"]:
+            if row["beta"] in {"0.35", "0.49"}:
+                row["source"] = "archived_control"
+        nested.update(
+            status=status,
+            quality_betas_planned=["0.40", "0.45"],
+            quality_betas_completed=["0.35", "0.49", "0.40"],
+            quality_case_ids=["ru-muka-64", "ru-other-72"],
+        )
+        self.result.update(
+            status="completed_hybrid_lora_campaign_not_speech_acceptance",
+            baseline_before_adaptive_exact=True,
+            adaptive_beta_quality=nested,
+        )
+        return nested
+
+    def test_quality_followup_blinds_once_per_case_and_excludes_partial_beta(self):
+        rows = {}
+        for beta in ("0.35", "0.40", "0.49"):
+            for name, seed in (("ru-muka", 64), ("ru-other", 72)):
+                rows[beta, name] = self.add("quality", beta, name, seed)
+        self.add("quality", "0.45", "ru-other", 72)
+        self.followup(status="quality_partial")
+        key = self.run_pack(seed=20261211)
+        self.assertEqual(key["phase"], "quality")
+        for group_no in (1, 2):
+            members = [r for r in key["tracks"] if r["group"] == group_no]
+            self.assertEqual({r["beta"] for r in members}, {"0.35", "0.40", "0.49"})
+            self.assertEqual(len({r["case_id"] for r in members}), 1)
+            for item in members:
+                row = rows[item["beta"], item["case"]["name"]]
+                self.assertEqual(
+                    (self.output / item["track"]).read_bytes(),
+                    Path(row["wav"]["path"]).read_bytes(),
+                )
+                self.assertEqual(item["source"]["sha256"], row["wav"]["sha256"])
+                self.assertEqual(item["human_listening"], "not_assessed")
+        public = read(self.output / "index.json")
+        self.assertEqual([len(g["tracks"]) for g in public["groups"]], [3, 3])
+        self.assertEqual(
+            (self.output / "00-reference.wav").read_bytes(),
+            self.reference.read_bytes(),
+        )
+        self.assertEqual(len(list(self.output.glob("*.wav"))), 7)
+        for secret in ("beta", "sha256", "0.49", "archived_control"):
+            self.assertNotIn(secret, json.dumps(public))
+
+    def test_quality_followup_rejects_missing_case_in_complete_suite(self):
+        for beta in ("0.35", "0.40", "0.49"):
+            self.add("quality", beta, "ru-muka", 64)
+        nested = self.followup(status="quality_partial")
+        with self.assertRaisesRegex(ValueError, "exact quality corpus"):
+            self.run_pack()
+        nested["quality_betas_completed"] = ["0.35", "0.49"]
+        with self.assertRaisesRegex(ValueError, "new suite"):
+            self.run_pack()
+        self.assertFalse(self.output.exists())
+
+    def test_quality_followup_requires_pre_campaign_base_control(self):
+        self.followup(status="quality_partial")
+        self.result["baseline_before_adaptive_exact"] = False
+        with self.assertRaisesRegex(ValueError, "exact Base restoration"):
+            self.run_pack()
+        self.assertFalse(self.output.exists())
