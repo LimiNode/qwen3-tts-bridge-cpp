@@ -4,6 +4,36 @@ Status: deferred until the R1 candidate is published. This document records
 research and product direction; it does not authorize implementation, backend
 replacement, model downloads, or a release claim.
 
+## R2-D: configurable LoRA adapter strength
+
+The β pilot established a separate product-research direction: adapter strength
+can trade off acquired behaviour against naturalness, phoneme pronunciation,
+voice identity, premature EOS probability, and generation duration.  This is a
+general adapter capability, not a RU-stress-specific setting.  The future
+configuration should therefore use an adapter list, for example:
+
+```json
+{
+  "model": "qwen3-tts-1.7b-base.gguf",
+  "adapters": [
+    {"path": "ru-stress-lora.safetensors", "strength": 0.35}
+  ]
+}
+```
+
+This remains a roadmap item; the current PR does not add a production API or
+native backend support.  Candidate implementations are: an offline merge
+before GGUF conversion, a merge during model initialization, or dynamic LoRA
+application.  The first two avoid per-token overhead; dynamic application would
+require a measured performance and cache design.  A strength change during an
+active generation is out of scope because it invalidates the KV cache.
+
+The implementation must require the exact Base plus compatible adapter(s),
+qualify multi-adapter composition separately, and document that merging before
+quantization is not numerically identical to editing already-quantized weights.
+Any selected value remains subject to mechanical EOS checks and human listening;
+the observed β=0.35 candidate is not a production default.
+
 ## R2-A: standalone C++17 CLI
 
 Implement a native peer to the installed Python `qwen-tts` command only after
