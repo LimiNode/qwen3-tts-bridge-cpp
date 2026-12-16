@@ -40,3 +40,21 @@ historical WAV/PCM/codebook/trajectory payloads and receipts, local source and
 untracked changes, frozen packaging evidence, worktrees, training inputs,
 and shared download caches were preserved. Other volumes had space, but
 moving pinned paths is unnecessary at the observed free-space level.
+
+## Follow-up after the interior comparison
+
+The original 20.472 GiB observation is historical. After the
+[.40/.45 window](astra-adaptive-beta-quality-interior-20261211.md), free
+space on E: measured 2,829,778,944 bytes immediately before removing 14
+obsolete CMake profiles and 4,840,222,720 bytes immediately afterwards.
+These are volume snapshots, not a guarantee of available space for another
+run. The profiles contained 3,933 generated files (2,003,924,003 logical
+bytes). Their CMake cache paths matched, Git ignored them, and checks
+found no tracked files, reparse points or active project builds there.
+
+Two clean detached engine review worktrees were also removed with Git:
+`review-engine51` at `541f1f702e725dc002e0e9ebf6f1460dca8c3100` and
+`engine51-gpu-master` at `130cb99af9ae12d554962fd0920e08fb4268af01`.
+Both commits remain on local branches. No model, acceptance payload,
+release package, research environment or local source edit was removed.
+Recheck disk and Windows commit independently before a new window.

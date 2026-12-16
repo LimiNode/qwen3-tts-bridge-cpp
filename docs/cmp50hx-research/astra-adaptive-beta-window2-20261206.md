@@ -28,5 +28,6 @@ the exact notes and WAV hashes are in the canonical receipt. Continue with
 the [interior quality protocol](astra-adaptive-beta-quality-20261211.md), not
 another upper-bound sweep.
 
-The run is research-only. No held-out tuning, training, checkpoint export, production change or R1 promotion was performed. See the canonical receipt at docs/reports/astra-adaptive-beta-cmp50hx-20261206-run-002.json.
-
+The run is research-only. No held-out tuning, training, checkpoint export,
+production change or R1 promotion was performed. See the
+[canonical receipt](../reports/astra-adaptive-beta-cmp50hx-20261206-run-002.json).
