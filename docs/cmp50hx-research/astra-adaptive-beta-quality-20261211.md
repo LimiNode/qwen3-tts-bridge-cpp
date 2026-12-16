@@ -20,10 +20,10 @@ observations on the exact clips, not independent rates or an acceptance.
   are in the local index. Record defects and ties by track number before
   consulting the local key.
 - **Stage 1**, [frozen .40/.45 plan](astra-adaptive-beta-quality-interior-plan-20261211.json):
-  repeat the [same eight quality cases](astra-adaptive-beta-cases-20261206.json)
-  with each coefficient. Reuse the original .35 and .49 WAVs; never
-  regenerate either control. Packet: eight groups of four clips when
-  both new suites complete.
+  [completed on the CMP 50HX](astra-adaptive-beta-quality-interior-20261211.md).
+  Both strengths completed the [same eight quality cases](astra-adaptive-beta-cases-20261206.json).
+  The blind packet includes the original .35 and .49 WAVs without
+  regeneration. Listening is pending for the eight groups of four.
 - **Stage 2**, [frozen .36/.37/.38 plan](astra-adaptive-beta-quality-near-anchor-plan-20261211.json):
   cover the skipped region using the same corpus and controls; use a
   separately agreed resource window. Packet: eight groups of five if
