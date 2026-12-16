@@ -183,6 +183,28 @@ class HybridPilotTests(unittest.TestCase):
                     )
                 )
 
+    def test_quality_completion_requires_base_qualification(self):
+        complete = {
+            "expected_counts": {"free": 0, "development": 0},
+            "adaptive_beta_quality": {"status": "quality_complete"},
+            "baseline_before_adaptive_exact": True,
+            "baseline_after_restore_exact": True,
+            "base_restored": True,
+        }
+        self.assertTrue(self.module.completion_status(complete).startswith("completed"))
+        for change in (
+            {"adaptive_beta_quality": {"status": "not_run"}},
+            {"baseline_before_adaptive_exact": False},
+            {"baseline_after_restore_exact": False},
+            {"base_restored": False},
+        ):
+            with self.subTest(change=change):
+                self.assertFalse(
+                    self.module.completion_status({**complete, **change}).startswith(
+                        "completed"
+                    )
+                )
+
     def test_frozen_case_and_resource_plan(self):
         self.assertEqual(
             self.module.validate_plan(self.plan(), self.original()), self.cases
