@@ -23,7 +23,9 @@ observations on the exact clips, not independent rates or an acceptance.
   [completed on the CMP 50HX](astra-adaptive-beta-quality-interior-20261211.md).
   Both strengths completed the [same eight quality cases](astra-adaptive-beta-cases-20261206.json).
   The blind packet includes the original .35 and .49 WAVs without
-  regeneration. Listening is pending for the eight groups of four.
+  regeneration. The user listened to all eight groups of four; the scoped
+  result is recorded in the [interior report](astra-adaptive-beta-quality-interior-20261211.md)
+  and canonical receipt.
 - **Stage 2**, [frozen .36/.37/.38 plan](astra-adaptive-beta-quality-near-anchor-plan-20261211.json):
   cover the skipped region using the same corpus and controls; use a
   separately agreed resource window. Packet: eight groups of five if
