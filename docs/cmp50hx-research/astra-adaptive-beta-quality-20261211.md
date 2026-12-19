@@ -27,9 +27,9 @@ observations on the exact clips, not independent rates or an acceptance.
   result is recorded in the [interior report](astra-adaptive-beta-quality-interior-20261211.md)
   and canonical receipt.
 - **Stage 2**, [frozen .36/.37/.38 plan](astra-adaptive-beta-quality-near-anchor-plan-20261211.json):
-  cover the skipped region using the same corpus and controls; use a
-  separately agreed resource window. Packet: eight groups of five if
-  all three new suites complete.
+  [completed on the CMP 50HX](astra-adaptive-beta-quality-near-anchor-20261219.md)
+  in a separate window. All three new suites completed with no mechanical
+  flags. The packet has eight groups of five; human listening is pending.
 
 Record presence and completeness of speech, exact words and stress, extra
 phonemes, audibility, pacing, voice, and endings separately. Prefer audible
