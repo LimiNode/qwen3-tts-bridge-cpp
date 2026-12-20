@@ -59,6 +59,31 @@ sweep. Do not refine .49–.50 in this stage. Qualify any shortlist on
 additional development seeds and fresh development phrases in a later
 window. The final held-out set remains out of scope.
 
+### Fresh matched comparison (prepared, not run)
+
+The [shortlist plan](astra-adaptive-beta-quality-shortlist-plan-20261220.json)
+keeps the previous ledger as the source of the sampler, reference and
+realized weight identities, not as the source of new audio. For each of
+seeds 83 and 97, generate the following at **both** .40 and .49:
+
+- Да., Нет., Ладно. and All right. for short speech, endings and level;
+- the original му́ка, атла́с, пла́чу and за́мок/замо́к sentences;
+- two new contexts: “На двери блестел замо́к.” (explicit stress) and
+  “Она проверила новый процессор.” (no stress hints).
+
+This is 20 matched pairs, not independent evidence for 40 unrelated
+phrases. Preserve within-pair differences and ties by seed. Record a
+quiet but clear word separately from an inaudible or distorted one. A
+missing word, silence or stress regression must not disappear into an
+average. Compare the repeated texts and new contexts separately; two
+seeds cannot establish a general failure rate.
+
+The two states must reproduce their archived 196-target fingerprints.
+Match each fresh .49 prefill to the same .40 text and seed; do not compare
+new inputs to the old controls. The first admission reserves at least
+1,100 seconds for the pair of suites. Recheck the second admission against
+the observed first-suite time. Keep partial evidence but do not package it.
+
 ## Launch and review
 
 Prepare a fresh local supervisor plan and an empty run directory under
@@ -74,11 +99,14 @@ any partial rows without treating them as qualified.
 
 On the current workstation, the ignored supervisor plan
 `window-plan-001.json` in that directory selects the .40/.45 stage;
-`window-plan-002.json` selects .36/.37/.38. After approval, create the
+`window-plan-002.json` selects .36/.37/.38; `window-plan-003.json` selects
+the fresh .40/.49 comparison in `run-003`. After approval, create the
 stage's empty run directory and pass that local plan to
 `run-source-lab-window.py --plan … --seconds 1800`. Recheck free disk
 and starting Windows commit reserve immediately before the window;
-the runtime 8 GiB guard remains unchanged.
+for the shortlist require at least 40 GiB initial commit headroom given
+the [prior host swing](astra-adaptive-beta-window1-20261206.md). The
+runtime 8 GiB guard remains unchanged.
 
 The plan binds the completed source results, historical model and sampler,
 reference WAV and exact transcript bytes. Rehash archived traces and WAVs,

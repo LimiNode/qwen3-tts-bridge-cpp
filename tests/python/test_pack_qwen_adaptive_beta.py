@@ -72,8 +72,11 @@ class PacketTests(unittest.TestCase):
         values: tuple = (10, 100, -20),
         suspect: bool = False,
     ) -> dict:
-        dest = self.results.parent / f"{phase}-{beta}-{name}-{seed}"
-        dest.mkdir()
+        dest = (
+            self.results.parent / "adaptive_beta_quality"
+            / f"{phase}-beta-{beta}" / f"{name}-{seed}"
+        )
+        dest.mkdir(parents=True)
         audio, trace = dest / "audio.wav", dest / "trace.json"
         wav(audio, values)
         case = {
@@ -293,3 +296,53 @@ class PacketTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exact Base restoration"):
             self.run_pack()
         self.assertFalse(self.output.exists())
+
+    def test_shortlist_blinds_twenty_fresh_pairs_and_rejects_partial_or_reused(self):
+        labels = ["0.40", "0.49"]
+        keys = []
+        for i in range(10):
+            for seed in (83, 97):
+                name = f"ru-{i}"
+                keys.append(f"{name}-{seed}")
+                for beta in labels:
+                    self.add("quality", beta, name, seed)
+        nested = self.result.pop("adaptive_beta")
+        nested.update(
+            stage="shortlist",
+            status="quality_partial",
+            quality_betas_planned=labels,
+            quality_betas_completed=labels,
+            quality_case_ids=keys,
+        )
+        self.result.update(
+            status="completed_hybrid_lora_campaign_not_speech_acceptance",
+            baseline_before_adaptive_exact=True,
+            adaptive_beta_quality=nested,
+        )
+        with self.assertRaisesRegex(ValueError, "complete fresh suites"):
+            self.run_pack()
+        nested["status"] = "quality_complete"
+        row = nested["rows"][-1]
+        row["source"] = "archived_control"
+        with self.assertRaisesRegex(ValueError, "row source"):
+            self.run_pack()
+        row["source"] = "generated"
+        other = nested["rows"][-2]
+        for field in ("wav", "trace"):
+            row[field], other[field] = other[field], row[field]
+        with self.assertRaisesRegex(ValueError, "outside its fresh case"):
+            self.run_pack()
+        for field in ("wav", "trace"):
+            row[field], other[field] = other[field], row[field]
+        self.assertFalse(self.output.exists())
+        key = self.run_pack(seed=20261220)
+        self.assertEqual(len(key["tracks"]), 40)
+        self.assertEqual({r["case_id"] for r in key["tracks"]}, set(keys))
+        for pair in range(1, 21):
+            a, b = [r for r in key["tracks"] if r["group"] == pair]
+            self.assertEqual(a["case"], b["case"])
+            self.assertEqual({a["beta"], b["beta"]}, set(labels))
+        public = read(self.output / "index.json")
+        self.assertEqual(len(public["groups"]), 20)
+        for secret in ("beta", "0.40", "0.49", "seed", "sha256"):
+            self.assertNotIn(secret, json.dumps(public))

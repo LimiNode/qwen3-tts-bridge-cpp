@@ -137,7 +137,8 @@ class QualityFollowupTests(unittest.TestCase):
             )
 
     def test_matched_controls_reused_and_only_new_strengths_are_generated(self):
-        for stage, betas in quality.STAGES.items():
+        for stage in ("interior", "near_anchor"):
+            betas = quality.STAGES[stage]
             with self.subTest(stage=stage):
                 self.out = self.root / stage
                 self.plan["quality_followup"].update(stage=stage, betas=list(betas))
@@ -159,6 +160,95 @@ class QualityFollowupTests(unittest.TestCase):
                     [r["wav"] for r in archived],
                     [r["wav"] for r in self.archive["adaptive_beta"]["rows"]],
                 )
+
+    def prepare_shortlist(self):
+        path = RESEARCH / "astra-adaptive-beta-quality-shortlist-plan-20261220.json"
+        plan = json.loads(path.read_bytes())
+        original = json.loads(
+            (RESEARCH / "astra-causal-stage1-plan-20261130.json").read_bytes()
+        )
+        quality.validate_plan(plan, original, load_script("run-qwen-lora-hybrids"))
+        self.plan["quality_followup"] = plan["quality_followup"]
+        self.plan["quality_followup"]["baseline_results"] = (
+            self.archive_path.relative_to(self.root).as_posix()
+        )
+        self.plan["adaptive"]["min_quality_seconds"] = plan["adaptive"][
+            "min_quality_seconds"
+        ]
+        for beta in ("0.40", "0.49"):
+            value = int(round(float(beta) * 100))
+            self.archive["adaptive_beta"]["weights"][beta] = {
+                "target_sha256": {f"target_{i}": f"{value:064x}" for i in range(196)},
+                "counts": {"active_targets": 196},
+            }
+        self.bind_archive()
+
+    def test_shortlist_uses_only_new_matched_cases_at_both_strengths(self):
+        self.prepare_shortlist()
+        fixture = FixtureWeights()
+        result = self.run_fixture(fixture, deadline=1500)
+        self.assertEqual(result["status"], "quality_complete")
+        self.assertEqual(result["quality_betas_completed"], ["0.40", "0.49"])
+        self.assertEqual(fixture.entries, [0.40, 0.49])
+        self.assertEqual(fixture.restores, fixture.entries)
+        self.assertEqual(len(fixture.generated), 40)
+        self.assertEqual(len(set(result["quality_case_ids"])), 20)
+        self.assertTrue(all(r["source"] == "generated" for r in result["rows"]))
+        cases = [row["case"] for row in result["rows"]]
+        self.assertEqual(cases[:20], cases[20:])
+        for seed in (83, 97):
+            texts = {c["text"] for c in cases[:20] if c["seed"] == seed}
+            self.assertEqual(len(texts), 10)
+            self.assertIn("На двери блестел замо́к.", texts)
+            self.assertIn("Она проверила новый процессор.", texts)
+
+    def test_shortlist_rejects_reused_seed_or_text_and_unsafe_names(self):
+        self.prepare_shortlist()
+        spec = self.plan["quality_followup"]["shortlist"]
+        for change in (
+            {"seeds": [64, 83]},
+            {"seeds": [83, 83]},
+            {"fresh_phrases": {"ru-a": "Да.", "ru-b": "Ещё."}},
+            {"fresh_phrases": {"ru-../escape": "Раз.", "ru-b": "Два."}},
+            {"repeat_cases": ["ru-no-64"] * 8},
+        ):
+            with self.subTest(change=change), self.assertRaisesRegex(
+                ValueError, "shortlist"
+            ):
+                quality._shortlist_cases({**spec, **change}, self.frozen)
+
+    def test_shortlist_reserves_two_suites_and_keeps_partial_unqualified(self):
+        self.prepare_shortlist()
+        fixture = FixtureWeights()
+        result = self.run_fixture(fixture, deadline=1099)
+        self.assertEqual(result["status"], "not_run")
+        self.assertEqual(fixture.entries, [])
+        self.out = self.root / "partial"
+        fixture = FixtureWeights(cell_seconds=40)
+        result = self.run_fixture(fixture, deadline=1500)
+        self.assertEqual(result["status"], "quality_partial")
+        self.assertEqual(result["quality_betas_completed"], ["0.40"])
+        self.assertEqual(fixture.restores, [0.40])
+
+    def test_shortlist_checks_new_pair_prefill_and_both_archived_states(self):
+        self.prepare_shortlist()
+        fixture = FixtureWeights(mismatch=(0.49, "ru-door-lock-83"))
+        with self.assertRaisesRegex(ValueError, "prefill differs"):
+            self.run_fixture(fixture, deadline=1500)
+        self.assertEqual(fixture.restores, [0.40, 0.49])
+        self.out = self.root / "changed"
+        weights = self.archive["adaptive_beta"]["weights"]
+        weights["0.40"]["target_sha256"]["target_1"] = "0" * 64
+        self.bind_archive()
+        fixture = FixtureWeights()
+        with self.assertRaisesRegex(ValueError, "weight binding"):
+            self.run_fixture(fixture, deadline=1500)
+        self.assertEqual(fixture.restores, [0.40])
+        self.assertEqual(fixture.generated, [])
+        del weights["0.49"]
+        self.bind_archive()
+        with self.assertRaisesRegex(ValueError, "missing an archived weight"):
+            self.run_fixture(FixtureWeights(), deadline=1500)
 
     def test_tampered_archived_wav_stops_before_entering_a_weight_scope(self):
         row = self.archive["adaptive_beta"]["rows"][0]

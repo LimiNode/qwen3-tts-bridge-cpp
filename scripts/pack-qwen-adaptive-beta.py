@@ -143,15 +143,26 @@ def _pairs(
 
 
 def _quality_groups(adaptive: dict) -> list:
-    """Keep both controls once per case, and only compare complete suites."""
+    """Keep only complete suites, with no archived rows in fresh pairs."""
     completed = [_beta(value) for value in adaptive["quality_betas_completed"]]
     betas = set(completed)
-    if not (_QUALITY_CONTROLS < betas and len(betas) == len(completed)):
+    shortlist = adaptive.get("stage") == "shortlist"
+    controls = set() if shortlist else _QUALITY_CONTROLS
+    if shortlist:
+        if (
+            adaptive["status"] != "quality_complete"
+            or completed != [Decimal("0.40"), Decimal("0.49")]
+            or adaptive["quality_betas_planned"] != ["0.40", "0.49"]
+            or len(adaptive["quality_case_ids"]) != 20
+            or len(adaptive["rows"]) != 40
+        ):
+            raise ValueError("shortlist requires both complete fresh suites")
+    elif not (controls < betas and len(betas) == len(completed)):
         raise ValueError("quality comparison requires both controls and a new suite")
     if max(betas) != Decimal("0.49"):
         raise ValueError("quality comparison is bounded by the .35 and .49 controls")
     planned = {_beta(value) for value in adaptive["quality_betas_planned"]}
-    new_betas = betas - _QUALITY_CONTROLS
+    new_betas = betas - controls
     if not new_betas <= planned or (
         adaptive["status"] == "quality_complete" and new_betas != planned
     ):
@@ -168,7 +179,7 @@ def _quality_groups(adaptive: dict) -> list:
         beta = _beta(row["beta"])
         if beta not in points:
             continue  # Preserve incomplete points in results, not in the comparison.
-        source = "archived_control" if beta in _QUALITY_CONTROLS else "generated"
+        source = "archived_control" if beta in controls else "generated"
         if row.get("source") != source:
             raise ValueError(f"unexpected quality row source for beta={beta}")
         case_id = _case_id(row)
@@ -229,6 +240,7 @@ def pack(
     if followup and phase == "screen":
         raise ValueError("quality follow-up results have no screen phase")
     adaptive = result["adaptive_beta_quality" if followup else "adaptive_beta"]
+    shortlist = followup and adaptive.get("stage") == "shortlist"
     permitted = (
         {"quality_complete", "quality_partial"}
         if followup else {"screen_complete", "qualified_partial"}
@@ -243,6 +255,7 @@ def pack(
         or result.get("base_restored") is not True
         or result.get("baseline_after_restore_exact") is not True
         or (followup and result.get("baseline_before_adaptive_exact") is not True)
+        or (shortlist and result["status"] != _OUTER_COMPLETE)
         or adaptive.get("status") not in permitted
     ):
         raise ValueError("campaign did not qualify exact Base restoration")
@@ -286,6 +299,15 @@ def pack(
             if row_id not in cached:
                 cached[row_id] = _read_row(tree, row)
             trace, source, first = cached[row_id]
+            if shortlist:
+                expected = (
+                    results_path.parent / "adaptive_beta_quality"
+                    / f"quality-beta-{row['beta']}" / case_id
+                )
+                if source.parent != expected:
+                    raise ValueError(
+                        f"shortlist source outside its fresh case: {case_id}"
+                    )
             if prefill is not None and prefill != first:
                 raise ValueError(f"unpaired prefill: {case_id}")
             prefill = first

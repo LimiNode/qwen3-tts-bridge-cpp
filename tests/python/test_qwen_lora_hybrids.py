@@ -194,6 +194,12 @@ class HybridPilotTests(unittest.TestCase):
         self.assertTrue(self.module.completion_status(complete).startswith("completed"))
         for change in (
             {"adaptive_beta_quality": {"status": "not_run"}},
+            {
+                "adaptive_beta_quality": {
+                    "stage": "shortlist",
+                    "status": "quality_partial",
+                }
+            },
             {"baseline_before_adaptive_exact": False},
             {"baseline_after_restore_exact": False},
             {"base_restored": False},

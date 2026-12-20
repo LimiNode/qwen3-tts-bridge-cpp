@@ -182,9 +182,14 @@ def completion_status(result: dict[str, Any]) -> str:
     }:
         return "incomplete_adaptive_beta_screen"
     if "adaptive_beta_quality" in result:
-        quality_status = result["adaptive_beta_quality"].get("status")
+        quality = result["adaptive_beta_quality"]
+        quality_status = quality.get("status")
         if (
             quality_status not in {"quality_complete", "quality_partial"}
+            or (
+                quality.get("stage") == "shortlist"
+                and quality_status != "quality_complete"
+            )
             or result.get("baseline_before_adaptive_exact") is not True
         ):
             return "incomplete_adaptive_beta_quality"

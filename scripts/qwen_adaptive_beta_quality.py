@@ -1,4 +1,4 @@
-"""Replay the frozen development corpus at explicitly selected interior betas."""
+"""Compare frozen development cases or a fresh, paired shortlist."""
 
 from __future__ import annotations
 
@@ -18,7 +18,11 @@ trajectory_schedule = adaptive.trajectory_schedule
 validate_transcript = adaptive.validate_transcript
 
 CONTROL_BETAS = ("0.35", "0.49")
-STAGES = {"interior": ("0.40", "0.45"), "near_anchor": ("0.36", "0.37", "0.38")}
+STAGES = {
+    "interior": ("0.40", "0.45"),
+    "near_anchor": ("0.36", "0.37", "0.38"),
+    "shortlist": ("0.40", "0.49"),
+}
 _OUTER_COMPLETE = "completed_hybrid_lora_campaign_not_speech_acceptance"
 _MATCHED_SOURCES = (
     "run-qwen-causal-stage1.py",
@@ -38,9 +42,13 @@ def _sha256(path: Path) -> str:
 def validate_plan(plan: dict, original: dict, legacy: Any) -> list:
     """Keep the original generation contract but freeze independent quality stages."""
     settings = plan["quality_followup"]
-    if set(settings) != {
-        "stage", "betas", "baseline_results", "baseline_results_sha256",
-    } or tuple(settings["betas"]) != STAGES.get(settings["stage"]):
+    fields = {"stage", "betas", "baseline_results", "baseline_results_sha256"}
+    if settings["stage"] == "shortlist":
+        fields.add("shortlist")
+    if (
+        set(settings) != fields
+        or tuple(settings["betas"]) != STAGES.get(settings["stage"])
+    ):
         raise ValueError("unexpected quality continuation stage or beta order")
     if (
         not re.fullmatch(r"[a-f0-9]{64}", settings["baseline_results_sha256"])
@@ -48,7 +56,43 @@ def validate_plan(plan: dict, original: dict, legacy: Any) -> list:
         or Path(settings["baseline_results"]).parts[:2] != (".tmp", "base-acceptance")
     ):
         raise ValueError("quality continuation requires a bound local baseline")
+    if settings["stage"] == "shortlist":
+        if plan["adaptive"]["min_quality_seconds"] < 550:
+            raise ValueError("shortlist requires time for two fresh suites")
+        _shortlist_cases(settings["shortlist"], adaptive.load_cases(plan))
     return adaptive.validate_plan(plan, original, legacy)
+
+
+def _shortlist_cases(spec: dict, frozen: dict) -> list[dict]:
+    """Cross eight original texts and two fresh contexts with unused seeds."""
+    known = {adaptive.case_id(c): c for rows in frozen.values() for c in rows}
+    repeat, fresh = spec.get("repeat_cases"), spec.get("fresh_phrases")
+    seeds = spec.get("seeds")
+    if (
+        set(spec) != {"repeat_cases", "fresh_phrases", "seeds"}
+        or not isinstance(seeds, list) or len(seeds) != 2
+        or any(type(s) is not int or not 0 <= s < 2**32 for s in seeds)
+        or len(set(seeds)) != 2
+        or set(seeds) & {c["seed"] for c in known.values()}
+        or not isinstance(repeat, list) or len(repeat) != 8
+        or any(not isinstance(key, str) or key not in known for key in repeat)
+        or len({known[key]["name"] for key in repeat}) != 8
+        or not isinstance(fresh, dict) or len(fresh) != 2
+        or fresh.keys() & {c["name"] for c in known.values()}
+        or any(
+            not re.fullmatch(r"ru-[a-z0-9-]+", name)
+            or not isinstance(text, str) or not text or text.strip() != text
+            for name, text in fresh.items()
+        )
+        or len(set(fresh.values())) != 2
+        or set(fresh.values()) & {c["text"] for c in known.values()}
+    ):
+        raise ValueError("invalid or reused shortlist cases/seeds")
+    phrases = [known[key] for key in repeat] + [
+        {"name": name, "text": text, "language": "Russian", "max_new_tokens": 128}
+        for name, text in fresh.items()
+    ]
+    return [{**c, "seed": seed} for seed in seeds for c in phrases]
 
 
 def _bound(tree: Path, entry: dict) -> Path:
@@ -177,13 +221,23 @@ def run_campaign(
     generation: dict, identities: dict, plan: dict, output: Path, deadline: float,
     **_: Any,
 ) -> dict:
-    """Generate only new points; keep exact archived controls and partial evidence."""
+    """Keep archived controls for the old corpus, never for a new seed."""
     frozen = adaptive.load_cases(plan)
     baseline, controls, prefill, archived_weights = load_baseline(
         root, plan, frozen, identities
     )
     settings = plan["quality_followup"]
     betas = settings["betas"]
+    shortlist = settings["stage"] == "shortlist"
+    cases = frozen["quality"]
+    if shortlist:
+        cases = _shortlist_cases(settings["shortlist"], frozen)
+        if any(not archived_weights.get(beta) for beta in betas):
+            raise ValueError("shortlist is missing an archived weight identity")
+        # Only the historical state is reused. Pair conditioning on fresh seeds.
+        controls, prefill = [], {}
+    completed = [] if shortlist else list(CONTROL_BETAS)
+    expected = [*completed, *betas]
     output.mkdir()
     journal = output / "progress.json"
     result: dict[str, Any] = {
@@ -192,14 +246,14 @@ def run_campaign(
         "baseline_results": baseline,
         "rows": controls.copy(),
         "weights": {},
-        "quality_case_ids": [adaptive.case_id(case) for case in frozen["quality"]],
+        "quality_case_ids": [adaptive.case_id(case) for case in cases],
         "quality_betas_planned": betas,
-        "quality_betas_completed": list(CONTROL_BETAS),
+        "quality_betas_completed": completed,
         "quality_admissions": [],
         "listening": "not_assessed",
         "release_status": "blocked",
     }
-    short_ids = {adaptive.case_id(case) for case in frozen["screen"]}
+    short_names = {case["name"] for case in frozen["screen"]}
     minimum_cost = plan["adaptive"]["min_quality_seconds"]
 
     def run_point(beta: str) -> bool:
@@ -223,7 +277,7 @@ def run_campaign(
                 **weight_record, "matches_archived_state": old is not None,
             }
             adaptive._publish(journal, result)
-            for case in frozen["quality"]:
+            for case in cases:
                 if time.monotonic() >= deadline:
                     return False
                 key = adaptive.case_id(case)
@@ -232,7 +286,13 @@ def run_campaign(
                     tts, prompt, case, generation, directory,
                     observed=True, compact=True,
                 )
-                if run["inputs"][0] != prefill[key]:
+                first = run["inputs"][0]
+                if shortlist and not completed:
+                    prefill[key] = first
+                if (
+                    not first or first["cache_length_before"] != 0
+                    or first != prefill[key]
+                ):
                     raise ValueError(f"matched source prefill differs: {key}")
                 if not run["effective"] or len(run["effective"]) != len(run["logits"]):
                     raise ValueError(f"incomplete raw/effective pairing: {key}")
@@ -248,28 +308,29 @@ def run_campaign(
                         run["receipt"]["stop"], frames=len(codes),
                         samples=int(pcm.size),
                         peak=float(abs(pcm).max()) if pcm.size else 0.0,
-                        short=key in short_ids,
+                        short=case["name"] in short_names,
                     ),
                 })
                 adaptive._publish(journal, result)
         return True
 
-    for beta in betas:
+    for index, beta in enumerate(betas):
         start = time.monotonic()
         remaining = max(0, deadline - start)
-        admit = remaining >= minimum_cost
+        needed = minimum_cost * (len(betas) - index if shortlist else 1)
+        admit = remaining >= needed
         result["quality_admissions"].append({
-            "beta": beta, "min_seconds": minimum_cost,
+            "beta": beta, "min_seconds": needed,
             "remaining_seconds": remaining, "admitted": admit,
         })
         adaptive._publish(journal, result)
         if not admit or not run_point(beta):
             break
-        result["quality_betas_completed"].append(beta)
+        completed.append(beta)
         minimum_cost = max(minimum_cost, time.monotonic() - start)
         adaptive._publish(journal, result)
 
-    if result["quality_betas_completed"] == [*CONTROL_BETAS, *betas]:
+    if completed == expected:
         result["status"] = "quality_complete"
     elif len(result["rows"]) > len(controls):
         result["status"] = "quality_partial"
