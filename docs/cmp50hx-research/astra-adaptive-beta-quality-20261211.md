@@ -29,7 +29,25 @@ observations on the exact clips, not independent rates or an acceptance.
 - **Stage 2**, [frozen .36/.37/.38 plan](astra-adaptive-beta-quality-near-anchor-plan-20261211.json):
   [completed on the CMP 50HX](astra-adaptive-beta-quality-near-anchor-20261219.md)
   in a separate window. All three new suites completed with no mechanical
-  flags. The packet has eight groups of five; human listening is pending.
+  flags. The user heard all 40 clips. The [listening receipt](../reports/astra-adaptive-beta-quality-cmp50hx-20261219-run-002.json)
+  records 26 without issues, three acceptable with reservations and 11
+  with defects.
+
+## Development shortlist after both listens (2026-12-20)
+
+Compare **.40 and .49** on additional seeds and fresh development text
+before spending another window on nearby strengths. In the interior
+packet .40 had no issue on eight phrases. Its short-screen English reply
+at seed 64 was quiet but acceptable. At .49 the final замо́к was clear
+and no word defect was reported in the latest packet, but All right.
+at seed 65 was consistently quieter and earlier judgments on она varied.
+The repeated .35/.49 controls are not extra samples.
+
+At .45, the listener noted она and an abrupt but complete Да. in separate
+packets. At .36–.38 every version of the second замо́к was distorted,
+even though .38 produced the preferred она … атла́с. There is no overall
+winner or independent qualification. Do not treat this shortlist as a
+production preset or launch authorization.
 
 Record presence and completeness of speech, exact words and stress, extra
 phonemes, audibility, pacing, voice, and endings separately. Prefer audible

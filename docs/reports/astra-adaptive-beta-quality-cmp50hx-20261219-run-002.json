@@ -549,31 +549,31 @@
     "restart": "not_run"
   },
   "human_listening": {
-    "status": "not_run",
-    "observer": "none",
-    "recorded_at": "2026-12-19",
-    "scope": "Eight quality phrases at .35/.36/.37/.38/.49 are prepared as eight blind groups of five exact WAVs; user listening is pending.",
+    "status": "fail",
+    "observer": "user",
+    "recorded_at": "2026-12-20",
+    "scope": "All 40 numbered run-002/listening-quality WAVs in eight blind groups of five. The user assessed pronunciation, stress, audibility and endings. The reference is not a scored case. This packet-level result is not a failure of each strength.",
     "criteria": {
-      "intelligibility": "not_assessed",
+      "intelligibility": "fail",
       "voice_or_instruction": "not_assessed",
       "artifacts": "not_assessed",
-      "final_tail": "not_assessed",
+      "final_tail": "fail",
       "sequential_contamination": "not_assessed"
     },
-    "notes": "Archived .35/.49 controls were not regenerated. New .36/.37/.38 WAVs require exact-file listening; no quality verdict is inferred from mechanical results."
+    "notes": "01 and 05 normal му́ка; 02 sounds like мулька and fades strongly after му; 03 correctly stresses у, overall normal with a barely noticeable flaw; 04 fades to the point that only му is heard, not an abrupt cutoff. 06-08 normal; 09 slightly softened атлась; 10 preferred for both она and атлас. 11-15 normal. Final замо́к: 16 and 19 slightly замоек, 20 more pronounced, 17 зама́ек, 18 normal. 21-22 and 24-25 normal; 23 процессо́р, otherwise normal. 26-30 normal, 26 quieter and 29 quieter still. 31-35 normal. 36, 38 and to a lesser degree 39 lengthen а in пла́чу; 37 and 40 normal. The .35/.49 controls repeat identical WAVs, not independent samples."
   },
   "release_status": "blocked",
   "case_result": {
     "status": "not_assessed",
-    "reason": "The near-anchor suite completed at .36, .37 and .38 with exact archived .35/.49 controls and Base restoration. Speech quality and restart were not assessed."
+    "reason": "All five suites were mechanically clear and Base was restored in-process. Restart was not tested; speech is assessed separately."
   },
   "listening_result": {
-    "status": "not_run",
-    "reason": "The new five-way blind packet has not yet been listened to."
+    "status": "fail",
+    "reason": "Pronunciation, stress, duration or ending problems on 02, 04, 09, 16, 17, 19, 20, 23, 36, 38 and 39. Separately, 03, 26 and 29 were acceptable with reservations; the other 26 had no reported issue."
   },
   "release_disposition": {
     "status": "blocked",
-    "reason": "Research-only near-anchor quality comparison. No speech verdict, held-out qualification, training, model export or production change."
+    "reason": "Development listening found defects. No independent qualification of the shortlist, held-out use, training, model export or production change. R1 remains NO-GO."
   },
   "supersedes": null,
   "related_reports": [
