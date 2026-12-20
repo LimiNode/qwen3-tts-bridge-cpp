@@ -68,6 +68,20 @@ identity, general audio artifacts and sequential isolation were not graded.
   quieter than 26. The а in пла́чу was prolonged in 36 and 38 and less
   so in 39. All versions of Нет. and Ладно. were normal.
 
+### What the waveform can tell us
+
+On the hashed, unmodified 24 kHz mono WAVs, [the existing envelope
+measurement](../../scripts/analyze-qwen-final-syllable.py) gives whole-clip
+RMS of −32.10 dBFS for 26 and −33.80 dBFS for 29. This is consistent
+with the reported relative levels. For му́ка the last 160 ms measure
+−54.25 dBFS on 01 (normal), −63.48 on 02 (fades), −36.75 on 03 (minor
+flaw), −52.14 on 04 (only му clear) and −33.79 on 05 (normal).
+In particular, normal 01 ends *quieter* than 04. These fixed windows are
+not aligned to ка. As in the [earlier CPU study](../reports/astra-final-syllable-cpu-20261203.md),
+neither an energy threshold nor frame count establishes a missing syllable.
+For reproduction, pass the signed little-endian PCM16 samples divided by
+32768 to `envelope(samples, 24000)`; no trimming or gain adjustment.
+
 ## What changed on repeat listening
 
 The 16 .35/.49 controls match the [original pairs](../reports/astra-adaptive-beta-cmp50hx-20261206-run-002.json)
