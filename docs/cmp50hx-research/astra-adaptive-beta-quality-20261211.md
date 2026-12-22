@@ -59,7 +59,16 @@ sweep. Do not refine .49–.50 in this stage. Qualify any shortlist on
 additional development seeds and fresh development phrases in a later
 window. The final held-out set remains out of scope.
 
-### Fresh matched comparison (prepared, not run)
+### Fresh matched comparison
+
+The CMP 50HX window completed with both fresh suites and exact Base restoration.
+The [canonical run-003 receipt](../reports/astra-adaptive-beta-quality-cmp50hx-20261222-run-003.json)
+records the 20 blind pairs and the mechanical checks. One short EOS history
+was flagged and retained in the unprocessed blind packet. All 40 cases
+ended with EOS; no result was dropped or repaired. Base restoration
+matched the 196 target and 284 non-target tensors, and the same-process
+Base control artifacts matched byte for byte. Human listening is pending;
+this does not qualify either strength or change R1.
 
 The [shortlist plan](astra-adaptive-beta-quality-shortlist-plan-20261220.json)
 keeps the previous ledger as the source of the sampler, reference and
