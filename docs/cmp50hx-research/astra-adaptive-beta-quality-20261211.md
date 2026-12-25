@@ -67,8 +67,11 @@ records the 20 blind pairs and the mechanical checks. One short EOS history
 was flagged and retained in the unprocessed blind packet. All 40 cases
 ended with EOS; no result was dropped or repaired. Base restoration
 matched the 196 target and 284 non-target tensors, and the same-process
-Base control artifacts matched byte for byte. Human listening is pending;
-this does not qualify either strength or change R1.
+Base control artifacts matched byte for byte. The
+[completed blind listening](astra-adaptive-beta-quality-shortlist-20261222.md)
+found 16/20 recordings without issues at .49 against 11/20 at .40, but
+the .49 short-EOS clip was heard as silent. Neither strength qualified;
+R1 remains NO-GO.
 
 The [shortlist plan](astra-adaptive-beta-quality-shortlist-plan-20261220.json)
 keeps the previous ledger as the source of the sampler, reference and

@@ -549,18 +549,18 @@
     "restart": "not_run"
   },
   "human_listening": {
-    "status": "not_run",
-    "observer": "not_run",
-    "recorded_at": "2026-12-22",
-    "scope": "Exact 40 new WAVs in 20 blind matched pairs; 00 is a reference, not a scored case.",
+    "status": "fail",
+    "observer": "user",
+    "recorded_at": "2026-12-26",
+    "scope": "All 40 numbered run-003/listening-quality WAVs in 20 blind matched pairs. Assessed for audible speech, pronunciation, stress, level and the reported final-word fade. Reference 00 was not scored. The packet-level verdict does not apply to every recording.",
     "criteria": {
-      "intelligibility": "not_assessed",
+      "intelligibility": "fail",
       "voice_or_instruction": "not_assessed",
       "artifacts": "not_assessed",
-      "final_tail": "not_assessed",
+      "final_tail": "fail",
       "sequential_contamination": "not_assessed"
     },
-    "notes": "No human verdict has been obtained for these new artifacts. No earlier verdict transfers."
+    "notes": "03 prolongs the а in пла́чу, 04 stresses у. 05, 07 and 18 render the final замо́к as замоек; 07 also fades at that word. 19 and 20 render замо́к correctly, with 20 quieter. 24 says муха for му́ка; 25 says процессар for процессор. 30 was heard as silence; its paired 29 was normal. 36 says Ладно. correctly but noticeably more quietly. 37 and 38 were otherwise normal but the initial о in она sounded insufficiently reduced compared with 39 and 40. 39 was normal; 40 pronounced атла́с like айтлась. All other numbered tracks had no reported issue."
   },
   "release_status": "blocked",
   "case_result": {
@@ -568,15 +568,16 @@
     "reason": "The full matched development comparison contains mechanical flags; see the ledger. Restart was not tested."
   },
   "listening_result": {
-    "status": "not_run",
-    "reason": "Human listening is separate from the mechanical trajectory checks."
+    "status": "fail",
+    "reason": "27 clips without issues, four acceptable with reservations (20, 36, 37, 38), and nine with defects (03, 04, 05, 07, 18, 24, 25, 30, 40). Clip 30 had no audible speech; it is the exact .49 / Да. / seed 83 case with four complete frames before EOS."
   },
   "release_disposition": {
     "status": "blocked",
-    "reason": "Development research only. No final held-out use, release acceptance, checkpoint export, training, or production change. R1 remains NO-GO."
+    "reason": ".49 had 16/20 clips without issues versus 11/20 for .40, but had a silent short reply. Neither strength passed the scoped comparison. Development research only; no held-out use or production change. R1 remains NO-GO."
   },
   "supersedes": null,
   "related_reports": [
+    "docs/cmp50hx-research/astra-adaptive-beta-quality-shortlist-20261222.md",
     "docs/cmp50hx-research/astra-adaptive-beta-quality-shortlist-plan-20261220.json",
     "docs/cmp50hx-research/astra-adaptive-beta-quality-20261211.md",
     "docs/reports/astra-adaptive-beta-quality-cmp50hx-20261219-run-002.json",
