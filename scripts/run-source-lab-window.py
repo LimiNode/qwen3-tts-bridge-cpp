@@ -170,8 +170,9 @@ def main() -> None:
     max_commit = int(limits.get("max_commit_bytes", 0))
     max_pagefile = int(limits.get("max_pagefile_bytes", 0))
     min_commit_headroom = int(limits.get("min_commit_headroom_bytes", 0))
-    if min_commit_headroom < 0:
-        raise ValueError("min_commit_headroom_bytes must be non-negative")
+    start_commit_headroom = int(limits.get("min_start_commit_headroom_bytes", 0))
+    if min(min_commit_headroom, start_commit_headroom) < 0:
+        raise ValueError("commit headroom limits must be non-negative")
     started = time.monotonic()
     deadline = started + args.seconds
     result = {
@@ -209,8 +210,8 @@ def main() -> None:
             (output / (name + ".stderr.log")).open("xb") as stderr,
         ):
             try:
-                # The first sample is a prelaunch gate; subsequent samples use
-                # the same limits. A second sequential job must pass it again.
+                # Each job must meet the start reserve; running jobs retain
+                # the separate runtime floor.
                 while process is None or process.poll() is None:
                     used = gpu_used(uuid)
                     peak = max(peak, used)
@@ -220,6 +221,7 @@ def main() -> None:
                     headroom = (
                         commit_headroom_bytes(memory)
                         if os.name == "nt" or min_commit_headroom
+                        or start_commit_headroom
                         or memory["commit_source"] == "GetPerformanceInfo"
                         else None
                     )
@@ -260,6 +262,11 @@ def main() -> None:
                         reason = "vram_cap"
                     elif max_rss and peak_rss > max_rss:
                         reason = "rss_cap"
+                    elif (
+                        process is None and headroom is not None
+                        and headroom < start_commit_headroom
+                    ):
+                        reason = "commit_start_headroom_cap"
                     elif (
                         max_commit
                         and memory["commit_source"] == "GetPerformanceInfo"

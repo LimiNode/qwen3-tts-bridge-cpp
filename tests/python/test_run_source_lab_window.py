@@ -161,6 +161,22 @@ class CommitGuardTests(unittest.TestCase):
         self.assertEqual(receipt["minimum_commit_headroom_bytes"], 30)
         self.assertEqual(receipt["jobs"][0]["minimum_commit_headroom_bytes"], 30)
 
+    def test_stricter_start_reserve_is_distinct_from_runtime_floor(self) -> None:
+        limits = {
+            "min_start_commit_headroom_bytes": 200, "min_commit_headroom_bytes": 40,
+        }
+        receipt, launch, _ = self.run_window(memory=[self.snapshot()], limits=limits)
+        launch.assert_not_called()
+        self.assertEqual(receipt["jobs"][0]["stopped_by"], "commit_start_headroom_cap")
+        receipt, launch, stop = self.run_window(
+            memory=[self.snapshot(used=50), self.snapshot(), self.snapshot(used=211)],
+            limits=limits,
+        )
+        launch.assert_called_once()
+        stop.assert_called_once()
+        self.assertEqual(receipt["minimum_commit_headroom_bytes"], 39)
+        self.assertEqual(receipt["jobs"][0]["stopped_by"], "commit_headroom_cap")
+
     def test_prelaunch_existing_caps_and_disk_gpu_are_enforced(self) -> None:
         cases: tuple[tuple[dict[str, Any], str], ...] = (
             ({"disk_free": 1024}, "disk_reserve"),
