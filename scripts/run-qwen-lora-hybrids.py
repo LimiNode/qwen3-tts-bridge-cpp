@@ -181,13 +181,18 @@ def completion_status(result: dict[str, Any]) -> str:
         "screen_complete", "qualified_partial",
     }:
         return "incomplete_adaptive_beta_screen"
+    if "adaptive_beta_replay" in result and (
+        result["adaptive_beta_replay"].get("status") != "matched_complete"
+        or result.get("baseline_before_adaptive_exact") is not True
+    ):
+        return "incomplete_adaptive_beta_replay"
     if "adaptive_beta_quality" in result:
         quality = result["adaptive_beta_quality"]
         quality_status = quality.get("status")
         if (
             quality_status not in {"quality_complete", "quality_partial"}
             or (
-                quality.get("stage") == "shortlist"
+                quality.get("stage") in ("shortlist", "contrast", "policy")
                 and quality_status != "quality_complete"
             )
             or result.get("baseline_before_adaptive_exact") is not True
@@ -374,6 +379,7 @@ def main() -> None:
             "all-codebooks-dynamic-v1": "qwen_codebook_dynamic.py",
             "adaptive-global-beta-v1": "qwen_adaptive_beta.py",
             "adaptive-global-beta-quality-v1": "qwen_adaptive_beta_quality.py",
+            "adaptive-global-beta-replay-v1": "qwen_adaptive_beta_replay.py",
         }.get(plan.get("campaign"))
         refinement = load_script(helper_name) if helper_name else None
         cases = (
@@ -395,8 +401,11 @@ def main() -> None:
             "all-codebooks-dynamic-v1": "codebook_dynamic",
             "adaptive-global-beta-v1": "adaptive_beta",
             "adaptive-global-beta-quality-v1": "adaptive_beta_quality",
+            "adaptive-global-beta-replay-v1": "adaptive_beta_replay",
         }.get(plan.get("campaign"))
-        adaptive = codebook_result in {"adaptive_beta", "adaptive_beta_quality"}
+        adaptive = codebook_result in {
+            "adaptive_beta", "adaptive_beta_quality", "adaptive_beta_replay",
+        }
         if codebook_result:
             result[codebook_result] = {"status": "not_run"}
         if codebook_result and not adaptive:
@@ -421,8 +430,10 @@ def main() -> None:
                 )
         if adaptive:
             dependencies = ["qwen_beta_search.py"]
-            if codebook_result == "adaptive_beta_quality":
+            if codebook_result in {"adaptive_beta_quality", "adaptive_beta_replay"}:
                 dependencies.append("qwen_adaptive_beta.py")
+            if codebook_result == "adaptive_beta_replay":
+                dependencies.append("qwen_adaptive_beta_quality.py")
             result["scripts"].extend(
                 runner.artifact(Path(__file__).with_name(name))
                 for name in dependencies

@@ -29,12 +29,16 @@ with patch.dict(sys.modules, {"qwen_beta_search": load_script("qwen_beta_search"
 class Fixture:
     """Track model scopes and synthesize only metadata, without Torch or audio."""
 
-    def __init__(self, *, cell_seconds=10, mismatch=None, changed_repeat=None):
+    def __init__(
+        self, *, cell_seconds=10, mismatch=None, changed_repeat=None,
+        short_case="ru-yes-64"
+    ):
         self.seconds = 0
         self.cell_seconds = cell_seconds
         self.beta = None
         self.mismatch = mismatch
         self.changed_repeat = changed_repeat
+        self.short_case = short_case
         self.entries = []
         self.restores = []
         self.generated = []
@@ -82,7 +86,7 @@ class Fixture:
         case_id = adaptive.case_id(case)
         self.generated.append((self.beta, case_id, path.parent.name))
         self.seconds += self.cell_seconds
-        short = self.beta == 0.40 and case_id == "ru-yes-64"
+        short = self.beta == 0.40 and case_id == self.short_case
         n = 4 if short else 10
 
         class PCM:

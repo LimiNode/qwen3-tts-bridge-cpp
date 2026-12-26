@@ -210,6 +210,7 @@ class QualityFollowupTests(unittest.TestCase):
             {"seeds": [83, 83]},
             {"fresh_phrases": {"ru-a": "Да.", "ru-b": "Ещё."}},
             {"fresh_phrases": {"ru-../escape": "Раз.", "ru-b": "Два."}},
+            {"fresh_phrases": {"ru-yes-exclamation": "Да!", "ru-b": "Два."}},
             {"repeat_cases": ["ru-no-64"] * 8},
         ):
             with self.subTest(change=change), self.assertRaisesRegex(

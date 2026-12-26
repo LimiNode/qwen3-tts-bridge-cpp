@@ -198,6 +198,81 @@ def _quality_groups(adaptive: dict) -> list:
     return groups
 
 
+def _classified_groups(
+    workspace: Path, results: Path, result: dict, seed: int,
+) -> list:
+    """Rebuild the exact schedule, including partially reused .45, from the plan."""
+    import qwen_adaptive_beta_quality as quality
+
+    suite = result["adaptive_beta_quality"]
+    stage = suite["stage"]
+    plan_path = quality.frozen_plan(stage)
+    if _bound(plan_path.parent, result["plan"]) != plan_path:
+        raise ValueError("unexpected frozen comparison plan")
+    plan = json.loads(plan_path.read_bytes())
+    settings = plan["quality_followup"]
+    cases, classes = quality.classified_cases(settings)
+    betas = settings["betas"]
+    completed = [*quality.PAIRED_BETAS, *betas] if stage == "contrast" else betas
+    if (
+        result["status"] != _OUTER_COMPLETE or result["checkpoint_writes"] is not False
+        or result["initial_state"] != result["final_state"]
+        or result["reference"]["sha256"] != plan["adaptive"]["reference_sha256"]
+        or seed != settings["shuffle_seed"] or suite["status"] != "quality_complete"
+        or suite["quality_betas_completed"] != completed
+        or suite["quality_betas_planned"] != betas
+        or suite["quality_case_ids"] != list(classes)
+        or len(suite["rows"]) != len(cases) * len(completed)
+    ):
+        raise ValueError("incomplete or changed classified comparison")
+    quality.validate_transcript(plan, result["reference_text"])
+    base = json.loads(results.with_name("base-identity.json").read_bytes())
+    ledgers, archived, _, weights = quality.classified_inputs(
+        workspace, plan, {"base": base}
+    )
+    if ledgers != suite["baseline_results"]:
+        raise ValueError("changed comparison ledger")
+    for beta in betas:
+        state = suite["weights"][beta]
+        if (
+            len(state["target_sha256"]) != 196
+            or state["counts"] != weights["0.40"]["counts"]
+            or (
+                beta in weights
+                and state != {**weights[beta], "matches_archived_state": True}
+            )
+        ):
+            raise ValueError("changed comparison weights")
+    reused = {(r["beta"], _case_id(r)): r for r in archived}
+    expected = dict(zip(classes, cases, strict=True))
+    cells = {}
+    for row in suite["rows"]:
+        key, beta = _case_id(row), row["beta"]
+        cell = (beta, key)
+        if (
+            cell in cells or beta not in completed or row["case"] != expected.get(key)
+            or row["phase"] != "quality" or row["status"] != "completed"
+            or row["utterance_class"] != classes[key]
+            or row["audible_speech"] != "not_assessed"
+            or row["pronunciation"] != "not_assessed"
+            or row["assessment"]["speech_quality"] != "not_assessed"
+        ):
+            raise ValueError(f"unmatched classified row: {cell}")
+        if cell in reused:
+            if row != reused[cell]:
+                raise ValueError(f"changed archived control: {cell}")
+        elif (
+            row["source"] != "generated"
+            or Path(row["trace"]["path"]).resolve().parent
+            != results.parent / "adaptive_beta_quality" / f"quality-beta-{beta}" / key
+        ):
+            raise ValueError(f"unexpected fresh source: {cell}")
+        cells[cell] = row
+    return [
+        (key, *(cells[b, key] for b in sorted(completed))) for key in sorted(classes)
+    ]
+
+
 def _write(path: Path, obj: dict) -> None:
     with path.open("x", encoding="utf-8", newline="\n") as out:
         json.dump(obj, out, ensure_ascii=False, allow_nan=False, indent=2)
@@ -241,6 +316,7 @@ def pack(
         raise ValueError("quality follow-up results have no screen phase")
     adaptive = result["adaptive_beta_quality" if followup else "adaptive_beta"]
     shortlist = followup and adaptive.get("stage") == "shortlist"
+    classified = followup and adaptive.get("stage") in ("contrast", "policy")
     permitted = (
         {"quality_complete", "quality_partial"}
         if followup else {"screen_complete", "qualified_partial"}
@@ -260,7 +336,10 @@ def pack(
     ):
         raise ValueError("campaign did not qualify exact Base restoration")
     if followup:
-        groups = _quality_groups(adaptive)
+        groups = (
+            _classified_groups(workspace, results_path, result, seed)
+            if classified else _quality_groups(adaptive)
+        )
         phase = "quality"
     else:
         for name in _PHASES if phase == "auto" else (phase,):
@@ -371,6 +450,10 @@ def pack(
                     "source": _identity(workspace, source, row["wav"]),
                     "trace": _identity(workspace, trace, row["trace"]),
                     "generation_source": row.get("source"),
+                    **(
+                        {"utterance_class": row["utterance_class"]}
+                        if classified else {}
+                    ),
                     "mechanical_assessment": row["assessment"],
                     "human_listening": "not_assessed",
                 }
