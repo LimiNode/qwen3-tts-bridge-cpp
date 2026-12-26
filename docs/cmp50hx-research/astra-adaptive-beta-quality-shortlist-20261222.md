@@ -90,3 +90,8 @@ and the замо́к/процессор contrasts before a broader blind compari
 Treat silence or unintelligibility as a gate, not a defect to average
 away. No further GPU run, held-out use, checkpoint export, training, or
 production change followed this listening round. R1 remains **NO-GO**.
+
+The [CPU follow-up](astra-adaptive-beta-eos-20261226.md) splits these
+same pairs by utterance class and reconstructs six Да. histories. It
+adds no independent listens. The [frozen comparisons](astra-adaptive-beta-followup-20261226.md)
+require separate approval; they have not run.
