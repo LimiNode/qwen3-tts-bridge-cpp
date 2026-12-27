@@ -1,8 +1,9 @@
 # Deferred local speech work plan
 
-Status: planning only, recorded 2026-11-12. This is a backlog and review scope,
-not an accepted runtime ADR, implementation authorization or support claim.
-Current R1 corrective work takes priority. See [the R2 roadmap](r2-roadmap.md).
+Status: production integration is deferred, as in [the R2 roadmap](r2-roadmap.md).
+The [experimental SDK](experimental-speech-composition.md) tests typed plans
+and sequential composition on a caller-owned thread. It is not a deployment
+decision, change to the R1 scope, or speech-quality claim.
 
 ## Sequence
 
@@ -12,8 +13,9 @@ Current R1 corrective work takes priority. See [the R2 roadmap](r2-roadmap.md).
 2. Repeat mandatory supported-scope acceptance on CMP 50HX and RTX 4090. Add
    separately classified native Base and experimental RU-stress RTX trials;
    failed optional trials must not silently become mandatory support claims.
-3. After R1, propose the composition ADR and test/API contract before coding.
-   Keep standalone C++ CLI, latency research and composition PRs independent.
+3. Before any product integration, propose the composition ADR and
+   acceptance contract. Keep standalone C++ CLI, latency research and
+   composition PRs independent.
 
 ## Composition design to prepare for R2
 

@@ -1,0 +1,363 @@
+#include <qwen_tts_bridge/composition.hpp>
+#include <qwen_tts_bridge/audio.hpp>
+#include <qwen_tts_bridge/protocol/framing.hpp>
+
+#include <algorithm>
+#include <atomic>
+#include <chrono>
+#include <cstdlib>
+#include <fstream>
+#include <iostream>
+#include <mutex>
+#include <random>
+#include <stdexcept>
+#include <thread>
+
+#define CHECK(expr) do { if (!(expr)) { \
+    std::cerr << "CHECK failed: " #expr << " at " << __LINE__ << '\n'; \
+    std::exit(EXIT_FAILURE); \
+} } while (false)
+
+namespace {
+using namespace qwen_tts_bridge;
+using namespace qwen_tts_bridge::composition;
+using namespace std::chrono_literals;
+namespace fs = std::filesystem;
+
+template<class F>
+void rejects(F action) {
+    try { action(); }
+    catch (const std::invalid_argument&) { return; }
+    CHECK(false);
+}
+
+struct Fixtures {
+    fs::path directory = fs::current_path() /
+        fs::u8path(u8"composition \u0442\u0435\u0441\u0442 " + std::to_string(std::random_device{}()));
+    fs::path a = directory / "a.wav", b = directory / "b.WAV", bad = directory / "bad.wav";
+
+    Fixtures() {
+        CHECK(fs::create_directory(directory));
+        write(a, 1, 24000);
+        write(b, 2, 24000);
+    }
+
+    ~Fixtures() {
+        std::error_code ec;
+        for (const auto& path : {a, b, bad, directory / "link.wav", directory}) fs::remove(path, ec);
+    }
+
+    static void write(const fs::path& path, unsigned marker, unsigned rate) {
+        audio::WavWriter writer(path.u8string(), rate, 1, 16);
+        const std::byte bytes[] = {std::byte{static_cast<unsigned char>(marker)}, std::byte{0}};
+        writer.write_pcm(bytes, sizeof(bytes));
+        writer.close();
+    }
+};
+
+std::chrono::steady_clock::time_point deadline() {
+    return std::chrono::steady_clock::now() + 2s;
+}
+
+void test_plan_and_catalog() {
+    Fixtures files;
+    const std::set<std::string> ready{"base", "speaker_h"};
+    ComposerOptions options;
+    options.default_pause_ms = 250;
+    options.voice_tags = {{"happy", "speaker_h"}};
+    options.sound_tags["sound"].files = {files.directory / "missing.wav"};
+    const auto literal = SpeechComposer(options, {}).compile("[[pause]][sound]", "unknown", 1);
+    CHECK(std::get<Speech>(literal.at(0)).text == "[[pause]][sound]");
+
+    options.enabled = true;
+    options.sound_tags["sound"] = {{}, files.directory};
+    options.sound_tags["track"].files = {files.b, files.a};
+    rejects([&] { (void)SpeechComposer(options, {}); });
+    const SpeechComposer composer(options, ready);
+    files.write(files.bad, 4, 48000);
+    rejects([&] { (void)SpeechComposer(options, ready); });
+    fs::remove(files.bad);
+
+    files.write(files.bad, 4, 24000);
+    {
+        std::fstream truncated(files.bad, std::ios::in | std::ios::out | std::ios::binary);
+        truncated.seekp(40); // first data chunk size in WavWriter's PCM header
+        const unsigned char too_large[]{0xFF, 0xFF, 0xFF, 0x7F};
+        truncated.write(reinterpret_cast<const char*>(too_large), sizeof(too_large));
+        CHECK(truncated);
+    }
+    rejects([&] { (void)SpeechComposer(options, ready); });
+    fs::remove(files.bad);
+
+    // Test a direct symlink when the host permits creating one.
+    std::error_code link_error;
+    fs::create_symlink(files.a, files.directory / "link.wav", link_error);
+    if (!link_error) {
+        rejects([&] { (void)SpeechComposer(options, ready); });
+        fs::remove(files.directory / "link.wav");
+    }
+
+    fs::remove(files.a);
+    fs::remove(files.b);
+    const std::string first = u8"\u0414\u0430.";
+    const std::string stressed = u8"\u0417\u0430\u0301\u043c\u043e\u043a.";
+    const auto plan = composer.compile(
+        "[happy]" + first + "[pause][sound:2][pause:400ms][reset]" + stressed, "base", 42);
+    CHECK(plan.size() == 5);
+    const auto& speech = std::get<Speech>(plan[0]);
+    CHECK(speech.text == first && speech.voice_id == "speaker_h");
+    CHECK(speech.source_offset == 7 && speech.source_length == first.size());
+    CHECK(std::get<Silence>(plan[1]).frames == 6000);
+    CHECK(std::get<Clip>(plan[2]).slot == 2 && std::get<Clip>(plan[2]).pcm->at(0) == std::byte{2});
+    CHECK(std::get<Silence>(plan[3]).frames == 9600);
+    CHECK(std::get<Speech>(plan[4]).text == stressed && std::get<Speech>(plan[4]).voice_id == "base");
+    const auto track = composer.compile("[track:1]", "base", 1);
+    CHECK(std::get<Clip>(track[0]).pcm->at(0) == std::byte{2}); // list order, not file name
+    const auto same_voice = composer.compile("[happy]No [voice:happy]split.", "base", 1);
+    CHECK(same_voice.size() == 1 && std::get<Speech>(same_voice[0]).text == "No split.");
+    CHECK(std::get<Speech>(composer.compile("[[pause]]", "base", 1)[0]).text == "[pause]");
+    CHECK(std::get<Speech>(composer.compile(first, "base", 1)[0]).voice_id == "base");
+    std::set<std::size_t> slots;
+    for (std::uint32_t seed = 0; seed != 32; ++seed) {
+        const auto first_slot = std::get<Clip>(composer.compile("[sound]", "base", seed)[0]).slot;
+        CHECK(first_slot == std::get<Clip>(composer.compile("[sound]", "base", seed)[0]).slot);
+        slots.insert(first_slot);
+    }
+    CHECK(slots.size() == 2);
+
+    for (const auto* input : {
+        "[", "[unknown]", "[voice]", "[voice:ghost]", "[reset:now]", "[happy:2]",
+        "[pause:0ms]", "[pause:10001ms]", "[pause:99999999999ms]", "[pause:400]",
+        "[track:0]", "[track:3]", "[track:../../other.wav]",
+        "w[pause]ord", "w[happy][pause]ord", u8"\u0437\u0430[happy]\u0301\u043c\u043e\u043a",
+        "\xC0\xAF", "\xED\xA0\x80", "\xF4\x90\x80\x80", u8"\u00A0\u202F"
+    }) {
+        rejects([&] { (void)composer.compile(input, "base", 1); });
+    }
+    rejects([&] { (void)composer.compile("ok", "missing", 1); });
+    rejects([&] { (void)composer.compile(std::string(65537, 'x'), "base", 1); });
+    rejects([&] { (void)composer.compile(std::string("a\0b", 3), "base", 1); });
+    std::string long_pause;
+    for (int i = 0; i != 13; ++i) long_pause += "[pause:10000ms]";
+    rejects([&] { (void)composer.compile(long_pause, "base", 1); });
+}
+
+void test_generic_renderer_stops_on_failures() {
+    const Plan plan{Speech{"Yes.", ""}, Silence{9600}, Speech{"No.", ""}};
+    const PcmBytes samples(1440, std::byte{3});
+    unsigned calls = 0;
+    const Provider provider = [&](const Speech&, const Emit& emit) {
+        ++calls;
+        return emit(samples.data(), samples.size());
+    };
+    std::uint64_t cursor = 0, zeros = 0;
+    const Sink sink = [&](Kind kind, std::uint64_t first, const std::byte* bytes, std::size_t size) {
+        CHECK(first == cursor && size % 2 == 0 && size <= 960);
+        cursor += size / 2;
+        if (kind == Kind::Silence) {
+            CHECK(std::all_of(bytes, bytes + size, [](std::byte b) { return b == std::byte{0}; }));
+            zeros += size / 2;
+        }
+        return true;
+    };
+    CHECK(render(plan, provider, sink));
+    CHECK(calls == 2 && cursor == 11040 && zeros == 9600);
+    cursor = zeros = calls = 0;
+    CHECK(!render(plan, provider, sink, [&] { return zeros >= 480; }));
+    CHECK(calls == 1 && zeros == 480);
+    unsigned unexpected = 0;
+    const Sink forbidden = [&](auto...) { ++unexpected; return false; };
+    CHECK(!render({Silence{1}, Clip{}}, provider, forbidden));
+    unsigned delivered = 0;
+    const Provider ignores_refusal = [&](const Speech&, const Emit& emit) {
+        (void)emit(samples.data(), 2);
+        (void)emit(samples.data(), 2);
+        (void)emit(samples.data(), 2);
+        return true;
+    };
+    CHECK(!render(plan, ignores_refusal, [&](auto...) { return ++delivered == 1; }));
+    CHECK(delivered == 2); // Latches the failed Emit despite the provider continuing.
+    CHECK(!render(plan, [](const auto&, const auto& emit) {
+        const std::byte unaligned[]{std::byte{0}};
+        (void)emit(unaligned, 1);
+        return true;
+    }, forbidden));
+    CHECK(unexpected == 0);
+}
+
+class FixtureTransport final : public ITransport {
+public:
+    bool start(ReceiveHandler handler, ErrorHandler, ExitHandler) override {
+        receive_ = std::move(handler);
+        running_ = true;
+        return true;
+    }
+
+    SendResult send(const std::byte* data, std::size_t size) override {
+        std::lock_guard<std::mutex> lock(send_mutex_);
+        if (!running_) return SendResult::Closed;
+        FrameParser parser;
+        parser.append(data, size);
+        const auto parsed = parser.parse_next();
+        CHECK(parsed.status == ParseStatus::FrameReady);
+        const auto& frame = parsed.frame;
+        const auto decoded = decode_control_message(frame.payload, ControlMessageDirection::ClientToWorker);
+        CHECK(decoded);
+        const auto id = frame.header.request_id;
+        switch (control_message_type(decoded.message)) {
+            case ControlMessageType::Hello: {
+                ReadyMessage ready;
+                ready.worker_version = "0.2.0";
+                ready.session_id = "composition-fixture";
+                ready.capabilities.streaming = true;
+                ready.capabilities.cancellation = true;
+                ready.capabilities.voice_profiles = true;
+                ready.voice_ids = {"base", "warm"};
+                reply(0, ready);
+                break;
+            }
+            case ControlMessageType::Synthesize: {
+                const auto& request = std::get<SynthesizeMessage>(decoded.message);
+                requests_.push_back(request);
+                if (request.text == "Hold" || request.text == "Hold timeout") {
+                    reply(id, StartedMessage{request.output});
+                    send_frame(FrameType::AudioPcm, id, {std::byte{0x42}, std::byte{0}});
+                    held_ = id;
+                } else if (request.text == "Fail") {
+                    const auto error = encode_error_message({"worker_error", "injected", "fixture failed"});
+                    CHECK(error);
+                    send_frame(FrameType::ErrorJson, id, error.payload);
+                } else {
+                    reply(id, StartedMessage{request.output});
+                    send_frame(FrameType::AudioPcm, id, {std::byte{0x42}, std::byte{0}});
+                    send_frame(FrameType::AudioPcm, id, {std::byte{0x43}, std::byte{0}});
+                    reply(id, CompletedMessage{});
+                }
+                break;
+            }
+            case ControlMessageType::Cancel:
+                // A worker is allowed to deliver in-flight PCM before cancelled.
+                // The caller has already abandoned its buffered child.
+                send_frame(FrameType::AudioPcm, id, {std::byte{0x43}, std::byte{0}});
+                reply(id, CancelledMessage{});
+                cancelled_ = id;
+                break;
+            case ControlMessageType::Shutdown:
+                reply(0, ShutdownAckMessage{});
+                break;
+            default:
+                break;
+        }
+        return SendResult::Accepted;
+    }
+
+    bool is_running() const override { return running_; }
+    void stop() override { running_ = false; }
+    RequestId held() const { return held_; }
+    RequestId cancelled() const { return cancelled_; }
+    std::vector<SynthesizeMessage> requests() {
+        std::lock_guard<std::mutex> lock(send_mutex_);
+        return requests_;
+    }
+
+private:
+    void reply(RequestId id, const ControlMessage& message) {
+        const auto encoded = encode_control_message(message);
+        CHECK(encoded);
+        send_frame(FrameType::ControlJson, id, encoded.payload);
+    }
+    void send_frame(FrameType type, RequestId id, const Bytes& payload) {
+        auto encoded = encode_frame(type, id, payload);
+        CHECK(encoded);
+        receive_(std::move(encoded.bytes));
+    }
+    std::atomic<bool> running_{false};
+    std::atomic<RequestId> held_{0}, cancelled_{0};
+    ReceiveHandler receive_;
+    std::mutex send_mutex_;
+    std::vector<SynthesizeMessage> requests_;
+};
+
+void test_client_route() {
+    QwenTtsClient client;
+    auto transport = std::make_unique<FixtureTransport>();
+    auto* observed = transport.get();
+    unsigned prep = 0;
+    QwenTtsClientOptions options;
+    options.max_outbound_command_bytes = 1024;
+    options.text_preprocessor = [&](const TtsRequest& request) {
+        ++prep;
+        if (request.text == "Reject") throw std::invalid_argument("fixture reject");
+        return request.text;
+    };
+    CHECK(client.start(std::move(transport), options));
+
+    ComposerOptions cfg;
+    cfg.enabled = true;
+    cfg.voice_tags["happy"] = "warm";
+    const auto voices = client.available_voice_ids();
+    const SpeechComposer composer(cfg, {voices.begin(), voices.end()});
+    const std::string stressed = u8"\u0417\u0430\u0301\u043c\u043e\u043a.";
+    const auto plan = composer.compile("[happy]Yes.[pause:400ms][reset]" + stressed, "base", 23);
+    TtsRequest defaults;
+    defaults.voice_id = "base";
+    PcmBytes pcm;
+    const auto sink_thread = std::this_thread::get_id();
+    const Sink sink = [&](Kind, std::uint64_t first, const std::byte* data, std::size_t size) {
+        CHECK(std::this_thread::get_id() == sink_thread);
+        CHECK(first == pcm.size() / 2);
+        pcm.insert(pcm.end(), data, data + size);
+        return true;
+    };
+    const auto result = render_with_client(plan, client, defaults, sink, deadline());
+    CHECK(result.status == RenderStatus::Completed && result.frames == 9604 && prep == 2);
+    const auto submitted = observed->requests();
+    CHECK(submitted.size() == 2 && submitted[0].text == "Yes." && submitted[0].voice_id == "warm");
+    CHECK(submitted[1].text == stressed && submitted[1].voice_id == "base");
+    CHECK(pcm[0] == std::byte{0x42} && pcm[2] == std::byte{0x43} &&
+          pcm[19204] == std::byte{0x42} && pcm[19206] == std::byte{0x43});
+    CHECK(std::all_of(pcm.begin() + 4, pcm.begin() + 19204, [](std::byte b) { return b == std::byte{0}; }));
+
+    unsigned unexpected = 0;
+    const Sink forbidden = [&](auto...) { ++unexpected; return false; };
+    const auto rejected = render_with_client(
+        {Silence{1}, Speech{"Reject", "base"}}, client, defaults, forbidden, deadline());
+    CHECK(rejected.status == RenderStatus::Rejected && rejected.frames == 0 && !rejected.error.code.empty());
+    CHECK(render_with_client({Speech{std::string(1500, 'x'), "base"}}, client, defaults,
+          forbidden, deadline()).status == RenderStatus::Rejected); // zero ID, no error callback
+    CHECK(render_with_client({Speech{"Fail", "base"}}, client, defaults, forbidden, deadline()).error.code == "injected");
+    CHECK(render_with_client({Silence{1}}, client, defaults, forbidden,
+          std::chrono::steady_clock::now()).status == RenderStatus::TimedOut);
+    const auto cancelled = render_with_client(
+        {Speech{"Hold", "base"}, Speech{"Never!", "base"}}, client, defaults, forbidden,
+        deadline(), [&] { return observed->held() != 0; });
+    CHECK(cancelled.status == RenderStatus::Cancelled && cancelled.frames == 0);
+
+    const auto limit = deadline();
+    while (!observed->cancelled() && std::chrono::steady_clock::now() < limit) std::this_thread::sleep_for(1ms);
+    CHECK(observed->held() != 0 && observed->held() == observed->cancelled());
+    CHECK(client.is_running());
+    CHECK(observed->requests().size() == 4); // no child after cancel
+
+    const auto previous_cancel = observed->cancelled();
+    const auto timed_out = render_with_client(
+        {Speech{"Hold timeout", "base"}}, client, defaults, forbidden,
+        std::chrono::steady_clock::now() + 300ms);
+    CHECK(timed_out.status == RenderStatus::TimedOut && timed_out.frames == 0);
+    const auto cancel_wait = deadline();
+    while (observed->cancelled() == previous_cancel && std::chrono::steady_clock::now() < cancel_wait) {
+        std::this_thread::sleep_for(1ms);
+    }
+    CHECK(observed->cancelled() != previous_cancel && observed->held() == observed->cancelled());
+    CHECK(unexpected == 0);
+    pcm.clear();
+    CHECK(render_with_client(plan, client, defaults, sink, deadline()).status == RenderStatus::Completed);
+    client.stop();
+}
+} // namespace
+
+int main() {
+    test_plan_and_catalog();
+    test_generic_renderer_stops_on_failures();
+    test_client_route();
+}

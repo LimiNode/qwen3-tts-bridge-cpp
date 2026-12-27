@@ -23,6 +23,8 @@ option(QWEN_TTS_BRIDGE_BUILD_SPEECH_ANIMATION
     "Build the optional speech-animation integration adapter" OFF)
 option(QWEN_TTS_BRIDGE_BUILD_WINMM_PLAYBACK
     "Build the optional Windows WinMM playback module" ${WIN32})
+option(QWEN_TTS_BRIDGE_BUILD_COMPOSITION
+    "Build the experimental speech composition SDK" OFF)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -301,6 +303,16 @@ if(QWEN_TTS_BRIDGE_BUILD_TTS_FRONT)
     )
 endif()
 
+if(QWEN_TTS_BRIDGE_BUILD_COMPOSITION)
+    add_library(qwen_tts_bridge_composition STATIC
+        src/qwen_tts_bridge/composition/composer.cpp
+        src/qwen_tts_bridge/composition/render.cpp
+    )
+    add_library(QwenTTSBridge::qwen_tts_bridge_composition ALIAS qwen_tts_bridge_composition)
+    target_compile_features(qwen_tts_bridge_composition PUBLIC cxx_std_17)
+    target_link_libraries(qwen_tts_bridge_composition PUBLIC QwenTTSBridge::qwen_tts_bridge)
+endif()
+
 if(QWEN_TTS_BRIDGE_BUILD_SPEECH_ANIMATION)
     add_library(qwen_tts_bridge_speech_animation STATIC
         src/qwen_tts_bridge/integration/speech_animation/speech_animation_adapter.cpp
@@ -384,6 +396,21 @@ install(
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/tiny-process-library"
     FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp"
 )
+if(QWEN_TTS_BRIDGE_BUILD_COMPOSITION)
+    install(
+        TARGETS qwen_tts_bridge_composition
+        EXPORT QwenTTSBridgeTargets
+        ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+    )
+    install(
+        FILES "${QWEN_TTS_BRIDGE_SRC_DIR}/qwen_tts_bridge/composition.hpp"
+        DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/qwen_tts_bridge"
+    )
+    install(
+        FILES "${QWEN_TTS_BRIDGE_SRC_DIR}/qwen_tts_bridge/composition/composer.hpp"
+        DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/qwen_tts_bridge/composition"
+    )
+endif()
 # Install the core public headers, excluding optional backends and private
 # implementation headers.  Umbrellas retain their existing include paths;
 # optional components add their own headers below when they are supported.
@@ -398,6 +425,8 @@ install(
         PATTERN "text.hpp" EXCLUDE
         PATTERN "integration" EXCLUDE
         PATTERN "playback" EXCLUDE
+        PATTERN "composition" EXCLUDE
+        PATTERN "composition.hpp" EXCLUDE
         PATTERN "control_codec_internal.hpp" EXCLUDE
 )
 if(QWEN_TTS_BRIDGE_BUILD_TTS_FRONT)
@@ -584,6 +613,13 @@ endif()
 if(QWEN_TTS_BRIDGE_BUILD_TESTS)
     enable_testing()
 
+    if(QWEN_TTS_BRIDGE_BUILD_COMPOSITION)
+        add_executable(composition_test tests/composition_test.cpp)
+        target_link_libraries(composition_test PRIVATE QwenTTSBridge::qwen_tts_bridge_composition)
+        add_test(NAME composition_test COMMAND composition_test)
+        set_tests_properties(composition_test PROPERTIES TIMEOUT 30)
+    endif()
+
     add_test(
         NAME parent_relative_include_guard
         COMMAND "${CMAKE_COMMAND}"
@@ -694,6 +730,9 @@ if(QWEN_TTS_BRIDGE_BUILD_TESTS)
         list(APPEND _qwen_tts_public_headers
             qwen_tts_bridge/text.hpp
         )
+    endif()
+    if(QWEN_TTS_BRIDGE_BUILD_COMPOSITION)
+        list(APPEND _qwen_tts_public_headers qwen_tts_bridge/composition.hpp)
     endif()
     if(QWEN_TTS_BRIDGE_BUILD_SPEECH_ANIMATION)
         # Check the subdomain umbrella and both existing public entry paths.

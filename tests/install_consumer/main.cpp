@@ -12,10 +12,19 @@
 #ifdef QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_TTS_FRONT
 #include <qwen_tts_bridge/text.hpp>
 #endif
+#ifdef QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_COMPOSITION
+#include <qwen_tts_bridge/composition.hpp>
+#endif
 
 int main() {
     qwen_tts_bridge::TtsRequest request;
     request.text = "consumer smoke";
+#ifdef QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_COMPOSITION
+    qwen_tts_bridge::composition::SpeechComposer composer({}, {});
+    if (composer.compile("[pause] literal", "", 0).size() != 1) {
+        return 1;
+    }
+#endif
 #ifdef QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_TTS_FRONT
     qwen_tts_bridge::TtsFrontTextPreparer preparer;
     qwen_tts_bridge::PreparedText prepared;

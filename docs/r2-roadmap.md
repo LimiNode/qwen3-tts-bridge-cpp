@@ -57,16 +57,18 @@ R1.
 
 ## R2-C: local expressive speech composition
 
-After R1, design a backend-neutral composition layer for explicit pauses,
+After R1, integrate a backend-neutral composition layer for explicit pauses,
 voice-profile switching and per-segment style instructions. Keep spoken text
 separate from control instructions; markup must compile to typed speech/pause
 operations, not be passed literally to Qwen3-TTS. Reuse the existing C++17 SDK,
 QTB, playback and WAV components rather than adding another synthesis engine.
 
 The next documentation deliverables are a proposed ADR, backend capability
-matrix, minimal public API and acceptance/test plan. Implementation is deferred
-to R2. See [the deferred work plan](local-expressive-speech-plan.md) for the
-required lifecycle, resource, audio and research gates.
+matrix, minimal public API and acceptance/test plan. The
+[experimental SDK](experimental-speech-composition.md) covers planning and
+blocking, model-neutral execution only. Product integration remains R2.
+See [the deferred work plan](local-expressive-speech-plan.md) for the required
+lifecycle, resource, audio and research gates.
 
 The local C implementation
 [gabriele-mastrapasqua/qwen3-tts](https://github.com/gabriele-mastrapasqua/qwen3-tts)
