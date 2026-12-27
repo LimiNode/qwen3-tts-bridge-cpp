@@ -1,8 +1,9 @@
 # Global strength: two different development questions (2026-12-26)
 
 **Update 2026-12-27:** [D completed](astra-adaptive-beta-quality-contrast-20261227.md)
-in one approved window. Listening is pending. E and the optional replay
-have not run and have no queued execution.
+in one approved window. In blind listening, .48 had 10/10 clips without
+reported issues, but is not independently qualified. E and the optional
+replay have not run and have no queued execution.
 
 **Original CPU preparation (2026-12-26).** The [listening split and EOS
 audit](astra-adaptive-beta-eos-20261226.md) motivate two distinct experiments.

@@ -7,7 +7,7 @@
       "receipt": "docs/reports/astra-adaptive-beta-quality-cmp50hx-20261227-run-004.json",
       "model_family": "other",
       "backend": "upstream",
-      "human_listening": "not_run",
+      "human_listening": "fail",
       "release_status": "blocked"
     },
     {
