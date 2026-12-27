@@ -112,7 +112,7 @@ class NativeModelProfileBehaviorTests(unittest.TestCase):
     ) -> tuple[subprocess.CompletedProcess[str], list[str] | None]:
         _TEST_TEMP.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(
-            prefix="bundle with spaces ", dir=_TEST_TEMP
+            prefix="пакет with spaces ", dir=_TEST_TEMP
         ) as temporary_directory:
             bundle = Path(temporary_directory)
             for name in ("scripts", "bin", "config", "models"):
@@ -143,6 +143,9 @@ class NativeModelProfileBehaviorTests(unittest.TestCase):
                 json.dumps(config, ensure_ascii=False), encoding="utf-8"
             )
             capture = bundle / "arguments.json"
+            (bundle / "config" / "voice-profiles.json").write_text(
+                '{"schema_version": 1, "voices": []}', encoding="utf-8"
+            )
             (bundle / "bin" / "capture.ps1").write_text(
                 "[IO.File]::WriteAllText($env:QTB_LAUNCH_ARGS, "
                 "(ConvertTo-Json -InputObject @($args)), "
@@ -184,6 +187,25 @@ class NativeModelProfileBehaviorTests(unittest.TestCase):
                     for value in arguments
                 ]
             return completed, arguments
+
+    def test_readme_base_selection_from_relocated_package(self) -> None:
+        for text in ("Hello.", "Привет."):
+            result, arguments = self.run_relocated_bundle(
+                "-Offline", "-ModelProfile", "base", "-VoiceRegistryPath",
+                r".\config\voice-profiles.json", "-VoiceId", "approved_voice",
+                "-Text", text,
+            )
+            self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+            assert arguments is not None
+            self.assertIn("<bundle>/config/voice-profiles.json", arguments)
+            self.assertIn(
+                "<bundle>/models/base/qwen-talker-1.7b-base-Q8_0.gguf", arguments
+            )
+            self.assertEqual(
+                "approved_voice", arguments[arguments.index("--voice-id") + 1]
+            )
+            self.assertEqual(text, arguments[arguments.index("--text") + 1])
+            self.assertNotIn("--tts-front-explicit-stress", arguments)
 
     def test_relocated_package_defaults_and_unicode_wav_receipt(self) -> None:
         text = "За́мок у двери́. Вчера купил 2 книги."
