@@ -1,6 +1,10 @@
 # Global strength: two different development questions (2026-12-26)
 
-**Prepared on CPU, not run or approved.** The [listening split and EOS
+**Update 2026-12-27:** [D completed](astra-adaptive-beta-quality-contrast-20261227.md)
+in one approved window. Listening is pending. E and the optional replay
+have not run and have no queued execution.
+
+**Original CPU preparation (2026-12-26).** The [listening split and EOS
 audit](astra-adaptive-beta-eos-20261226.md) motivate two distinct experiments.
 Neither is the final held-out set. No winner, new acceptance receipt,
 corrective LoRA (#342) change, training, weight export, ABI or production
@@ -135,7 +139,8 @@ and the locked runtime. CPU preparation verified the sharded 480-tensor
 manifest, ten auxiliary files, adapter and reference bytes. The two
 archived runtime probes match. Recheck on the day of any authorized run.
 
-Each row below needs **separate explicit approval**. No queued execution.
+Each row below needs **separate explicit approval**. D used its approval
+on 2026-12-27. No queued execution.
 The ignored local supervisor plans are in
 `.tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/`
 of the primary workspace. No output directory is pre-created.
@@ -155,8 +160,8 @@ E 2 × 550 s and rechecks measured suite times. Require ≤18 GiB GPU,
 3 GiB free before launch to preserve the disk floor. At preparation E:
 had only 0.29 GiB free; **disk admission blocked**. Never relax the guards.
 
-Example **only after D approval and resource checks**, from the research
-worktree. Recheck that the new output directory does not already exist:
+Historical invocation for D from the research worktree. The output
+directory now exists; do not rerun or overwrite it:
 
 ```powershell
 $workspace = (Resolve-Path ../..).Path

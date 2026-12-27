@@ -1,7 +1,15 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26",
+  "generated_at": "2026-12-27",
   "canonical_receipts": [
+    {
+      "acceptance_id": "astra-adaptive-beta-quality-cmp50hx-20261227-run-004",
+      "receipt": "docs/reports/astra-adaptive-beta-quality-cmp50hx-20261227-run-004.json",
+      "model_family": "other",
+      "backend": "upstream",
+      "human_listening": "not_run",
+      "release_status": "blocked"
+    },
     {
       "acceptance_id": "astra-adaptive-beta-quality-cmp50hx-20261222-run-003",
       "receipt": "docs/reports/astra-adaptive-beta-quality-cmp50hx-20261222-run-003.json",
