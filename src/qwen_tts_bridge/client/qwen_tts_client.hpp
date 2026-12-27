@@ -74,6 +74,11 @@ struct QwenTtsClientOptions {
 /// Request submission and cancellation are synchronized internally. Lifecycle
 /// calls such as `start()` and external `stop()` should be serialized by the
 /// owner thread. `stop()` itself may also be called from request callbacks.
+///
+/// A zero ID means no request was admitted. Text preparation or validation
+/// may already have called `on_error` synchronously; queue or session rejection
+/// need not call it. Do not wait for a terminal callback after a zero return.
+/// Each admitted request retains one callback set through its terminal event.
 class QwenTtsClient final {
 public:
     /// \brief Creates a stopped client.
@@ -179,11 +184,11 @@ public:
 
 private:
     struct ActiveRequest {
-        TtsCallbacks callbacks;
+        // Keep one stable callback set, including across a reentrant stop().
+        std::shared_ptr<const TtsCallbacks> callbacks;
         AudioFormat audio_format;
         std::optional<PreparedText> prepared_text;
         std::uint64_t next_sample = 0;
-        bool text_context_delivered = false;
     };
 
     struct OutboundCommand {
@@ -192,7 +197,7 @@ private:
         std::size_t queued_bytes = 0;
     };
 
-    RequestId allocate_request_id_locked(RequestId requested_id);
+    RequestId candidate_request_id_locked(RequestId requested_id) const;
     bool enqueue_outbound_locked(OutboundCommand command);
     void clear_outbound_queue_locked();
     std::size_t outbound_command_size(const OutboundCommand& command) const;
