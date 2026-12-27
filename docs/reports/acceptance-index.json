@@ -1,7 +1,55 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03",
+  "generated_at": "2026-12-27",
   "canonical_receipts": [
+    {
+      "acceptance_id": "astra-adaptive-beta-quality-cmp50hx-20261227-run-004",
+      "receipt": "docs/reports/astra-adaptive-beta-quality-cmp50hx-20261227-run-004.json",
+      "model_family": "other",
+      "backend": "upstream",
+      "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "astra-adaptive-beta-quality-cmp50hx-20261222-run-003",
+      "receipt": "docs/reports/astra-adaptive-beta-quality-cmp50hx-20261222-run-003.json",
+      "model_family": "other",
+      "backend": "upstream",
+      "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "astra-adaptive-beta-quality-cmp50hx-20261219-run-002",
+      "receipt": "docs/reports/astra-adaptive-beta-quality-cmp50hx-20261219-run-002.json",
+      "model_family": "other",
+      "backend": "upstream",
+      "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "astra-adaptive-beta-quality-cmp50hx-20261211-run-001",
+      "receipt": "docs/reports/astra-adaptive-beta-quality-cmp50hx-20261211-run-001.json",
+      "model_family": "other",
+      "backend": "upstream",
+      "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "astra-adaptive-beta-cmp50hx-20261206-run-002",
+      "receipt": "docs/reports/astra-adaptive-beta-cmp50hx-20261206-run-002.json",
+      "model_family": "other",
+      "backend": "upstream",
+      "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "astra-adaptive-beta-cmp50hx-20261206-run-001",
+      "receipt": "docs/reports/astra-adaptive-beta-cmp50hx-20261206-run-001.json",
+      "model_family": "other",
+      "backend": "upstream",
+      "human_listening": "not_run",
+      "release_status": "blocked"
+    },
     {
       "acceptance_id": "astra-codebook-reverse-cmp50hx-20261203",
       "receipt": "docs/reports/astra-codebook-reverse-cmp50hx-20261203.json",

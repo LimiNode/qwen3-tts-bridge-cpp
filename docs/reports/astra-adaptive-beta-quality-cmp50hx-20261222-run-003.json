@@ -1,0 +1,587 @@
+{
+  "schema_version": 2,
+  "acceptance_id": "astra-adaptive-beta-quality-cmp50hx-20261222-run-003",
+  "recorded_at": "2026-12-22",
+  "model_family": "other",
+  "backend": "upstream",
+  "bridge_commit": "4a3707881f7005bc4e21bd01a6c524bdd7856528",
+  "model_revision": "Qwen3-TTS 1.7B Base: verified 480-tensor sharded manifest, index SHA-256 9808ee3df117a68aa209c4893b662f1307ec94cc9cece9012ceeb374e6258730; RU-stress LoRA SHA-256 702338d0e81ef8d04715ebd19ebe5eaf43b83446c04ee37f1a9108a9235f2b99, scale 2.0; development run at .40 and .49 with no checkpoint export.",
+  "runtime_revision": {
+    "torch": "2.10.0+cu128",
+    "transformers": "4.57.3",
+    "qwen_tts": "0.0.4",
+    "python": "3.11.9",
+    "qwen_source_tree_sha256": "16e657ee613248707215e0af67f95460f2dbeda4360c7c45d34e37b477a01d55",
+    "transformers_sampler_sha256": "a20024b1e82ed5361a524d238d2197be5407abc91297dd9888c57e8284d63fef",
+    "lock_sha256": "dc61138db731c77aa53201fef992d2a260a784ce8dcaac8a975505007b175cdb"
+  },
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "compute_capability": "7.5; BF16 emulated, not native",
+    "driver": "581.94 (nvidia-smi on target during window)",
+    "cuda": "12.8; isolated FP32 and BF16 checks passed",
+    "gpu_uuid": "GPU-40361931-6cb5-ac58-a059-5ba3e70986fb",
+    "gpu_uuid_status": "recorded"
+  },
+  "input_identity": {
+    "status": "recorded",
+    "corpus_sha256": "5c34d1713ada04597e544b8f4223679fc3f68586504b7967fab37cb773d52ec6",
+    "source": "Frozen shortlist plan, including seeds 83/97, the two new texts and the bound original development manifest SHA-256 49ed88fd46ae0216cc84d25bf41fecd09f60b2e81d141f0c74d9e9f6cb1e04a0. Exact reference WAV SHA-256 90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1 and terminal-LF transcript SHA-256 5e52183b1b467a0c91813ea1805ca2db5f685460b2ca0f0e7fea75d2163bed1c."
+  },
+  "artifact_root": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211",
+  "artifacts": [
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/window-plan-003.json",
+      "bytes": 1930,
+      "sha256": "5e4480739ac998cbd64575e8e7e943b40956957b1029b63b71247ff2d7999adf",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "The supervisor plan for this exact CMP-only window."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/window.json",
+      "bytes": 1946,
+      "sha256": "12f696b3059900d023f30db69c4b4d23a7e255f762df59fe2482e175ac605c87",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Supervisor receipt with actual limits, resource measurements and termination."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/preflight-cuda.json",
+      "bytes": 4027,
+      "sha256": "889eab7be42d9946aca5cb43377721bc0f4dec0477021386576ce7de0e7b0548",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Isolated CUDA and locked runtime verification."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/campaign/results.json",
+      "bytes": 161437,
+      "sha256": "f96128158b30e411510e725ff2d53e4d81444f5166e9c5b6be66490bbcb41dd5",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Campaign ledger; binds exact cases, source trajectories and weight checks."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/campaign/adaptive_beta_quality/progress.json",
+      "bytes": 101501,
+      "sha256": "3b29ea09bc934e965fce1d71d7ffc29b1f6ebfe3edefd1fb5066503ffe2c28bd",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Case-by-case quality journal."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/campaign/base-identity.json",
+      "bytes": 166756,
+      "sha256": "16b4867f5ca4092b61b4a58807852ad8adcdc406c833118a26c69de5f84fe9fe",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Verified resident Base tensor identity."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/campaign/base-before/trace.json",
+      "bytes": 20857,
+      "sha256": "b8309f430db63360aca3007cbb7508e184d7957791a4771032c70603bb747062",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Base control before changing LoRA weights."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/campaign/base-after/trace.json",
+      "bytes": 20852,
+      "sha256": "34b4259588bada3418a116c4f75da2fce58b28e23e16be546b759c038d0c7976",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Base control after restoration."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/index.json",
+      "bytes": 3401,
+      "sha256": "d1a84e25a46dabd33828da7dde9f55a72fd3d6a87c4ed2fe3330df61762d4de8",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Blind listening index with paired tracks and expected text."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality.key.json",
+      "bytes": 60524,
+      "sha256": "ff45b28247f44bef3af93cf892e771ca8f98e7925076fd3504af33d3b4d9abf4",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Local private key; binds numbered WAVs to source ledger and traces."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/00-reference.wav",
+      "bytes": 844844,
+      "sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/01.wav",
+      "bytes": 88260,
+      "sha256": "750cf1fa31b3d8771d692d5a79c5bae9503e70775996975e7e912f812f5c0fe1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/02.wav",
+      "bytes": 107440,
+      "sha256": "49146b613b3fd5b90e93512ffc5d955b78b02df2904bc24333da3928cdb527aa",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/03.wav",
+      "bytes": 103604,
+      "sha256": "e00216fec678acfe48cfe4564a10c364a1fdb07d9a5f602df21a504ec3cccba3",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/04.wav",
+      "bytes": 99768,
+      "sha256": "463208a46d323e1815fc0056e3dad5840491b134c1fdf20b0994a039abce0079",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/05.wav",
+      "bytes": 207186,
+      "sha256": "77114fe3218393cc44351dd7c85c87e1d836731a41db2a2bfdf3219e177e02ba",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/06.wav",
+      "bytes": 191840,
+      "sha256": "c682ef151abbe1a8e5e43cba0572e96838879aec78e4d562a99ef6267edc20cf",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/07.wav",
+      "bytes": 191840,
+      "sha256": "5cb74b641999036afa2257a2d49e141e4c6f357d2fd7d2e0bba91d5b6b4b9f54",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/08.wav",
+      "bytes": 226370,
+      "sha256": "5737fdf9dd684eb8c2167588c0cc0525c430fef52464b09ae23d32701795c356",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/09.wav",
+      "bytes": 65246,
+      "sha256": "6bc3285cb8247e7625bb6c0a9881abb278646bfd317dcbb6c3d978e2209799c8",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/10.wav",
+      "bytes": 69082,
+      "sha256": "166e5113fbf54eb65b9d3f331c3e65285f3f6adbca3094960fa3633ee5f7c682",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/11.wav",
+      "bytes": 49904,
+      "sha256": "2274a6242e219bd9f7eb8544a2b9d07f721cb1a8d89f6099ac0d83cd831a58f3",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/12.wav",
+      "bytes": 49904,
+      "sha256": "0f641a890bc9e7613a631398e4bda78fd4d567916b82ca42dea15a8ad898cbb9",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/13.wav",
+      "bytes": 49904,
+      "sha256": "66d4cbdda248cfd78d3081c449ee2d33e14bf4f67db32f8344e43b94ea10435d",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/14.wav",
+      "bytes": 42232,
+      "sha256": "0758384460f23283cb136a43ab1417127f48596a724e4b890380ff89a424c49a",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/15.wav",
+      "bytes": 57574,
+      "sha256": "6e59a3c259b466f69d7a9187f8defdc52bb6b6f2e88c1833267985879262615b",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/16.wav",
+      "bytes": 46068,
+      "sha256": "8d90de1e53721cbeb755521999d88c3fca6bcb37c83668f0b7f60af9d643d85f",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/17.wav",
+      "bytes": 134292,
+      "sha256": "e57efdefae3442a0c055094cf3b783965d9a80a8dded26879baf57bf3559b856",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/18.wav",
+      "bytes": 115112,
+      "sha256": "007c57c261b3def5292a466e5f045eae0d8733fb04b62cd1e572e1b1d3423ca4",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/19.wav",
+      "bytes": 111276,
+      "sha256": "528bfe2d7f10d1afe8fb50cf0b62085843a5ab2015f23a93c1806eb0fe7d92a1",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/20.wav",
+      "bytes": 118948,
+      "sha256": "6ffd1dd97083ce4037ff33e97f2eb7497e17991c5681c1712a538a43fe7d4242",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/21.wav",
+      "bytes": 103604,
+      "sha256": "28509d4eec500f364d2992db8df7a01ea3c0b8de2ca5a2574f15afc60a9ace4c",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/22.wav",
+      "bytes": 115112,
+      "sha256": "1047ca492a2952a2ad208f2c279980c8445f6eacbce2fb8507eeab8badb738c3",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/23.wav",
+      "bytes": 115112,
+      "sha256": "91741f8ef5d69294397260080a1dc81873d134e85df40c397866d7454fb91ed6",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/24.wav",
+      "bytes": 126620,
+      "sha256": "4b441ec7dd53fa565bb6ad40c0cfdea312f481812f7fea4bf8c204c2b8ebd6a0",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/25.wav",
+      "bytes": 134292,
+      "sha256": "f3b98b5928e373cbeeeecf8deb08f1886d92be049a7845115ae633efc52d88d7",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/26.wav",
+      "bytes": 126620,
+      "sha256": "9db7038614e42ed20ad7b0028dc75f72a4f425f842471a00a65884a81dcc9c0d",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/27.wav",
+      "bytes": 134292,
+      "sha256": "8467b4731c18c13d018783c43bc6e1aa28791f5cb174ad334d66a586588c94da",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/28.wav",
+      "bytes": 122784,
+      "sha256": "1dba05c750b6439017d35f2b682ae04791210d71c0a0c12720431b61257f9cfb",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/29.wav",
+      "bytes": 38396,
+      "sha256": "1eb874d9131326c4fd1a4ae11825002531a8631644b9afba20682c93086a91a2",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/30.wav",
+      "bytes": 15386,
+      "sha256": "b7fab2631a609f2571f3a6e45c0d3cf51eb827699096d41f04daae585a5ed1f4",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/31.wav",
+      "bytes": 38396,
+      "sha256": "a17fdb56d54f22aa4ab18923bbd79091e3f095bd8d20906f0e2969a824e4aeef",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/32.wav",
+      "bytes": 38396,
+      "sha256": "d4716246c359124160a61a903e1d9dea239c5cf451291bb1fc0773b907b51164",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/33.wav",
+      "bytes": 49904,
+      "sha256": "d42ec4db6e79bbea18688b38334600dfdc17ab7c2931dd7978375e5b13c38294",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/34.wav",
+      "bytes": 57574,
+      "sha256": "06d875b3d335d871ea0875e5d02f1d5bd4f564fd755234ec3445d9d0fd406b96",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/35.wav",
+      "bytes": 46068,
+      "sha256": "2ffdc798039988c13b764573e612bf8ac7083c90af58f69531351cf461456624",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/36.wav",
+      "bytes": 53738,
+      "sha256": "587f1d91cde89caf4e2fdb0d1bba87c51d959e2f6500999b8cb0c5d41b92a732",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/37.wav",
+      "bytes": 122784,
+      "sha256": "64f77129bee0dfeca7363a7022fbf7866c0cf746478c69dbc6da689c14115025",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/38.wav",
+      "bytes": 122784,
+      "sha256": "be70a303fe1d131b2de3680814fab9a08d0ac65ca74aa124b570a69ee8e9f8ae",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/39.wav",
+      "bytes": 126620,
+      "sha256": "9e252c2ecddecd4c24d25f96338bf88b13f7a97e5aa87fb3499c588cf833e864",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/astra-adaptive-beta-quality-cmp50hx-20261211/run-003/listening-quality/40.wav",
+      "bytes": 115112,
+      "sha256": "967364028fad3964fe1dd4251f6b6bf2469388434f79830222ec5f8ec4bd6bbe",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Unprocessed listening copy verified byte-for-byte against its source."
+      }
+    }
+  ],
+  "mechanical": {
+    "model_load": "pass",
+    "pcm": "pass",
+    "natural_eos": "fail",
+    "persistent_repeat": "pass",
+    "restart": "not_run"
+  },
+  "human_listening": {
+    "status": "fail",
+    "observer": "user",
+    "recorded_at": "2026-12-26",
+    "scope": "All 40 numbered run-003/listening-quality WAVs in 20 blind matched pairs. Assessed for audible speech, pronunciation, stress, level and the reported final-word fade. Reference 00 was not scored. The packet-level verdict does not apply to every recording.",
+    "criteria": {
+      "intelligibility": "fail",
+      "voice_or_instruction": "not_assessed",
+      "artifacts": "not_assessed",
+      "final_tail": "fail",
+      "sequential_contamination": "not_assessed"
+    },
+    "notes": "03 prolongs the а in пла́чу, 04 stresses у. 05, 07 and 18 render the final замо́к as замоек; 07 also fades at that word. 19 and 20 render замо́к correctly, with 20 quieter. 24 says муха for му́ка; 25 says процессар for процессор. 30 was heard as silence; its paired 29 was normal. 36 says Ладно. correctly but noticeably more quietly. 37 and 38 were otherwise normal but the initial о in она sounded insufficiently reduced compared with 39 and 40. 39 was normal; 40 pronounced атла́с like айтлась. All other numbered tracks had no reported issue."
+  },
+  "release_status": "blocked",
+  "case_result": {
+    "status": "fail",
+    "reason": "The full matched development comparison contains mechanical flags; see the ledger. Restart was not tested."
+  },
+  "listening_result": {
+    "status": "fail",
+    "reason": "27 clips without issues, four acceptable with reservations (20, 36, 37, 38), and nine with defects (03, 04, 05, 07, 18, 24, 25, 30, 40). Clip 30 had no audible speech; it is the exact .49 / Да. / seed 83 case with four complete frames before EOS."
+  },
+  "release_disposition": {
+    "status": "blocked",
+    "reason": ".49 had 16/20 clips without issues versus 11/20 for .40, but had a silent short reply. Neither strength passed the scoped comparison. Development research only; no held-out use or production change. R1 remains NO-GO."
+  },
+  "supersedes": null,
+  "related_reports": [
+    "docs/cmp50hx-research/astra-adaptive-beta-quality-shortlist-20261222.md",
+    "docs/cmp50hx-research/astra-adaptive-beta-quality-shortlist-plan-20261220.json",
+    "docs/cmp50hx-research/astra-adaptive-beta-quality-20261211.md",
+    "docs/reports/astra-adaptive-beta-quality-cmp50hx-20261219-run-002.json",
+    "docs/reports/astra-adaptive-beta-quality-cmp50hx-20261211-run-001.json"
+  ],
+  "notes": "Approved 1800 s CMP-only window, elapsed 1165.734 s. Started with 61.23 GiB Windows commit headroom; minimum 43.54 GiB. Peak CMP usage 9.40 GiB; peak runner RSS 4.74 GiB. cuda-preflight: completed, quality-shortlist: completed. 40 fresh rows (no regenerated or inherited controls). 0.40: 20 clear, 0 suspect. 0.49: 19 clear, 1 suspect. Aggregate flags: short_eos_history (1). EOS and PCM are not speech-quality verdicts."
+}

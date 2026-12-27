@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "stage1_directory": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-001/campaign",
+  "stage1_results_sha256": "108d969c29a8fc001fee0c7d5eab22c5571f15572e36553f6ab0ee0de28a0ac5",
+  "history_directory": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/run-002/campaign",
+  "history_results_sha256": "88f53ade274c2c2552908ee93dde3812306040318bf904fc5538fe5d332b216c",
+  "artifact_manifest": ".tmp/base-acceptance/astra-causal-stage1-cmp50hx-20261130/artifact-manifest-001.json",
+  "artifact_manifest_sha256": "d3f73e86b4585a123b8c6dae3b57250c8ed71db8422146f0c9b49500e9b19e3e",
+  "model_identities_sha256": "7a960e9647910ce4d848f871646ed5496dada8de28bb450c7cdabcb04b6520c1",
+  "cases": [
+    "ru-no",
+    "ru-ladno"
+  ],
+  "case_seeds": {
+    "ru-no": 64,
+    "ru-ladno": 2027
+  },
+  "frames": {
+    "ru-no": 3,
+    "ru-ladno": 2
+  },
+  "base_frames": {
+    "ru-no": 11,
+    "ru-ladno": 12
+  },
+  "limits": {
+    "seconds": 1800,
+    "soft_stop_seconds": 1500,
+    "gpu": "CMP 50HX",
+    "resident_model_processes": 1,
+    "max_vram_bytes": 19327352832,
+    "max_rss_bytes": 25769803776,
+    "max_output_bytes": 1073741824,
+    "min_free_disk_bytes": 2147483648,
+    "min_commit_headroom_bytes": 8589934592
+  },
+  "development_manifest": "docs/cmp50hx-research/astra-adaptive-beta-cases-20261206.json",
+  "development_manifest_sha256": "49ed88fd46ae0216cc84d25bf41fecd09f60b2e81d141f0c74d9e9f6cb1e04a0",
+  "campaign": "adaptive-global-beta-quality-v1",
+  "states": [],
+  "active_targets": {},
+  "development_cases": [],
+  "adaptive": {
+    "max_points": 7,
+    "max_quality_betas": 3,
+    "min_screen_seconds": 145,
+    "min_quality_seconds": 255,
+    "reference_sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+    "reference_text_sha256": "5e52183b1b467a0c91813ea1805ca2db5f685460b2ca0f0e7fea75d2163bed1c"
+  },
+  "question": "Do any preregistered interior strengths improve development speech quality against the original .35 and .49 recordings?",
+  "scope": "Research only. Eight frozen quality cases at the listed strengths, with exact archived .35/.49 controls; one resident CMP 50HX model. No new upper-EOS search, held-out use, release acceptance, checkpoint/model export, or corrective training.",
+  "stop_conditions": [
+    "Stop on source, reference, sampler, frame alignment, dtype or weight identity mismatch, failed Base restoration, or a supervisor guard.",
+    "Retain partial rows on soft stop. Package only full comparable suites after verified Base restoration. Confirm a separate GPU window for this stage."
+  ],
+  "listening": "Blind by phrase and seed. Report speech, exact words and stress, extra phonemes, prosody, relative level, voice, and complete endings. Do not rank by beta or mechanical proxies.",
+  "quality_followup": {
+    "stage": "near_anchor",
+    "betas": [
+      "0.36",
+      "0.37",
+      "0.38"
+    ],
+    "baseline_results": ".tmp/base-acceptance/astra-adaptive-beta-cmp50hx-20261206/run-002/campaign/results.json",
+    "baseline_results_sha256": "d50698079816b224e3a7a421901577634b5db3ff98050f197ad4727a67b59f23"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "screen": [
+    {"name": "ru-yes", "text": "Да.", "seed": 64, "language": "Russian", "max_new_tokens": 128},
+    {"name": "ru-no", "text": "Нет.", "seed": 64, "language": "Russian", "max_new_tokens": 128},
+    {"name": "ru-ladno", "text": "Ладно.", "seed": 64, "language": "Russian", "max_new_tokens": 128},
+    {"name": "en-all-right", "text": "All right.", "seed": 64, "language": "English", "max_new_tokens": 128},
+    {"name": "ru-ladno", "text": "Ладно.", "seed": 2027, "language": "Russian", "max_new_tokens": 128},
+    {"name": "ru-yes", "text": "Да.", "seed": 72, "language": "Russian", "max_new_tokens": 128},
+    {"name": "ru-no", "text": "Нет.", "seed": 72, "language": "Russian", "max_new_tokens": 128},
+    {"name": "en-all-right", "text": "All right.", "seed": 65, "language": "English", "max_new_tokens": 128}
+  ],
+  "quality": [
+    {"name": "ru-no", "text": "Нет.", "seed": 64, "language": "Russian", "max_new_tokens": 128},
+    {"name": "ru-ladno", "text": "Ладно.", "seed": 2027, "language": "Russian", "max_new_tokens": 128},
+    {"name": "ru-muka-acute", "text": "Он произнёс слово му́ка.", "seed": 72, "language": "Russian", "max_new_tokens": 128},
+    {"name": "ru-atlas-final", "text": "Она выбрала шёлковый атла́с.", "seed": 65, "language": "Russian", "max_new_tokens": 128},
+    {"name": "ru-plachu-acute", "text": "Я пла́чу от боли.", "seed": 72, "language": "Russian", "max_new_tokens": 128},
+    {"name": "ru-stress-contrast", "text": "Он произнёс слово за́мок, а затем слово замо́к.", "seed": 65, "language": "Russian", "max_new_tokens": 192},
+    {"name": "ru-mgu-long", "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.", "seed": 65, "language": "Russian", "max_new_tokens": 256},
+    {"name": "en-all-right", "text": "All right.", "seed": 65, "language": "English", "max_new_tokens": 128}
+  ]
+}
