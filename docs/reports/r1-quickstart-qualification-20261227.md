@@ -14,7 +14,10 @@ initialized and Python 3.11 on PATH, use an x64 Developer PowerShell:
 
 ```powershell
 $env:PYTHONUTF8 = '1'
-cmake -S . -B .build/r1-quickstart -G Ninja -DCMAKE_BUILD_TYPE=Release -DQWEN_TTS_BRIDGE_BUILD_QWENTTS_WORKER=ON
+$python311 = (Get-Command python).Source
+& $python311 -c "import sys; assert sys.version_info[:2] == (3, 11)"
+if ($LASTEXITCODE -ne 0) { throw 'Select Python 3.11 for the mock worker tests' }
+cmake -S . -B .build/r1-quickstart -G Ninja -DCMAKE_BUILD_TYPE=Release "-DPython3_EXECUTABLE=$python311" -DQWEN_TTS_BRIDGE_BUILD_QWENTTS_WORKER=ON
 cmake --build .build/r1-quickstart --target basic_synthesis qwen_tts_play qwen_tts_save_wav qwen_tts_native_worker tts_front_bridge_adapter_test tts_front_effective_text_corpus atomic_wav_output_test qwen_tts_save_wav_callbacks_test
 ctest --test-dir .build/r1-quickstart --output-on-failure -R '^(basic_synthesis_mock|tts_front_bridge_adapter_test|tts_front_effective_text_corpus|atomic_wav_output_test|qwen_tts_save_wav_callbacks_test)$'
 python -m unittest discover -s tests/python -p test_native_model_profile_behavior.py -v
