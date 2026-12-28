@@ -40,6 +40,7 @@
   },
   "artifact_root": ".tmp/base-acceptance/native-b048-cmp50hx-20261228-001",
   "artifacts": [
+    {"path":".tmp/base-acceptance/native-b048-cmp50hx-20261228-001/listening-development-20261229-ru-stress-b048.json","bytes":12581,"sha256":"aa0df1e0bd2db29ab269d4f43b8d9c880f66d8ac5c0b6b0a506af1cfd94887f9","kind":"json","availability":{"status":"local","reason":"Verified blind file paths, sizes and hashes against source WAVs and the escrowed key."}},
     {"path":".tmp/base-acceptance/native-b048-cmp50hx-20261228-001/ru-stress-b048-inventory.json","bytes":67691,"sha256":"f14fba1874aa7696494da76ffb14404867b693b1247ddd0351b11ccb0feb2eae","kind":"json","availability":{"status":"local","reason":"Verified against the CMP run."}},
     {"path":".tmp/base-acceptance/native-b048-cmp50hx-20261228-001/admission.json","bytes":321,"sha256":"9708c5abd2223e37f0091bedf3cf6d4ae6600744c6d62515a69a8ae10a0cd2bf","kind":"json","availability":{"status":"local","reason":"Verified against the CMP run."}},
     {"path":".tmp/base-acceptance/native-b048-cmp50hx-20261228-001/window.json","bytes":1286,"sha256":"d2a4a7e02a9204ba106bc2e50386461ed1848fb5324eb755d9640018d8488840","kind":"json","availability":{"status":"local","reason":"Verified against the CMP run."}},
@@ -103,30 +104,30 @@
     "restart": "pass"
   },
   "human_listening": {
-    "status": "not_run",
-    "observer": "none",
-    "recorded_at": "2026-12-28",
-    "scope": "24 development and 17 regression WAVs in the blind packet. Raw diagnostic, history and restart are separate.",
+    "status": "fail",
+    "observer": "user",
+    "recorded_at": "2026-12-29",
+    "scope": "01-development only: 24 blinded WAVs matched byte for byte to takes/development/ru-stress-b048/01.wav through 24.wav. Numbers below are source rows, not shuffled IDs. Regression, raw diagnostic, history and restart not rated.",
     "criteria": {
-      "intelligibility": "not_assessed",
+      "intelligibility": "partial",
       "voice_or_instruction": "not_assessed",
       "artifacts": "not_assessed",
-      "final_tail": "not_assessed",
+      "final_tail": "fail",
       "sequential_contamination": "not_assessed"
     },
-    "notes": "Awaiting exact-artifact observations. No transfer from CPU, BF16, or another profile."
+    "notes": "Source 04: truncated “Уже?” despite natural EOS at four frames. 01/02: “верно́”; 03: “у́же”. 05/21 quiet. 06 sounded like “Апсалютный”; 07/08 uncertain English. All eight explicit targets (09–16) heard as marked, including the clarified first и. 17–20 and 22–24 normal within the listener’s scope. No speaker or English qualification."
   },
   "case_result": {
     "status": "pass",
     "reason": "Transport and repeatability only. All 46 requests produced nonzero s16le PCM at natural EOS. A matched across all 16 codebooks, terminal, PCM and WAV after B and after restart. 1/41 paired takes ended within three frames; not proof of complete speech."
   },
   "listening_result": {
-    "status": "not_run",
-    "reason": "No human verdict on these exact GPU recordings."
+    "status": "fail",
+    "reason": "The listener heard a truncated “Уже?” at seed 572441. All eight explicit stress checks matched, but a missing ending blocks advancement."
   },
   "release_disposition": {
     "status": "blocked",
-    "reason": "Short endings require review; stress, completeness, voice and independent release gates are not qualified."
+    "reason": "Development listening failed. Regression listening and independent release qualification remain open."
   },
   "release_status": "blocked",
   "related_reports": [

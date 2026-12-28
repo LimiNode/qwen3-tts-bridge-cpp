@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28",
+  "generated_at": "2026-12-29",
   "canonical_receipts": [
     {
       "acceptance_id": "base-portable-cmp50hx-20261030",
@@ -39,7 +39,7 @@
       "receipt": "docs/reports/native-ru-stress-cmp50hx-20261228.json",
       "model_family": "RU-stress",
       "backend": "native",
-      "human_listening": "not_run",
+      "human_listening": "fail",
       "release_status": "blocked"
     },
     {
@@ -47,7 +47,7 @@
       "receipt": "docs/reports/native-ru-stress-b048-cmp50hx-20261228.json",
       "model_family": "RU-stress",
       "backend": "native",
-      "human_listening": "not_run",
+      "human_listening": "fail",
       "release_status": "blocked"
     }
   ],

@@ -305,7 +305,7 @@ an explicit release decision; no fallback to Base or change to #342 here.
 
 [Candidate receipt](../reports/native-ru-stress-b048-cmp50hx-20261228.json)
 and [full-strength control receipt](../reports/native-ru-stress-cmp50hx-20261228.json).
-**Mechanical execution passed; listening pending; R1 blocked.** Both arms
+**Mechanical execution passed; development listening failed; R1 blocked.** Both arms
 used the same frozen Bridge worker from `aa2770ec`, engine `130cb99`, ABI 6,
 CUDA0, the aligned ICL prompt and the seed-only worker defaults. No MTP
 experiment or changes to the production runtime. The recorded execution
@@ -338,9 +338,9 @@ three frames (240 ms), not an intelligibility score. Among the 41 pairs,
 11 controls and one candidate triggered it. Five controls had RMS below
 one integer s16 unit. The one very short candidate was raw “Да.”, seed 83:
 two frames, RMS 28.36 s16 units; the corresponding control was three frames.
-Do not declare the short-response problem solved. The candidate must still
-pass the explicit stress, ending and voice checks above. No F32 comparison
-has been run to isolate quantization.
+Do not declare the short-response problem solved. The listening results
+below distinguish explicit stress from ending and voice checks. No F32
+comparison has been run to isolate quantization.
 
 For each arm, A (“Верно.”, 381221) matched its development take, A after B
 and A after restart in all 16 books, terminal, PCM and WAV. B (the first
@@ -362,3 +362,67 @@ The blind packet has 24 development pairs and 17 regression pairs plus a
 reference in each folder. Copies were checked against the originals by
 SHA-256. No ordering key, audio or user reference was published. Do not
 transfer observations between arms, or from the CPU and BF16 runs.
+
+## Blind development listening (2026-12-29)
+
+**Both profiles fail listening.** The user reviewed all 48 development WAVs
+before seeing the assignments. The archive key, each copied WAV, the source
+WAV and its receipt hash agreed. The tables use source rows in
+`takes/development/<profile>/NN.wav`, **not** shuffled listening IDs.
+Each receipt binds the private listening file list by hash. No verdict is
+assigned to the 17 regression pairs, diagnostics, history or restart.
+
+| Observation, out of 24 per profile | Full RU-stress | b048 |
+| --- | ---: | ---: |
+| No audible sound reported | 6 | 0 |
+| Only an unintelligible sound | 2 | 0 |
+| Isolated fragment or truncated speech | 3 | 1 |
+| Any of the three above, mutually exclusive | 11 | 1 |
+| Of those, not flagged by the ≤3-frame screen | 4 | 1 |
+
+These are descriptive categories, not a score for overall quality. On this
+narrow measure 11 pairs had a problem only in the control, one only in b048
+and 12 in neither. In particular, b048 still cut “Уже?” at **four frames**
+(320 ms, seed 572441). For the control, even 26 frames did not guarantee
+a complete “белки́”. All of these responses had natural EOS. The six reports
+of silence refer to perception, not digital zeros. Neither the EOS flag nor
+the three-frame screen can stand in for listening.
+
+| Source WAV | Seed | Input / target | Full RU-stress | b048 |
+| --- | ---: | --- | --- | --- |
+| 01 | 381221 | Верно. | Inaudible | верно́ |
+| 02 | 572441 | Верно. | верно́ and an unclear sound | верно́ |
+| 03 | 381221 | Уже? | Unintelligible sound | у́же |
+| 04 | 572441 | Уже? | “Уже” heard; stress unspecified | Clearly cut |
+| 05 | 381221 | Absolutely. | Inaudible | OK but quiet |
+| 06 | 572441 | Absolutely. | Only “А” | Reported “Апсалютный”; pronunciation concern |
+| 07 | 381221 | Ready now? | Inaudible | Possibly “реади нал”; uncertain |
+| 08 | 572441 | Ready now? | Unintelligible sound | “видинал”, possibly “реади нал”; uncertain |
+| 09 | 381221 | пи́ли | Inaudible | First и (clarified) |
+| 10 | 572441 | пи́ли | First и | First и |
+| 11 | 381221 | пили́ | Inaudible | Second и; listener asked about meaning |
+| 12 | 572441 | пили́ | Second и | Second и |
+| 13 | 381221 | бе́лки | Stress on е | Stress on е |
+| 14 | 572441 | бе́лки | Stress on е | Stress on е |
+| 15 | 381221 | белки́ | Cut at “произ” | Stress on и |
+| 16 | 572441 | белки́ | Cut at “белк” | Final stress (proteins) |
+| 17 | 381221 | ru-cases | Normal | Normal |
+| 18 | 572441 | ru-cases | Normal | Normal |
+| 19 | 381221 | ru-counts | Normal | Normal |
+| 20 | 572441 | ru-counts | Normal | Normal |
+| 21 | 381221 | en-abbreviations | Inaudible | Text OK but quiet |
+| 22 | 572441 | en-abbreviations | Normal | Normal |
+| 23 | 381221 | ru-long | Voice changed around 13 s, brief singing, then “до ближайшего поселка…” in the new voice; text complete | Normal |
+| 24 | 572441 | ru-long | Reported ветра́ in “скорость ветра” | Normal |
+
+All eight explicit target readings on b048 matched the supplied U+0301
+positions. Four were confirmed on the control; the other four were missing
+or incomplete, **not** four demonstrated stress reversals. Both b048
+long takes were rated normal, but all four short Russian takes had a
+reported issue. Those two prompts were sent unmarked. In particular,
+“Уже?” alone does not distinguish “уже́” (already) from “у́же” (narrower).
+The reported initial stress is not a failure to follow an explicit mark.
+The user expressed uncertainty about
+hearing English. “Normal” is the listener's overall impression, not a check
+of every criterion or a speaker identity certification. These observations
+do not establish the cause of the cut or voice change.
