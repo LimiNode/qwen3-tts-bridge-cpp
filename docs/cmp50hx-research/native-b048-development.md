@@ -369,8 +369,9 @@ transfer observations between arms, or from the CPU and BF16 runs.
 before seeing the assignments. The archive key, each copied WAV, the source
 WAV and its receipt hash agreed. The tables use source rows in
 `takes/development/<profile>/NN.wav`, **not** shuffled listening IDs.
-Each receipt binds the private listening file list by hash. No verdict is
-assigned to the 17 regression pairs, diagnostics, history or restart.
+Each receipt binds the private listening file list by hash. The 17 regression
+pairs are assessed separately below. Diagnostics, history and restart were
+not rated.
 
 | Observation, out of 24 per profile | Full RU-stress | b048 |
 | --- | ---: | ---: |
@@ -426,3 +427,85 @@ The user expressed uncertainty about
 hearing English. “Normal” is the listener's overall impression, not a check
 of every criterion or a speaker identity certification. These observations
 do not establish the cause of the cut or voice change.
+
+## Blind regression listening (2026-12-29)
+
+**Both profiles fail regression listening.** The user assessed all 34 WAVs
+before learning the assignments. Neither profile produced a recognizable
+“Да.” (seed 83). On four other inputs the user reported missing,
+unintelligible or incomplete speech only on full RU-stress. Conversely,
+the user heard almost “МУ” for МГУ on b048 at seed 4, but not on full.
+
+| Observation, out of 17 per profile | Full RU-stress | b048 |
+| --- | ---: | ---: |
+| No audible sound reported | 2 | 1 |
+| Only a strange short sound | 2 | 0 |
+| Word cut short | 1 | 0 |
+| Any of the three above, mutually exclusive | 5 | 1 |
+| Of those, not flagged by the ≤3-frame screen | 2 | 0 |
+
+R and A identify **source** WAVs in `takes/regression/<profile>/` and
+`takes/abbreviations/<profile>/` respectively. The [frozen inputs](../acceptance/native-ru-stress-b048-development.json)
+and seeds match the two requests in every pair. We checked the blind mapping,
+listening copies, receipt-bound WAVs and raw PCM. “Normal”
+is a general observation, not an itemized stress or identity assessment.
+
+| Source | Seed | Target | Full RU-stress | b048 |
+| --- | ---: | --- | --- | --- |
+| R01 | 83 | Да. | Strange short sound (3 frames) | Inaudible (2 frames) |
+| R02 | 83 | за́мок / замо́к | Normal | Probably normal; possible very faint defect on the second word |
+| R03 | 97 | за́мок / замо́к | Normal | Normal |
+| R04 | 83 | блестел замо́к | Quiet; no further rating | “бле́стел” instead of “блесте́л” |
+| R05 | 97 | блестел замо́к | Normal | Normal except for a short breath after “замок” |
+| R06 | 83 | му́ка | Stress on у | Stress on у |
+| R07 | 97 | му́ка | Cut to “му” (22 frames) | Stress on у |
+| R08 | 83 | пла́чу | Inaudible | Normal |
+| R09 | 97 | пла́чу | Normal but quiet | Almost normal; а a little long |
+| R10 | 83 | мастерской | Normal | Normal |
+| R11 | 83 | мастерско́й | Normal | Normal |
+| R12 | 83 | English numbers and dates | Generally normal; strong fade on the minutes | Generally normal; strong fade on the minutes |
+| A01 | 2 | МГУ, USB, GPS, процессор | Inaudible | Normal |
+| A02 | 4 | Same text | Normal | Г almost absent (“МУ”); otherwise normal |
+| A03 | 14 | Same text | Normal | Normal |
+| A04 | 21 | Same text | Normal | Normal |
+| A05 | 31 | Same text | Strange short sound (4 frames) | Normal |
+
+R04 marked only “замо́к”, not “блестел”. The latter is a reported stress
+error on an unmarked word, not evidence that the explicit accent was ignored.
+In R12 the listener referred to “45”. The source was `14:35`; both workers
+received “fourteen hours thirty five minutes”. What number was actually
+spoken remains unverified. The last second of mono s16le PCM was 2.9 dB
+quieter than the preceding second on full and 4.6 dB quieter on b048
+(20 log10 of the RMS ratio, 24,000 samples per window). This measures
+level, not which words were audible. The unresolved `12.50` warning is a
+separate frontend finding. The raw diagnostic was not in the listening set.
+
+### Same first two frames, different stop decision
+
+Of the 82 paired requests, 81 WAV byte sequences were distinct. Full-strength
+R04 and R08 (request IDs 4 and 8) had distinct input hashes, 12 and 9 text
+tokens respectively, and the same seed 83. Both traces show the same **two frames across
+all 16 codebooks**, then EOS (2150) at sampling step 2. Their original
+160 ms WAVs already matched before copying (SHA-256
+`345d845fb1a456cd2265842829b0b119b168808fc4305cea7977d558f3c5557b`).
+Only 80 of 3,840 samples were nonzero, with peak magnitude 1 in s16.
+Keep the separate reports: R04 was “quiet”, not confirmed silence; R08
+was inaudible. R04 is not a confirmed success either.
+
+Full-strength R06, also seed 83, has the **same 32 initial codes**, but at
+step 2 it sampled 619 instead of EOS, continued to 27 frames and the listener
+heard “му́ка”. The common prefix is not sufficient to predict the failure.
+The different texts still condition generation. This does not isolate a
+cause, implicate quantization or establish a cache error.
+
+### Decision
+
+There were four regression pairs with a problem in the three categories
+above only on full (R07, R08, A01, A05), one on both (R01), none only on
+b048 and 12 in neither. Keep this selected regression set separate from
+the 24 development pairs. Across the two folders the descriptive totals
+are **16/41 full vs 2/41 b048** for these reported problems, not the
+mechanical **11/41 vs 1/41** short-output counts or a general quality
+score. The two b048 cases in this count were “Уже?” (4 frames) and “Да.” (2 frames).
+No retry replaced either. The two listening sets are complete; diagnostics,
+history and restart were not rated. Neither candidate qualifies for release.

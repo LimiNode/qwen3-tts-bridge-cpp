@@ -41,6 +41,7 @@
   "artifact_root": ".tmp/base-acceptance/native-b048-cmp50hx-20261228-001",
   "artifacts": [
     {"path":".tmp/base-acceptance/native-b048-cmp50hx-20261228-001/listening-development-20261229-ru-stress.json","bytes":12459,"sha256":"5abb440885c6d2d6024a73d78fcf22da34fa616a5746c48c83e449e50141fcf8","kind":"json","availability":{"status":"local","reason":"Verified blind file paths, sizes and hashes against source WAVs and the escrowed key."}},
+    {"path":".tmp/base-acceptance/native-b048-cmp50hx-20261228-001/listening-regressions-20261229-ru-stress.json","bytes":8878,"sha256":"33f2d3644b62f8553dbba365dad358981050ab63c875de665ba3876962102dbc","kind":"json","availability":{"status":"local","reason":"Verified both regression groups against the blind copies, source WAVs, raw PCM and escrowed key."}},
     {"path":".tmp/base-acceptance/native-b048-cmp50hx-20261228-001/ru-stress-inventory.json","bytes":66332,"sha256":"67a2718f8a71d78727b4d6ccfb533a4df86e36b689eea3990554e4d18ec99474","kind":"json","availability":{"status":"local","reason":"Verified against the CMP run."}},
     {"path":".tmp/base-acceptance/native-b048-cmp50hx-20261228-001/admission.json","bytes":321,"sha256":"9708c5abd2223e37f0091bedf3cf6d4ae6600744c6d62515a69a8ae10a0cd2bf","kind":"json","availability":{"status":"local","reason":"Verified against the CMP run."}},
     {"path":".tmp/base-acceptance/native-b048-cmp50hx-20261228-001/window.json","bytes":1286,"sha256":"d2a4a7e02a9204ba106bc2e50386461ed1848fb5324eb755d9640018d8488840","kind":"json","availability":{"status":"local","reason":"Verified against the CMP run."}},
@@ -107,7 +108,7 @@
     "status": "fail",
     "observer": "user",
     "recorded_at": "2026-12-29",
-    "scope": "01-development only: 24 blinded WAVs matched byte for byte to takes/development/ru-stress/01.wav through 24.wav. Numbers below are source rows, not shuffled IDs. Regression, raw diagnostic, history and restart not rated.",
+    "scope": "41 blind WAVs for ru-stress, matched byte for byte: 01-development (24) and 02-regressions (17). Source rows in takes/development, takes/regression (R) and takes/abbreviations (A), not shuffled IDs. Raw dates diagnostic, history and restart not rated.",
     "criteria": {
       "intelligibility": "fail",
       "voice_or_instruction": "fail",
@@ -115,7 +116,7 @@
       "final_tail": "fail",
       "sequential_contamination": "not_assessed"
     },
-    "notes": "Source 01/05/07/09/11/21 inaudible, 03/08 unintelligible, 06 only “А”, 15/16 cut. 02 “верно́” plus unclear sound. 04 heard as “Уже” (stress unspecified). 10/12/13/14 matched explicit stress; remaining targets not assessable. 17–20 and 22 normal. 23 changed voice around 13 s with brief singing; text complete. 24 “ветра́” flagged."
+    "notes": "Development: Source 01/05/07/09/11/21 inaudible, 03/08 unintelligible, 06 only “А”, 15/16 cut. 02 “верно́” plus unclear sound. 04 heard as “Уже” (stress unspecified). 10/12/13/14 matched explicit stress; remaining targets not assessable. 17–20 and 22 normal. 23 changed voice around 13 s with brief singing; text complete. 24 “ветра́” flagged. Regressions: R01 and A05: strange short sounds. R08 and A01 inaudible. R07 cut to “му”. R04 only described as quiet, despite identical WAV bytes to R08. R06 stress on у. R09 normal but quiet. R12 generally normal with strong fade on the minutes; spoken number unverified. R02/03/05/10/11 and A02–04 normal."
   },
   "case_result": {
     "status": "pass",
@@ -123,11 +124,11 @@
   },
   "listening_result": {
     "status": "fail",
-    "reason": "The listener reported silence, unintelligible or incomplete speech and a speaker change. Four of eight explicit targets were not assessable."
+    "reason": "Development: silence, unintelligible or incomplete speech and a speaker change. Four of eight explicit targets could not be assessed. Regressions: five reports of inaudible, unintelligible or cut speech, including an unrecognizable “Да.”."
   },
   "release_disposition": {
     "status": "blocked",
-    "reason": "Development listening failed. Regression listening and independent release qualification remain open."
+    "reason": "Both development and regression listening failed. Independent release qualification remains open."
   },
   "release_status": "blocked",
   "related_reports": [
