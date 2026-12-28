@@ -64,8 +64,8 @@ Use a fresh, **non-existing** `$Candidate` under the approved model root and a
 new, private `$Run` under `.tmp/base-acceptance/<run-id>/` for JSON/logs.
 Reserve at least 16 GiB on the model volume for merged BF16 (~3.86 GB),
 F32 GGUF (~7.72 GB), Q8_0 (~2.08 GB) and working space. Do not rely on
-overwriting or deleting any prior profile. Existing research storage was
-insufficient for this step. No output SHA, conversion or profile exists yet.
+overwriting or deleting any prior profile. The verified build used a new
+model directory on a separately approved volume.
 
 Use the engine from Bridge's own pin, **not** a performance research tip:
 qwentts.cpp `130cb99af9ae12d554962fd0920e08fb4268af01`, GGML `c044c6f03892f9d5e98213b05f8afea1f8b0d3c9`.
@@ -101,6 +101,129 @@ pair. Use a separate machine-local profile with explicit U+0301 rendering
 and fresh model-bound conditioning. Do not use any existing prepared
 `.spk`/`.rvq` sidecars. Do not download files or publish artifacts. Creating a
 model is a separate storage operation, not part of a 1 GiB results budget.
+
+## Native artifact and CPU results (2026-12-28)
+
+[Canonical CPU receipt](../reports/native-ru-stress-b048-cpu-20261228.json).
+This is a **separate** model and local configuration. The package, original
+GGUFs and defaults remain unchanged. CPU synthesis below is a transport and
+weight-preparation check, outside the paired corpus. No human verdict, CUDA
+execution, real-time qualification or R1 promotion follows from it.
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Merged BF16 | 3,857,413,776 | `0a3bffde4a27f5b8032f1869086fb7e62a788628f5169698a917f76d7c0b55bd` |
+| F32 Talker | 7,720,664,192 | `186132ebfcefa451f0f61a22de0036e6c4a80eb87c49dc0f85742dd1f70f56e4` |
+| Candidate Q8_0 Talker | 2,079,448,256 | `ffe0e7858c445654f5b7ae7e4ede1b78d4c282d81be775f923e0bfb6d9cfad20` |
+| Unmodified Q8_0 codec | 291,150,624 | `1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94` |
+
+The on-disk BF16 check matched the expected 196 adapted and 284 unchanged
+tensors. The F32 data matched the bitwise widening of every BF16 tensor in
+the pinned converter's sorted source order. The converter reported zero
+unhandled tensors. The first 5,954,496 bytes (metadata, BPE, tensor directory
+and padding) of the Q8_0 Talker were identical to the frozen control, including
+151,676 tokens and 151,291 merges. SHA-256 of that prefix:
+`6a50041eba5e547a461fe7f16443623486c3641a6386e3c3fc88ebe23508ecf8`.
+
+Of 480 payloads, exactly the 196 named LoRA projections changed relative to
+the control. Type counts: 267 Q8_0, 37 F16 and 176 F32. All F32 payloads
+matched the corresponding input bytes. Re-encoding every other payload in
+bounded row batches through the same pinned CPU `ggml_quantize_chunk`
+matched the file byte for byte. This checks serialization and tensor routing;
+it is not a second quantization algorithm or evidence that Q8 reproduces BF16
+speech. The tensor inventory, tool and runtime hashes, transcripts, resource
+measurements and execution logs are indexed by the local `payloads.json`
+bound to the receipt.
+
+### Reproduce the local registration
+
+Use Python 3.11.9, torch 2.10.0+cu128 on **CPU** with three threads and
+safetensors 0.8.0 for the merge and saved-checkpoint gate. The UTF-8 F32
+converter ran with Python 3.11.9, CPU torch 2.8.0, safetensors 0.8.0,
+NumPy 2.4.6 and gguf 0.19.0. No production Python packages were changed.
+The build used MSVC 19.44.35228.0 x64 and CMake 4.2.3. In a VS x64 shell,
+with `$Build` pointing to an unused directory under `.build/`, build
+**before** running the merge and conversion commands above:
+
+```powershell
+cmake -S $Engine -B $Build -G Ninja -DCMAKE_BUILD_TYPE=Release `
+  -DCMAKE_CUDA_ARCHITECTURES=75 -DGGML_CUDA=OFF -DGGML_NATIVE=OFF `
+  -DGGML_OPENMP=OFF -DBUILD_SHARED_LIBS=ON -DQWEN_SHARED=ON
+if ($LASTEXITCODE) { throw 'Configure failed' }
+cmake --build $Build --target quantize qwen -j 3
+if ($LASTEXITCODE) { throw 'CPU build failed' }
+$Quantize = Join-Path $Build 'quantize.exe'
+$Runtime = Join-Path $Build 'runtime'
+New-Item -ItemType Directory -Path $Runtime -ErrorAction Stop
+foreach ($file in 'qwen.dll','ggml.dll','ggml-base.dll','ggml-cpu.dll') {
+  Copy-Item -LiteralPath (Join-Path $Build $file) -Destination $Runtime -ErrorAction Stop
+}
+& $ConverterPython -I -B scripts/write-qwentts-runtime-manifest.py `
+  --runtime-dir $Runtime --backend cpu --engine-commit 130cb99
+if ($LASTEXITCODE) { throw 'Runtime manifest failed' }
+```
+
+The version exposed by the DLL starts with the short commit `130cb99`;
+the full checkout pin remains mandatory. The same frozen Bridge Release
+binaries from `aa2770ec8aeb45d59f42c96c3a1f4f2dc52390d8` supply
+`$Bin`. Point `$FullStrength`, `$Codec`, `$ReferenceWav` and `$Transcript`
+at the unmodified files identified in the development manifest. The
+transcript is UTF-8, no BOM, one trailing LF, **no final period**. Do not
+copy the old registry text. The [writer](../../scripts/prepare-native-b048-comparison.py)
+checks all five inputs and the runtime DLL manifest before creating a new
+directory. It does not launch a worker, create weights, download anything or
+set a default profile.
+
+```powershell
+$Profiles = Join-Path $Run 'profiles-cpu'
+& $ConverterPython -I -B -X utf8 scripts/prepare-native-b048-comparison.py `
+  --candidate $Q8 --control $FullStrength --codec $Codec `
+  --wav $ReferenceWav --transcript $Transcript --bin-dir $Bin `
+  --runtime-dir $Runtime --output $Profiles
+if ($LASTEXITCODE) { throw 'Registration failed' }
+```
+
+Use `-ConfigPath <profiles>/native.local.json -ModelProfile ru-stress-b048`
+or `-ModelProfile ru-stress` with `scripts/start-native-play.ps1`,
+`-VoiceId b048_aligned_icl` and `-Offline`. The shared `registry.json` contains
+only a raw WAV reference, not a prepared cache. To exercise persistence,
+select `-VoiceRegistryPath <profiles>/<profile>-prepare.json` exactly once,
+then `<profile>-persisted.json` on restart. Never reuse a directory across
+backends. These launcher commands are for manual checks; they do not
+provide the paired runner's seed and ordering guarantees.
+
+### CPU mechanical checks only
+
+Each Talker with the same codec prepared a fresh 2,048-value speaker vector
+and 226 frames of 16 reference books, then loaded its own persisted pair on
+restart. Independent speaker and RVQ bytes matched across models. A negative
+test using the full-strength publication for the candidate failed before
+`ready` with `prepared voice model identity mismatch`, as required.
+
+The candidate alone then ran a raw-WAV A/B/A session and a persisted restart
+on an Intel Xeon E5-2696 v3. No warmup or adaptive EOS guard; raw text sent
+over QTB, CPU-only DLL, 8-frame streaming cap and
+`QWEN_TTS_FULL_AR_TRACE=1`. Every request reached natural EOS with nonzero
+24 kHz mono s16le PCM. The three A outputs matched exactly across every code
+in all 16 books, the terminal trace, PCM and WAV.
+
+| Request | Seed | Frames | First PCM at client (ms) | Worker synthesis (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| A: Сегодня | 1000 | 11 | 11688 | 13251 |
+| B: Проверка соединения. | 1001 | 28 | 2157 | 6220 |
+| A again | 1000 | 11 | 2344 | 3893 |
+| A after restart | 1000 | 11 | 11109 | 12680 |
+
+B UTF-8 SHA-256: `57df30e3d7813d16a87c608aed829d27c8fa1b585adf57ea59c3743fc8d2810b`.
+This CPU path was slower than real time. There was no control synthesis.
+The stored CPU results do not count toward the development matrix.
+
+A separate installed-SDK text-only probe of the frozen inputs preserved
+both accent contrasts and produced no development warnings. The counts
+case rendered “три билета” and “восемнадцать рублей”. The English dates
+regression emitted `unresolved_number` for `12.50` and preserved it verbatim.
+Keep that warning and the raw replay separate; do not score unexpanded
+input as a model-only pronunciation failure.
 
 ## Paired development comparison (not run)
 

@@ -1,0 +1,222 @@
+{
+  "schema_version": 2,
+  "acceptance_id": "native-ru-stress-b048-cpu-20261228",
+  "recorded_at": "2026-12-28",
+  "model_family": "RU-stress",
+  "backend": "native",
+  "bridge_commit": "aa2770ec8aeb45d59f42c96c3a1f4f2dc52390d8",
+  "model_revision": "ru-stress-b048 Q8_0 sha256:ffe0e7858c445654f5b7ae7e4ede1b78d4c282d81be775f923e0bfb6d9cfad20",
+  "runtime_revision": {
+    "scope": "CPU build and candidate smoke only; no CUDA inference or development pairs",
+    "preparation": "f6a32c8be07695af51afe50929769ab4ba86b81c",
+    "base": "fd4b254389122332181a7c3db7f27e918eec64e3",
+    "adapter": "e644ae00257fdd4db0e51b11057370dff6be8bc2",
+    "merged_bf16_sha256": "0a3bffde4a27f5b8032f1869086fb7e62a788628f5169698a917f76d7c0b55bd",
+    "talker_f32_sha256": "186132ebfcefa451f0f61a22de0036e6c4a80eb87c49dc0f85742dd1f70f56e4",
+    "codec_sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94",
+    "control_talker_sha256": "f4672741608d145fae169075cb0ec775a5382cbe9183eccb59c7ab9cc4797427",
+    "qwentts": "130cb99af9ae12d554962fd0920e08fb4268af01",
+    "ggml": "c044c6f03892f9d5e98213b05f8afea1f8b0d3c9",
+    "abi": "6",
+    "worker_sha256": "e8b5077aabbae72e6f54d654dbf542e6767558364c05479fbf4c6e1d8b81d539",
+    "qwen_dll_sha256": "1bfa28db41c0b5edb12aa16032ec9492e191fd47013662e684ef4bd71721dbc0",
+    "build": "MSVC 19.44.35228.0 x64 Release; GGML_CUDA, GGML_NATIVE and GGML_OPENMP off; CPU AVX2",
+    "reference_wav_sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+    "reference_transcript_sha256": "5e52183b1b467a0c91813ea1805ca2db5f685460b2ca0f0e7fea75d2163bed1c"
+  },
+  "input_identity": {
+    "status": "recorded",
+    "source": "cpu-smoke.json rows[].core.request: raw Russian A (seed 1000), B (1001), A, then A after restart. Hash below is A; exact B is in the report.",
+    "text_utf8_sha256": "b688b4c0d7836656bb838d2b0a908b62b6d210fa7bc71dedd05fbf20b5f7b9b1"
+  },
+  "hardware": {
+    "gpu": "none used; Intel Xeon E5-2696 v3, 18 threads, Windows build 26100",
+    "compute_capability": "not applicable",
+    "driver": "not used",
+    "cuda": "not linked or used by the CPU worker runtime",
+    "gpu_uuid_status": "unavailable",
+    "gpu_uuid_reason": "hardware_not_exposed"
+  },
+  "artifact_root": ".tmp/base-acceptance/native-ru-stress-b048-20261228",
+  "artifacts": [
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/payloads.json",
+      "bytes": 13881,
+      "sha256": "a66262d32549b08033b12e7820fe1ce7fe614ebfa1825f9505ac48242ee37806",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/build-provenance.json",
+      "bytes": 17834,
+      "sha256": "d476adad9f7d52819acb88df3694e2dbb1855a9dac81331ac5aef6c204e56c14",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/cpu-candidate-aba-01.pcm",
+      "bytes": 42240,
+      "sha256": "91cf9cea1d1a41386196c2777c46f21bf0664abccd365bc8d378d2bd67b13806",
+      "kind": "other",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/cpu-candidate-aba-01.wav",
+      "bytes": 42284,
+      "sha256": "af58436a161be8b7b63c84ec4582215587785065f755d566c535825eacf3fb62",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/cpu-candidate-aba-02.pcm",
+      "bytes": 107520,
+      "sha256": "94aecb5536c770f2abecd27139c96c15a2471d709b84ab6114d02f15589a43b6",
+      "kind": "other",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/cpu-candidate-aba-02.wav",
+      "bytes": 107564,
+      "sha256": "c0310fe544d342f90ce79f48c74a6b78e79865279f7fbb16e40edf52e5398844",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/cpu-candidate-aba-03.pcm",
+      "bytes": 42240,
+      "sha256": "91cf9cea1d1a41386196c2777c46f21bf0664abccd365bc8d378d2bd67b13806",
+      "kind": "other",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/cpu-candidate-aba-03.wav",
+      "bytes": 42284,
+      "sha256": "af58436a161be8b7b63c84ec4582215587785065f755d566c535825eacf3fb62",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/cpu-candidate-restart-01.pcm",
+      "bytes": 42240,
+      "sha256": "91cf9cea1d1a41386196c2777c46f21bf0664abccd365bc8d378d2bd67b13806",
+      "kind": "other",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/cpu-candidate-restart-01.wav",
+      "bytes": 42284,
+      "sha256": "af58436a161be8b7b63c84ec4582215587785065f755d566c535825eacf3fb62",
+      "kind": "wav",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/cpu-smoke.json",
+      "bytes": 27378,
+      "sha256": "5696b53bc4802b9fb02ba3c51222e94867fa1236bcbd01948728eaf19324fdf3",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/q8-checked.json",
+      "bytes": 1322,
+      "sha256": "04dc8d06662b889e8f7b6ef608b454bc761995fa7879090c6de5d70eccf15ed2",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/text-preparation.json",
+      "bytes": 16273,
+      "sha256": "95d6ac98069b567cbe78644fc9f995734497663835b60ce4148537867d0f03be",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-ru-stress-b048-20261228/voice-wrong-profile.json",
+      "bytes": 992,
+      "sha256": "967756d4a589b5ad11cc80aa5eaf3f458b758ae95e27f951e9a11b136a26ff9c",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Verified under the ignored CPU run root."
+      }
+    }
+  ],
+  "mechanical": {
+    "model_load": "pass",
+    "pcm": "pass",
+    "natural_eos": "pass",
+    "persistent_repeat": "pass",
+    "restart": "pass"
+  },
+  "human_listening": {
+    "status": "not_run",
+    "observer": "none",
+    "recorded_at": "2026-12-28",
+    "scope": "Four CPU candidate recordings only. No human verdict for these bytes.",
+    "criteria": {
+      "intelligibility": "not_assessed",
+      "voice_or_instruction": "not_assessed",
+      "artifacts": "not_assessed",
+      "final_tail": "not_assessed",
+      "sequential_contamination": "not_assessed"
+    },
+    "notes": "Mechanical equality is not listening. Source BF16 and full-strength Q8_0 verdicts do not transfer."
+  },
+  "case_result": {
+    "status": "pass",
+    "reason": "The CPU candidate produced 11/28/11/11 complete 16-book histories and nonzero s16le PCM at natural EOS. A matched exactly after B and after restart with its own persisted voice."
+  },
+  "listening_result": {
+    "status": "not_run",
+    "reason": "No human listening for these exact CPU WAVs."
+  },
+  "release_disposition": {
+    "status": "blocked",
+    "reason": "No paired CMP 50HX development or independent release matrix, listening or real-time acceptance."
+  },
+  "release_status": "blocked",
+  "related_reports": [
+    "docs/cmp50hx-research/native-b048-development.md",
+    "docs/reports/russian-stress-native-conversion.json"
+  ],
+  "notes": "The bridge_commit is the actual frozen worker source, not the preparation branch. Runtime was built separately for CPU. Control checks stop at voice preload and restart; no control synthesis. No real-time claim."
+}
