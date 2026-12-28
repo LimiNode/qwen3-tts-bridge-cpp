@@ -68,3 +68,54 @@ as R01. They do not test the different full-strength Talker.
   follows from duration, energy, nonzero samples or natural EOS. Require
   human listening for complete words, pronunciation, stress, identity and
   level. Do not transfer a prior listening verdict. R1 remains NO-GO.
+
+## Conditioning rule added before synthesis
+
+The two files also contain the speaker encoder. In the Q8_0 file all 37
+F16 tensors belong to `spk_enc`; its other 39 tensors stay F32. After
+widening back to F32, 15,813 of 12,001,088 encoder scalars differ from
+the F32 file (maximum absolute difference 2⁻²⁵). This compares stored
+weights, **not** embeddings. Different kernel choices can also matter.
+
+Keep the [original protocol](https://github.com/LimiNode/qwen3-tts-bridge-cpp/blob/82e4e7a528e9ba483e1031e06386198ab5c8b66f/docs/cmp50hx-research/native-b048-precision.md)
+for the strict comparison. Use the same 24 requests for a separate
+whole-file question: what changes when switching GGUFs in the stock worker?
+
+- Q8_0 must reproduce the archived speaker and RVQ bytes, requests, draws,
+  codes, terminals and audio before F32. Both models must use their own
+  correctly bound manifests, identical input WAV, transcript and reference
+  codes. Each model's entire conditioning must survive restart unchanged.
+- Compare the two independently extracted 2,048-element float32 vectors
+  before the F32 restart. Record both hashes, unequal value count, maximum
+  absolute difference, L2 distance and cosine similarity. Reject invalid
+  shapes, zero norms or nonfinite values. No similarity threshold substitutes
+  for exact equality.
+- If only the cross-model speaker hashes differ, mark the fixed-conditioning
+  comparison **not assessed**. Continue the same sessions for the whole-file
+  comparison only, including the blind packet. Never copy a speaker vector
+  across manifests. All other abort, resource and listening rules still apply.
+
+## Offline weight and archived trace checks
+
+The [native sampler](https://github.com/LimiNode/qwentts.cpp/blob/130cb99af9ae12d554962fd0920e08fb4268af01/src/sampling.h)
+masks EOS for steps 0 and 1. In the archived Q8_0 R01 trace, CB0 was
+1733, 362, then 2150 (EOS) at step 2, the first eligible decision.
+D04 stopped at step 4. These logs do not include the full distributions.
+
+Compare each row of `talker.codec_head.weight` with its dequantized Q8_0
+counterpart using float64 norms. The [pipeline](https://github.com/LimiNode/qwentts.cpp/blob/130cb99af9ae12d554962fd0920e08fb4268af01/src/pipeline-tts.cpp#L1577)
+masks the last 1,024 of 3,072 rows except EOS. Compare EOS only with
+eligible audio IDs 0–2047, not all other special tokens.
+
+| L2 error | EOS (2150) | Audio median | Audio maximum |
+| --- | ---: | ---: | ---: |
+| Relative to the F32 row norm | 0.61103% | 0.53234% | 0.58152% |
+| Absolute | 0.005605 | 0.004355 | 0.007091 |
+
+For reproduction, reshape each Q8_0 row into 64 blocks of 34 bytes.
+Multiply the leading little-endian FP16 scale by the 32 signed int8
+values per block in float32. All 3,072 × 2,048 reconstructed values
+matched `gguf.dequantize`. The EOS row has the largest relative error,
+but 53 audio rows have larger absolute error. This gives **neither the
+sign of the logit change nor an EOS probability**. No synthesis, listening
+or release conclusion follows from this weight check.
