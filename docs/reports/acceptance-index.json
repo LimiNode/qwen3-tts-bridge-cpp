@@ -33,6 +33,22 @@
       "backend": "native",
       "human_listening": "not_run",
       "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-cmp50hx-20261228",
+      "receipt": "docs/reports/native-ru-stress-cmp50hx-20261228.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "not_run",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-cmp50hx-20261228",
+      "receipt": "docs/reports/native-ru-stress-b048-cmp50hx-20261228.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "not_run",
+      "release_status": "blocked"
     }
   ],
   "legacy_reference_reports": [

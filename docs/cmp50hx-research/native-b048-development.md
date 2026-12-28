@@ -1,6 +1,6 @@
 # Native RU-stress b048: development only
 
-**Frozen before native generation. Not a qualification result.** The source
+**Protocol frozen before native generation. Development only.** The source
 pilot in [#345, window D](https://github.com/LimiNode/qwen3-tts-bridge-cpp/blob/f7e7d92436ab32f75f7bfed5e0eabc0520d7e530/docs/cmp50hx-research/astra-adaptive-beta-quality-contrast-20261227.md)
 used in-memory BF16, five selected texts and ten cases. Its listening verdicts
 do not qualify a serialized checkpoint, native Q8_0, another voice, or R1.
@@ -225,7 +225,7 @@ regression emitted `unresolved_number` for `12.50` and preserved it verbatim.
 Keep that warning and the raw replay separate; do not score unexpanded
 input as a model-only pronunciation failure.
 
-## Paired development comparison (not run)
+## Paired development comparison: frozen protocol
 
 Freeze [the manifest](../acceptance/native-ru-stress-b048-development.json)
 before any synthesis. Canonical JSON SHA-256 (same rule as above):
@@ -291,7 +291,7 @@ persistent A→B→A phrase-history and fresh-restart repeats separately from th
 controls separately before attributing anything to Q8; do not compare a
 different sampler as if quantization were the only variable.
 
-No GPU is scheduled. Separate explicit windows are required; preserve the
+Separate explicit GPU windows are required; preserve the
 existing CMP-only, one-process, timeout, VRAM, disk and Windows commit gates.
 Only CMP 50HX, one worker, ≤30 minutes including preflight, ≤18 GiB GPU,
 ≤1 GiB results, ≥3 GiB disk before launch and ≥2 GiB during, ≥40 GiB Windows
@@ -300,3 +300,65 @@ If a matrix does not fit, split by predeclared groups, retain partial evidence,
 and do not release an incomplete blind packet. Qualify listening on exact WAV
 hashes, then rerun the independent frozen R1 gates. A different scope requires
 an explicit release decision; no fallback to Base or change to #342 here.
+
+## CMP 50HX results (2026-12-28)
+
+[Candidate receipt](../reports/native-ru-stress-b048-cmp50hx-20261228.json)
+and [full-strength control receipt](../reports/native-ru-stress-cmp50hx-20261228.json).
+**Mechanical execution passed; listening pending; R1 blocked.** Both arms
+used the same frozen Bridge worker from `aa2770ec`, engine `130cb99`, ABI 6,
+CUDA0, the aligned ICL prompt and the seed-only worker defaults. No MTP
+experiment or changes to the production runtime. The recorded execution
+plan (including effective texts) has file SHA-256
+`efe94f1e148429ce913b7e4ef930f7c60dfd5e5c555659db7c0fc684b93bf8d2`.
+There were no development warnings. The English dates warning remained;
+the raw replay below is diagnostic, not another development example.
+
+The operator waived the usual 40 GiB admission limit for this window only.
+The runner required 32 GiB at admission and retained the 8 GiB stop limit.
+Across the 413.766 s Bridge job, headroom at admission was 36.25 GiB,
+minimum 26.62 GiB; peak GPU use was 4.29 GiB. Twelve sequential sessions,
+control then candidate for each group, one worker at a time. Each model
+prepared its own reference once from WAV. Both produced identical 2,048
+speaker values and 226 × 16 RVQ codes; each reloaded only its own manifest.
+There were no retries, timeouts, frame caps reached or all-zero PCM buffers.
+
+| Group (per profile) | Takes | Full-strength frames | b048 frames | Full-strength ≤3 frames | b048 ≤3 frames |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Development | 24 | 1,111 | 1,271 | 7 | 0 |
+| Regressions other than raw abbreviations | 12 | 530 | 597 | 3 | 1 |
+| Raw abbreviations | 5 | 287 | 479 | 1 | 0 |
+| Diagnostic raw English dates | 1 | 119 | 126 | 0 | 0 |
+| Persistent A/B/A | 3 | 9 | 54 | 3 | 0 |
+| Fresh restart A | 1 | 3 | 14 | 1 | 0 |
+
+All 92 responses reported natural EOS and nonzero PCM at 24 kHz. Neither
+proves audible, complete speech. The runner's short-output flag is at most
+three frames (240 ms), not an intelligibility score. Among the 41 pairs,
+11 controls and one candidate triggered it. Five controls had RMS below
+one integer s16 unit. The one very short candidate was raw “Да.”, seed 83:
+two frames, RMS 28.36 s16 units; the corresponding control was three frames.
+Do not declare the short-response problem solved. The candidate must still
+pass the explicit stress, ending and voice checks above. No F32 comparison
+has been run to isolate quantization.
+
+For each arm, A (“Верно.”, 381221) matched its development take, A after B
+and A after restart in all 16 books, terminal, PCM and WAV. B (the first
+stress position of “пили”, same seed) differed from A. Reproducibility
+also reproduces a short output. Each arm retains 43 complete AR histories;
+both long development takes and the prepared dates case exceed the trace
+limit, with only the first 128 frames of codes available for each. WAV and
+PCM are complete for all 46 requests per arm.
+
+With tracing enabled, over the 38 non-first requests per profile in the
+paired groups, median client time to first PCM was 187 ms for each.
+Total client request time divided by total audio duration was 0.321
+(control) and 0.314 (candidate). Different trajectories, lengths and short
+endings make these descriptive only, not a speed comparison.
+
+Each receipt binds the original 46 WAVs and a per-profile inventory of
+275 payloads, including raw PCM, codes, logs, requests and the local mapping.
+The blind packet has 24 development pairs and 17 regression pairs plus a
+reference in each folder. Copies were checked against the originals by
+SHA-256. No ordering key, audio or user reference was published. Do not
+transfer observations between arms, or from the CPU and BF16 runs.
