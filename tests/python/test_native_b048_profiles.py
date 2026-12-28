@@ -98,8 +98,10 @@ class NativeBeta048ProfilesTests(unittest.TestCase):
             self.assertEqual(
                 profile["text_render_capability"], "explicit_combining_stress"
             )
-            self.assertEqual(Path(profile["talker_model"]), getattr(self.args, name))
-            self.assertEqual(Path(profile["codec_model"]), self.args.codec)
+            # Windows runners may expose the temp root through an 8.3 alias.
+            expected = getattr(self.args, name).resolve()
+            self.assertEqual(Path(profile["talker_model"]), expected)
+            self.assertEqual(Path(profile["codec_model"]), self.args.codec.resolve())
             self.assertEqual(
                 profile["model_download"],
                 {"talker_sha256": _sha(name.encode()), "codec_sha256": _sha(b"codec")},
