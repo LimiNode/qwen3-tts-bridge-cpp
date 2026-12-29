@@ -181,15 +181,15 @@ Run `native-b048-precision-cmp50hx-20261229-002` completed on CMP 50HX in
 267.844 seconds with exit code 0. This was a single operator-authorized
 research exception: the planned Windows commit startup reserve was reduced
 from 40 GiB to **20 GiB** for this window only. The live emergency stop stayed
-at **8 GiB**. Admission headroom was 29.61 GiB, preflight headroom 29.60 GiB,
-and the minimum observed headroom was 16.98 GiB. Peak GPU allocation was
-9.39 GiB. The production launch rule is unchanged.
+at **8 GiB**. Admission headroom was 29.63 GiB, preflight headroom 29.60 GiB,
+and the minimum observed headroom was 16.98 GiB. Peak sampled GPU memory
+was 9.39 GiB. The standing research launch rule is unchanged.
 
-Both Q8_0 and F32 loaded and completed all twelve requests. Every request
+Both Talker files loaded with the same Q8_0 codec. All 12 requests per profile
 reached `natural_eos` with nonzero PCM; persistent and restart checks passed,
-and the blind packet was verified. The selected eight-row corpus produced:
+and the blind packet was verified. The last two columns include repeats.
 
-| codec | selected frames | selected short (≤3) | all-request frames | all-request short (≤3) |
+| Talker | selected frames | selected short (≤3) | all-request frames | all-request short (≤3) |
 | --- | ---: | ---: | ---: | ---: |
 | Q8_0 | 120 | 1 | 132 | 3 |
 | F32 | 121 | 0 | 145 | 0 |
@@ -199,8 +199,52 @@ speaker vectors differ slightly (1,863 values; maximum absolute difference
 `9.5367431640625e-07`; cosine `0.9999999999999901`), so the comparison scope is
 **whole-file only**. Strict fixed-conditioning equivalence was not assessed.
 
-The blind listening packet is in the ignored run directory under
-`listening-precision` (reference plus sixteen numbered WAVs). Human listening
-is still `not_run`; the tracked run-002 receipts therefore remain blocked, and
-R1 remains **NO-GO**. Do not infer a verdict from frame counts or transfer a
-previous listening result to this run.
+## Blind listening for run 002
+
+**Both profiles fail listening.** F32 changed the cut “Уже?” at seed 572441
+to a normal reply. It made “Да.” audible at seed 83, but the word was still
+cut short. Neither profile qualifies for release. R1 remains **NO-GO**.
+
+The user reviewed the blind `listening-precision` packet. Rows below use
+the frozen source IDs, not blind numbers. Each column covers eight selected
+requests; repeat and restart probes were not separate listening trials.
+See the [Q8_0 receipt](../reports/native-ru-stress-b048-precision-q8-cmp50hx-20261229-002.json)
+and [F32 receipt](../reports/native-ru-stress-b048-precision-f32-cmp50hx-20261229-002.json).
+
+| Source | Seed | Target | Q8_0 (frames) | F32 (frames) |
+| --- | ---: | --- | --- | --- |
+| R01 | 83 | Да. | Inaudible (2) | Recognizable but cut (6) |
+| D04 | 572441 | Уже? | Cut (4) | Normal (6) |
+| D03 | 381221 | Уже? | Normal (9) | Normal (9) |
+| D01 | 381221 | Верно. | Stress unclear: е or о (14) | ве́рно (15) |
+| D02 | 572441 | Верно. | Unresolved (11) | Unresolved (15) |
+| R04 | 83 | блестел замо́к | бле́стел (27) | блесте́л (23) |
+| R06 | 83 | му́ка | Stress on у (27) | Stress on у (27) |
+| R08 | 83 | Я пла́чу от боли. | Normal, as marked (26) | Normal, as marked (20) |
+
+For D02 the listener gave opposite stresses under the same number, with
+no distinct rating for its partner. Neither stress is assigned to a profile.
+D01 uncertainty is separate. “Normal” does not specify which syllable was
+stressed in “Уже?”. In R04 only “замо́к” was marked, and the listener rated
+“блестел”, not “замо́к”. R08 means crying, not paying. Voice similarity,
+sequential isolation and other unreported criteria remain unassessed.
+
+### What the short replies show
+
+- The user reported silence or a cut on two of eight Q8_0 requests and
+  one of eight F32 requests. These are selected examples, not population
+  rates. The ≤3-frame check flagged only Q8_0 R01. F32 R01 and D04 both
+  lasted **480 ms** (six frames), but only D04 sounded complete.
+- All 16 blind WAVs matched their original files by size and SHA-256.
+  Decoded sample bytes matched captured PCM and callback byte counts.
+  Q8_0 R01 was not digital zero: 160 ms at −61.25 dBFS RMS, versus
+  −30.41 dBFS for F32 (full-file s16 RMS relative to 32768). No samples
+  were lost when saving or copying the WAVs. This does not locate the
+  cause of the perceived cuts.
+- First-book draws matched on all 118 shared decisions in the eight
+  pairs. R01 already differed at step 0 in book 0 (1733 vs 1721).
+  D04 first differed at step 0 in book 5, then at step 1 in book 0
+  (749 vs 734), counting from zero. Both trajectories diverged before
+  the first eligible EOS at step 2. This is not a comparison of EOS
+  decisions on identical histories, nor proof that quantization caused
+  either failure.

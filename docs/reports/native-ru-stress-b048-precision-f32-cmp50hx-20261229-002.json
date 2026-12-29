@@ -7,7 +7,7 @@
   "bridge_commit": "aa2770ec8aeb45d59f42c96c3a1f4f2dc52390d8",
   "model_revision": "ru-stress-b048-f32 F32 sha256:186132ebfcefa451f0f61a22de0036e6c4a80eb87c49dc0f85742dd1f70f56e4",
   "runtime_revision": {
-    "scope": "Native beta=0.48 F32 paired precision window; human listening pending",
+    "scope": "Native beta=0.48 F32 Talker; whole-file comparison only, not fixed conditioning.",
     "protocol_commit": "f8defb991ea2efef2c36193fe6f7632badec9a6f",
     "base": "fd4b254389122332181a7c3db7f27e918eec64e3",
     "adapter": "e644ae00257fdd4db0e51b11057370dff6be8bc2",
@@ -23,7 +23,7 @@
     "reference_transcript_sha256": "5e52183b1b467a0c91813ea1805ca2db5f685460b2ca0f0e7fea75d2163bed1c",
     "speaker_sha256": "c5165e719f4e8acfbeb6cc9a0a9cc9aa9ed5f5e1646a891a94c0b9242d6104d7",
     "rvq_sha256": "e64a0a71a368237c3414e98daeab9b6a81502e924329fbea84bdf06028bfa323",
-    "settings": "Q8_0/F32 codec, aligned ICL, same seeds and reference; 2048-frame limit, 8-frame chunk cap, no warmup or adaptive EOS guard.",
+    "settings": "Shared Q8_0 codec, aligned ICL, same seeds and reference; 2048-frame limit, 8-frame chunk cap, no warmup or adaptive EOS guard.",
     "protocol_sha256": "0e7c622d5bdfbe00d7a6e9f49d994712f300bcb839cf82064cb70f011dbc055c",
     "conditioning_rule_sha256": "7baf7948b9338ba9f84c03bd32ebadd60fba22ac88447a2dc5a49d3226f183fe",
     "admission": "Run-002 operator waiver: planned 40 GiB Windows commit startup reserve reduced to 20 GiB for this one CMP window only; live stop remained 8 GiB."
@@ -157,7 +157,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/development/ru-stress-b048-f32/01.pcm",
       "bytes": 57600,
       "sha256": "680feebb5e433047693ecf94e1b66be8360d83d2dca51b65b45d019cf2411f05",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -207,7 +207,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/development/ru-stress-b048-f32/02.pcm",
       "bytes": 57600,
       "sha256": "f211018d4ea6456baa682ca8d10fdb7ad4d4e41ea503c252a7391ae63482c7bf",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -257,7 +257,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/development/ru-stress-b048-f32/03.pcm",
       "bytes": 34560,
       "sha256": "480e152b06d83648e43627c074ec15e2fd25188e6df76049552bb5230487e911",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -307,7 +307,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/development/ru-stress-b048-f32/04.pcm",
       "bytes": 23040,
       "sha256": "bb3089df021dcc65a0a86262e8b3f429a559215f912df5f594808112209e813f",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -357,7 +357,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/development/ru-stress-b048-f32/05.pcm",
       "bytes": 23040,
       "sha256": "8104d361722a06fca62cdb9270c3bdb63ef3ee0fd94c0d3f9ae6d846da94d2da",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -407,7 +407,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/development/ru-stress-b048-f32/06.pcm",
       "bytes": 23040,
       "sha256": "bb3089df021dcc65a0a86262e8b3f429a559215f912df5f594808112209e813f",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -527,7 +527,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/regression/ru-stress-b048-f32/01.pcm",
       "bytes": 23040,
       "sha256": "8104d361722a06fca62cdb9270c3bdb63ef3ee0fd94c0d3f9ae6d846da94d2da",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -577,7 +577,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/regression/ru-stress-b048-f32/02.pcm",
       "bytes": 88320,
       "sha256": "0c7f638790db4dec89f95c8b65f30d017391467e2709f719bf13db5ee3327df7",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -627,7 +627,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/regression/ru-stress-b048-f32/03.pcm",
       "bytes": 103680,
       "sha256": "5fb37ed76e02664b0fedae3a2ee3b3eee9cc38cbc8db2c54d05250dd911ac278",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -677,7 +677,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/regression/ru-stress-b048-f32/04.pcm",
       "bytes": 76800,
       "sha256": "a680d5704a9d5ccfc2e58216765420d889c94f9cbe030f90b7d92ab86c431be7",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -727,7 +727,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/regression/ru-stress-b048-f32/05.pcm",
       "bytes": 23040,
       "sha256": "8104d361722a06fca62cdb9270c3bdb63ef3ee0fd94c0d3f9ae6d846da94d2da",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -777,7 +777,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/regression/ru-stress-b048-f32/06.pcm",
       "bytes": 23040,
       "sha256": "bb3089df021dcc65a0a86262e8b3f429a559215f912df5f594808112209e813f",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -857,7 +857,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/ru-stress-b048-f32/reference-23408-1736848cb-38ac199ec203-77467183-0.rvq",
       "bytes": 4972,
       "sha256": "e64a0a71a368237c3414e98daeab9b6a81502e924329fbea84bdf06028bfa323",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -867,7 +867,7 @@
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/takes/ru-stress-b048-f32/reference-23408-1736848cb-38ac199ec203-77467183-0.spk",
       "bytes": 8192,
       "sha256": "c5165e719f4e8acfbeb6cc9a0a9cc9aa9ed5f5e1646a891a94c0b9242d6104d7",
-      "kind": "json",
+      "kind": "other",
       "availability": {
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
@@ -1102,6 +1102,16 @@
         "status": "local",
         "reason": "Present in the local run-002 acceptance payload."
       }
+    },
+    {
+      "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/listening-precision-20261229-ru-stress-b048-f32.json",
+      "bytes": 5004,
+      "sha256": "00332f2020bdc6109016331e13cdf9896b7965b787ee999935f97cbeb781802a",
+      "kind": "json",
+      "availability": {
+        "status": "local",
+        "reason": "Checked listening copies against source WAVs, raw PCM and the local blind key."
+      }
     }
   ],
   "mechanical": {
@@ -1112,35 +1122,38 @@
     "restart": "pass"
   },
   "human_listening": {
-    "status": "not_run",
-    "observer": "none",
+    "status": "fail",
+    "observer": "user",
     "recorded_at": "2026-12-29",
-    "scope": "Blind 16-file packet prepared; no user listening verdict yet.",
+    "scope": "Run 002 listening-precision: eight selected F32 takes in a shared 16-WAV blind packet. Source IDs follow the frozen protocol. Repeat probes and reference not rated. No verdict transferred from other takes.",
     "criteria": {
-      "intelligibility": "not_assessed",
+      "intelligibility": "partial",
       "voice_or_instruction": "not_assessed",
       "artifacts": "not_assessed",
-      "final_tail": "not_assessed",
+      "final_tail": "fail",
       "sequential_contamination": "not_assessed"
     },
-    "notes": "Do not infer a verdict from frame counts or from the other codec."
+    "notes": "R01 “Да.” audible but cut. D04 and D03 “Уже?” normal, stress unspecified. D01 “ве́рно”. D02 unassigned: conflicting reports under the same blind number. R04 “блесте́л” on the second е (unmarked); “замо́к” not separately rated. R06 “му́ка” and R08 “Я пла́чу от боли.” matched the marked stress; R08 normal."
   },
   "case_result": {
     "status": "pass",
-    "reason": "The paired run loaded both codecs; all 12 requests per profile reached natural EOS with nonzero PCM, persistence/restart checks passed, and the blind packet was verified."
+    "reason": "Execution only: all 12 requests for this Talker reached natural EOS with nonzero PCM. The four repeat and restart probes matched. The audio check does not establish word completeness."
   },
   "listening_result": {
-    "status": "not_run",
-    "reason": "The exact run-002 blind packet has not yet been listened to."
+    "status": "fail",
+    "reason": "R01 “Да.” (seed 83) cut short despite six frames. D04 “Уже?” (seed 572441) sounded normal at the same duration."
   },
   "release_disposition": {
     "status": "blocked",
-    "reason": "Human listening and release qualification remain pending; speaker vectors differ slightly, so only whole-file comparison is in scope."
+    "reason": "Failed short-reply listening. This development set does not qualify voice identity or release readiness."
   },
   "release_status": "blocked",
   "related_reports": [
     "docs/cmp50hx-research/native-b048-precision.md",
-    "docs/reports/native-ru-stress-b048-precision-q8-cmp50hx-20261229-001.json"
+    "docs/reports/native-ru-stress-b048-precision-q8-cmp50hx-20261229-002.json"
   ],
-  "notes": "Run-002 mechanical result for f32: selected frames 121, all-request frames 145; speaker vectors are whole-file-only (strict fixed-conditioning not assessed)."
+  "notes": "The inventory binds 87 run payloads. Of eight selected takes, none ended within three frames; the listener reported one incomplete reply. Speaker vectors differ across profiles; the Q8_0 codec is identical.",
+  "supersedes": [
+    "docs/reports/native-ru-stress-b048-precision-f32-cmp50hx-20261229.json"
+  ]
 }
