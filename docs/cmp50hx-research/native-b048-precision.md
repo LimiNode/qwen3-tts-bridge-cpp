@@ -217,16 +217,16 @@ and [F32 receipt](../reports/native-ru-stress-b048-precision-f32-cmp50hx-2026122
 | D04 | 572441 | Уже? | Cut (4) | Normal (6) |
 | D03 | 381221 | Уже? | Normal (9) | Normal (9) |
 | D01 | 381221 | Верно. | Stress unclear: е or о (14) | ве́рно (15) |
-| D02 | 572441 | Верно. | Unresolved (11) | Unresolved (15) |
+| D02 | 572441 | Верно. | верно́ (11) | ве́рно (15) |
 | R04 | 83 | блестел замо́к | бле́стел (27) | блесте́л (23) |
 | R06 | 83 | му́ка | Stress on у (27) | Stress on у (27) |
 | R08 | 83 | Я пла́чу от боли. | Normal, as marked (26) | Normal, as marked (20) |
 
-For D02 the listener gave opposite stresses under the same number, with
-no distinct rating for its partner. Neither stress is assigned to a profile.
-D01 uncertainty is separate. “Normal” does not specify which syllable was
-stressed in “Уже?”. In R04 only “замо́к” was marked, and the listener rated
-“блестел”, not “замо́к”. R08 means crying, not paying. Voice similarity,
+The listener clarified the duplicated number for D02. Both F32 “Верно.”
+takes had stress on е; Q8_0 had one unclear reading and one on о. Neither
+“Верно.” nor “Уже?” had an explicit mark. “Normal” does not specify the
+stress position in “Уже?”. In R04 only “замо́к” was marked; the listener
+rated “блестел”, not “замо́к”. R08 means crying, not paying. Voice similarity,
 sequential isolation and other unreported criteria remain unassessed.
 
 ### What the short replies show
@@ -248,3 +248,22 @@ sequential isolation and other unreported criteria remain unassessed.
   the first eligible EOS at step 2. This is not a comparison of EOS
   decisions on identical histories, nor proof that quantization caused
   either failure.
+
+### End of the captured signal (post hoc)
+
+The two cuts, Q8_0 D04 and F32 R01, ended with first-book code 302,
+then EOS (2150). The other 15 books of the final frame differed.
+In consecutive 20 ms windows ending at the file boundary (480 mono
+samples each), absolute s16 peaks fell from 4,932 to 1 and from 6,120
+to 1, respectively. F32 D04, heard as normal, went from 69 to 635.
+Both six-frame F32 replies arrived in chunks of 1, 2, 2 and 1 frames.
+The drop in R01 is **inside** the final 80 ms chunk, not a missing
+callback. The [pinned stream path](https://github.com/LimiNode/qwentts.cpp/blob/130cb99af9ae12d554962fd0920e08fb4268af01/src/pipeline-tts.cpp#L1899)
+drains pending rows before retiring a slot.
+
+This does not make 302 a stop token. In the [earlier comparison](native-b048-development.md),
+76 of 82 listening requests had complete code histories. The same Q8_0
+D04 is a replay, not an independent observation. On full-strength RU-stress,
+two unclear replies (D03, A05) ended with 302, but three reported cuts
+(D15, D16, R07) ended with 689, 842 and 923 respectively. Do not mask
+302 or infer a cause from this small, retrospectively selected pattern.

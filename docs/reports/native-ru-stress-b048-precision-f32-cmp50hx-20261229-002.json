@@ -1105,8 +1105,8 @@
     },
     {
       "path": ".tmp/base-acceptance/native-b048-precision-cmp50hx-20261229-002/listening-precision-20261229-ru-stress-b048-f32.json",
-      "bytes": 5004,
-      "sha256": "00332f2020bdc6109016331e13cdf9896b7965b787ee999935f97cbeb781802a",
+      "bytes": 4997,
+      "sha256": "52cb23e8a5c3b833673608c9c279d6c0865572b65f391ce52279e0d6daf7e1af",
       "kind": "json",
       "availability": {
         "status": "local",
@@ -1133,7 +1133,7 @@
       "final_tail": "fail",
       "sequential_contamination": "not_assessed"
     },
-    "notes": "R01 “Да.” audible but cut. D04 and D03 “Уже?” normal, stress unspecified. D01 “ве́рно”. D02 unassigned: conflicting reports under the same blind number. R04 “блесте́л” on the second е (unmarked); “замо́к” not separately rated. R06 “му́ка” and R08 “Я пла́чу от боли.” matched the marked stress; R08 normal."
+    "notes": "R01 “Да.” audible but cut. D04 and D03 “Уже?” normal, stress unspecified. D01 “ве́рно”. D02 “ве́рно” (clarified). R04 “блесте́л” on the second е (unmarked); “замо́к” not separately rated. R06 “му́ка” and R08 “Я пла́чу от боли.” matched the marked stress; R08 normal."
   },
   "case_result": {
     "status": "pass",
