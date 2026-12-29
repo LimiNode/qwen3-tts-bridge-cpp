@@ -119,3 +119,58 @@ matched `gguf.dequantize`. The EOS row has the largest relative error,
 but 53 audio rows have larger absolute error. This gives **neither the
 sign of the logit change nor an EOS probability**. No synthesis, listening
 or release conclusion follows from this weight check.
+
+## Results — interrupted CMP 50HX window, 2026-12-29
+
+**No paired result.** [Q8_0](../reports/native-ru-stress-b048-precision-q8-cmp50hx-20261229.json)
+reproduced the archive. [F32](../reports/native-ru-stress-b048-precision-f32-cmp50hx-20261229.json)
+did not reach `ready`. Neither the fixed-conditioning nor the whole-file
+comparison was assessed. No blind packet, new listening verdict or retry.
+The earlier Q8_0 listening failures still stand. R1 remains NO-GO.
+
+Run `native-b048-precision-cmp50hx-20261229-001` used the pinned worker
+on CMP 50HX only. **Protocol deviation:** the operator waived the 40 GiB
+startup reserve for this window only. Admission and live stop both used
+8 GiB. Headroom was 15.54 GiB at admission and 14.35 GiB at supervisor
+preflight. The supervised job ended after 275.391 s with exit code 1;
+sampled peak GPU memory was 4.14 GiB across the window, not a measure
+of F32's full footprint. The standing launch rule is unchanged.
+
+### Q8_0 replay
+
+All eight rows matched the frame counts above, effective UTF-8 input,
+request fields, 16 codebooks, terminal, PCM and WAV. The four repeat
+requests also matched, including after restart. Speaker and reference
+RVQ bytes matched the archive. All 12 requests produced nonzero PCM at
+natural EOS. The 132 emitted frames and 12 EOS decisions gave 144 logged
+CB0 draws; all matched the pinned sampler at their expected subsequences.
+The eight distinct rows accounted for 120 frames and 128 draws including
+EOS. In particular, R01 still stopped at step 2 and D04 at step 4.
+Reproducibility does not establish audibility or word completeness.
+
+### F32 stopped during loading
+
+System commit headroom was 14.71 GiB immediately before the F32 worker.
+Its lifetime was 4.563 s. While waiting for `ready`, the inner guard
+raised `ValueError: commit reserve` (headroom **below 8 GiB**) and
+the harness terminated its worker. No F32 synthesis request was sent.
+The failing check raised before updating the lifecycle minima. The
+outer monitor separately sampled a minimum of 8.116 GiB and did not
+initiate the stop. The exact trip value is unknown. This was a resource
+guard, not a reported CUDA out-of-memory or model error.
+
+The last worker line confirms the 480-tensor GGUF header, before the
+first completed weight transfer was logged. The [loader](https://github.com/LimiNode/qwentts.cpp/blob/130cb99af9ae12d554962fd0920e08fb4268af01/src/gguf-weights.h#L92)
+maps the file read-only. The [first backend block](https://github.com/LimiNode/qwentts.cpp/blob/130cb99af9ae12d554962fd0920e08fb4268af01/src/talker-weights.h#L173)
+covers 316 `talker.` tensors. Summing their stored payloads gives
+6,966,202,368 bytes (6.49 GiB) for F32 vs 1,850,773,504 (1.72 GiB)
+for Q8_0. The [transfer log](https://github.com/LimiNode/qwentts.cpp/blob/130cb99af9ae12d554962fd0920e08fb4268af01/src/weight-ctx.h#L53)
+follows allocation and copies. These sizes are **not** per-process
+commit measurements. The trace cannot attribute the system-wide drop
+to one allocation or establish the minimum headroom for F32.
+
+The two local inventories cover 84 and 12 payloads respectively (eight
+shared, 88 unique), including the launch exception, supervisor and guard evidence,
+worker lifecycles and all 12 original Q8_0 WAVs. The paired verifier
+rejected this incomplete run. Any further comparison needs a separately
+authorized window and fresh output directory.

@@ -49,6 +49,22 @@
       "backend": "native",
       "human_listening": "fail",
       "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-precision-q8-cmp50hx-20261229",
+      "receipt": "docs/reports/native-ru-stress-b048-precision-q8-cmp50hx-20261229.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "not_run",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-precision-f32-cmp50hx-20261229",
+      "receipt": "docs/reports/native-ru-stress-b048-precision-f32-cmp50hx-20261229.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "not_run",
+      "release_status": "blocked"
     }
   ],
   "legacy_reference_reports": [
