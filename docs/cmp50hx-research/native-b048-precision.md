@@ -174,3 +174,33 @@ shared, 88 unique), including the launch exception, supervisor and guard evidenc
 worker lifecycles and all 12 original Q8_0 WAVs. The paired verifier
 rejected this incomplete run. Any further comparison needs a separately
 authorized window and fresh output directory.
+
+## Results — completed paired precision window, run-002, 2026-12-29
+
+Run `native-b048-precision-cmp50hx-20261229-002` completed on CMP 50HX in
+267.844 seconds with exit code 0. This was a single operator-authorized
+research exception: the planned Windows commit startup reserve was reduced
+from 40 GiB to **20 GiB** for this window only. The live emergency stop stayed
+at **8 GiB**. Admission headroom was 29.61 GiB, preflight headroom 29.60 GiB,
+and the minimum observed headroom was 16.98 GiB. Peak GPU allocation was
+9.39 GiB. The production launch rule is unchanged.
+
+Both Q8_0 and F32 loaded and completed all twelve requests. Every request
+reached `natural_eos` with nonzero PCM; persistent and restart checks passed,
+and the blind packet was verified. The selected eight-row corpus produced:
+
+| codec | selected frames | selected short (≤3) | all-request frames | all-request short (≤3) |
+| --- | ---: | ---: | ---: | ---: |
+| Q8_0 | 120 | 1 | 132 | 3 |
+| F32 | 121 | 0 | 145 | 0 |
+
+These are mechanical observations only, not a speech-quality ranking. The
+speaker vectors differ slightly (1,863 values; maximum absolute difference
+`9.5367431640625e-07`; cosine `0.9999999999999901`), so the comparison scope is
+**whole-file only**. Strict fixed-conditioning equivalence was not assessed.
+
+The blind listening packet is in the ignored run directory under
+`listening-precision` (reference plus sixteen numbered WAVs). Human listening
+is still `not_run`; the tracked run-002 receipts therefore remain blocked, and
+R1 remains **NO-GO**. Do not infer a verdict from frame counts or transfer a
+previous listening result to this run.
