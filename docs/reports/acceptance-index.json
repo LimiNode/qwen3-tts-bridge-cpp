@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29",
+  "generated_at": "2026-12-30",
   "canonical_receipts": [
     {
       "acceptance_id": "base-portable-cmp50hx-20261030",
@@ -80,6 +80,22 @@
       "model_family": "RU-stress",
       "backend": "native",
       "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-accents-cmp50hx-20261230",
+      "receipt": "docs/reports/native-ru-stress-b048-accents-cmp50hx-20261230.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "not_run",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-composition-cmp50hx-20261230",
+      "receipt": "docs/reports/native-ru-stress-b048-composition-cmp50hx-20261230.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "not_run",
       "release_status": "blocked"
     }
   ],

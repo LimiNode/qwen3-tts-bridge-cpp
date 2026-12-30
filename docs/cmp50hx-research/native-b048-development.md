@@ -509,3 +509,6 @@ mechanical **11/41 vs 1/41** short-output counts or a general quality
 score. The two b048 cases in this count were “Уже?” (4 frames) and “Да.” (2 frames).
 No retry replaced either. The two listening sets are complete; diagnostics,
 history and restart were not rated. Neither candidate qualifies for release.
+
+The [explicit stress and streaming follow-up](native-b048-accents.md)
+retains these controls and evaluates new takes separately.

@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "acceptance_id": "native-ru-stress-b048-composition-cmp50hx-20261230",
+  "recorded_at": "2026-12-30",
+  "model_family": "RU-stress",
+  "backend": "native",
+  "bridge_commit": "f98c7515093db57e8e29f8bfc0b3d887b69e2255",
+  "model_revision": "ffe0e7858c445654f5b7ae7e4ede1b78d4c282d81be775f923e0bfb6d9cfad20",
+  "runtime_revision": {
+    "scope": "RU-stress beta=0.48 Q8_0 via installed Windows SDK. Twelve routed, direct or buffered calls; one voice, 20 child requests, WinMM Mock sink.",
+    "protocol_commit": "e6dd10c6ae36e783e7555d1fba3ba7cb2c98b40c",
+    "base": "fd4b254389122332181a7c3db7f27e918eec64e3",
+    "adapter": "e644ae00257fdd4db0e51b11057370dff6be8bc2",
+    "codec_sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94",
+    "qwentts": "130cb99af9ae12d554962fd0920e08fb4268af01",
+    "ggml": "c044c6f03892f9d5e98213b05f8afea1f8b0d3c9",
+    "abi": "6",
+    "worker_sha256": "e8b5077aabbae72e6f54d654dbf542e6767558364c05479fbf4c6e1d8b81d539",
+    "runtime_manifest_sha256": "18714c1564c6c69dd72091f5e2423ea22f07532e8edaf470284ccc5e710ed373",
+    "qwen_dll_sha256": "b426dada07c2747c35df634f4c0782ea2b5cbba1cbe2001a8ca57a8afa590901",
+    "profile_config_sha256": "046d81277449d1de665f8950b0c60811546c400fa657f8857c26fd81b4243b7c",
+    "reference_wav_sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+    "reference_transcript_sha256": "5e52183b1b467a0c91813ea1805ca2db5f685460b2ca0f0e7fea75d2163bed1c",
+    "speaker_sha256": "4119368fc3a673c29187bbef0c48d3c789e6f05390bae61f3303c4f10ea38698",
+    "rvq_sha256": "e64a0a71a368237c3414e98daeab9b6a81502e924329fbea84bdf06028bfa323",
+    "settings": "One persisted ICL session; one discarded worker warmup. Raw and frontend, seed per plan; 2048 tokens, 8-frame stream cap, no MTP or adaptive EOS guard. Single-chunk mock prebuffer.",
+    "worker_bridge_commit": "aa2770ec8aeb45d59f42c96c3a1f4f2dc52390d8",
+    "research_checkout": "9ad8dc2d26b8598278df670a3061b4ad9201b2dc",
+    "profile": "ru-stress-b048 Q8_0 / b048_aligned_icl",
+    "sdk_sha256": "69f7a38d164f5e7af1a8c9eb39b8121ba9b878ebb82ab6e2669ae8e952ff4938",
+    "consumer_sha256": "dc15f1bde0da3ac8d4da395417c9bd5d7ff2f4da6686273e83cd591f85207265"
+  },
+  "input_identity": {
+    "status": "recorded",
+    "source": "plan.json bytes: integration entries admitted as needs_window pin source templates, effective UTF-8, seeds and token IDs. Captured send.qtb confirms all 20 requests including SDK empty instruction. Four two-voice calls excluded.",
+    "corpus_sha256": "90a8ce5556d618e3db0fa6c8a79dd9eaed0b912160891619fce5befd8a488475"
+  },
+  "hardware": {
+    "gpu": "NVIDIA CMP 50HX",
+    "compute_capability": "7.5",
+    "driver": "581.94",
+    "cuda": "13.3, sm75, Windows x64 MSVC Release",
+    "gpu_uuid_status": "recorded",
+    "gpu_uuid": "GPU-40361931-6cb5-ac58-a059-5ba3e70986fb"
+  },
+  "artifact_root": ".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001",
+  "artifacts": [
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/inventory.json","bytes":64560,"sha256":"8995a96bd70ae4be63a21c1ad858aefd57c25232ab461cd256d0ec5c4231a220","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/00-reference.wav","bytes":844844,"sha256":"90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1","kind":"wav","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/admit.json","bytes":3317,"sha256":"8be5d0c7391b137c6d8c2046632467e68266e91a595c53018f2f18d5da39829f","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/checks.json","bytes":111999,"sha256":"e9834da13355526c5cc2eeab7c27f10dfca8ed8a8957fe9081209a0cc8a8a554","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/completed.json","bytes":2026,"sha256":"6540b7b1417b3a4b217fd09f4adc26b2134742b4af4de33a368a1e2d156eacec","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/integration/prepared.tsv","bytes":1288,"sha256":"da489db95a2b6ac0767e525ab320be9f6ec7637de7337c99a7010a77266f023a","kind":"other","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/integration/receive.qtb","bytes":1114384,"sha256":"162b215939d40c30aad03d69ca1a73b2a7006a44f35c4dd5f03c331fcf74c89f","kind":"other","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/integration/send.qtb","bytes":4702,"sha256":"e6d9a7b634d9d3f4d32a9ce0b2ccdedabe5b657f31cfe1171c751bc9df1a563f","kind":"other","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/integration/verified.json","bytes":38451,"sha256":"eae543851de57fa405be57622244de6ca298204c60351ca39a6e463a80683d75","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/integration.json","bytes":237,"sha256":"ef1a13ee91844dfa7defcc78ff49766a0166931988a0c4c1dadc7ad3668d86aa","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/limits.json","bytes":689,"sha256":"65bc4e7224f485c7abff78aed3317382f3b1ddccb28f2aac8a3de52484a5b7eb","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/listening/03-composition/01.wav","bytes":103724,"sha256":"0ccfd5cb731816d3f5b01bb14272ed68b4120528ac2dea7e0f0bdf1d1bbe028b","kind":"wav","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/listening/03-composition/02.wav","bytes":111404,"sha256":"e63d666fce5a7665d991e55b71598c7e8f87fce2bf576aab550a8376ecf95b79","kind":"wav","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/listening/03-composition/03.wav","bytes":99884,"sha256":"305e9a00a1ebdf058c6bc9af8cfe8cc0cd50b48a3806fc3a14bdcac3f646796d","kind":"wav","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/listening/03-composition/04.wav","bytes":92204,"sha256":"9b4594a2df376d9c940b2fa6a5fae59118079d332e4d8ea3ae9aafcc3ffcff11","kind":"wav","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/plan.json","bytes":63761,"sha256":"90a8ce5556d618e3db0fa6c8a79dd9eaed0b912160891619fce5befd8a488475","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/private-key.json","bytes":20337,"sha256":"cbcdbacb84d2ae482d3e717d88970788459fff9295122e450e949cf704e426f7","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/takes/ru-stress-b048/manifest.json","bytes":1520,"sha256":"8616626427d547299ecac72175a524bddceb0fdad2ceee59894fc2a1f36f4230","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/window.json","bytes":1282,"sha256":"c1a02da09a99f6bed4804cd42d7f1680be8311ba5d79384a0249ce3caf77b7d0","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}}
+  ],
+  "mechanical": {
+    "model_load": "pass",
+    "pcm": "pass",
+    "natural_eos": "pass",
+    "persistent_repeat": "not_run",
+    "restart": "not_run"
+  },
+  "human_listening": {
+    "status": "not_run",
+    "observer": "none",
+    "recorded_at": "2026-12-30",
+    "scope": "03-composition (four distinct WAVs representing 12 byte-checked parent renders). Evaluate speech on both sides of the pauses and any audible seam. WAVs do not capture device scheduling.",
+    "criteria": {
+      "intelligibility": "not_assessed",
+      "voice_or_instruction": "not_assessed",
+      "artifacts": "not_assessed",
+      "final_tail": "not_assessed",
+      "sequential_contamination": "not_assessed"
+    },
+    "notes": "Awaiting listener feedback. Automated signal and replay checks are not a listening verdict."
+  },
+  "case_result": {
+    "status": "not_assessed",
+    "reason": "20/20 children returned nonzero PCM at natural EOS. All 12 parent timelines reconstructed exactly. Paired paths matched but there was no dedicated persistent A/B/A or restart trial."
+  },
+  "listening_result": {
+    "status": "not_assessed",
+    "reason": "No human assessment of this listening set yet."
+  },
+  "release_disposition": {
+    "status": "blocked",
+    "reason": "One voice only. No human listening or physical device timing. The mock queue and individual observations do not qualify playback or model quality."
+  },
+  "release_status": "blocked",
+  "related_reports": [
+    "docs/cmp50hx-research/native-b048-accents.md",
+    "docs/reports/native-ru-stress-b048-cmp50hx-20261228.json",
+    "docs/reports/native-ru-stress-b048-accents-cmp50hx-20261230.json"
+  ],
+  "notes": "All eight inserted pauses were 9600 samples. The mock queue emptied early on both buffered controls, not on the six streamed compositions. Five unmarked Да. children reproduced the earlier low-level signal exactly. Blind mapping remains local; inventory covers the shared CMP window."
+}
