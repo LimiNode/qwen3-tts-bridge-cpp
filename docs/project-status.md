@@ -148,6 +148,11 @@ three intended effective-text changes and one diagnostic-only change were
 found, with 13 unchanged cases and no regression in the 17-case corpus. Targeted listening for the
 three changed text surfaces remains outside this dependency-only checkout.
 
+The standard C++ target includes [speech composition](experimental-speech-composition.md).
+The planner supports runtime tag policy. Direct client requests stay literal.
+The sequential renderer buffers a speech span. Real-model tagged playback
+and low-latency delivery still need separate evidence.
+
 The bridge also has a verified optional speech-animation adapter. It forwards
 playback PCM first, maps the canonical sample clock to animation-neutral timing,
 and isolates animation queue/analyzer failures from TTS lifecycle. The archived

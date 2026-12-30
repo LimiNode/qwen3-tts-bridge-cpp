@@ -69,6 +69,12 @@ find_package(QwenTTSBridge CONFIG REQUIRED)
 target_link_libraries(my_app PRIVATE QwenTTSBridge::qwen_tts_bridge)
 ```
 
+The standard C++ target includes [speech composition](docs/experimental-speech-composition.md).
+`SpeechComposer` interprets registered tags and pauses by default. Set
+`ComposerOptions::enabled = false` to keep input literal. Direct
+`QwenTtsClient` calls retain their streaming contract. The sequential
+composition renderer buffers one speech segment before delivery.
+
 See [examples/README.md](examples/README.md) for the progression from a
 minimal async request to cancellation and streaming post-processing.
 

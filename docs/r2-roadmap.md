@@ -55,20 +55,13 @@ adoptable without quality, natural-EOS, cancellation, and stability gates.
 Do not start a large-scale runtime replacement or speculative optimization in
 R1.
 
-## R2-C: local expressive speech composition
+## R2-C: expressive control beyond SDK tags
 
-After R1, integrate a backend-neutral composition layer for explicit pauses,
-voice-profile switching and per-segment style instructions. Keep spoken text
-separate from control instructions; markup must compile to typed speech/pause
-operations, not be passed literally to Qwen3-TTS. Reuse the existing C++17 SDK,
-QTB, playback and WAV components rather than adding another synthesis engine.
-
-The next documentation deliverables are a proposed ADR, backend capability
-matrix, minimal public API and acceptance/test plan. The
-[experimental SDK](experimental-speech-composition.md) covers planning and
-blocking, model-neutral execution only. Product integration remains R2.
-See [the deferred work plan](local-expressive-speech-plan.md) for the required
-lifecycle, resource, audio and research gates.
+The [R1 C++ SDK](experimental-speech-composition.md) includes registered
+voice switches, pauses and clip playback with a runtime tag policy. R2
+covers model-specific style instructions, expressive steering and wider
+product integration. Keep markup and model input separate. See the
+[work plan](local-expressive-speech-plan.md) for remaining checks.
 
 The local C implementation
 [gabriele-mastrapasqua/qwen3-tts](https://github.com/gabriele-mastrapasqua/qwen3-tts)

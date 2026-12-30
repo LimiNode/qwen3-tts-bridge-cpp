@@ -35,9 +35,13 @@ after a separate voice-identity check and must not silently replace the
 quality reference. A backend that produces complete text but does not preserve
 the required stress contrasts is not equivalent for the RU-stress profile.
 
-The Python user CLI remains the current installed command contract. The
-future C++17 user CLI, speech.cpp optimisation research, and expressive-speech
-composition remain R2 work and are not introduced by this decision.
+The Python user CLI remains the installed command contract. The R1 C++ SDK
+includes [runtime speech tags](../experimental-speech-composition.md) for
+pauses, registered voice aliases and clips. The planner is enabled by default
+when used. Direct client calls retain their existing behaviour. The SDK
+addition does not select a model or change QTB. Real playback and tagged
+streaming need their own acceptance evidence. The future C++17 user CLI,
+speech.cpp optimisation research and model-specific style steering remain R2.
 
 ## Required decision record
 

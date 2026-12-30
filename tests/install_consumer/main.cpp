@@ -12,19 +12,27 @@
 #ifdef QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_TTS_FRONT
 #include <qwen_tts_bridge/text.hpp>
 #endif
-#ifdef QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_COMPOSITION
 #include <qwen_tts_bridge/composition.hpp>
-#endif
 
 int main() {
     qwen_tts_bridge::TtsRequest request;
     request.text = "consumer smoke";
-#ifdef QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_COMPOSITION
-    qwen_tts_bridge::composition::SpeechComposer composer({}, {});
-    if (composer.compile("[pause] literal", "", 0).size() != 1) {
-        return 1;
+    namespace sc = qwen_tts_bridge::composition;
+    sc::ComposerOptions options;
+    const sc::SpeechComposer composer(options, {});
+    const auto plan = composer.compile("[pause:400ms]", "", 0);
+    if (plan.size() != 1 || !std::holds_alternative<sc::Silence>(plan[0]) ||
+        std::get<sc::Silence>(plan[0]).frames != 9600) {
+        return 2;
     }
-#endif
+    options.enabled = false;
+    options.sound_tags["sound"].files = {"unreadable-when-disabled.wav"};
+    const sc::SpeechComposer literal(options, {});
+    const auto raw = literal.compile("[pause:400ms]", "", 0);
+    if (raw.size() != 1 || !std::holds_alternative<sc::Speech>(raw[0]) ||
+        std::get<sc::Speech>(raw[0]).text != "[pause:400ms]") {
+        return 3;
+    }
 #ifdef QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_TTS_FRONT
     qwen_tts_bridge::TtsFrontTextPreparer preparer;
     qwen_tts_bridge::PreparedText prepared;

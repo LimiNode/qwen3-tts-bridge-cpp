@@ -59,6 +59,23 @@ std::chrono::steady_clock::time_point deadline() {
     return std::chrono::steady_clock::now() + 2s;
 }
 
+void test_runtime_tag_policy() {
+    const SpeechComposer standard({}, {});
+    const std::string stressed = u8"\u0417\u0430\u0301\u043c\u043e\u043a.";
+    CHECK(!standard.needs_parsing(stressed));
+    CHECK(standard.needs_parsing("[pause]"));
+    CHECK(standard.needs_parsing("]]"));
+    CHECK(standard.needs_parsing("[[pause]]"));
+    CHECK(standard.needs_parsing("[unknown]"));
+    CHECK(std::get<Speech>(standard.compile("]]", "", 0).at(0)).text == "]");
+    const auto plan = standard.compile(stressed + "[pause]Next.", "", 0);
+    CHECK(plan.size() == 3);
+    CHECK(std::get<Speech>(plan.at(0)).text == stressed);
+    CHECK(std::get<Silence>(plan.at(1)).frames == 7200);
+    CHECK(std::get<Speech>(plan.at(2)).text == "Next.");
+    rejects([&] { (void)standard.compile("[unknown]", "", 0); });
+}
+
 void test_plan_and_catalog() {
     Fixtures files;
     const std::set<std::string> ready{"base", "speaker_h"};
@@ -66,7 +83,10 @@ void test_plan_and_catalog() {
     options.default_pause_ms = 250;
     options.voice_tags = {{"happy", "speaker_h"}};
     options.sound_tags["sound"].files = {files.directory / "missing.wav"};
-    const auto literal = SpeechComposer(options, {}).compile("[[pause]][sound]", "unknown", 1);
+    options.enabled = false;
+    const SpeechComposer disabled(options, {});
+    CHECK(!disabled.needs_parsing("[[pause]][sound]"));
+    const auto literal = disabled.compile("[[pause]][sound]", "unknown", 1);
     CHECK(std::get<Speech>(literal.at(0)).text == "[[pause]][sound]");
 
     options.enabled = true;
@@ -352,11 +372,33 @@ void test_client_route() {
     CHECK(unexpected == 0);
     pcm.clear();
     CHECK(render_with_client(plan, client, defaults, sink, deadline()).status == RenderStatus::Completed);
+    // Change tag policy on the same live client. Only the literal request
+    // should reach the worker. A local pause must never submit a speech job.
+    const auto request_count = observed->requests().size();
+    ComposerOptions literal_options;
+    literal_options.enabled = false;
+    const SpeechComposer literal(literal_options, {});
+    const SpeechComposer standard({}, {voices.begin(), voices.end()});
+    const std::string tag = "[pause:400ms]";
+    pcm.clear();
+    const auto unparsed = render_with_client(literal.compile(tag, "base", 0), client,
+                                             defaults, sink, deadline());
+    CHECK(unparsed.status == RenderStatus::Completed && unparsed.frames == 2);
+    CHECK(observed->requests().size() == request_count + 1);
+    CHECK(observed->requests().back().text == tag);
+    pcm.clear();
+    const auto parsed = render_with_client(standard.compile(tag, "base", 0), client,
+                                           defaults, sink, deadline());
+    CHECK(parsed.status == RenderStatus::Completed && parsed.frames == 9600);
+    CHECK(pcm.size() == 19200);
+    CHECK(std::all_of(pcm.begin(), pcm.end(), [](std::byte b) { return b == std::byte{0}; }));
+    CHECK(observed->requests().size() == request_count + 1 && client.is_running());
     client.stop();
 }
 } // namespace
 
 int main() {
+    test_runtime_tag_policy();
     test_plan_and_catalog();
     test_generic_renderer_stops_on_failures();
     test_client_route();

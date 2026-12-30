@@ -182,6 +182,21 @@ Worker и transport скрыты за `QwenTtsClient`. Внутри исполь
 stdin/stdout, request IDs, очередь запросов, dispatcher и отдельные terminal
 events (`completed`, `cancelled`, `error`).
 
+### Теги, паузы и пользовательские звуки
+
+В стандартную библиотеку входит [SpeechComposer](docs/experimental-speech-composition.md).
+Для разбора тегов достаточно подключить `<qwen_tts_bridge/composition.hpp>`.
+Планировщик по умолчанию распознаёт паузы и зарегистрированные имена.
+Для буквального текста задайте `ComposerOptions::enabled = false` перед
+созданием планировщика. Менять настройки CMake или перезапускать модель
+для этого не нужно.
+
+Прямой вызов `QwenTtsClient::synthesize_async` сохраняет прежнюю обработку
+текста. Если `composer.needs_parsing(request.text)` возвращает `false`,
+передайте запрос в обычный потоковый клиент. Для последовательного
+воспроизведения плана `render_with_client` пока накапливает каждый речевой
+фрагмент целиком.
+
 ## Архитектура и границы
 
 ```text

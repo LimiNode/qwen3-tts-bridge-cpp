@@ -78,7 +78,6 @@ jobs:
             build-examples: "OFF"
             build-native: "OFF"
             build-speech-animation: "OFF"
-            build-composition: "ON"
           - name: native-worker
             build-dir: build/native-worker
             build-examples: "OFF"
@@ -114,7 +113,6 @@ jobs:
           -DQWEN_TTS_BRIDGE_BUILD_EXAMPLES=${{ matrix.build-examples }}
           -DQWEN_TTS_BRIDGE_BUILD_QWENTTS_WORKER=${{ matrix.build-native }}
           -DQWEN_TTS_BRIDGE_BUILD_SPEECH_ANIMATION=${{ matrix.build-speech-animation }}
-          -DQWEN_TTS_BRIDGE_BUILD_COMPOSITION=${{ matrix.build-composition || 'OFF' }}
           -DQWEN_TTS_BRIDGE_BUILD_TESTS=ON
           -DQWEN_TTS_BRIDGE_ENABLE_TEST_HOOKS=ON
 

@@ -1,36 +1,52 @@
-# Experimental speech composition SDK
+# Speech tags in the C++17 SDK
 
-This is an opt-in C++17 module for applications, not a feature of the R1
-launchers, installed CLI, or release acceptance matrix. No worker, QTB,
-model, playback device, or package changes are required.
+Link `QwenTTSBridge::qwen_tts_bridge` and include
+`<qwen_tts_bridge/composition.hpp>`. The planner and PCM renderer ship with
+the standard SDK. The former composition target remains an interface target
+for CMake consumers. No additional build setting, library or worker is needed.
 
-## Enable and use
+## Runtime behaviour
 
-Build and install QwenTTSBridge with
-`-DQWEN_TTS_BRIDGE_BUILD_COMPOSITION=ON`. Link
-`QwenTTSBridge::qwen_tts_bridge_composition` and include
-`<qwen_tts_bridge/composition.hpp>`. The build option defaults to
-OFF. Even with the module installed, `ComposerOptions::enabled`
-defaults to false and compiles the original text to one literal speech step
-without reading WAV assets. Existing `QwenTtsClient` requests never
-parse markup.
+`SpeechComposer` enables tag parsing by default. To treat input literally,
+set `ComposerOptions::enabled = false` before constructing it. Disabled
+composers skip voice-tag validation and WAV loading. Options are copied at
+construction. Reuse an immutable composer across requests with the same
+voice catalog. Replace it between utterances to change settings or after
+the worker publishes a new catalog. Neither policy requires a model reload.
+
+Direct `QwenTtsClient::synthesize_async` requests keep their literal contract.
+The installed CLI has no new markup handler. In an application accepting
+markup, call `composer.needs_parsing(request.text)` first. If false, submit
+the request to the existing streaming client. If true, compile the complete
+text before playback. The hint considers opening brackets and escaped
+closing brackets. It does not validate the request or predict plan size.
+An unknown tag in the enabled planner remains an error. Use literal mode
+for verbatim content or double brackets for an escaped expression.
+
+## Sequential rendering example
+
+This example uses an application-owned thread. The adapter buffers each
+speech span. It does not provide low-latency streaming for tagged text.
 
 ```cpp
 #include <qwen_tts_bridge/composition.hpp>
 
 namespace sc = qwen_tts_bridge::composition;
 
-sc::RenderResult speak(
-    qwen_tts_bridge::QwenTtsClient& client,
-    const sc::Sink& pcm_sink) {
-    // The application has already started a worker with these voice profiles.
+// Build once after the client publishes its voice catalog.
+sc::SpeechComposer make_composer(qwen_tts_bridge::QwenTtsClient& client, bool tags = true) {
     const auto voices = client.available_voice_ids();
     sc::ComposerOptions options;
-    options.enabled = true;
+    options.enabled = tags;
     options.voice_tags["warm"] = "registered_warm_voice";
     options.sound_tags["chime"].files = {"application/sounds/chime.wav"};
-    sc::SpeechComposer composer(options, {voices.begin(), voices.end()});
+    return sc::SpeechComposer(options, {voices.begin(), voices.end()});
+}
 
+sc::RenderResult speak(
+    qwen_tts_bridge::QwenTtsClient& client,
+    const sc::SpeechComposer& composer,
+    const sc::Sink& pcm_sink) {
     qwen_tts_bridge::TtsRequest base;
     base.voice_id = "registered_default_voice";
     const auto plan = composer.compile(

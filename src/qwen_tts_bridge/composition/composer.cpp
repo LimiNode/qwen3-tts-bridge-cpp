@@ -197,6 +197,12 @@ SpeechComposer::SpeechComposer(const ComposerOptions& options, std::set<std::str
     }
 }
 
+bool SpeechComposer::needs_parsing(const std::string& text) const noexcept {
+    // A doubled closing bracket is also an escape in the existing grammar.
+    return enabled_ && (text.find('[') != std::string::npos ||
+                        text.find("]]") != std::string::npos);
+}
+
 Plan SpeechComposer::compile(const std::string& text, const std::string& base_voice,
                              std::uint32_t effect_seed) const {
     if (!enabled_) return {Speech{text, base_voice, 0, text.size()}};

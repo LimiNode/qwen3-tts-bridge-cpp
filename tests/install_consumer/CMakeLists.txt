@@ -5,8 +5,6 @@ option(QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_WINMM
     "Exercise the optional installed WinMM playback target" OFF)
 option(QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_TTS_FRONT
     "Exercise the optional installed tts-front-cpp adapter" OFF)
-option(QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_COMPOSITION
-    "Exercise the experimental installed speech composition SDK" OFF)
 add_executable(qwen_tts_bridge_install_consumer main.cpp)
 target_link_libraries(qwen_tts_bridge_install_consumer PRIVATE QwenTTSBridge::qwen_tts_bridge)
 if(QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_WINMM)
@@ -32,14 +30,7 @@ endif()
 
 # Compile the new installed entry points separately, not after main.cpp's
 # other umbrellas; missing installed dependencies must not be masked.
-set(_entry_headers qwen_tts_bridge/transport/stdio.hpp)
-if(QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_COMPOSITION)
-    target_compile_definitions(qwen_tts_bridge_install_consumer
-        PRIVATE QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_COMPOSITION=1)
-    target_link_libraries(qwen_tts_bridge_install_consumer
-        PRIVATE QwenTTSBridge::qwen_tts_bridge_composition)
-    list(APPEND _entry_headers qwen_tts_bridge/composition.hpp)
-endif()
+set(_entry_headers qwen_tts_bridge/transport/stdio.hpp qwen_tts_bridge/composition.hpp)
 if(QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_WINMM)
     list(APPEND _entry_headers
         qwen_tts_bridge/playback/winmm.hpp
@@ -51,3 +42,6 @@ foreach(_header IN LISTS _entry_headers)
     file(WRITE "${_source}" "#include <${_header}>\n")
     target_sources(qwen_tts_bridge_install_consumer PRIVATE "${_source}")
 endforeach()
+
+enable_testing()
+add_test(NAME installed_consumer COMMAND qwen_tts_bridge_install_consumer)

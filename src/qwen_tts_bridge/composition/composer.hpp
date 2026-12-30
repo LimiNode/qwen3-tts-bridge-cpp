@@ -1,7 +1,7 @@
 #pragma once
 
 /// \file composer.hpp
-/// \brief Opt-in, model-neutral speech composition planner.
+/// \brief Model-neutral speech composition planner with runtime tag policy.
 
 #include <chrono>
 #include <cstddef>
@@ -27,7 +27,8 @@ struct SoundSource {
 
 /// Trusted, application-owned composition configuration.
 struct ComposerOptions {
-    bool enabled = false;
+    /// False keeps text literal and skips all voice and WAV catalog loading.
+    bool enabled = true;
     std::uint32_t default_pause_ms = 300;
     std::map<std::string, std::string> voice_tags;
     std::map<std::string, SoundSource> sound_tags;
@@ -56,6 +57,11 @@ public:
     /// Validate trusted configuration against a snapshot of ready voice IDs.
     /// Throws on invalid configuration or unreadable WAV assets.
     SpeechComposer(const ComposerOptions& options, std::set<std::string> ready_voice_ids);
+
+    /// False permits the application to use its original streaming request.
+    /// This is a routing hint. It does not validate text or voice IDs.
+    [[nodiscard]]
+    bool needs_parsing(const std::string& text) const noexcept;
 
     /// Compiles registered tags or throws std::invalid_argument on invalid markup.
     /// Reusing the seed reproduces random clip choices for the same catalog.
