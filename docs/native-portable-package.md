@@ -75,9 +75,9 @@ relocation. It intentionally contains no CMP-specific runtime name or checkout
 path.
 The shipped example selects experimental `ru-stress` when no profile is
 specified. A template default is not an accepted release default. The
-[R1 backend decision](architecture/adr-r1-backend-selection.md) prioritizes
-Base for evaluation and requires independent quality and hardware receipts.
-It pins the converted native Q8_0 talker and shared codec SHA-256 values from
+[R1 backend decision in the source repository](https://github.com/LimiNode/qwen3-tts-bridge-cpp/blob/59f5cd8ea6a41ab1f6f834d0a1c9a8f220485da0/docs/architecture/adr-r1-backend-selection.md)
+requires independent quality and hardware receipts. The package configuration
+pins the converted native Q8_0 talker and shared codec SHA-256 values from
 the recorded model provenance. Both are checked before launch, including when
 `-NoDownload` is supplied. Models are external; URLs are intentionally absent.
 
@@ -108,7 +108,7 @@ is an error, not permission to silently substitute another model.
 
 Obtain the hash-pinned pair from the package owner. To prepare external weights
 from source, follow the pinned [qwentts.cpp converter instructions](https://github.com/LimiNode/qwentts.cpp/blob/130cb99af9ae12d554962fd0920e08fb4268af01/README.md)
-and, for RU-stress, the [LoRA conversion procedure](russian-stress-model-compatibility.md).
+and, for RU-stress, the [LoRA conversion procedure in the source repository](https://github.com/LimiNode/qwen3-tts-bridge-cpp/blob/59f5cd8ea6a41ab1f6f834d0a1c9a8f220485da0/docs/russian-stress-model-compatibility.md).
 Check both output hashes against the selected profile before running the
 unchanged package config. A conversion that produces different hashes needs
 its own model profile and receipt; never change the template hashes to hide a
