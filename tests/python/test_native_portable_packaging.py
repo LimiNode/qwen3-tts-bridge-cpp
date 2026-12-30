@@ -258,6 +258,43 @@ class NativePortablePackagingContractTests(unittest.TestCase):
             )
             self.assertFalse((root / ".output.assembling").exists())
 
+    def test_inventory_in_package_root_survives_relocation(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / ".bundle.assembling"
+            root.mkdir()
+            (root / "entry.exe").write_bytes(self._pe_with_imports([]))
+            for output, expected in (
+                (root / "dependency-inventory.json", "."),
+                (root.parent / "diagnostics.json", str(root.resolve())),
+            ):
+                subprocess.run(
+                    [sys.executable, str(AUDITOR), "--root", str(root),
+                     "--entry", "entry.exe", "--output", str(output)],
+                    check=True, timeout=30,
+                )
+                inventory = json.loads(output.read_text(encoding="utf-8"))
+                self.assertEqual(expected, inventory["package_root"])
+            moved = root.rename(root.parent / "Переносимый пакет")
+            data = (moved / "dependency-inventory.json").read_text(encoding="utf-8")
+            self.assertNotIn(".bundle.assembling", data)
+            inventory = json.loads(data)
+            self.assertEqual(["entry.exe"], inventory["files_scanned"])
+            self.assertTrue((moved / inventory["package_root"] / "entry.exe").is_file())
+
+    def test_required_export_missing_from_an_otherwise_valid_dll(self) -> None:
+        auditor = _load_auditor()
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "qwen.dll").write_bytes(self._pe_with_imports([]))
+            result = auditor.audit(
+                root, ["qwen.dll"], required_exports=["qt_synthesize"]
+            )
+        self.assertEqual("fail", result["status"])
+        self.assertEqual(
+            [{"path": "qwen.dll", "missing": ["qt_synthesize"]}],
+            result["export_failures"],
+        )
+
     def test_auditor_marks_non_pe_entry_as_failure(self) -> None:
         auditor = _load_auditor()
         with tempfile.TemporaryDirectory() as temporary:

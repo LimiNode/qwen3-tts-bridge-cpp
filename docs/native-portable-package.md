@@ -32,13 +32,19 @@ bundled DLLs from guaranteed Windows files and explicitly declared deployment
 prerequisites. Missing CUDA/VC++ files, delay-load imports, and declared
 dynamic backend modules fail the audit unless the policy names them explicitly.
 The policy is evidence about deployment requirements, not proof that a clean
-machine can load the package.
+machine can load the package. In the shipped `dependency-inventory.json`,
+`package_root` is `.` relative to the inventory file. A separate audit log
+outside the bundle keeps the absolute path of the audited directory.
 
 ## Build and assemble
 
 Build the worker and the two Windows utilities with the same x64 Release
 configuration. Prepare a real qwentts.cpp runtime directory containing
-`qwen.dll`, its complete GGML/CUDA DLL closure, and its manifest. Then run:
+`qwen.dll`, its complete GGML/CUDA DLL closure, and its manifest. The
+`-EngineCommit` check is an exact string comparison: the verified ABI 6
+bundle records `130cb99` for `130cb99af9ae12d554962fd0920e08fb4268af01`.
+Use the full pin instead if your matching runtime records all 40 characters.
+Then run:
 
 ```powershell
 # Give notices unique names; colliding basenames are rejected before staging.
@@ -56,7 +62,7 @@ $notices = @("$noticeRoot/bridge-LICENSE.txt", "$noticeRoot/qwentts-LICENSE.txt"
   -SaveWavExecutable .build/default/Release/qwen_tts_save_wav.exe `
   -PlayExecutable .build/default/Release/qwen_tts_play.exe `
   -NoticeFile $notices `
-  -EngineCommit 130cb99af9ae12d554962fd0920e08fb4268af01 `
+  -EngineCommit 130cb99 `
   -OutputRoot dist/QwenTTSBridge-native `
   -ZipPath dist/QwenTTSBridge-native.zip `
   -Clean
