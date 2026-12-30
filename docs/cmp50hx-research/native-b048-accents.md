@@ -189,7 +189,24 @@ the aligned raw and 120 ms samples with weight `t²(3−2t)` on the latter,
 where `t = i / 959`. The gain-only alternative scales the 120 ms word by
 the square root of the ratio of control energy to its own energy. No
 samples clipped. Matching RMS within 0.04 dB does not guarantee matched
-perceived loudness. No listener verdict yet; no SDK or default change.
+perceived loudness.
+
+The listener heard no noticeable difference. In the complete phrase
+they tentatively preferred 3 (the 80 ms linear fade), not a clear win
+over 1 (level-matched 120 ms) or 2 (the transition). The full WAV for 3
+is byte-identical to series 2 variant 3. This is one source take, not
+independent evidence across words or seeds. Neither alternative showed
+a clear advantage. Keep 80 ms as the simple comparison baseline for
+other short replies, not a new SDK default.
+
+For a level-only check, replay each of the six independent short replies
+(I05–I07, both seeds) with the SDK's 80 ms linear fade and zero padding
+duration. Compare whole-word RMS against its unprocessed PCM. On the
+five originals rated normal, attenuation was below 0.02 dB in each case.
+On the defective I07b it was 0.87 dB, versus 1.42 dB for the first word
+of composition 04. These are measurements, not listening verdicts on
+the processed replies. Check consonants and word completeness before
+considering broader use.
 
 ## Limits and handoff
 
