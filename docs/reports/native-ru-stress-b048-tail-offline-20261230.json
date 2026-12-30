@@ -44,18 +44,18 @@
     "restart": "not_run"
   },
   "human_listening": {
-    "status": "not_run",
-    "observer": "none",
+    "status": "partial_pass",
+    "observer": "user",
     "recorded_at": "2026-12-30",
     "scope": "Blind A/B/C comparison of the ending of the first word in 03-composition/04. Original and two offline variants, not independent synthesis trials.",
     "criteria": {
       "intelligibility": "not_assessed",
       "voice_or_instruction": "not_assessed",
       "artifacts": "not_assessed",
-      "final_tail": "not_assessed",
+      "final_tail": "partial",
       "sequential_contamination": "not_assessed"
     },
-    "notes": "The original observation is on the composition receipt. No new comparison verdict. Muted browser tests check decoding only."
+    "notes": "The user thought A, B and C sounded alike and asked whether a longer fade was needed. No clear preference or perceived improvement on this internal word ending. Partial denotes a relative assessment only, not approval of any ending or proof of equivalence."
   },
   "case_result": {
     "status": "not_assessed",
@@ -63,7 +63,7 @@
   },
   "listening_result": {
     "status": "not_assessed",
-    "reason": "No preference or audibility report on the blind fade comparison."
+    "reason": "No clear audible difference reported between 40 ms (A), 15 ms (B) and unchanged (C). Absolute quality and completeness were not re-rated."
   },
   "release_disposition": {
     "status": "blocked",
@@ -72,7 +72,8 @@
   "release_status": "blocked",
   "related_reports": [
     "docs/reports/native-ru-stress-b048-composition-cmp50hx-20261230.json",
-    "docs/cmp50hx-research/native-b048-accents.md"
+    "docs/cmp50hx-research/native-b048-accents.md",
+    "docs/reports/native-ru-stress-b048-tail-offline-20261230-002.json"
   ],
-  "notes": "Applying the default fade to the whole parent left the first child unchanged and appended 85 ms at the end. Child-only 15 and 40 ms fades changed the final 20 ms RMS by about -0.03 and -7.32 dB. No claim of perceptual improvement. No order disclosed."
+  "notes": "The whole-parent default did not touch the first word. The 15 and 40 ms child fades reduced RMS over the final 20 ms by 0.03 and 7.32 dB respectively. All three original blind files and their key were verified before decoding the response."
 }

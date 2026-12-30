@@ -142,7 +142,29 @@ share a byte-identical pause and continuation. Input blocks of 173,
 1,920 and 65,536 samples gave identical results per setting. The default
 15 ms fade also changed at most one s16 unit per sample on either D04
 take. A longer fade can attenuate the vowel, not recreate missing speech.
-The replay comparison has no listener verdict yet.
+The user thought all three sounded alike (A: 40 ms, B: 15 ms, C: raw).
+There was no clear preference. This is a relative observation, not an
+absolute rating of the ending or proof that the files sound identical.
+
+### Longer first-word fades
+
+In this 320 ms “Да”, RMS drops from −24.65 dBFS at 300–310 ms to
+−71.53 dBFS at 310–320 ms. Most of the default 15 ms fade falls on
+an already quiet tail. A longer linear fade starts earlier in the vowel;
+it cannot extend the word. The [second blind comparison](../reports/native-ru-stress-b048-tail-offline-20261230-002.json)
+uses the same SDK and first child with no normalization or extra padding.
+
+| Fade | RMS across first word | RMS over last 20 ms |
+| --- | ---: | ---: |
+| None | −27.90 dBFS | −27.66 dBFS |
+| 80 ms | −29.33 dBFS | −41.00 dBFS |
+| 120 ms | −31.31 dBFS | −44.53 dBFS |
+
+Each numbered full WAV retains the original pause and continuation.
+Its matched listening aid repeats just the first word and pause three
+times. These are three versions of one take, not six observations.
+A quieter vowel need not sound more natural. The second comparison
+has not been rated and does not change the default.
 
 ## Limits and handoff
 
