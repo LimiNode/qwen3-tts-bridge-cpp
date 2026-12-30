@@ -15,13 +15,53 @@ voice catalog. Replace it between utterances to change settings or after
 the worker publishes a new catalog. Neither policy requires a model reload.
 
 Direct `QwenTtsClient::synthesize_async` requests keep their literal contract.
-The installed CLI has no new markup handler. In an application accepting
-markup, call `composer.needs_parsing(request.text)` first. If false, submit
-the request to the existing streaming client. If true, compile the complete
-text before playback. The hint considers opening brackets and escaped
-closing brackets. It does not validate the request or predict plan size.
-An unknown tag in the enabled planner remains an error. Use literal mode
-for verbatim content or double brackets for an escaped expression.
+The installed CLI has no new markup handler.
+
+## One asynchronous utterance
+
+See the [working example](../examples/tagged_synthesis.cpp). Construct a
+`composition::SpeechSession` after the client has started. It borrows that
+client, including its frontend and ready voice catalog.
+
+```cpp
+namespace sc = qwen_tts_bridge::composition;
+sc::ComposerOptions tags;
+tags.default_pause_ms = 250;
+sc::SpeechSession speech(client, tags);
+const auto id = speech.synthesize_async("First.[pause]Second.", callbacks);
+// Check id != 0 before waiting. To interrupt, call speech.cancel(id).
+```
+
+- Plain text, disabled tags and per-request `SpeechOptions::literal = true`
+  use the original client with no composition thread or queue. Literal mode
+  bypasses the grammar, **not** the configured text frontend. To keep brackets
+  in enabled mode, use `[[1]]` for `[1]`. A single compiled speech span (even
+  with a voice change or escapes) also uses the direct route. Unknown tags
+  cause synchronous `invalid_composition` before any audio. Zero means local
+  rejection; an error callback is not guaranteed for every rejection.
+- For a compound plan, one local ID covers all audio and timing callbacks,
+  cancellation and one terminal outcome. The session lazily starts one
+  thread for up to 64 plans including the active one. It runs them in order.
+  Direct client traffic is independent and can interleave; serialize shared
+  playback sinks. `SpeechOptions::deadline` covers queued and active compound
+  work, not direct requests. Cancellation is cooperative; a queued cancellation
+  is reported when that plan reaches the front. Flush device buffers separately.
+- `on_text_prepared` describes each admitted speech span. For a compound
+  plan, `options.stream.on_step` exposes its real child ID, source byte range,
+  original and effective text at admission and any observed child terminal
+  (including its completion metadata or error). An empty worker completion
+  still fails the plan with `empty_composition_audio`. A timeout or local
+  stop can detach before the worker replies. Copy borrowed values before
+  returning. There is no aggregate EOS:
+  `on_completion_metadata` is for the direct route. A child can report
+  `natural_eos` and still omit a word. Each speech span inherits the request
+  seed; `effect_seed` only selects a local clip.
+- Use `speech.set_tags(tags)` to change settings for future submissions. It
+  may read files; keep it off latency-sensitive threads. Each request starts
+  with its own base voice. Finish submissions before calling `speech.stop()`
+  on the owner thread, then call `client.stop()` to join direct work. Never
+  stop or destroy either object inside a callback. Keep callback state alive
+  until the corresponding thread is joined.
 
 ## Streaming a plan on an application thread
 
@@ -119,6 +159,22 @@ the render fails with `error.code == "composition_queue_full"` and requests
 cancellation of the current child. Do not retry an audible prefix blindly.
 This limit is independent of the client transport and audio device queues.
 
+For a sink paced by a playback device, size the queue for the difference
+between generation and playout, not just the largest packet. For example:
+
+```cpp
+qwen_tts_bridge::composition::SpeechOptions playback;
+playback.stream.max_queued_frames = 480000; // 20 seconds, 960,000 bytes; no prefill
+const auto id = speech.synthesize_async(request, callbacks, playback);
+```
+
+In a CPU replay of two long archived #350 streams (D23/D24) through the
+250 ms WinMM mock queue, the 240,000-frame setting overflowed on both;
+480,000 delivered both complete streams plus a 400 ms pause. This is sizing
+evidence for those traces only, not a guarantee for arbitrarily long or
+faster generations. Keep direct client callbacks nonblocking; hand playback
+off to an application queue if it can wait on a device.
+
 The sink receives speech, pause, and clip PCM in order, together with a
 single zero-based sample clock. Buffers are borrowed for the duration of a
 sink call; chunks are at most 20 ms. State is local to that invocation.
@@ -134,10 +190,9 @@ disposal of failed partial output itself.
 
 The independent `render` seam lets an app provide a synchronous
 speech source without `QwenTtsClient`. The source must not retain
-the emit function. Applications wanting one async
-composition request ID, atomic WAV publication, a playback device, or
-animation integration need further integration and validation. The tests
-exercise only CPU behavior with a scripted QTB peer and generated WAV fixtures:
+the emit function. Atomic WAV publication, a physical playback device and
+animation integration require application handling and validation. CPU
+tests use a scripted QTB peer, a mock worker process and generated WAV fixtures:
 sequential admission, exact PCM timing, cancellation, rejection and reuse.
 Quality, continuity at speech boundaries, and voice identity on real models
 have not been assessed.

@@ -10,6 +10,24 @@ repeated `--worker-arg` switches.
 2. `async_cancel <worker.exe> [--worker-arg <arg>]...` demonstrates request-ID
    cancellation without restarting the worker.
 3. `post_processing` shows the backend-neutral audio post-processing chain.
+4. [`tagged_synthesis`](tagged_synthesis.cpp) uses the standard SDK to stream
+   ordinary speech, pauses, registered voices and local clips through a single
+   asynchronous request. It prints callback timing, not sound-device latency.
+   For a model-free smoke test from the repository root in PowerShell:
+
+   ```powershell
+   $env:PYTHONPATH = (Resolve-Path worker/src).Path
+   .\build\Release\tagged_synthesis.exe python --worker-arg -m --worker-arg qwen_tts_bridge_worker --worker-arg --mock --text "Hello.[pause:400ms]Ready?"
+   ```
+
+   Replace `python` and the worker arguments with those of your worker.
+   `--voice-id` selects the starting voice; `--warm-voice` maps an advertised
+   ID to `[warm]`, and `--laugh-dir` registers a trusted WAV directory.
+   `--literal` disables the tag grammar; `--raw` bypasses the text frontend.
+   Use `--language russian --explicit-stress` only with a compatible profile
+   and a frontend-enabled build. The timer starts before submission. The
+   speech-only counts exclude local inserts, not silence produced by the model.
+   An unavailable timing is printed as `-1` (for example, no speech).
 
 The Windows `qwen_tts_play` example is the interactive player and accepts the
 native worker's runtime arguments. The production release bundle should put

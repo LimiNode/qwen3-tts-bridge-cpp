@@ -70,11 +70,21 @@ target_link_libraries(my_app PRIVATE QwenTTSBridge::qwen_tts_bridge)
 ```
 
 The standard C++ target includes [speech composition](docs/experimental-speech-composition.md).
-`SpeechComposer` interprets registered tags and pauses by default. Set
-`ComposerOptions::enabled = false` to keep input literal. Direct
-`QwenTtsClient` calls retain their streaming contract. For tagged plans, call
-`stream_with_client` from an application worker thread for incremental PCM.
-`render_with_client` buffers each speech segment until it succeeds.
+Use [`SpeechSession`](examples/tagged_synthesis.cpp) with a started client
+for both ordinary and tagged speech. It streams ordinary input directly
+and combines speech, pauses and registered WAV clips on one sample clock.
+
+```cpp
+#include <qwen_tts_bridge/composition.hpp>
+
+// Keep both objects alive until the terminal callback. Zero means not admitted.
+qwen_tts_bridge::composition::SpeechSession speech(client);
+const auto id = speech.synthesize_async("Hello.[pause:400ms]Ready?", callbacks);
+```
+
+Parsing is on by default. Use `[[1]]` for literal `[1]`,
+`SpeechOptions::literal` for one utterance or `ComposerOptions::enabled = false`
+for a session. Direct `QwenTtsClient` calls do not interpret tags.
 
 See [examples/README.md](examples/README.md) for the progression from a
 minimal async request to cancellation and streaming post-processing.

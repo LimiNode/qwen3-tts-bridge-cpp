@@ -149,10 +149,12 @@ found, with 13 unchanged cases and no regression in the 17-case corpus. Targeted
 three changed text surfaces remains outside this dependency-only checkout.
 
 The standard C++ target includes [speech composition](experimental-speech-composition.md).
-The planner supports runtime tag policy. Direct client requests stay literal.
-The SDK offers both per-span buffering and an incremental bounded PCM queue.
-Real-model latency, audible joins and integration into a single asynchronous
-application request still need separate evidence.
+The [tagged synthesis example](../examples/tagged_synthesis.cpp) uses
+`SpeechSession` for one asynchronous request, cancellation ID and sample
+clock. Plain speech uses the direct client path; compound plans stream via
+a bounded PCM queue. Explicit per-span buffering remains available.
+CPU tests use a scripted QTB peer, a mock process and a mock playback sink.
+Real-model latency, audible joins and physical device behaviour remain unverified.
 
 The bridge also has a verified optional speech-animation adapter. It forwards
 playback PCM first, maps the canonical sample clock to animation-neutral timing,
