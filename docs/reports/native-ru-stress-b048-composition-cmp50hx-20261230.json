@@ -63,7 +63,8 @@
     {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/plan.json","bytes":63761,"sha256":"90a8ce5556d618e3db0fa6c8a79dd9eaed0b912160891619fce5befd8a488475","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
     {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/private-key.json","bytes":20337,"sha256":"cbcdbacb84d2ae482d3e717d88970788459fff9295122e450e949cf704e426f7","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
     {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/takes/ru-stress-b048/manifest.json","bytes":1520,"sha256":"8616626427d547299ecac72175a524bddceb0fdad2ceee59894fc2a1f36f4230","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
-    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/window.json","bytes":1282,"sha256":"c1a02da09a99f6bed4804cd42d7f1680be8311ba5d79384a0249ce3caf77b7d0","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}}
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/window.json","bytes":1282,"sha256":"c1a02da09a99f6bed4804cd42d7f1680be8311ba5d79384a0249ce3caf77b7d0","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/listening-composition-20261230.json","bytes":3606,"sha256":"d59c37bcf08282f3b443f3429056484cedadaf604e133ea2397797268522bd69","kind":"json","availability":{"status":"local","reason":"User observations matched to originals and blind copies by byte count and SHA-256."}}
   ],
   "mechanical": {
     "model_load": "pass",
@@ -73,36 +74,37 @@
     "restart": "not_run"
   },
   "human_listening": {
-    "status": "not_run",
-    "observer": "none",
+    "status": "fail",
+    "observer": "user",
     "recorded_at": "2026-12-30",
-    "scope": "03-composition (four distinct WAVs representing 12 byte-checked parent renders). Evaluate speech on both sides of the pauses and any audible seam. WAVs do not capture device scheduling.",
+    "scope": "User listening to 03-composition, four distinct unprocessed WAVs representing 12 byte-identical route outputs within groups. No device timing or separate rating of individual children.",
     "criteria": {
-      "intelligibility": "not_assessed",
+      "intelligibility": "partial",
       "voice_or_instruction": "not_assessed",
-      "artifacts": "not_assessed",
+      "artifacts": "fail",
       "final_tail": "not_assessed",
       "sequential_contamination": "not_assessed"
     },
-    "notes": "Awaiting listener feedback. Automated signal and replay checks are not a listening verdict."
+    "notes": "01 normal: Верно, pause, Уже. 02 rated normal, no pause perceived; the initial Да was not separately confirmed. 03 normal, slight pause between Да and Уже. 04 defective: Да ended abruptly, Я уже готов sounded normal. The defect is at an internal speech boundary, not the end of the composite. Three normal reports do not establish three complete transcripts."
   },
   "case_result": {
     "status": "not_assessed",
     "reason": "20/20 children returned nonzero PCM at natural EOS. All 12 parent timelines reconstructed exactly. Paired paths matched but there was no dedicated persistent A/B/A or restart trial."
   },
   "listening_result": {
-    "status": "not_assessed",
-    "reason": "No human assessment of this listening set yet."
+    "status": "fail",
+    "reason": "The first word in raw-3-routed (04) ended abruptly before the pause. The remainder was normal. The perceived absence of a pause in 02 was not an omitted PCM insertion."
   },
   "release_disposition": {
     "status": "blocked",
-    "reason": "One voice only. No human listening or physical device timing. The mock queue and individual observations do not qualify playback or model quality."
+    "reason": "Unresolved short-child quality. Only one voice and no physical device timing. Offline fade variants require separate assessment."
   },
   "release_status": "blocked",
   "related_reports": [
     "docs/cmp50hx-research/native-b048-accents.md",
     "docs/reports/native-ru-stress-b048-cmp50hx-20261228.json",
-    "docs/reports/native-ru-stress-b048-accents-cmp50hx-20261230.json"
+    "docs/reports/native-ru-stress-b048-accents-cmp50hx-20261230.json",
+    "docs/reports/native-ru-stress-b048-tail-offline-20261230.json"
   ],
-  "notes": "All eight inserted pauses were 9600 samples. The mock queue emptied early on both buffered controls, not on the six streamed compositions. Five unmarked Да. children reproduced the earlier low-level signal exactly. Blind mapping remains local; inventory covers the shared CMP window."
+  "notes": "All eight inserted pauses were 9600 samples. The mock queue emptied early on both buffered controls, not on the six streamed compositions. Five unmarked Да. children reproduced the earlier low-level signal exactly. The later observer record is separate from the original run inventory."
 }

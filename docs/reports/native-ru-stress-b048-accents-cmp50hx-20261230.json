@@ -91,7 +91,8 @@
     {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/takes/regression/ru-stress-b048/lifecycle.json","bytes":2213,"sha256":"79c6bfe50c1fc116750abe0f29131a3f06af6e66ea45e6c99175c9e5555df3f4","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
     {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/takes/regression/ru-stress-b048/verified.json","bytes":2724,"sha256":"de915de3a661aeb240c9e5814de756bae8df9fa6f3388c8673b7bed40abe49d7","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
     {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/takes/ru-stress-b048/manifest.json","bytes":1520,"sha256":"8616626427d547299ecac72175a524bddceb0fdad2ceee59894fc2a1f36f4230","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
-    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/window.json","bytes":1282,"sha256":"c1a02da09a99f6bed4804cd42d7f1680be8311ba5d79384a0249ce3caf77b7d0","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}}
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/window.json","bytes":1282,"sha256":"c1a02da09a99f6bed4804cd42d7f1680be8311ba5d79384a0249ce3caf77b7d0","kind":"json","availability":{"status":"local","reason":"Size and SHA-256 verified in the CMP run directory."}},
+    {"path":".tmp/base-acceptance/native-b048-accents-cmp50hx-20261230-001/listening-accents-20261230.json","bytes":17206,"sha256":"23459eede46bfe2f1865244326cf5fd891b58cb5fc0afbe1c0daa866f29de213","kind":"json","availability":{"status":"local","reason":"User observations matched to originals and blind copies by byte count and SHA-256."}}
   ],
   "mechanical": {
     "model_load": "pass",
@@ -101,30 +102,30 @@
     "restart": "not_run"
   },
   "human_listening": {
-    "status": "not_run",
-    "observer": "none",
+    "status": "fail",
+    "observer": "user",
     "recorded_at": "2026-12-30",
-    "scope": "01-pairs (five original and five marked WAVs) and 02-independent (20 WAVs); check heard stress, completion, intelligibility, naturalness, voice and tails. Prior control verdicts remain on the prior receipt.",
+    "scope": "User listening to 01-pairs (10 WAVs, five comparisons) and 02-independent (20 WAVs); one complete response, repeated prefixes counted once. Source IDs below. No separate rating of the reference.",
     "criteria": {
-      "intelligibility": "not_assessed",
+      "intelligibility": "fail",
       "voice_or_instruction": "not_assessed",
-      "artifacts": "not_assessed",
-      "final_tail": "not_assessed",
+      "artifacts": "partial",
+      "final_tail": "fail",
       "sequential_contamination": "not_assessed"
     },
-    "notes": "Awaiting listener feedback. Automated signal and replay checks are not a listening verdict."
+    "notes": "Four ties in quality. D01/D02: верно́ without the mark and ве́рно with it; D03/D04: у́же without and уже́ with it. Both D04 endings abrupt. R01 marked preferred; unmarked inaudible. No separate confirmation of completeness for Да́. Independent: 19/20 normal; I07b Сейчас. (seed 927841) only a short sound, I07a normal. All eight marked readings of кружки and полки matched; all four within-seed contrasts confirmed, none unassessed."
   },
   "case_result": {
     "status": "not_assessed",
     "reason": "25/25 new requests returned nonzero PCM at natural EOS. No dedicated persistent A/B/A or restart comparison in this scope."
   },
   "listening_result": {
-    "status": "not_assessed",
-    "reason": "No human assessment of this listening set yet."
+    "status": "fail",
+    "reason": "I07b was a short sound rather than intelligible speech, and both D04 endings were abrupt despite correct marked stress. The unmarked R01 control was inaudible."
   },
   "release_disposition": {
     "status": "blocked",
-    "reason": "Unrated short answers and independent stresses; these diagnostics do not supersede the prior failures or qualify a Russian default."
+    "reason": "Explicit stress worked on the scored examples, but short-reply completeness remains unresolved. No release or speaker qualification."
   },
   "release_status": "blocked",
   "related_reports": [
@@ -132,5 +133,5 @@
     "docs/reports/native-ru-stress-b048-cmp50hx-20261228.json",
     "docs/reports/native-ru-stress-b048-composition-cmp50hx-20261230.json"
   ],
-  "notes": "At seed 83, marking Да. changed two frames to six and RMS from -61.25 to -28.61 dBFS. This is not a pronunciation verdict. Full WAVs retained; two long traces stop at 128 of 166/179 frames. The inventory covers the entire shared CMP window. Blind mapping remains local."
+  "notes": "The inventory covers the original run; the later observer record binds each report to a verified WAV. Prior control verdicts remain on the earlier receipt. Two long traces stop at 128 of 166/179 frames. No automatic accent policy inferred."
 }

@@ -87,12 +87,20 @@
       "receipt": "docs/reports/native-ru-stress-b048-accents-cmp50hx-20261230.json",
       "model_family": "RU-stress",
       "backend": "native",
-      "human_listening": "not_run",
+      "human_listening": "fail",
       "release_status": "blocked"
     },
     {
       "acceptance_id": "native-ru-stress-b048-composition-cmp50hx-20261230",
       "receipt": "docs/reports/native-ru-stress-b048-composition-cmp50hx-20261230.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-tail-offline-20261230",
+      "receipt": "docs/reports/native-ru-stress-b048-tail-offline-20261230.json",
       "model_family": "RU-stress",
       "backend": "native",
       "human_listening": "not_run",
