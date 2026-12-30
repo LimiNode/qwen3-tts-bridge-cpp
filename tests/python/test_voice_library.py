@@ -407,28 +407,30 @@ class VoiceLibraryTests(unittest.TestCase):
     def test_registry_lock_file_is_reusable_after_owner_termination(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             registry = Path(temporary) / "registry.json"
+            # A Windows venv can launch Python through a redirector. Terminating
+            # its Popen handle can leave the actual lock owner alive. Have the
+            # owner exit without running the lock's context manager instead.
             script = (
-                "import sys,time; "
+                "import os,sys; "
                 "from pathlib import Path; "
                 "from qwen_tts_bridge_worker.voice_library import _registry_lock; "
                 "path=Path(sys.argv[1]); "
                 "lock=_registry_lock(path); lock.__enter__(); "
-                "print('ready', flush=True); time.sleep(30)"
+                "print('ready', flush=True); sys.stdin.read(1); os._exit(23)"
             )
-            process = subprocess.Popen(
+            with subprocess.Popen(
                 [sys.executable, "-c", script, str(registry)],
+                stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 text=True,
-            )
-            assert process.stdout is not None
-            try:
+            ) as process:
+                assert process.stdout is not None
                 self.assertEqual("ready\n", process.stdout.readline())
                 with self.assertRaisesRegex(VoiceLibraryError, "being modified"):
                     with _registry_lock(registry):
                         pass
-            finally:
-                process.terminate()
-                process.wait(timeout=5)
+                process.communicate(input="!", timeout=5)
+                self.assertEqual(23, process.returncode)
             with _registry_lock(registry):
                 pass
 
