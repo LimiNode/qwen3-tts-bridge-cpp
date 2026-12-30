@@ -60,6 +60,7 @@ struct ChildOutput {
     bool terminal = false;
     RenderStatus status = RenderStatus::Failed;
     TtsError error;
+    TtsCompletion completion;
 
     void finish(RenderStatus outcome, const TtsError* failure = nullptr) {
         {
@@ -191,7 +192,7 @@ namespace {
 RenderResult run_client_plan(
     const Plan& plan, QwenTtsClient& client, const TtsRequest& defaults, const Sink& sink,
     std::chrono::steady_clock::time_point deadline,
-    const std::function<bool()>& cancelled, std::size_t queue_bytes) {
+    const std::function<bool()>& cancelled, const StreamRenderOptions* stream) {
     using Clock = std::chrono::steady_clock;
     if (!valid_plan(plan) || !sink || defaults.id != 0 || !compatible(defaults.output)) {
         return {RenderStatus::InvalidPlan, 0, {}};
@@ -236,20 +237,34 @@ RenderResult run_client_plan(
 
     auto next = requests.begin();
     const bool completed = render(plan,
-        [&](const Speech&, const Emit& emit) {
+        [&](const Speech& source, const Emit& emit) {
+            const auto queue_bytes = stream
+                ? static_cast<std::size_t>(stream->max_queued_frames) * kBytesPerFrame : 0;
             const auto child = std::make_shared<ChildOutput>(
                 static_cast<std::size_t>(kMaxOutputFrames - result.frames) * kBytesPerFrame, queue_bytes);
             TtsCallbacks callbacks;
+            PreparedText text;
+            if (stream && stream->on_step) {
+                text = next->text;
+                callbacks.on_completion_metadata = [child](const TtsCompletion& completion) {
+                    std::lock_guard<std::mutex> lock(child->mutex);
+                    if (!child->terminal) child->completion = completion;
+                };
+            }
             callbacks.on_audio = [child](const PcmChunk& chunk) { child->append(chunk); };
             callbacks.on_completed = [child] { child->finish(RenderStatus::Completed); };
             callbacks.on_cancelled = [child] { child->finish(RenderStatus::Cancelled); };
             callbacks.on_error = [child](const TtsError& error) { child->finish(RenderStatus::Failed, &error); };
+            if (interrupted()) return false;
             CancelChild admission{
                 client, *child, client.synthesize_async(std::move(*next++), std::move(callbacks))};
             if (!admission.id) {
                 result.status = RenderStatus::Rejected;
                 result.error = std::move(child->error);
                 return false;
+            }
+            if (stream && stream->on_step) {
+                stream->on_step({admission.id, source, text, SpeechStepState::Admitted});
             }
 
             std::array<std::byte, kChunkFrames * kBytesPerFrame> block;
@@ -278,20 +293,27 @@ RenderResult run_client_plan(
                     continue;
                 }
                 if (child->terminal) {
-                    if (child->status == RenderStatus::Completed && child->received == 0) {
-                        result.status = RenderStatus::Failed;
-                        result.error = {admission.id, "worker_error", "empty_composition_audio",
-                                        "speech step completed without PCM"};
-                        admission.id = 0;
-                        return false;
-                    }
-                    admission.id = 0;
+                    const auto id = std::exchange(admission.id, 0);
                     result.status = child->status;
                     result.error = std::move(child->error);
                     lock.unlock();
-                    if (child->streaming) return result.status == RenderStatus::Completed;
-                    return result.status == RenderStatus::Completed &&
-                        emit(child->pcm.data(), child->pcm.size());
+                    if (stream && stream->on_step) {
+                        if (result.status == RenderStatus::Completed) {
+                            stream->on_step({id, source, text, SpeechStepState::Completed, &child->completion});
+                        } else if (result.status == RenderStatus::Cancelled) {
+                            stream->on_step({id, source, text, SpeechStepState::Cancelled});
+                        } else {
+                            stream->on_step({id, source, text, SpeechStepState::Failed, nullptr, &result.error});
+                        }
+                    }
+                    if (result.status != RenderStatus::Completed) return false;
+                    if (child->received == 0) {
+                        result.status = RenderStatus::Failed;
+                        result.error = {id, "worker_error", "empty_composition_audio",
+                                        "speech step completed without PCM"};
+                        return false;
+                    }
+                    return child->streaming || emit(child->pcm.data(), child->pcm.size());
                 }
                 child->changed.wait_until(lock, std::min(deadline, Clock::now() + std::chrono::milliseconds(20)));
             }
@@ -314,7 +336,7 @@ RenderResult render_with_client(
     const Plan& plan, QwenTtsClient& client, const TtsRequest& defaults, const Sink& sink,
     std::chrono::steady_clock::time_point deadline,
     const std::function<bool()>& cancelled) {
-    return run_client_plan(plan, client, defaults, sink, deadline, cancelled, 0);
+    return run_client_plan(plan, client, defaults, sink, deadline, cancelled, nullptr);
 }
 
 RenderResult stream_with_client(
@@ -324,8 +346,7 @@ RenderResult stream_with_client(
     if (!options.max_queued_frames || options.max_queued_frames > kMaxOutputFrames) {
         return {RenderStatus::InvalidPlan, 0, {}};
     }
-    const auto queue_bytes = static_cast<std::size_t>(options.max_queued_frames) * kBytesPerFrame;
-    return run_client_plan(plan, client, defaults, sink, deadline, cancelled, queue_bytes);
+    return run_client_plan(plan, client, defaults, sink, deadline, cancelled, &options);
 }
 
 } // namespace qwen_tts_bridge::composition

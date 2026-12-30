@@ -5,3 +5,4 @@
 
 #include "client.hpp"
 #include "composition/composer.hpp"
+#include "composition/speech_session.hpp"

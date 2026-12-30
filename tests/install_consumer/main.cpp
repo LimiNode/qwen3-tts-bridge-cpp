@@ -27,6 +27,10 @@ int main() {
     }
     // Also link and run the installed incremental renderer without a model.
     qwen_tts_bridge::QwenTtsClient idle;
+    sc::SpeechSession speech(idle);
+    // An idle client cannot admit an utterance, even a local-only plan.
+    if (speech.synthesize_async("[pause]", {}) != 0) return 5;
+    speech.stop();
     std::uint64_t cursor = 0;
     const auto rendered = sc::stream_with_client(plan, idle, {},
         [&](sc::Kind kind, std::uint64_t first, const std::byte* data, std::size_t count) {

@@ -147,6 +147,7 @@ add_library(qwen_tts_bridge
     src/qwen_tts_bridge/client/qwen_tts_client.cpp
     src/qwen_tts_bridge/composition/composer.cpp
     src/qwen_tts_bridge/composition/render.cpp
+    src/qwen_tts_bridge/composition/speech_session.cpp
     src/qwen_tts_bridge/playback/playback_receipt.cpp
     src/qwen_tts_bridge/protocol/control/control_codec.cpp
     src/qwen_tts_bridge/protocol/control/control_decode.cpp
@@ -393,9 +394,11 @@ install(
     FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp"
 )
 install(TARGETS qwen_tts_bridge_composition EXPORT QwenTTSBridgeTargets)
-# Whitelist the public leaf only. The core directory installs composition.hpp.
+# Whitelist public leaves only. The core directory installs composition.hpp.
 install(
-    FILES "${QWEN_TTS_BRIDGE_SRC_DIR}/qwen_tts_bridge/composition/composer.hpp"
+    FILES
+        "${QWEN_TTS_BRIDGE_SRC_DIR}/qwen_tts_bridge/composition/composer.hpp"
+        "${QWEN_TTS_BRIDGE_SRC_DIR}/qwen_tts_bridge/composition/speech_session.hpp"
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/qwen_tts_bridge/composition"
 )
 # Install the core public headers, excluding optional backends and private
@@ -507,6 +510,12 @@ if(QWEN_TTS_BRIDGE_BUILD_EXAMPLES)
     add_executable(basic_synthesis examples/basic_synthesis.cpp)
     add_executable(async_cancel examples/async_cancel.cpp)
     add_executable(post_processing examples/post_processing.cpp)
+    add_executable(tagged_synthesis examples/tagged_synthesis.cpp)
+    target_link_libraries(tagged_synthesis PRIVATE QwenTTSBridge::qwen_tts_bridge)
+    if(QWEN_TTS_BRIDGE_BUILD_TTS_FRONT)
+        target_link_libraries(tagged_synthesis PRIVATE QwenTTSBridge::qwen_tts_bridge_tts_front)
+        target_compile_definitions(tagged_synthesis PRIVATE QWEN_TTS_BRIDGE_HAS_TTS_FRONT=1)
+    endif()
 
     if(WIN32)
         add_executable(qwen_tts_play
@@ -603,6 +612,22 @@ if(QWEN_TTS_BRIDGE_BUILD_TESTS)
     target_link_libraries(composition_test PRIVATE QwenTTSBridge::qwen_tts_bridge)
     add_test(NAME composition_test COMMAND composition_test)
     set_tests_properties(composition_test PROPERTIES TIMEOUT 30)
+
+    add_executable(speech_session_test tests/speech_session_test.cpp)
+    if(MSVC)
+        target_compile_options(speech_session_test PRIVATE /utf-8)
+    endif()
+    target_link_libraries(speech_session_test PRIVATE QwenTTSBridge::qwen_tts_bridge)
+    if(QWEN_TTS_BRIDGE_BUILD_TTS_FRONT)
+        target_link_libraries(speech_session_test PRIVATE QwenTTSBridge::qwen_tts_bridge_tts_front)
+        target_compile_definitions(speech_session_test PRIVATE QWEN_TTS_BRIDGE_HAS_TTS_FRONT=1)
+    endif()
+    if(QWEN_TTS_BRIDGE_BUILD_WINMM_PLAYBACK)
+        target_link_libraries(speech_session_test PRIVATE QwenTTSBridge::qwen_tts_bridge_winmm_playback)
+        target_compile_definitions(speech_session_test PRIVATE QWEN_TTS_BRIDGE_HAS_WINMM=1)
+    endif()
+    add_test(NAME speech_session_test COMMAND speech_session_test)
+    set_tests_properties(speech_session_test PROPERTIES TIMEOUT 30)
 
     add_test(
         NAME parent_relative_include_guard
@@ -1336,6 +1361,18 @@ if(QWEN_TTS_BRIDGE_BUILD_TESTS)
                 set_tests_properties(qwen_tts_voice_design_wrapper_mock
                     PROPERTIES TIMEOUT 60)
             endif()
+            add_test(
+                NAME tagged_synthesis_mock
+                COMMAND tagged_synthesis "${Python3_EXECUTABLE}"
+                    --worker-arg -m --worker-arg qwen_tts_bridge_worker
+                    --worker-arg --mock --worker-arg --mock-chunks --worker-arg 3
+                    --text "Hello.[pause:400ms]Again."
+            )
+            set_tests_properties(tagged_synthesis_mock PROPERTIES
+                ENVIRONMENT "PYTHONPATH=${QWEN_TTS_BRIDGE_TEST_WORKER_DIR}"
+                PASS_REGULAR_EXPRESSION "frames=24000 speech_frames=14400"
+                TIMEOUT 30)
+
             add_test(
                 NAME qwen_tts_latency_benchmark_mock_example
                 COMMAND qwen_tts_latency_benchmark

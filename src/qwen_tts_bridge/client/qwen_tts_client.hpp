@@ -152,6 +152,11 @@ public:
         const std::string& text,
         TtsCallbacks callbacks);
 
+    /// \brief Allocate a local-only ID in this session's monotone sequence.
+    /// Used for a parent utterance, never sent to QTB or reused for a child.
+    /// Returns zero if stopped, unavailable or no ID would remain for a child.
+    [[nodiscard]] RequestId reserve_local_id(RequestId requested_id = 0);
+
     /// \brief Enqueues cancellation for a locally active request.
     /// \param request_id Request to cancel.
     /// \return True when the request was known and cancel was queued.

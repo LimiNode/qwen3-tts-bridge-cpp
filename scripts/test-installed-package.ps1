@@ -27,7 +27,7 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Push-Location -LiteralPath $BuildDirectory
 try {
-    ctest -C Release --output-on-failure
+    ctest -C Release --output-on-failure --no-tests=error
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 } finally {
     Pop-Location

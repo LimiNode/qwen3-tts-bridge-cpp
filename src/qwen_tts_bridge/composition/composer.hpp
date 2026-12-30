@@ -116,10 +116,26 @@ RenderResult render_with_client(
     std::chrono::steady_clock::time_point deadline,
     const std::function<bool()>& cancelled = {});
 
+/// A local admission or an observed child terminal, not a plan-level EOS.
+/// A local abort (e.g. timeout) need not observe a worker terminal.
+enum class SpeechStepState { Admitted, Completed, Failed, Cancelled };
+
+/// All references and pointers are borrowed for this callback only.
+struct SpeechStepEvent {
+    RequestId child_id;
+    const Speech& source;
+    const PreparedText& text;
+    SpeechStepState state;
+    const TtsCompletion* completion = nullptr; ///< Real completion, including an empty one.
+    const TtsError* error = nullptr; ///< Real child error before parent ID mapping.
+};
+
 /// Maximum unread mono frames for one streaming speech step.
 /// Valid range: 1 to 14,400,000 frames. A worker chunk must fit in full.
 struct StreamRenderOptions {
     std::uint32_t max_queued_frames = 240000; ///< 10 seconds at 24 kHz. No prefill.
+    /// Optional per-speech observer on the rendering thread, not the dispatcher.
+    std::function<void(const SpeechStepEvent&)> on_step;
 };
 
 /// Stream PCM from an already-started client through a bounded per-step queue.

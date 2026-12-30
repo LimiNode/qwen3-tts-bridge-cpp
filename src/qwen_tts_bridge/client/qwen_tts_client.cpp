@@ -565,6 +565,16 @@ RequestId QwenTtsClient::synthesize_async(
     return synthesize_async(std::move(request), std::move(callbacks));
 }
 
+RequestId QwenTtsClient::reserve_local_id(RequestId requested_id) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (!running_ || stopping_) return 0;
+    const auto id = candidate_request_id_locked(requested_id);
+    // A local parent must leave room for subsequent worker submissions.
+    if (id == 0 || id == std::numeric_limits<RequestId>::max()) return 0;
+    next_request_id_ = id + 1;
+    return id;
+}
+
 bool QwenTtsClient::cancel(RequestId request_id) {
     if (request_id == 0) {
         return false;
