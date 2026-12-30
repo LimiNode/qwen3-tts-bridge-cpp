@@ -163,8 +163,33 @@ uses the same SDK and first child with no normalization or extra padding.
 Each numbered full WAV retains the original pause and continuation.
 Its matched listening aid repeats just the first word and pause three
 times. These are three versions of one take, not six observations.
-A quieter vowel need not sound more natural. The second comparison
-has not been rated and does not change the default.
+The listener described 1 (120 ms) as softer but apparently quieter
+throughout the word. They rated 2 (no fade) worst and preferred 3
+(80 ms) to 2. They heard no damping in 3 but wanted the softness of 1.
+No overall preference between 1 and 3 was specified. The 1.985 dB RMS
+difference between these two is consistent with the level observation;
+one take cannot establish that word length caused it.
+
+### Matching the word level
+
+The [third blind comparison](../reports/native-ru-stress-b048-tail-offline-20261230-003.json)
+keeps the series 2 80 ms control and compares two offline alternatives.
+Only the 320 ms first word can differ. The pause and continuation are
+byte-identical. The order was shuffled again.
+
+| First-word processing | Whole-word RMS | Last 40 ms RMS |
+| --- | ---: | ---: |
+| 80 ms control | −29.33 dBFS | −36.90 dBFS |
+| Transition to the softer ending | −29.37 dBFS | −40.42 dBFS |
+| 120 ms with +1.985 dB gain | −29.33 dBFS | −38.44 dBFS |
+
+The transition preserves the first 240 ms of the 80 ms control and the
+last 40 ms of the 120 ms version. Over the intervening 960 samples, mix
+the aligned raw and 120 ms samples with weight `t²(3−2t)` on the latter,
+where `t = i / 959`. The gain-only alternative scales the 120 ms word by
+the square root of the ratio of control energy to its own energy. No
+samples clipped. Matching RMS within 0.04 dB does not guarantee matched
+perceived loudness. No listener verdict yet; no SDK or default change.
 
 ## Limits and handoff
 

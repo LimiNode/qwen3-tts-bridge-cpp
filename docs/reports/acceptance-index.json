@@ -111,6 +111,14 @@
       "receipt": "docs/reports/native-ru-stress-b048-tail-offline-20261230-002.json",
       "model_family": "RU-stress",
       "backend": "native",
+      "human_listening": "partial_pass",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-tail-offline-20261230-003",
+      "receipt": "docs/reports/native-ru-stress-b048-tail-offline-20261230-003.json",
+      "model_family": "RU-stress",
+      "backend": "native",
       "human_listening": "not_run",
       "release_status": "blocked"
     }

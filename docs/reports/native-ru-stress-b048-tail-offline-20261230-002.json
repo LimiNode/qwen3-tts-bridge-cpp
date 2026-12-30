@@ -47,18 +47,18 @@
     "restart": "not_run"
   },
   "human_listening": {
-    "status": "not_run",
-    "observer": "none",
+    "status": "partial_pass",
+    "observer": "user",
     "recorded_at": "2026-12-30",
-    "scope": "Second blind comparison of the first word in 03-composition/04. Three full utterances and three exact repetition aids share the same numbering.",
+    "scope": "Series 2. Relative assessment of the ending and apparent level of Да in 03-composition/04. Three numbered variants with a shared key for full and repeat views; playback mode not specified.",
     "criteria": {
       "intelligibility": "not_assessed",
       "voice_or_instruction": "not_assessed",
-      "artifacts": "not_assessed",
-      "final_tail": "not_assessed",
+      "artifacts": "partial",
+      "final_tail": "partial",
       "sequential_contamination": "not_assessed"
     },
-    "notes": "Not rated. Neither the prior A/B/C response nor the original report transfers. Repetitions are not independent samples."
+    "notes": "1 (120 ms) sounded softer but seemed to lower the whole word; the listener wondered if its brevity contributed. 2 (unprocessed) sounded worst. 3 (80 ms) sounded undamped and clearly better than 2, but the listener wanted the softness of 1. No outright winner between 1 and 3. No new judgment on the rest of the utterance."
   },
   "case_result": {
     "status": "not_assessed",
@@ -66,7 +66,7 @@
   },
   "listening_result": {
     "status": "not_assessed",
-    "reason": "No preference or audibility report on the blind fade comparison."
+    "reason": "Relative preference only. The 80 ms fade preserved perceived word level and the 120 ms fade was softer, but neither was confirmed to meet both goals. No absolute quality or generalization verdict."
   },
   "release_disposition": {
     "status": "blocked",
@@ -76,7 +76,8 @@
   "related_reports": [
     "docs/reports/native-ru-stress-b048-tail-offline-20261230.json",
     "docs/reports/native-ru-stress-b048-composition-cmp50hx-20261230.json",
-    "docs/cmp50hx-research/native-b048-accents.md"
+    "docs/cmp50hx-research/native-b048-accents.md",
+    "docs/reports/native-ru-stress-b048-tail-offline-20261230-003.json"
   ],
-  "notes": "Offline sensitivity check only. No added speech or normalization. Relative to the unprocessed 320 ms first word, 80 and 120 ms fades reduced whole-word RMS by 1.43 and 3.41 dB. The last 20 ms were attenuated by 13.34 and 16.87 dB. Judge naturalness separately from loudness."
+  "notes": "A single 320 ms word. Measured whole-word RMS was 1.43 dB below raw at 80 ms and 3.41 dB below raw at 120 ms. The length explanation is a hypothesis, not a causal finding. Repeats are not independent observations."
 }
