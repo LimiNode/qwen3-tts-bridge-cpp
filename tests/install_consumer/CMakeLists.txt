@@ -45,3 +45,8 @@ endforeach()
 
 enable_testing()
 add_test(NAME installed_consumer COMMAND qwen_tts_bridge_install_consumer)
+
+# The preview target must also work as the only link dependency.
+add_executable(composition_compat_consumer main.cpp)
+target_link_libraries(composition_compat_consumer PRIVATE QwenTTSBridge::qwen_tts_bridge_composition)
+add_test(NAME composition_compat_consumer COMMAND composition_compat_consumer)

@@ -239,10 +239,22 @@ public:
             case ControlMessageType::Synthesize: {
                 const auto& request = std::get<SynthesizeMessage>(decoded.message);
                 requests_.push_back(request);
-                if (request.text == "Hold" || request.text == "Hold timeout") {
+                if (request.text == "Hold" || request.text == "Hold." || request.text == "Hold timeout") {
                     reply(id, StartedMessage{request.output});
                     send_frame(FrameType::AudioPcm, id, {std::byte{0x42}, std::byte{0}});
                     held_ = id;
+                } else if (request.text == "Empty") {
+                    reply(id, StartedMessage{request.output});
+                    reply(id, CompletedMessage{});
+                } else if (request.text == "Blocks") {
+                    reply(id, StartedMessage{request.output});
+                    for (const auto frames : {1, 479, 480, 481, 1920, 4097, 24000}) {
+                        Bytes pcm(2 * frames);
+                        for (std::size_t i = 0; i < pcm.size(); ++i)
+                            pcm[i] = static_cast<std::byte>((i + frames) % 251);
+                        send_frame(FrameType::AudioPcm, id, pcm);
+                    }
+                    reply(id, CompletedMessage{});
                 } else if (request.text == "Fail") {
                     const auto error = encode_error_message({"worker_error", "injected", "fixture failed"});
                     CHECK(error);
@@ -278,6 +290,23 @@ public:
     std::vector<SynthesizeMessage> requests() {
         std::lock_guard<std::mutex> lock(send_mutex_);
         return requests_;
+    }
+
+    // The test caller controls when a held worker can send further data.
+    void release_with_tail(bool overflow) {
+        std::lock_guard<std::mutex> lock(send_mutex_);
+        CHECK(held_ != 0);
+        send_frame(FrameType::AudioPcm, held_, {std::byte{1}, {}, std::byte{2}, {},
+                                               std::byte{3}, {}, std::byte{4}, {}});
+        if (overflow) send_frame(FrameType::AudioPcm, held_, {std::byte{5}, {}});
+        else reply(held_, CompletedMessage{});
+    }
+    void fail_held() {
+        std::lock_guard<std::mutex> lock(send_mutex_);
+        CHECK(held_ != 0);
+        const auto error = encode_error_message({"worker_error", "late_error", "after PCM"});
+        CHECK(error);
+        send_frame(FrameType::ErrorJson, held_, error.payload);
     }
 
 private:
@@ -343,8 +372,17 @@ void test_client_route() {
     const auto rejected = render_with_client(
         {Silence{1}, Speech{"Reject", "base"}}, client, defaults, forbidden, deadline());
     CHECK(rejected.status == RenderStatus::Rejected && rejected.frames == 0 && !rejected.error.code.empty());
-    CHECK(render_with_client({Speech{std::string(1500, 'x'), "base"}}, client, defaults,
-          forbidden, deadline()).status == RenderStatus::Rejected); // zero ID, no error callback
+    CHECK(render_with_client({Silence{1}, Speech{std::string(1500, 'x'), "base"}}, client, defaults,
+          forbidden, deadline()).error.code == "request_too_large");
+    TtsRequest invalid;
+    invalid.sampling.top_p = 1.1;
+    const Plan leading_silence{Silence{1}, Speech{"OK", "base"}};
+    CHECK(stream_with_client(leading_silence, client, invalid, forbidden, deadline()).error.code ==
+          "invalid_synthesis_request");
+    invalid = {};
+    invalid.reference_text = "unpaired";
+    CHECK(stream_with_client(leading_silence, client, invalid, forbidden, deadline()).error.code ==
+          "invalid_composition_voice");
     CHECK(render_with_client({Speech{"Fail", "base"}}, client, defaults, forbidden, deadline()).error.code == "injected");
     CHECK(render_with_client({Silence{1}}, client, defaults, forbidden,
           std::chrono::steady_clock::now()).status == RenderStatus::TimedOut);
@@ -395,6 +433,192 @@ void test_client_route() {
     CHECK(observed->requests().size() == request_count + 1 && client.is_running());
     client.stop();
 }
+
+void test_streaming_delivery() {
+    Fixtures files;
+    QwenTtsClient client;
+    auto transport = std::make_unique<FixtureTransport>();
+    auto* observed = transport.get();
+    unsigned prepared = 0;
+    QwenTtsClientOptions options;
+    options.text_preprocessor = [&](const TtsRequest& request) {
+        ++prepared;
+        if (request.text == "Reject") throw std::invalid_argument("fixture reject");
+        return request.text;
+    };
+    CHECK(client.start(std::move(transport), options));
+    ComposerOptions tags;
+    tags.voice_tags["happy"] = "warm";
+    tags.sound_tags["sound"].files = {files.a, files.b};
+    const SpeechComposer composer(tags, {"base", "warm"});
+    TtsRequest defaults;
+    defaults.voice_id = "base";
+    const std::string marked = u8"\u0412\u0435\u0301\u0440\u043d\u043e.";
+    const auto plan = composer.compile("[happy]Hold.[pause:400ms][sound:2][reset]" + marked, "base", 42);
+    CHECK(std::get<Speech>(plan.front()).text == "Hold.");
+    const auto owner = std::this_thread::get_id();
+    PcmBytes pcm;
+    const auto run = stream_with_client(plan, client, defaults,
+        [&](Kind kind, std::uint64_t first, const std::byte* data, std::size_t count) {
+            CHECK(std::this_thread::get_id() == owner);
+            CHECK(first == pcm.size() / 2 && count && count <= 960 && count % 2 == 0);
+            if (first == 0) {
+                // Only this sink can release the held terminal. A buffered
+                // implementation times out deterministically.
+                CHECK(kind == Kind::Speech && count == 2 && data[0] == std::byte{0x42});
+                CHECK(observed->requests().size() == 1 && prepared == 2);
+                observed->release_with_tail(false);
+            } else if (first >= 5 && first < 9605) {
+                CHECK(kind == Kind::Silence);
+            } else if (first == 9605) {
+                CHECK(kind == Kind::Clip);
+            } else {
+                CHECK(kind == Kind::Speech);
+            }
+            pcm.insert(pcm.end(), data, data + count);
+            return true;
+        }, deadline(), {}, StreamRenderOptions{4});
+    CHECK(run.status == RenderStatus::Completed && run.frames == 9608 && prepared == 2);
+    const auto requests = observed->requests();
+    CHECK(requests.size() == 2 && requests[0].voice_id == "warm");
+    CHECK(requests[1].voice_id == "base" && requests[1].text == marked);
+    // A four-frame tail wraps across the end of the four-frame ring.
+    const PcmBytes head{std::byte{0x42}, {}, std::byte{1}, {}, std::byte{2}, {},
+                        std::byte{3}, {}, std::byte{4}, {}};
+    CHECK(pcm.size() == 19216 && std::equal(head.begin(), head.end(), pcm.begin()));
+    CHECK(std::all_of(pcm.begin() + 10, pcm.begin() + 19210, [](std::byte b) { return b == std::byte{}; }));
+    CHECK(pcm[19210] == std::byte{2} && pcm[19212] == std::byte{0x42} && pcm[19214] == std::byte{0x43});
+
+    const Sink forbidden = [](auto...){ CHECK(false); return false; };
+    CHECK(stream_with_client({Silence{1}, Speech{"Reject", "base"}}, client, defaults,
+          forbidden, deadline()).status == RenderStatus::Rejected);
+    CHECK(stream_with_client(plan, client, defaults, forbidden, deadline(), {},
+          StreamRenderOptions{0}).status == RenderStatus::InvalidPlan);
+    CHECK(observed->requests().size() == 2);
+    client.stop();
+}
+
+void test_streaming_pcm_matches_buffered() {
+    QwenTtsClient client;
+    CHECK(client.start(std::make_unique<FixtureTransport>()));
+    const Plan plan{Speech{"Blocks", "base"}, Silence{9600}, Speech{"Blocks", "warm"}};
+    PcmBytes expected, actual;
+    const auto collect = [](PcmBytes& pcm) -> Sink {
+        return [&pcm](Kind, std::uint64_t first, const std::byte* data, std::size_t count) {
+            CHECK(first * 2 == pcm.size() && count > 0 && count <= 960 && count % 2 == 0);
+            pcm.insert(pcm.end(), data, data + count);
+            return true;
+        };
+    };
+    const auto buffered = render_with_client(plan, client, {}, collect(expected), deadline());
+    const auto streamed = stream_with_client(plan, client, {}, collect(actual), deadline());
+    CHECK(buffered.status == RenderStatus::Completed && streamed.status == RenderStatus::Completed);
+    CHECK(buffered.frames == 72516 && streamed.frames == buffered.frames && expected == actual);
+    client.stop();
+}
+
+void test_streaming_stops_and_recovers() {
+    QwenTtsClient client;
+    auto transport = std::make_unique<FixtureTransport>();
+    auto* observed = transport.get();
+    CHECK(client.start(std::move(transport), {}));
+    const auto owner = std::this_thread::get_id();
+    const Plan plan{Speech{"Hold", "base"}, Silence{9600}, Speech{"Never!", "warm"}};
+    const auto wait_for_cancel = [&] {
+        const auto limit = deadline();
+        while (observed->held() != observed->cancelled() && std::chrono::steady_clock::now() < limit)
+            std::this_thread::sleep_for(1ms);
+        CHECK(observed->held() && observed->held() == observed->cancelled());
+    };
+
+    // The sink waits for an independent request to complete while the
+    // dispatcher receives more PCM for the first one. The second terminal is the barrier.
+    unsigned calls = 0;
+    std::atomic<bool> completed{false};
+    const auto overflow = stream_with_client(plan, client, {},
+        [&](Kind, std::uint64_t first, const std::byte*, std::size_t size) {
+            CHECK(first == 0 && size == 2 && ++calls == 1);
+            observed->release_with_tail(true);
+            TtsCallbacks cb;
+            cb.on_completed = [&]{ completed = true; };
+            CHECK(client.synthesize_async(std::string("Other"), std::move(cb)) != 0);
+            const auto limit = deadline();
+            while (!completed && std::chrono::steady_clock::now() < limit)
+                std::this_thread::sleep_for(1ms);
+            CHECK(completed);
+            return true;
+        }, deadline(), {}, StreamRenderOptions{4});
+    CHECK(overflow.status == RenderStatus::Failed && overflow.frames == 1);
+    CHECK(overflow.error.code == "composition_queue_full" && overflow.error.request_id == observed->held());
+    wait_for_cancel();
+
+    for (const auto cause : {RenderStatus::Cancelled, RenderStatus::SinkStopped, RenderStatus::Failed}) {
+        calls = 0;
+        const auto result = stream_with_client(plan, client, {},
+            [&](Kind kind, std::uint64_t first, const std::byte*, std::size_t size) {
+                CHECK(std::this_thread::get_id() == owner);
+                CHECK(kind == Kind::Speech && first == 0 && size == 2 && ++calls == 1);
+                if (cause == RenderStatus::Failed) observed->fail_held();
+                return cause != RenderStatus::SinkStopped;
+            }, deadline(), [&] {
+                CHECK(std::this_thread::get_id() == owner);
+                return cause == RenderStatus::Cancelled && calls != 0;
+            });
+        CHECK(result.status == cause && calls == 1);
+        CHECK(result.frames == (cause == RenderStatus::SinkStopped ? 0u : 1u));
+        if (cause == RenderStatus::Failed) CHECK(result.error.code == "late_error");
+        else wait_for_cancel();
+    }
+
+    // Already accepted audio must count even when the worker never completes.
+    calls = 0;
+    const auto timeout = stream_with_client(plan, client, {},
+        [&](Kind, std::uint64_t, const std::byte*, std::size_t) { ++calls; return true; },
+        std::chrono::steady_clock::now() + 500ms);
+    CHECK(timeout.status == RenderStatus::TimedOut && timeout.frames == 1 && calls == 1);
+    wait_for_cancel();
+
+    bool threw = false;
+    try {
+        (void)stream_with_client(plan, client, {},
+            [](auto...) -> bool { throw std::runtime_error("sink exception"); }, deadline());
+    } catch (const std::runtime_error& ex) {
+        threw = std::string(ex.what()) == "sink exception";
+    }
+    CHECK(threw);
+    wait_for_cancel();
+    CHECK(client.is_running());
+    std::uint64_t accepted = 0;
+    const auto success = stream_with_client({Speech{"OK", "base"}}, client, {},
+        [&](Kind kind, std::uint64_t first, const std::byte*, std::size_t size) {
+            CHECK(kind == Kind::Speech && first == accepted);
+            accepted += size / 2;
+            return true;
+        }, deadline());
+    CHECK(success.status == RenderStatus::Completed && success.frames == 2 && accepted == 2);
+    const Sink accept = [](auto...){ return true; };
+    const auto failed_second = stream_with_client(
+        {Speech{"OK", "base"}, Silence{24}, Speech{"Fail", "base"}, Speech{"Never!", "base"}},
+        client, {}, accept, deadline());
+    CHECK(failed_second.status == RenderStatus::Failed && failed_second.frames == 26);
+    CHECK(failed_second.error.code == "injected");
+    const auto empty = stream_with_client({Speech{"Empty", "base"}}, client, {}, accept, deadline());
+    CHECK(empty.status == RenderStatus::Failed && empty.frames == 0 &&
+          empty.error.code == "empty_composition_audio");
+    const auto clip = std::make_shared<const PcmBytes>(1920, std::byte{1});
+    for (const auto& inserted : Plan{Silence{960}, Clip{"laugh", 1, {}, clip}}) {
+        bool stop = false;
+        const auto interrupted = stream_with_client({inserted, Speech{"Never!", "base"}}, client, {},
+            [&](Kind kind, std::uint64_t, const std::byte*, std::size_t count) {
+                CHECK(kind != Kind::Speech && count == 960 && !stop);
+                stop = true;
+                return true;
+            }, deadline(), [&] { return stop; });
+        CHECK(interrupted.status == RenderStatus::Cancelled && interrupted.frames == 480);
+    }
+    for (const auto& r : observed->requests()) CHECK(r.text != "Never!");
+    client.stop();
+}
 } // namespace
 
 int main() {
@@ -402,4 +626,7 @@ int main() {
     test_plan_and_catalog();
     test_generic_renderer_stops_on_failures();
     test_client_route();
+    test_streaming_delivery();
+    test_streaming_pcm_matches_buffered();
+    test_streaming_stops_and_recovers();
 }

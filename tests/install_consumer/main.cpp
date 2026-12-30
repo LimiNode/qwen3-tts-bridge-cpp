@@ -25,6 +25,21 @@ int main() {
         std::get<sc::Silence>(plan[0]).frames != 9600) {
         return 2;
     }
+    // Also link and run the installed incremental renderer without a model.
+    qwen_tts_bridge::QwenTtsClient idle;
+    std::uint64_t cursor = 0;
+    const auto rendered = sc::stream_with_client(plan, idle, {},
+        [&](sc::Kind kind, std::uint64_t first, const std::byte* data, std::size_t count) {
+            if (kind != sc::Kind::Silence || first != cursor || !count || count % 2) return false;
+            for (std::size_t i = 0; i < count; ++i) {
+                if (data[i] != std::byte{}) return false;
+            }
+            cursor += count / 2;
+            return true;
+        }, std::chrono::steady_clock::now() + std::chrono::seconds(5));
+    if (rendered.status != sc::RenderStatus::Completed || rendered.frames != 9600 || cursor != 9600) {
+        return 4;
+    }
     options.enabled = false;
     options.sound_tags["sound"].files = {"unreadable-when-disabled.wav"};
     const sc::SpeechComposer literal(options, {});

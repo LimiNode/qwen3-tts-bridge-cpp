@@ -45,12 +45,18 @@ bool compatible(const AudioFormat& format) {
 // may finish after timeout, so callbacks must not refer to an application sink,
 // a stack-local plan or the caller's cancellation function.
 struct ChildOutput {
-    explicit ChildOutput(std::size_t byte_limit) : limit(byte_limit) {}
+    ChildOutput(std::size_t byte_limit, std::size_t queue_bytes)
+        : pcm(std::min(byte_limit, queue_bytes)), limit(byte_limit), streaming(queue_bytes != 0) {}
     std::mutex mutex;
     std::condition_variable changed;
     PcmBytes pcm;
     const std::size_t limit;
+    const bool streaming;
+    // The sample clock never wraps, even when the streaming storage does.
+    std::size_t received = 0;
+    std::size_t consumed = 0;
     bool invalid = false;
+    bool overflow = false;
     bool terminal = false;
     RenderStatus status = RenderStatus::Failed;
     TtsError error;
@@ -72,20 +78,44 @@ struct ChildOutput {
     void append(const PcmChunk& chunk) {
         {
             std::lock_guard<std::mutex> lock(mutex);
-            if (terminal || invalid) return;
+            if (terminal || invalid || overflow) return;
             const auto size = chunk.bytes.size();
             invalid = !compatible(chunk.format) || !size || size % kBytesPerFrame ||
-                chunk.first_sample != pcm.size() / kBytesPerFrame ||
-                chunk.sample_count != size / kBytesPerFrame || size > limit - pcm.size();
-            if (!invalid) {
+                chunk.first_sample != received / kBytesPerFrame ||
+                chunk.sample_count != size / kBytesPerFrame || size > limit - received;
+            if (!invalid && streaming) {
+                // Never wait for queue space on the client dispatcher. Admit a
+                // whole worker chunk or fail the step with an explicit error.
+                overflow = size > pcm.size() - (received - consumed);
+                if (!overflow) {
+                    const auto tail = received % pcm.size();
+                    const auto first = std::min(size, pcm.size() - tail);
+                    std::copy_n(chunk.bytes.data(), first, pcm.data() + tail);
+                    std::copy_n(chunk.bytes.data() + first, size - first, pcm.data());
+                    received += size;
+                }
+            } else if (!invalid) {
                 try {
                     pcm.insert(pcm.end(), chunk.bytes.begin(), chunk.bytes.end());
+                    received += size;
                 } catch (...) {
                     invalid = true;
                 }
             }
         }
         changed.notify_one();
+    }
+
+    // Called with mutex held, only for non-empty streaming queues. Copy the
+    // borrowed span before releasing the lock so its slots can be reused.
+    std::size_t read(std::byte* out, std::size_t capacity) {
+        const auto count = std::min(capacity, received - consumed);
+        const auto head = consumed % pcm.size();
+        const auto first = std::min(count, pcm.size() - head);
+        std::copy_n(pcm.data() + head, first, out);
+        std::copy_n(pcm.data(), count - first, out + first);
+        consumed += count;
+        return count;
     }
 };
 
@@ -157,10 +187,11 @@ bool render(const Plan& plan, const Provider& speak, const Sink& sink,
     return !stopped();
 }
 
-RenderResult render_with_client(
+namespace {
+RenderResult run_client_plan(
     const Plan& plan, QwenTtsClient& client, const TtsRequest& defaults, const Sink& sink,
     std::chrono::steady_clock::time_point deadline,
-    const std::function<bool()>& cancelled) {
+    const std::function<bool()>& cancelled, std::size_t queue_bytes) {
     using Clock = std::chrono::steady_clock;
     if (!valid_plan(plan) || !sink || defaults.id != 0 || !compatible(defaults.output)) {
         return {RenderStatus::InvalidPlan, 0, {}};
@@ -185,24 +216,29 @@ RenderResult render_with_client(
             request.voice_id = speech->voice_id;
             if (!request.voice_id.empty() &&
                 (!request.speaker.empty() || !request.reference_audio_path.empty() ||
+                 !request.reference_text.empty() || request.x_vector_only ||
                  std::find(voices.begin(), voices.end(), request.voice_id) == voices.end())) {
-                return {RenderStatus::InvalidPlan, 0, {}};
+                return {RenderStatus::InvalidPlan, 0, {0, "request_error", "invalid_composition_voice",
+                        "voice is unavailable or conflicts with speaker/reference fields"}};
             }
             PreparedTtsRequest prepared;
-            if (!client.prepare_text(request, prepared.text, result.error)) {
+            if (!client.prepare_request(std::move(request), prepared, result.error)) {
                 result.status = RenderStatus::Rejected;
                 return result;
             }
-            prepared.request = std::move(request);
             requests.push_back(std::move(prepared));
         }
+    }
+    if (!requests.empty() && !client.is_running()) {
+        return {RenderStatus::Rejected, 0, {0, "client_error", "client_not_running",
+                "speech steps require a running client"}};
     }
 
     auto next = requests.begin();
     const bool completed = render(plan,
         [&](const Speech&, const Emit& emit) {
             const auto child = std::make_shared<ChildOutput>(
-                static_cast<std::size_t>(kMaxOutputFrames - result.frames) * kBytesPerFrame);
+                static_cast<std::size_t>(kMaxOutputFrames - result.frames) * kBytesPerFrame, queue_bytes);
             TtsCallbacks callbacks;
             callbacks.on_audio = [child](const PcmChunk& chunk) { child->append(chunk); };
             callbacks.on_completed = [child] { child->finish(RenderStatus::Completed); };
@@ -216,18 +252,44 @@ RenderResult render_with_client(
                 return false;
             }
 
+            std::array<std::byte, kChunkFrames * kBytesPerFrame> block;
             for (;;) {
                 if (interrupted()) return false;
                 std::unique_lock<std::mutex> lock(child->mutex);
-                if (child->invalid) {
+                if (child->overflow) {
                     result.status = RenderStatus::Failed;
+                    result.error = {admission.id, "client_error", "composition_queue_full",
+                                    "PCM chunk exceeds available composition queue space"};
                     return false;
                 }
+                if (child->invalid) {
+                    result.status = RenderStatus::Failed;
+                    result.error = {admission.id, "client_error", "invalid_composition_audio",
+                                    "invalid child PCM format, timeline or output size"};
+                    return false;
+                }
+                // Drain successful completion. Cancel/error abandon undelivered
+                // bytes. Never invoke emit, the sink or user predicates under lock.
+                if (child->streaming && child->received != child->consumed &&
+                    (!child->terminal || child->status == RenderStatus::Completed)) {
+                    const auto count = child->read(block.data(), block.size());
+                    lock.unlock();
+                    if (!emit(block.data(), count)) return false;
+                    continue;
+                }
                 if (child->terminal) {
+                    if (child->status == RenderStatus::Completed && child->received == 0) {
+                        result.status = RenderStatus::Failed;
+                        result.error = {admission.id, "worker_error", "empty_composition_audio",
+                                        "speech step completed without PCM"};
+                        admission.id = 0;
+                        return false;
+                    }
                     admission.id = 0;
                     result.status = child->status;
                     result.error = std::move(child->error);
                     lock.unlock();
+                    if (child->streaming) return result.status == RenderStatus::Completed;
                     return result.status == RenderStatus::Completed &&
                         emit(child->pcm.data(), child->pcm.size());
                 }
@@ -244,6 +306,26 @@ RenderResult render_with_client(
         }, interrupted);
     if (!completed && result.status == RenderStatus::Completed) result.status = RenderStatus::Failed;
     return result;
+}
+
+} // namespace
+
+RenderResult render_with_client(
+    const Plan& plan, QwenTtsClient& client, const TtsRequest& defaults, const Sink& sink,
+    std::chrono::steady_clock::time_point deadline,
+    const std::function<bool()>& cancelled) {
+    return run_client_plan(plan, client, defaults, sink, deadline, cancelled, 0);
+}
+
+RenderResult stream_with_client(
+    const Plan& plan, QwenTtsClient& client, const TtsRequest& defaults, const Sink& sink,
+    std::chrono::steady_clock::time_point deadline,
+    const std::function<bool()>& cancelled, StreamRenderOptions options) {
+    if (!options.max_queued_frames || options.max_queued_frames > kMaxOutputFrames) {
+        return {RenderStatus::InvalidPlan, 0, {}};
+    }
+    const auto queue_bytes = static_cast<std::size_t>(options.max_queued_frames) * kBytesPerFrame;
+    return run_client_plan(plan, client, defaults, sink, deadline, cancelled, queue_bytes);
 }
 
 } // namespace qwen_tts_bridge::composition

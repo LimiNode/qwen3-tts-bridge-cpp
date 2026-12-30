@@ -23,10 +23,11 @@ closing brackets. It does not validate the request or predict plan size.
 An unknown tag in the enabled planner remains an error. Use literal mode
 for verbatim content or double brackets for an escaped expression.
 
-## Sequential rendering example
+## Streaming a plan on an application thread
 
-This example uses an application-owned thread. The adapter buffers each
-speech span. It does not provide low-latency streaming for tagged text.
+This example delivers speech incrementally. The caller waits for the plan
+to finish, so run this on a separate application thread. Keep callbacks,
+audio device threads and the UI free to handle other work.
 
 ```cpp
 #include <qwen_tts_bridge/composition.hpp>
@@ -51,7 +52,7 @@ sc::RenderResult speak(
     base.voice_id = "registered_default_voice";
     const auto plan = composer.compile(
         "[warm]Hello.[pause:400ms][chime][reset]Welcome.", base.voice_id, 42);
-    return sc::render_with_client(
+    return sc::stream_with_client(
         plan, client, base, pcm_sink,
         std::chrono::steady_clock::now() + std::chrono::seconds(30));
 }
@@ -94,13 +95,29 @@ DSP, cross-fade, latency hiding, or effect on the worker RNG is provided.
 
 ## Lifecycle and output
 
-`render_with_client` is a blocking convenience wrapper for an
-application-owned thread, not a client callback. It prepares each speech
-step once before starting synthesis and gives each admitted child its own
-client-assigned request ID. It buffers one child's PCM (up to the remaining
-sample budget) before sending it to the sink. It does not hold a lock while
-invoking the caller's sink or cancellation function. Metadata is not an
-audio-completeness or natural-EOS guarantee.
+Both wrappers block the calling thread until the plan stops or finishes.
+They prepare all speech steps once before synthesis, submit one child at
+a time and give each admitted child a client-assigned request ID. The
+calling thread runs the sink and cancellation predicate without holding
+the queue lock. Never call either wrapper from a client callback.
+
+- `stream_with_client` starts delivery on the first available bytes. A
+  successful child drains before the next step. Failure or cancellation
+  abandons unread data. Previously accepted frames remain audible if the
+  application has submitted them for playback.
+- `render_with_client` buffers one child's PCM up to the remaining sample
+  budget and sends the span to the sink only after that child succeeds.
+
+The final argument of `stream_with_client` is `StreamRenderOptions`.
+The default capacity is 240,000 unread mono frames (480,000 bytes), plus
+one consumer block of up to 480 frames. There is no prefill requirement.
+Choose a value from 1 through 14,400,000 frames. Storage is allocated for
+each speech step and capped at the remaining output budget. Size it for
+the largest expected worker chunk and the maximum backlog of the sink.
+The dispatcher never waits for space. If the next whole chunk cannot fit,
+the render fails with `error.code == "composition_queue_full"` and requests
+cancellation of the current child. Do not retry an audible prefix blindly.
+This limit is independent of the client transport and audio device queues.
 
 The sink receives speech, pause, and clip PCM in order, together with a
 single zero-based sample clock. Buffers are borrowed for the duration of a
@@ -117,7 +134,7 @@ disposal of failed partial output itself.
 
 The independent `render` seam lets an app provide a synchronous
 speech source without `QwenTtsClient`. The source must not retain
-the emit function. Applications wanting real-time streaming, one async
+the emit function. Applications wanting one async
 composition request ID, atomic WAV publication, a playback device, or
 animation integration need further integration and validation. The tests
 exercise only CPU behavior with a scripted QTB peer and generated WAV fixtures:

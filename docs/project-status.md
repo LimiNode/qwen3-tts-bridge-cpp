@@ -150,8 +150,9 @@ three changed text surfaces remains outside this dependency-only checkout.
 
 The standard C++ target includes [speech composition](experimental-speech-composition.md).
 The planner supports runtime tag policy. Direct client requests stay literal.
-The sequential renderer buffers a speech span. Real-model tagged playback
-and low-latency delivery still need separate evidence.
+The SDK offers both per-span buffering and an incremental bounded PCM queue.
+Real-model latency, audible joins and integration into a single asynchronous
+application request still need separate evidence.
 
 The bridge also has a verified optional speech-animation adapter. It forwards
 playback PCM first, maps the canonical sample clock to animation-neutral timing,

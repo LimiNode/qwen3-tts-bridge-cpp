@@ -116,4 +116,25 @@ RenderResult render_with_client(
     std::chrono::steady_clock::time_point deadline,
     const std::function<bool()>& cancelled = {});
 
+/// Maximum unread mono frames for one streaming speech step.
+/// Valid range: 1 to 14,400,000 frames. A worker chunk must fit in full.
+struct StreamRenderOptions {
+    std::uint32_t max_queued_frames = 240000; ///< 10 seconds at 24 kHz. No prefill.
+};
+
+/// Stream PCM from an already-started client through a bounded per-step queue.
+///
+/// As with render_with_client(), run on an application-owned thread. This call
+/// blocks until the plan finishes or stops. The sink runs on the calling thread
+/// and may receive audio before a worker terminal event. On failure, frames
+/// counts the accepted prefix, which cannot be retracted. A slow sink can cause
+/// Failed with error.code == "composition_queue_full". Cancellation and the
+/// deadline are cooperative. The sink must return to observe either one.
+/// Keep the plan and its PCM immutable and serialize client lifecycle operations.
+[[nodiscard]]
+RenderResult stream_with_client(
+    const Plan& plan, QwenTtsClient& client, const TtsRequest& defaults, const Sink& sink,
+    std::chrono::steady_clock::time_point deadline,
+    const std::function<bool()>& cancelled = {}, StreamRenderOptions options = {});
+
 } // namespace qwen_tts_bridge::composition
