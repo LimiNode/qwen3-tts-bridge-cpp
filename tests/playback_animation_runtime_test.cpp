@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -167,6 +168,31 @@ void test_stale_audio_is_rejected_after_epoch_change() {
     CHECK(diagnostics.empty());
 }
 
+void test_late_callbacks_do_not_keep_the_runtime_alive() {
+    std::weak_ptr<int> lifetime;
+    std::size_t diagnostics = 0;
+    std::size_t forwarded = 0;
+    TtsCallbacks retained;
+    {
+        const auto owner = std::make_shared<int>(0);
+        lifetime = owner;
+        PlaybackAnimationRuntime runtime(
+            [owner] { return PlaybackCursorSnapshot{}; },
+            {},
+            [&](const auto&) { ++diagnostics; });
+        runtime.begin(1, 42, 24000);
+        TtsCallbacks downstream;
+        downstream.on_audio = [&](const PcmChunk&) { ++forwarded; };
+        retained = runtime.make_callbacks(downstream);
+    }
+    CHECK(lifetime.expired());
+    auto invalid = pcm_chunk(42, 0);
+    invalid.format.channels = 2;
+    retained.on_audio(invalid);
+    CHECK(forwarded == 1);
+    CHECK(diagnostics == 0);
+}
+
 void test_unavailable_and_stale_snapshots_are_neutral() {
     PlaybackCursorSnapshot snapshot;
     snapshot.playback_epoch = 8;
@@ -199,6 +225,7 @@ int main() {
     test_degradation_is_reported_without_rewriting_playback();
     test_bounded_cue_overflow_degrades_to_neutral_once();
     test_stale_audio_is_rejected_after_epoch_change();
+    test_late_callbacks_do_not_keep_the_runtime_alive();
     test_unavailable_and_stale_snapshots_are_neutral();
     return EXIT_SUCCESS;
 }
