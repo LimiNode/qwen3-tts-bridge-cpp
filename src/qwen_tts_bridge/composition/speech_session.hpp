@@ -5,6 +5,7 @@
 
 #include <chrono>
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <string>
 
@@ -17,6 +18,10 @@ struct SpeechOptions {
     StreamRenderOptions stream;
     /// Absolute deadline for composite plans, including time queued.
     std::chrono::steady_clock::time_point deadline = std::chrono::steady_clock::time_point::max();
+    /// Optional per-block marker for Silence and Clip, never speech. Runs on
+    /// the session thread before on_audio. Copy the borrowed parent range if
+    /// needed; it does not imply playback. Cancelling here suppresses the block.
+    std::function<void(Kind, const SpeechTimingChunk&)> on_local_audio;
 };
 
 /// \brief Routes ordinary speech directly and runs compound plans in submission order.

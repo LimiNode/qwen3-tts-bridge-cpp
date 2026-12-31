@@ -56,6 +56,14 @@ const auto id = speech.synthesize_async("First.[pause]Second.", callbacks);
   `on_completion_metadata` is for the direct route. A child can report
   `natural_eos` and still omit a word. Each speech span inherits the request
   seed; `effect_seed` only selects a local clip.
+- Optional `SpeechOptions::on_local_audio` runs on the session thread just
+  before each local PCM block, never for speech. It identifies
+  `Kind::Silence` or `Kind::Clip` and borrows a `SpeechTimingChunk` with
+  the parent ID, first sample, count and rate. A long insertion has multiple
+  blocks. Copy ranges before returning; do not wait for playback. Cancelling
+  from this callback suppresses the current block and the remaining plan.
+  An exception fails the plan with `composition_exception`. Discard pending
+  ranges when abandoning output. See [animation and pause boundaries](speech-animation-integration.md#pauses-in-composed-speech).
 - Use `speech.set_tags(tags)` to change settings for future submissions. It
   may read files; keep it off latency-sensitive threads. Each request starts
   with its own base voice. Finish submissions before calling `speech.stop()`

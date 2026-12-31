@@ -1387,7 +1387,7 @@ if(QWEN_TTS_BRIDGE_BUILD_TESTS)
             )
             set_tests_properties(tagged_synthesis_mock PROPERTIES
                 ENVIRONMENT "PYTHONPATH=${QWEN_TTS_BRIDGE_TEST_WORKER_DIR}"
-                PASS_REGULAR_EXPRESSION "frames=24000 speech_frames=14400"
+                PASS_REGULAR_EXPRESSION "frames=24000 speech_frames=14400 pause_frames=9600 clip_frames=0"
                 TIMEOUT 30)
 
             add_test(

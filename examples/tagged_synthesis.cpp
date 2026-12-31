@@ -91,8 +91,8 @@ int run(const std::vector<std::string>& args) {
     // Declare callback state before the client so it outlives both dispatchers.
     std::promise<bool> done;
     auto terminal = done.get_future();
-    std::uint64_t total = 0, speech_frames = 0;
-    bool in_speech = false;
+    std::uint64_t total = 0, speech_frames = 0, pause_frames = 0, clip_frames = 0;
+    bool local_block = false;
     Clock::time_point submitted;
     const auto elapsed = [&] {
         return std::chrono::duration_cast<std::chrono::microseconds>(Clock::now() - submitted).count();
@@ -103,16 +103,17 @@ int run(const std::vector<std::string>& args) {
     if (!client.start(transport, config)) throw std::runtime_error("worker did not become ready");
     sc::SpeechSession speech(client, tags);
     TtsCallbacks callbacks;
-    callbacks.on_text_prepared = [&](const PreparedText&) { in_speech = true; };
-    options.stream.on_step = [&](const sc::SpeechStepEvent& step) {
-        if (step.completion) in_speech = false;
+    options.on_local_audio = [&](sc::Kind kind, const SpeechTimingChunk& range) {
+        local_block = true;
+        if (kind == sc::Kind::Silence) pause_frames += range.sample_count;
+        else clip_frames += range.sample_count;
     };
     callbacks.on_audio = [&](const PcmChunk& chunk) {
         // Enqueue to an application sink here. Never wait for playback.
         const auto now = elapsed();
         if (!total) first_pcm = now;
         total += chunk.sample_count;
-        if (!in_speech) return;
+        if (std::exchange(local_block, false)) return;
         if (!speech_frames) first_speech = now;
         speech_frames += chunk.sample_count;
         if (first_80ms < 0 && speech_frames >= 1920) first_80ms = now;
@@ -138,6 +139,7 @@ int run(const std::vector<std::string>& args) {
     client.stop();
     if (!success) return 1;
     std::cout << "id=" << id << " frames=" << total << " speech_frames=" << speech_frames
+              << " pause_frames=" << pause_frames << " clip_frames=" << clip_frames
               << " first_pcm_us=" << first_pcm << " first_speech_pcm_us=" << first_speech
               << " first_80ms_speech_us=" << first_80ms << " completed_us=" << finished;
     if (report_effect_seed) std::cout << " effect_seed=" << options.effect_seed;

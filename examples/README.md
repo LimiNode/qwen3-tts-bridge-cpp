@@ -34,6 +34,8 @@ repeated `--worker-arg` switches.
    Use `--language russian --explicit-stress` only with a compatible profile
    and a frontend-enabled build. The timer starts before submission. The
    speech-only counts exclude local inserts, not silence produced by the model.
+   `pause_frames` and `clip_frames` count explicit pauses and registered WAVs
+   separately on the same timeline; they are not inferred from volume.
    An unavailable timing is printed as `-1` (for example, no speech).
 
 The Windows `qwen_tts_play` example is the interactive player and accepts the
