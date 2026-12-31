@@ -891,6 +891,12 @@ if(QWEN_TTS_BRIDGE_BUILD_TESTS)
     endif()
 
     if(QWEN_TTS_BRIDGE_BUILD_QWENTTS_WORKER)
+        add_test(NAME native_worker_help_test
+            COMMAND ${CMAKE_COMMAND}
+                "-DWORKER=$<TARGET_FILE:qwen_tts_native_worker>"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/native/worker_help.cmake"
+        )
+
         # Fault injection belongs to a separate test executable.  The
         # distributable qwen_tts_native_worker remains production-only even
         # when a Release build also enables the repository test suite.

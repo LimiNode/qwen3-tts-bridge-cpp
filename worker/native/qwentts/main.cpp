@@ -158,6 +158,8 @@ NativeEngineOptions parse_arguments(int argc, wchar_t** argv) {
                 "  [--eos-guard]\n"
                 "  [--warmup-synthesis] [--warmup-text TEXT] [--warmup-language LANG]\n"
                 "  [--warmup-voice-id ID]");
+            // Help exits before the server's normal diagnostics drain.
+            flush_diagnostics(std::chrono::milliseconds(250));
             std::exit(EXIT_SUCCESS);
         }
         else {
