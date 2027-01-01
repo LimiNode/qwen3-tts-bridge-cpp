@@ -42,6 +42,10 @@ backend, GPU, or package to supported status. CMP 50HX receipts remain scoped
 historical/current evidence for their exact candidates; RTX 4090 remains
 unassessed until an independent run is recorded.
 
+The [quickstart audit](reports/r1-quickstart-qualification-20261227.md)
+records Windows installed-SDK, mock synthesis, and launcher-routing checks.
+It does not accept a sealed package or qualify a real model.
+
 ### Current model acceptance records
 
 The tracked [acceptance index](reports/acceptance-index.json) is the source of

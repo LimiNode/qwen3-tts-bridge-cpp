@@ -67,8 +67,10 @@ Its `runtime_dir` is `runtime/qwentts`, its `model_root` is `models`, and the
 profile model paths are relative to that model root, so it remains valid after
 relocation. It intentionally contains no CMP-specific runtime name or checkout
 path.
-The example selects the experimental `ru-stress` profile as the intended R1
-default; this remains conditional on the dual-GPU and human-listening gates.
+The shipped example selects experimental `ru-stress` when no profile is
+specified. A template default is not an accepted release default. The
+[R1 backend decision](architecture/adr-r1-backend-selection.md) prioritizes
+Base for evaluation and requires independent quality and hardware receipts.
 It pins the converted native Q8_0 talker and shared codec SHA-256 values from
 the recorded model provenance. Both are checked before launch, including when
 `-NoDownload` is supplied. Models are external; URLs are intentionally absent.
@@ -97,6 +99,14 @@ the profile-relative paths in `config/native-package.example.json`, or supply
 `-ModelRoot` with an external model root of the same layout. The RU-stress pair
 is the **converted split GGUF** pair, not the upstream ONNX codec. Hash failure
 is an error, not permission to silently substitute another model.
+
+Obtain the hash-pinned pair from the package owner. To prepare external weights
+from source, follow the pinned [qwentts.cpp converter instructions](https://github.com/LimiNode/qwentts.cpp/blob/130cb99af9ae12d554962fd0920e08fb4268af01/README.md)
+and, for RU-stress, the [LoRA conversion procedure](russian-stress-model-compatibility.md).
+Check both output hashes against the selected profile before running the
+unchanged package config. A conversion that produces different hashes needs
+its own model profile and receipt; never change the template hashes to hide a
+mismatch.
 
 Provision a compatible native voice registry and its managed reference files
 separately (no user recordings are shipped). For example, put a PCM16 mono
@@ -177,5 +187,5 @@ restart before making a support claim. Run the same sealed package on CMP 50HX
 and RTX 4090 and retain the package manifest, runtime manifest, dependency
 inventory, checksums and hardware receipts together.
 
-The Python/FasterQwen distribution remains a separate supported backend. The
-native package must never embed the existing Python portable runtime.
+The Python/FasterQwen distribution remains a separate acceptance track. The native
+package must never embed the existing Python portable runtime.
