@@ -209,5 +209,10 @@ the emit function. Atomic WAV publication, a physical playback device and
 animation integration require application handling and validation. CPU
 tests use a scripted QTB peer, a mock worker process and generated WAV fixtures:
 sequential admission, exact PCM timing, cancellation, rejection and reuse.
-Quality, continuity at speech boundaries, and voice identity on real models
-have not been assessed.
+
+The [single-voice CMP study](cmp50hx-research/native-b048-accents.md#single-voice-composition)
+also compared buffered and streamed output on a real model. Three of four
+distinct assembled WAVs were rated normal, yet one of them started with the
+same inaudible word as a failed standalone control. Check individual speech
+spans as well as the final mix. Physical playback, two-voice identity and
+general join quality are not qualified.

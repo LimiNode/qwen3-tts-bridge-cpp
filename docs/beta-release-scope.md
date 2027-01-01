@@ -48,8 +48,9 @@ quality, and listening gates pass:
 * the documented CMP 50HX acceptance profile, with exact model/runtime/voice
   manifests supplied outside the repository.
 
-Native Base Q8_0 is the priority R1 candidate for local inference. Python/Faster
-remains a maintained alternative and reference implementation, especially for
+Native Base Q8_0 is the priority candidate for the Base track. It does not
+replace a Russian profile that must preserve explicit U+0301 contrasts.
+Python/Faster remains an alternative and reference implementation, especially for
 CustomVoice and VoiceDesign until native support is independently accepted.
 Neither backend is promoted to the default by this document: backend selection
 is the outcome of the dual-GPU acceptance and packaging decision record.
@@ -72,9 +73,12 @@ but must not be described as the default production backend:
 * the RU-stress profile with profile-owned model identity and combining U+0301;
 * the build-tree speech-animation adapter;
 
-The RU-stress profile already has a successful CMP listening/PCM receipt, but
-its deployment status remains experimental. Native has strong ABI-6/CMP
-evidence but still has a separate promotion and packaging gate.
+The earlier RU-stress pass applies only to its recorded CMP setup.
+The [β=0.48 Q8_0 study](cmp50hx-research/native-b048-accents.md) found
+correct marked readings but incomplete short replies. Select a Russian
+profile by completeness and speech quality among profiles meeting the
+[stress requirement](architecture/adr-r1-backend-selection.md). Neither
+the native package template nor the Base benchmark selects that profile.
 
 WinMM is a separately classified optional playback module. Its installed target
 and lifecycle/receipt tests are already verified, while device-specific use
