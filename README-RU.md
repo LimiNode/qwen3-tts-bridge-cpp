@@ -225,6 +225,26 @@ Worker и transport скрыты за `QwenTtsClient`. Внутри исполь
 stdin/stdout, request IDs, очередь запросов, dispatcher и отдельные terminal
 events (`completed`, `cancelled`, `error`).
 
+### Теги, паузы и пользовательские звуки
+
+В [стандартном SDK](docs/experimental-speech-composition.md) для обычных и
+составных реплик есть единый [потоковый API](examples/tagged_synthesis.cpp).
+Обычная речь идёт прямо в клиент. Для речи с паузами и зарегистрированными
+WAV используется одна временная шкала и один ID на всю реплику.
+
+```cpp
+#include <qwen_tts_bridge/composition.hpp>
+
+// Клиент уже запущен. Сохраняйте оба объекта до завершения запроса.
+qwen_tts_bridge::composition::SpeechSession speech(client);
+const auto id = speech.synthesize_async(u8"Привет![pause:400ms]Как дела?", callbacks);
+```
+
+Если ID равен нулю, запрос не принят. Теги включены по умолчанию.
+Чтобы произнести `[1]` буквально, напишите `[[1]]`. Разбор можно отключить
+для одной реплики через `SpeechOptions::literal` или для сессии через
+`ComposerOptions::enabled = false`. Прямые вызовы `QwenTtsClient` теги не разбирают.
+
 ## Архитектура и границы
 
 ```text

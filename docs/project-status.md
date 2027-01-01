@@ -152,6 +152,14 @@ three intended effective-text changes and one diagnostic-only change were
 found, with 13 unchanged cases and no regression in the 17-case corpus. Targeted listening for the
 three changed text surfaces remains outside this dependency-only checkout.
 
+The standard C++ target includes [speech composition](experimental-speech-composition.md).
+The [tagged synthesis example](../examples/tagged_synthesis.cpp) uses
+`SpeechSession` for one asynchronous request, cancellation ID and sample
+clock. Plain speech uses the direct client path; compound plans stream via
+a bounded PCM queue. Explicit per-span buffering remains available.
+CPU tests use a scripted QTB peer, a mock process and a mock playback sink.
+Real-model latency, audible joins and physical device behaviour remain unverified.
+
 The bridge also has a verified optional speech-animation adapter. It forwards
 playback PCM first, maps the canonical sample clock to animation-neutral timing,
 and isolates animation queue/analyzer failures from TTS lifecycle. The archived

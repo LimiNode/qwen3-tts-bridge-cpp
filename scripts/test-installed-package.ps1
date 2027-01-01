@@ -25,8 +25,17 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 cmake --build $BuildDirectory --config Release
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+Push-Location -LiteralPath $BuildDirectory
+try {
+    ctest -C Release --output-on-failure --no-tests=error
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+} finally {
+    Pop-Location
+}
+
 $headerRoot = Join-Path $InstallPrefix 'include\qwen_tts_bridge'
 foreach ($privateHeader in @(
+        (Join-Path $headerRoot 'composition\limits.hpp'),
         (Join-Path $headerRoot 'native.hpp'),
         (Join-Path $headerRoot 'native\native_qwen_backend.hpp'),
         (Join-Path $headerRoot 'protocol\control\control_codec_internal.hpp'),

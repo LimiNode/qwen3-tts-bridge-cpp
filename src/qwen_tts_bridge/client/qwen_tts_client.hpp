@@ -127,6 +127,12 @@ public:
         PreparedText& prepared,
         TtsError& error) const;
 
+    /// \brief Prepare text once and preflight a future submission without allocating an ID.
+    /// Checks the wire payload and static size limit, not current queue availability.
+    /// Runs on the caller's thread, like prepare_text(). Submit with the prepared overload.
+    [[nodiscard]] bool prepare_request(
+        TtsRequest request, PreparedTtsRequest& prepared, TtsError& error) const;
+
     /// \brief Enqueues a request whose text was already prepared.
     ///
     /// This overload never invokes `text_preprocessor`; it sends
@@ -145,6 +151,11 @@ public:
     RequestId synthesize_async(
         const std::string& text,
         TtsCallbacks callbacks);
+
+    /// \brief Allocate a local-only ID in this session's monotone sequence.
+    /// Used for a parent utterance, never sent to QTB or reused for a child.
+    /// Returns zero if stopped, unavailable or no ID would remain for a child.
+    [[nodiscard]] RequestId reserve_local_id(RequestId requested_id = 0);
 
     /// \brief Enqueues cancellation for a locally active request.
     /// \param request_id Request to cancel.

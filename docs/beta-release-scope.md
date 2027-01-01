@@ -54,6 +54,16 @@ CustomVoice and VoiceDesign until native support is independently accepted.
 Neither backend is promoted to the default by this document: backend selection
 is the outcome of the dual-GPU acceptance and packaging decision record.
 
+### C++ SDK speech tags
+
+The regular CMake target must provide the planner, asynchronous session and
+streaming PCM renderer with and without the text frontend.
+The application can disable tag parsing at
+runtime. Test both settings on one installed SDK and verify plain streaming
+separately. Check exact silence, registered clips and voices, UTF-8 accents,
+cancellation, reuse and real playback boundaries before publishing support.
+There is no implied change to the Python CLI, audio device or model selection.
+
 ### Experimental availability
 
 The following may remain available behind explicit opt-in switches or profiles,

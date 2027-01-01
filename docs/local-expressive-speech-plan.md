@@ -1,28 +1,25 @@
-# Deferred local speech work plan
+# Local speech composition and expressive controls
 
-Status: planning only, recorded 2026-11-12. This is a backlog and review scope,
-not an accepted runtime ADR, implementation authorization or support claim.
-Current R1 corrective work takes priority. See [the R2 roadmap](r2-roadmap.md).
+The [standard C++ SDK](experimental-speech-composition.md) includes a
+runtime-configurable planner and sequential PCM renderer. Plain low-level
+requests keep streaming. Device playback quality, lifecycle and continuity
+need separate integration tests before release.
 
 ## Sequence
 
-1. Close the concurrent-stop and protected-path corrections and confirmed P1
-   resource/publication defects. Verify integration and freeze a new exact R1
-   candidate with runtime/model fingerprints.
-2. Repeat mandatory supported-scope acceptance on CMP 50HX and RTX 4090. Add
-   separately classified native Base and experimental RU-stress RTX trials;
-   failed optional trials must not silently become mandatory support claims.
-3. After R1, propose the composition ADR and test/API contract before coding.
-   Keep standalone C++ CLI, latency research and composition PRs independent.
+1. Test the installed SDK with default and literal modes, using the same build.
+2. Run plain and tagged utterances in one warm session. Verify exact pause
+   frames, cancellation, voice scope and real playback timing. Measure when
+   PCM first reaches the sink relative to worker completion.
+3. Keep future style steering and any C++ CLI proposal independent of the
+   planner, protocol and inference worker.
 
-## Composition design to prepare for R2
+## R2 work
 
-Plan typed speech and pause operations, with an optional markup frontend.
-Grammar examples such as `[voice:profile]`, `[pause:400ms]` and
-`[style:whisper]` are illustrative, not a stable accepted syntax. Specify
-escaping, scoping and validation; ordinary text must remain ordinary text.
+The current grammar covers voice aliases, pauses and clips. A form such as
+`[style:whisper]` would require model-specific support and is not implemented.
 
-The proposed ADR must cover:
+The extended design must cover:
 
 - explicit backend capabilities, with errors for unsupported or unknown
   controls rather than silent fallback;

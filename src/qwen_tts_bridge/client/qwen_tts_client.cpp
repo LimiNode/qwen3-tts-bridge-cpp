@@ -183,9 +183,9 @@ void refresh_prepared_text_metrics(PreparedText& prepared) {
     prepared.was_modified = prepared.original_text != prepared.effective_text;
 }
 
-SynthesizeMessage to_control_message(const TtsRequest& request) {
+SynthesizeMessage to_control_message(const TtsRequest& request, const std::string& effective_text) {
     SynthesizeMessage message;
-    message.text = request.text;
+    message.text = effective_text;
     message.language = request.language;
     message.speaker = request.speaker;
     message.instruction = request.instruction;
@@ -202,6 +202,19 @@ SynthesizeMessage to_control_message(const TtsRequest& request) {
     message.sampling.do_sample = request.sampling.do_sample;
     message.output = request.output;
     return message;
+}
+
+bool valid_submission(const ControlMessage& message, std::string& diagnostic) {
+    const auto encoded = encode_control_message(message);
+    if (!encoded) {
+        diagnostic = encoded.diagnostic;
+        return false;
+    }
+    if (encoded.payload.size() > ProtocolLimits::max_control_payload_bytes) {
+        diagnostic = "synthesis request exceeds the QTB control payload limit";
+        return false;
+    }
+    return true;
 }
 
 } // namespace
@@ -408,6 +421,29 @@ bool QwenTtsClient::prepare_text(
     return true;
 }
 
+bool QwenTtsClient::prepare_request(
+    TtsRequest request, PreparedTtsRequest& prepared, TtsError& error) const {
+    PreparedText text;
+    if (!prepare_text(request, text, error)) return false;
+    OutboundCommand command{request.id, to_control_message(request, text.effective_text)};
+    std::string diagnostic;
+    if (!valid_submission(command.message, diagnostic)) {
+        error = make_local_error(request.id, "request_error", "invalid_synthesis_request", diagnostic);
+        return false;
+    }
+    const auto bytes = outbound_command_size(command);
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (bytes > options_.max_outbound_command_bytes) {
+            error = make_local_error(request.id, "resource_error", "request_too_large",
+                                     "request exceeds the outbound byte limit");
+            return false;
+        }
+    }
+    prepared = {std::move(request), std::move(text)};
+    return true;
+}
+
 RequestId QwenTtsClient::synthesize_async(
     TtsRequest request,
     TtsCallbacks callbacks) {
@@ -470,11 +506,9 @@ RequestId QwenTtsClient::synthesize_async(
     refresh_prepared_text_metrics(prepared);
     // Keep the complete preparation receipt for downstream sideband
     // consumers while sending the exact effective text to the worker.
-    request.text = prepared.effective_text;
-
-    SynthesizeMessage message = to_control_message(request);
-    ControlMessage control_message{message};
-    if (!encode_control_message(control_message)) {
+    ControlMessage control_message = to_control_message(request, prepared.effective_text);
+    std::string diagnostic;
+    if (!valid_submission(control_message, diagnostic)) {
         return 0;
     }
 
@@ -529,6 +563,16 @@ RequestId QwenTtsClient::synthesize_async(
     TtsRequest request;
     request.text = text;
     return synthesize_async(std::move(request), std::move(callbacks));
+}
+
+RequestId QwenTtsClient::reserve_local_id(RequestId requested_id) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (!running_ || stopping_) return 0;
+    const auto id = candidate_request_id_locked(requested_id);
+    // A local parent must leave room for subsequent worker submissions.
+    if (id == 0 || id == std::numeric_limits<RequestId>::max()) return 0;
+    next_request_id_ = id + 1;
+    return id;
 }
 
 bool QwenTtsClient::cancel(RequestId request_id) {

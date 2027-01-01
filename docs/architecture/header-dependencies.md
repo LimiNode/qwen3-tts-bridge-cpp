@@ -32,6 +32,7 @@ points are listed explicitly below.
 | `audio.hpp` | `data.hpp`, `client.hpp` | `audio/{wav_writer,post_processor,playout_cursor,save_wav_callbacks,terminal_fade_post_processor}.hpp` |
 | `playback.hpp` | `data.hpp` | `playback/{playback_cursor,playback_receipt}.hpp` |
 | `text.hpp` (optional) | `client.hpp`, external `tts_front.hpp` | `text/tts_front_text_preparer.hpp` |
+| `composition.hpp` (standard SDK) | `client.hpp` | `composition/composer.hpp`, then `composition/speech_session.hpp` |
 | `playback/winmm.hpp` (optional) | `audio.hpp`, `playback.hpp` | `winmm/wave_out_player.hpp` |
 | `integration/speech_animation.hpp` (optional) | `client.hpp`, external speech-animation headers | `speech_animation/{adapter,playback_runtime}.hpp` |
 | `native.hpp` (opt-in) | none | `native/native_qwen_backend.hpp` |
@@ -96,10 +97,11 @@ Forward- and reverse-order consumer fixtures cover the complete public list.
 CMake source lists include each real implementation exactly once; a source
 guard rejects any first-party `.cpp` include under `src/qwen_tts_bridge/`.
 
-The installed consumer independently compiles the stdio entry point and, when
-requested, both WinMM entry paths. Feature-disabled installs must not acquire
+The installed consumer compiles the stdio and composition entry points
+independently, plus both WinMM entry paths when requested. It exercises
+tag parsing and literal input against one installed SDK. Feature-disabled installs must not acquire
 optional dependencies. Full CTest, mock playback, and optional native-worker
 and speech-animation configurations remain the behavior regression gates.
 
-The architecture change does not alter namespaces, DTO layouts, protocol
-semantics, callbacks, worker behavior, or runtime policy.
+The header rules leave namespaces, DTO layouts, protocol semantics, callbacks
+and worker behavior unchanged. The SDK guide documents runtime tag policy.
