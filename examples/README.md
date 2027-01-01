@@ -1,7 +1,7 @@
 # Examples
 
-The examples are intentionally small and model-agnostic. They use the same
-async client API as an application; pass the worker executable as the first
+All examples use the application's async client API. For the generic
+synthesis and cancellation examples, pass the worker executable as the first
 argument after building the project. Native worker options are forwarded with
 repeated `--worker-arg` switches.
 
@@ -10,7 +10,9 @@ repeated `--worker-arg` switches.
    An unaccepted request fails immediately. After five minutes without a terminal
    event it requests cancellation and shuts down the client.
 2. `async_cancel <worker.exe> [--worker-arg <arg>]...` demonstrates request-ID
-   cancellation without restarting the worker.
+   cancellation. Wait for the outcome: an accepted cancel can race with normal
+   completion. Both completed and cancelled exit with 0; a worker error or
+   timeout exits with 1. Only a cancelled result demonstrates cancellation.
 3. `post_processing` shows the backend-neutral audio post-processing chain.
 4. [`tagged_synthesis`](tagged_synthesis.cpp) uses the standard SDK to stream
    ordinary speech, pauses, registered voices and local clips through a single
@@ -23,6 +25,9 @@ repeated `--worker-arg` switches.
    ```
 
    Replace `python` and the worker arguments with those of your worker.
+   The example counts PCM without playing or saving it. Its default startup
+   timeout is 10 seconds. For a slower cold start, set
+   `config.session.startup_timeout` before `client.start` in your consumer.
    `--voice-id` selects the starting voice; `--warm-voice` maps an advertised
    ID to `[warm]`, and `--laugh-dir` registers a trusted WAV directory.
    For tagged runs with a sound catalog, the example draws one local seed and
@@ -37,6 +42,9 @@ repeated `--worker-arg` switches.
    `pause_frames` and `clip_frames` count explicit pauses and registered WAVs
    separately on the same timeline; they are not inferred from volume.
    An unavailable timing is printed as `-1` (for example, no speech).
+5. [`tagged_wav`](tagged_wav.md) writes a two-voice utterance to a WAV with
+   the native worker and the experimental `ru-stress-b048` profile. The target
+   requires the text frontend. Use `tagged_wav --plan` without any model.
 
 The Windows `qwen_tts_play` example is the interactive player and accepts the
 native worker's runtime arguments. The [native bundle](../docs/native-portable-package.md)

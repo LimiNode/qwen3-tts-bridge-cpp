@@ -80,6 +80,9 @@ requires independent quality and hardware receipts. The package configuration
 pins the converted native Q8_0 talker and shared codec SHA-256 values from
 the recorded model provenance. Both are checked before launch, including when
 `-NoDownload` is supplied. Models are external; URLs are intentionally absent.
+The optional `-ModelProfile ru-stress-b048` uses a different, already merged
+Q8_0 Talker and the same codec. Do not mix the two Talkers. Neither Russian
+profile is an accepted release default.
 
 The command fails closed when the runtime manifest is missing, a hash differs,
 an import/export cannot be resolved, a path overlaps an input, a reparse point
@@ -113,6 +116,24 @@ Check both output hashes against the selected profile before running the
 unchanged package config. A conversion that produces different hashes needs
 its own model profile and receipt; never change the template hashes to hide a
 mismatch.
+
+Launching is always offline for weights, even with URLs in a local config.
+`-Offline` and `-NoDownload` remain accepted individually for compatibility.
+For an explicit network installation, use the separate command below only
+with trusted, immutable URLs for the exact published files. The template
+has no URLs and does not imply that these weights have been published.
+
+```powershell
+# From the extracted root. Set $talkerUrl and $codecUrl to pinned URLs first.
+$config = Get-Content -Raw -Encoding UTF8 .\config\native-package.example.json | ConvertFrom-Json
+$profile = $config.model_profiles.'ru-stress-b048'
+& .\scripts\ensure-native-models.ps1 -Download `
+  -TalkerModel (Join-Path $config.model_root $profile.talker_model) `
+  -CodecModel (Join-Path $config.model_root $profile.codec_model) `
+  -TalkerUrl $talkerUrl -CodecUrl $codecUrl `
+  -TalkerSha256 $profile.model_download.talker_sha256 `
+  -CodecSha256 $profile.model_download.codec_sha256
+```
 
 Provision a compatible native voice registry and its managed reference files
 separately (no user recordings are shipped). For example, put a PCM16 mono
@@ -178,7 +199,10 @@ Existing WAV/JSON paths are rejected by the executable. The JSON is terminal
 generation evidence; retain console/worker logs and package/model manifests
 beside it for effective text, runtime identity, and acceptance provenance.
 
-TTS Front is enabled by default in both packaged executables.
+Both executables use the direct client; neither interprets speech tags.
+For tagged export use `SpeechSession` and the matching SDK's
+`example/tagged_wav.md` walkthrough. TTS Front is enabled by default in
+both packaged executables.
 `-NoTtsFront` sends raw text and never enables the explicit-stress renderer.
 With the frontend enabled the launcher derives the combining-accent capability
 only from the selected profile; Base never receives automatically rendered

@@ -53,7 +53,9 @@ the explicit-stress renderer from that profile metadata. `--no-tts-front`
 remains an explicit raw-text opt-out. Selecting the Base profile keeps the
 renderer model-neutral and never adds combining marks.
 
-This is a target R1 product default, not a completed release claim. Keep
+The template selects the full-strength model. The separate beta 0.48
+candidate needs an explicit profile and its own Talker. R1 selection is
+pending the [release checks](beta-release-scope.md). Keep
 listening, long-horizon, dual-GPU, and cancellation acceptance evidence
 alongside the model provenance in
 `docs/russian-stress-model-compatibility.md` before publishing R1.

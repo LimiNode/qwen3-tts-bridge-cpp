@@ -8,7 +8,9 @@ process. Python/Faster has portable packaging. The native
 `qwen_tts_native_worker.exe` with `qwentts.cpp`/GGML is a priority Base
 candidate for R1. Both routes require their own [release checks](docs/beta-release-scope.md).
 Both workers keep the model loaded and stream PCM audio chunks through the same
-protocol. The native package template selects experimental RU-stress by default.
+protocol. The native template still selects experimental full-strength
+`ru-stress`. The separate `ru-stress-b048` candidate is opt-in. Neither
+selection is a production recommendation.
 
 Status: the persistent-worker async API is the supported surface. The direct
 in-process `qwen.dll` adapter remains experimental and opt-in.
@@ -62,7 +64,10 @@ Run from the package root, replacing the voice ID with yours:
 `-ModelProfile` selects model files at startup. `-VoiceId` selects a registered
 voice. The package template selects experimental `ru-stress` if no model
 profile is specified. Weights and reference audio are external. The package
-template has no download URLs. The research-only [LoRA preparation command](docs/russian-stress-model-compatibility.md)
+launcher never downloads weights, even if a local config includes URLs.
+For the experimental β=0.48 pair, select `-ModelProfile ru-stress-b048`.
+It has its own Talker hash and reuses the shared codec.
+The research-only [LoRA preparation command](docs/russian-stress-model-compatibility.md)
 changes a local checkpoint. The worker does not accept a per-request LoRA strength.
 
 To install the C++17 SDK from a recursive checkout in an x64 Developer
@@ -92,7 +97,8 @@ and combines speech, pauses and registered WAV clips on one sample clock.
 ```cpp
 #include <qwen_tts_bridge/composition.hpp>
 
-// Keep both objects alive until the terminal callback. Zero means not admitted.
+// Own the session for the lifetime of the client. Never wait on a zero ID.
+// Stop the session before stopping the client, outside callbacks.
 qwen_tts_bridge::composition::SpeechSession speech(client);
 const auto id = speech.synthesize_async("Hello.[pause:400ms]Ready?", callbacks);
 ```
@@ -100,6 +106,13 @@ const auto id = speech.synthesize_async("Hello.[pause:400ms]Ready?", callbacks);
 Parsing is on by default. Use `[[1]]` for literal `[1]`,
 `SpeechOptions::literal` for one utterance or `ComposerOptions::enabled = false`
 for a session. Direct `QwenTtsClient` calls do not interpret tags.
+The packaged native player and WAV writer also use that direct path.
+Use the C++ session for tags. A session can send plain requests directly
+while it processes a compound plan. Sequence requests in the application
+if they share an output. A session deadline applies only to compound plans.
+For a compound plan observe each speech step via `options.stream.on_step`.
+Use the [two-voice WAV walkthrough](examples/tagged_wav.md) for a complete
+native C++ example with explicit stress, a pause and an optional local clip.
 
 See [examples/README.md](examples/README.md) for the progression from a
 minimal async request to cancellation and streaming post-processing.
@@ -442,10 +455,15 @@ class ITransport {
 public:
     using Bytes = std::vector<std::byte>;
     using ReceiveHandler = std::function<void(Bytes)>;
+    using ErrorHandler = std::function<void(std::string)>;
+    using ExitHandler = std::function<void(int)>;
 
     virtual ~ITransport() = default;
 
-    virtual bool start(ReceiveHandler receive_handler) = 0;
+    virtual bool start(
+        ReceiveHandler receive_handler,
+        ErrorHandler error_handler,
+        ExitHandler exit_handler) = 0;
     virtual SendResult send(const std::byte* data, std::size_t size) = 0;
     virtual bool is_running() const = 0;
     virtual void stop() = 0;
