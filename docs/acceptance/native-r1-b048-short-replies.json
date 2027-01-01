@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "frozen_not_run",
+  "scope": "CMP 50HX diagnostic short replies; not estimated failure rate or release holdout",
+  "profile": "ru-stress-b048",
+  "voice_id": "b048_aligned_icl",
+  "language": "russian",
+  "start_state": "cold worker for each take, warmup synthesis disabled",
+  "path": "frontend for each speech segment, SpeechSession for tagged composition",
+  "sampling": "pinned native seed-only defaults; no adaptive EOS guard or MTP lookup",
+  "max_new_tokens": 2048,
+  "stream_max_chunk_frames": 8,
+  "candidate_takes": 16,
+  "variants": ["plain", "marked"],
+  "seeds": ["historical", "new"],
+  "cases": [
+    {"id": "yes", "plain": "Да.", "marked": "Да́.", "historical": 83, "new": 186074919},
+    {"id": "now", "plain": "Сейчас.", "marked": "Сейча́с.", "historical": 927841, "new": 186074920},
+    {"id": "already", "plain": "Уже?", "marked": "Уже́?", "historical": 572441, "new": 186074921},
+    {"id": "yes-pause", "plain": "Да.[pause:400ms]Я уже готов.", "marked": "Да́.[pause:400ms]Я уже готов.", "historical": 83, "new": 186074922}
+  ],
+  "historical_controls": {
+    "not_in_candidate_takes": true,
+    "artifact_root": ".tmp/base-acceptance/native-b048-cmp50hx-20261228-001/takes",
+    "bridge_revision": "aa2770ec8aeb45d59f42c96c3a1f4f2dc52390d8",
+    "engine_revision": "130cb99af9ae12d554962fd0920e08fb4268af01",
+    "abi": 6,
+    "worker_sha256": "e8b5077aabbae72e6f54d654dbf542e6767558364c05479fbf4c6e1d8b81d539",
+    "runtime_manifest_sha256": "18714c1564c6c69dd72091f5e2423ea22f07532e8edaf470284ccc5e710ed373",
+    "text": "Да.",
+    "text_utf8_sha256": "06bfa6e648ed6023d697a1842ef5691f552d7aa5818edd705d7354a224cf0121",
+    "input": "raw",
+    "seed": 83,
+    "start_state": "cold",
+    "max_new_tokens": 2048,
+    "mtp_lookup": false,
+    "adaptive_eos_guard": false,
+    "stream_max_chunk_frames": 8,
+    "reference_end": "LF",
+    "speaker_sha256": "4119368fc3a673c29187bbef0c48d3c789e6f05390bae61f3303c4f10ea38698",
+    "rvq_sha256": "e64a0a71a368237c3414e98daeab9b6a81502e924329fbea84bdf06028bfa323",
+    "termination": "natural_eos",
+    "pcm_format": "s16le mono 24000 Hz",
+    "codebooks": 16,
+    "cases": [
+      {
+        "id": "P01",
+        "profile": "ru-stress",
+        "frames": 3,
+        "input_json_sha256": "c78d73ac3040c7060f3456d2936c1f59958fff35a59bf5765b27864f0c256216",
+        "reference_manifest_sha256": "c175dc22fa81dfcb7515ca32d8f95362f9d86fad120e76f718af232f7e1dcadc",
+        "codes_json_sha256": "74b7ba165274344bef2ea399428bd3af5db997b7fff63cbdd9a0931aa43ea033",
+        "pcm_sha256": "78f2824ebddeb5e919348a7b13d6d0701cbd73e1aa1f1851e5de3a667ff36920",
+        "wav_sha256": "33283d295e418a34dde9f3334d59a5340c1922c900e10d3b8107b8ae0637757b"
+      },
+      {
+        "id": "P05",
+        "profile": "ru-stress-b048",
+        "frames": 2,
+        "input_json_sha256": "7cc1d8bd412b10fbd8171a054a709bf636ae5e2393129c0e5c3b7b4426c78ea9",
+        "reference_manifest_sha256": "322f8101b680809a78a4ccabec8c2648045f6be5e3730a7ece1a1b4331dbf76d",
+        "codes_json_sha256": "2b91e1de1a54f52077df0f0342f5dea7594e0b21f8c25eec008d67b34575bdf9",
+        "pcm_sha256": "40ee03dbcdbb94bdc08fe6d1702b164233fd71a96d9e296e6a4d98422385333a",
+        "wav_sha256": "fc17e8587b6e893fca43807c56b26db57a25c885c62b19b8672477eee624b97c"
+      }
+    ]
+  },
+  "resources": {
+    "gpu": "NVIDIA CMP 50HX",
+    "independent_approval_required": true,
+    "max_workers": 1,
+    "max_models": 1,
+    "max_minutes_including_preflight": 30,
+    "max_vram_gib": 18,
+    "max_new_artifacts_gib": 1,
+    "min_start_windows_commit_gib": 40,
+    "stop_at_windows_commit_gib": 8,
+    "min_start_disk_gib": 3,
+    "stop_at_disk_gib": 2,
+    "rtx_4090": false,
+    "full_diagnostic_dumps": false
+  }
+}

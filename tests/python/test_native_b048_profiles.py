@@ -18,7 +18,9 @@ def _sha(data: bytes) -> str:
 
 class NativeBeta048ProfilesTests(unittest.TestCase):
     def setUp(self) -> None:
-        tmp = tempfile.TemporaryDirectory()
+        temp_root = Path(__file__).parents[2] / ".tmp"
+        temp_root.mkdir(exist_ok=True)
+        tmp = tempfile.TemporaryDirectory(dir=temp_root)
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
         script = Path(__file__).parents[2] / "scripts/prepare-native-b048-comparison.py"
@@ -157,3 +159,125 @@ class NativeBeta048ProfilesTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.prepare(self.args)
                 self.assertFalse(self.args.output.exists())
+
+    def package(self) -> None:
+        args = self.args
+        args.package = args.bin_dir / "package"
+        args.model_profile = "ru-stress-b048"
+        args.voice_id = "b048_aligned_icl"
+        args.bridge_revision = "b" * 40
+        args.check_only = False
+        pins = {
+            "qwentts.cpp": "130cb99" + "a" * 33,
+            "tts-front-cpp": "f" * 40,
+        }
+        sources = patch.dict(
+            self.prepare.__globals__, source_pin=lambda revision, name: pins[name]
+        )
+        sources.start()
+        self.addCleanup(sources.stop)
+        runtime = json.loads(self.runtime.read_bytes())
+        runtime["backend"] = "cuda"
+        entries = {
+            "runtime/qwentts/qwen.dll": b"",
+            "runtime/qwentts/manifest.json": json.dumps(runtime).encode(),
+            "scripts/start-native-play.ps1": b"launch",
+            "scripts/ensure-native-models.ps1": b"verify",
+        }
+        for path in args.bin_dir.glob("*.exe"):
+            entries[f"bin/{path.name}"] = b"exe"
+        for name, data in entries.items():
+            path = args.package / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        manifest = json.dumps(
+            {
+                "native_release_manifest_schema_version": 1,
+                "source_git_revision": args.bridge_revision,
+                "engine": {
+                    "name": "qwentts.cpp",
+                    "commit": "130cb99",
+                    "abi_version": 6,
+                    "backend": "cuda",
+                    "runtime_manifest": "runtime/qwentts/manifest.json",
+                },
+                "files": [
+                    {"path": name, "sha256": _sha(data)}
+                    for name, data in entries.items()
+                ],
+            }
+        ).encode()
+        args.manifest_sha256 = _sha(manifest)
+        (args.package / "release-manifest.json").write_bytes(manifest)
+        entries["release-manifest.json"] = manifest
+        (args.package / "SHA256SUMS.txt").write_text(
+            "".join(f"{_sha(data)}  {name}\n" for name, data in entries.items()),
+            encoding="ascii",
+        )
+
+    def test_single_profile_checks_exact_registry_and_configuration(self) -> None:
+        self.package()
+        self.prepare(self.args)
+        cfg = self.read("native.local.json")
+        self.assertEqual(list(cfg["model_profiles"]), ["ru-stress-b048"])
+        self.assertNotIn("default_model_profile", cfg)
+        self.assertEqual(self.read("preflight.json")["frontend_revision"], "f" * 40)
+        self.args.check_only = True
+        self.prepare(self.args)
+        for name, mutate in (
+            ("native.local.json", lambda cfg: cfg["model_profiles"].clear()),
+            ("native.local.json", lambda cfg: cfg.update(default_model_profile="base")),
+            ("registry.json", lambda obj: obj["voices"][0].update(x_vector_only=True)),
+            ("registry.json", lambda obj: obj["voices"][0].update(voice_id="other")),
+            ("registry.json", lambda obj: obj["voices"][0].update(reference_text=".")),
+            ("preflight.json", lambda obj: obj.update(frontend_revision="wrong")),
+        ):
+            with self.subTest(name=name):
+                path = self.args.output / name
+                before = path.read_bytes()
+                obj = self.read(name)
+                mutate(obj)
+                path.write_bytes(self.prepare.__globals__["serialize"](obj))
+                try:
+                    with self.assertRaisesRegex(ValueError, "offline identity"):
+                        self.prepare(self.args)
+                finally:
+                    path.write_bytes(before)
+
+    def test_package_mismatch_does_not_create_private_inputs(self) -> None:
+        self.package()
+        args = self.args
+        for key, bad in (
+            ("model_profile", ""),
+            ("model_profile", "ru-stress"),
+            ("voice_id", "wrong"),
+            ("bridge_revision", "c" * 40),
+        ):
+            with self.subTest(key=key):
+                original = getattr(args, key)
+                setattr(args, key, bad)
+                with self.assertRaises(ValueError):
+                    self.prepare(args)
+                setattr(args, key, original)
+                self.assertFalse(args.output.exists())
+        for path, replacement in (
+            (args.candidate, b"control"),
+            (args.codec, b"other"),
+            (args.wav, b"other"),
+            (args.transcript, self.transcript.replace(b"\n", b"\r\n")),
+            (args.transcript, self.transcript.rstrip() + b"."),
+            (args.package / "release-manifest.json", b"{}"),
+            (args.package / "runtime/qwentts/manifest.json", b"{}"),
+            (args.package / "runtime/qwentts/qwen.dll", b"other"),
+            (args.package / "bin/qwen_tts_native_worker.exe", b"other"),
+            (args.package / "scripts/start-native-play.ps1", b"other"),
+        ):
+            with self.subTest(path=path):
+                before = path.read_bytes()
+                path.write_bytes(replacement)
+                try:
+                    with self.assertRaises(ValueError):
+                        self.prepare(args)
+                    self.assertFalse(args.output.exists())
+                finally:
+                    path.write_bytes(before)
