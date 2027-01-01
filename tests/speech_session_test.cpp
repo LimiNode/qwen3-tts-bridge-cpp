@@ -450,6 +450,13 @@ void test_cancel_failure_and_shutdown() {
     CHECK(session.synthesize_async("Hold.[pause]Never!", cb));
     cancelled.wait(RenderStatus::Cancelled);
 
+    Probe retry;
+    const auto retry_id = session.synthesize_async("Retry.[pause:1ms]OK.", retry.callbacks());
+    CHECK(retry_id > cancelled.pcm_id);
+    retry.wait();
+    CHECK(retry.pcm_id == retry_id && retry.cursor == 28 && retry.timed == 28);
+    CHECK(retry.prepared.size() == 2 && cancelled.terminals == 1);
+
     Probe failed;
     const auto id = session.synthesize_async("OK.[pause:1ms]Fail", failed.callbacks());
     CHECK(id);

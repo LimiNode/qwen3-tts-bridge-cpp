@@ -518,6 +518,14 @@ if(QWEN_TTS_BRIDGE_BUILD_EXAMPLES)
     if(QWEN_TTS_BRIDGE_BUILD_TTS_FRONT)
         target_link_libraries(tagged_synthesis PRIVATE QwenTTSBridge::qwen_tts_bridge_tts_front)
         target_compile_definitions(tagged_synthesis PRIVATE QWEN_TTS_BRIDGE_HAS_TTS_FRONT=1)
+        add_executable(tagged_wav examples/tagged_wav.cpp)
+        target_link_libraries(tagged_wav PRIVATE QwenTTSBridge::qwen_tts_bridge_tts_front)
+        if(MSVC)
+            target_compile_options(tagged_wav PRIVATE /utf-8)
+        endif()
+        if(QWEN_TTS_BRIDGE_BUILD_TESTS)
+            add_test(NAME tagged_wav_plan COMMAND tagged_wav --plan)
+        endif()
     endif()
 
     if(WIN32)
@@ -1300,6 +1308,30 @@ if(QWEN_TTS_BRIDGE_BUILD_TESTS)
         endif()
 
         if(QWEN_TTS_BRIDGE_BUILD_EXAMPLES)
+            add_test(
+                NAME async_cancel_outcomes
+                COMMAND "${Python3_EXECUTABLE}"
+                    "${CMAKE_CURRENT_SOURCE_DIR}/tests/python/verify_async_cancel.py"
+                    "$<TARGET_FILE:async_cancel>"
+            )
+            set_tests_properties(async_cancel_outcomes PROPERTIES
+                ENVIRONMENT "PYTHONPATH=${QWEN_TTS_BRIDGE_TEST_WORKER_DIR}"
+                TIMEOUT 60)
+
+            if(WIN32 AND TARGET tagged_wav AND TARGET qwen_tts_fake_qwen)
+                add_test(
+                    NAME tagged_wav_native_fixture
+                    COMMAND "${Python3_EXECUTABLE}"
+                        "${CMAKE_CURRENT_SOURCE_DIR}/tests/python/verify_tagged_wav.py"
+                        "${CMAKE_CURRENT_SOURCE_DIR}"
+                        "$<TARGET_FILE:qwen_tts_native_worker>"
+                        "${QWEN_TTS_FAKE_RUNTIME_DIR}"
+                        "$<TARGET_FILE:tagged_wav>"
+                        "${CMAKE_CURRENT_SOURCE_DIR}/examples/run-tagged-wav.ps1"
+                )
+                set_tests_properties(tagged_wav_native_fixture PROPERTIES TIMEOUT 120)
+            endif()
+
             add_test(
                 NAME basic_synthesis_mock
                 COMMAND basic_synthesis "${Python3_EXECUTABLE}"
