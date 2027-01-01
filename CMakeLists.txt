@@ -388,6 +388,13 @@ install(
     DIRECTORY "${QWEN_TTS_BRIDGE_EXTERNAL_CPP_DIR}/nlohmann-json/include/"
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
 )
+if(MSVC)
+    # Match the install interface of the exported nlohmann_json target.
+    install(
+        FILES "${QWEN_TTS_BRIDGE_EXTERNAL_CPP_DIR}/nlohmann-json/nlohmann_json.natvis"
+        DESTINATION "."
+    )
+endif()
 install(
     DIRECTORY "${QWEN_TTS_BRIDGE_EXTERNAL_CPP_DIR}/tiny-process-library/"
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/tiny-process-library"
@@ -429,10 +436,6 @@ if(QWEN_TTS_BRIDGE_BUILD_TTS_FRONT)
         DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/qwen_tts_bridge"
     )
 endif()
-install(
-    FILES "${QWEN_TTS_BRIDGE_SRC_DIR}/qwen_tts_bridge/playback.hpp"
-    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/qwen_tts_bridge"
-)
 install(
     FILES
         "${QWEN_TTS_BRIDGE_SRC_DIR}/qwen_tts_bridge/playback/playback_cursor.hpp"
