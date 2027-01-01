@@ -126,6 +126,9 @@ public:
         WorkerSessionEvent& event,
         std::chrono::milliseconds timeout);
 
+    /// \brief No more transport events are expected and the event queue is empty.
+    bool is_drained() const;
+
     /// \brief Returns a copy of the ready payload if the session is ready.
     /// \param ready Output ready message.
     /// \return True when ready data is available.
@@ -161,6 +164,7 @@ private:
     bool fail_with_event_locked(WorkerSessionEvent event, bool exempt_from_limits = true);
     void mark_outbound_control_locked(RequestId request_id, ControlMessageType message_type);
     bool is_ready_message_allowed_locked(RequestId request_id) const;
+    bool accepts_worker_stream_locked() const;
     bool is_control_message_allowed_locked(
         RequestId request_id,
         ControlMessageType message_type) const;
@@ -177,6 +181,7 @@ private:
     bool event_queue_overflowed_ = false;
     bool start_attempted_ = false;
     bool shutdown_requested_ = false;
+    bool shutdown_acknowledged_ = false;
     ReadyMessage ready_message_;
 };
 

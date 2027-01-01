@@ -868,7 +868,7 @@ void QwenTtsClient::dispatcher_loop() {
         }
 
         std::lock_guard<std::mutex> lock(mutex_);
-        if (stopping_) {
+        if (stopping_ && session->is_drained()) {
             break;
         }
     }

@@ -350,6 +350,52 @@ void test_duplicate_ready_fails_session() {
     CHECK(session.state() == WorkerSessionState::Failed);
 }
 
+void test_stop_drains_frames_before_shutdown_ack() {
+    auto transport = std::make_unique<ScriptedTransport>();
+    auto* peer = transport.get();
+    peer->chunks_on_send = {ready_frame_bytes()};
+    WorkerSession session = make_scripted_session(std::move(transport));
+    CHECK(session.start());
+    wait_for_control(session, ControlMessageType::Ready, 0);
+
+    peer->chunks_on_send = {
+        audio_frame_bytes(7),
+        control_frame_bytes(7, R"({"message_type":"cancelled"})"),
+        control_frame_bytes(0, R"({"message_type":"shutdown_ack"})"),
+    };
+    session.stop();
+    session.stop();
+    CHECK(peer->send_count == 2);
+    CHECK(wait_for_event(session, WorkerSessionEventType::Audio).request_id == 7);
+    wait_for_control(session, ControlMessageType::Cancelled, 7);
+    wait_for_control(session, ControlMessageType::ShutdownAck, 0);
+    WorkerSessionEvent extra;
+    CHECK(!session.wait_for_event(extra, std::chrono::milliseconds(0)));
+}
+
+void test_explicit_shutdown_closes_admission_and_ack_ends_stream() {
+    auto transport = std::make_unique<ScriptedTransport>();
+    auto* peer = transport.get();
+    peer->chunks_on_send = {ready_frame_bytes()};
+    WorkerSession session = make_scripted_session(std::move(transport));
+    CHECK(session.start());
+    wait_for_control(session, ControlMessageType::Ready, 0);
+
+    peer->chunks_on_send.clear();
+    CHECK(session.send_control(0, ControlMessage{ShutdownMessage{}}));
+    CHECK(!session.send_control(0, ControlMessage{ShutdownMessage{}}));
+    CHECK(!session.send_control(0, ControlMessage{PingMessage{}}));
+    peer->emit(control_frame_bytes(0, R"({"message_type":"shutdown_ack"})"));
+    peer->emit(audio_frame_bytes(7));
+    wait_for_control(session, ControlMessageType::ShutdownAck, 0);
+    CHECK(wait_for_event(session, WorkerSessionEventType::ProtocolError).message ==
+        "frame after shutdown_ack");
+    CHECK(session.state() == WorkerSessionState::Failed);
+    session.stop();
+    CHECK(peer->send_count == 2);
+    CHECK(session.is_drained());
+}
+
 void test_unexpected_shutdown_ack_fails_session() {
     auto transport = std::make_unique<ScriptedTransport>();
     auto* raw_transport = transport.get();
@@ -481,6 +527,8 @@ int main() {
     test_start_fails_fast_on_malformed_ready();
     test_start_rejects_ready_with_request_id();
     test_duplicate_ready_fails_session();
+    test_stop_drains_frames_before_shutdown_ack();
+    test_explicit_shutdown_closes_admission_and_ack_ends_stream();
     test_unexpected_shutdown_ack_fails_session();
     test_start_rejects_audio_before_ready();
     test_start_fails_on_exit_before_ready();

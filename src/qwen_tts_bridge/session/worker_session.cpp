@@ -169,7 +169,7 @@ bool WorkerSession::send_control(
     const ControlMessage& message) {
     {
         std::lock_guard<std::mutex> lock(mutex_);
-        if (state_ != WorkerSessionState::Ready ||
+        if (state_ != WorkerSessionState::Ready || shutdown_requested_ ||
             transport_ == nullptr ||
             !transport_->is_running()) {
             return false;
@@ -196,6 +196,12 @@ bool WorkerSession::wait_for_event(
         event_payload_size(event));
     events_.pop_front();
     return true;
+}
+
+bool WorkerSession::is_drained() const {
+    std::lock_guard<std::mutex> lock(mutex_);
+    return events_.empty() && (state_ == WorkerSessionState::Stopped ||
+        state_ == WorkerSessionState::Exited || state_ == WorkerSessionState::Failed);
 }
 
 bool WorkerSession::ready_message(ReadyMessage& ready) const {
@@ -231,7 +237,10 @@ void WorkerSession::stop() {
             state_ == WorkerSessionState::Stopping) {
             return;
         }
-        send_shutdown = state_ == WorkerSessionState::Ready;
+        send_shutdown = state_ == WorkerSessionState::Ready && !shutdown_requested_;
+        if (send_shutdown) {
+            shutdown_requested_ = true;
+        }
         if (state_ != WorkerSessionState::Exited) {
             state_ = WorkerSessionState::Stopping;
         }
@@ -239,12 +248,21 @@ void WorkerSession::stop() {
         notify_state_locked();
     }
 
-    if (transport != nullptr && transport->is_running()) {
-        if (send_shutdown) {
-            ShutdownMessage shutdown;
-            send_control_frame(0, ControlMessage{shutdown});
+    try {
+        if (transport != nullptr && transport->is_running()) {
+            if (send_shutdown) {
+                ShutdownMessage shutdown;
+                send_control_frame(0, ControlMessage{shutdown});
+            }
+            transport->stop();
         }
-        transport->stop();
+    }
+    catch (...) {
+        // A throwing transport must not leave the dispatcher waiting for a drain.
+        std::lock_guard<std::mutex> lock(mutex_);
+        state_ = WorkerSessionState::Failed;
+        notify_state_locked();
+        throw;
     }
 
     std::lock_guard<std::mutex> lock(mutex_);
@@ -386,6 +404,10 @@ void WorkerSession::handle_exit(int exit_status) {
 }
 
 bool WorkerSession::handle_frame_locked(Frame frame) {
+    if (shutdown_acknowledged_) {
+        return fail_with_event_locked(make_protocol_error("frame after shutdown_ack"));
+    }
+
     if (frame.header.frame_type == FrameType::ControlJson) {
         return handle_control_frame_locked(std::move(frame));
     }
@@ -416,6 +438,10 @@ bool WorkerSession::handle_control_frame_locked(Frame frame) {
             true);
     }
 
+    if (message_type == ControlMessageType::ShutdownAck) {
+        shutdown_acknowledged_ = true;
+    }
+
     WorkerSessionEvent event;
     event.type = WorkerSessionEventType::Control;
     event.request_id = frame.header.request_id;
@@ -435,7 +461,7 @@ bool WorkerSession::handle_control_frame_locked(Frame frame) {
 }
 
 bool WorkerSession::handle_audio_frame_locked(Frame frame) {
-    if (state_ != WorkerSessionState::Ready || frame.header.request_id == 0) {
+    if (!accepts_worker_stream_locked() || frame.header.request_id == 0) {
         return fail_with_event_locked(
             make_protocol_error("audio frame is invalid in the current session state"),
             true);
@@ -565,6 +591,12 @@ bool WorkerSession::is_ready_message_allowed_locked(RequestId request_id) const 
     return state_ == WorkerSessionState::Starting && request_id == 0;
 }
 
+bool WorkerSession::accepts_worker_stream_locked() const {
+    // QTB drains in-flight audio and terminal events before shutdown_ack.
+    return state_ == WorkerSessionState::Ready ||
+        (state_ == WorkerSessionState::Stopping && shutdown_requested_);
+}
+
 bool WorkerSession::is_control_message_allowed_locked(
     RequestId request_id,
     ControlMessageType message_type) const {
@@ -572,7 +604,7 @@ bool WorkerSession::is_control_message_allowed_locked(
         return is_ready_message_allowed_locked(request_id);
     }
 
-    if (state_ != WorkerSessionState::Ready) {
+    if (!accepts_worker_stream_locked()) {
         return false;
     }
 

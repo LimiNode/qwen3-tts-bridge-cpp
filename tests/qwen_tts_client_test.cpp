@@ -1093,6 +1093,31 @@ void test_rejected_request_does_not_consume_id() {
     }
 }
 
+void test_external_stop_drains_late_worker_reply() {
+    RequestProbe probe;
+    auto transport = std::make_unique<BlockingTransport>();
+    transport->block_stop = true;
+    auto* peer = transport.get();
+    QwenTtsClient client;
+    CHECK(client.start(std::move(transport), make_client_options()));
+    const auto id = client.synthesize_async(make_request("ok"), make_callbacks(probe));
+    CHECK(id && peer->wait_until_send_count(2));
+    peer->emit(started_frame_bytes(id, "s16le"));
+
+    std::thread owner([&] { client.stop(); });
+    CHECK(peer->wait_until_stop_entered());
+    // Outlast a dispatcher poll while the transport still drains its reader.
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    peer->emit(audio_frame_bytes(id));
+    peer->emit(control_frame_bytes(id, R"({"message_type":"cancelled"})"));
+    peer->emit(control_frame_bytes(0, R"({"message_type":"shutdown_ack"})"));
+    peer->release_stop();
+    owner.join();
+    CHECK(probe.cancelled_count == 1 && probe.errors.empty());
+    CHECK(probe.audio_chunks == 1 && probe.timing_chunks.size() == 1);
+    CHECK(probe.callback_events.back() == "cancelled");
+}
+
 void test_no_chunk_callbacks_after_reentrant_stop() {
     for (bool send_started : {true, false}) {
         for (bool stop_in_text : {true, false}) {
@@ -1695,6 +1720,7 @@ int main() {
     test_outbound_count_overflow_is_rejected();
     test_outbound_byte_overflow_is_rejected();
     test_rejected_request_does_not_consume_id();
+    test_external_stop_drains_late_worker_reply();
     test_no_chunk_callbacks_after_reentrant_stop();
     test_dispatch_never_copies_admitted_callable();
     test_invalid_request_is_rejected_before_id_assignment();
