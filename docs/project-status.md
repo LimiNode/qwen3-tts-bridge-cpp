@@ -42,6 +42,10 @@ backend, GPU, or package to supported status. CMP 50HX receipts remain scoped
 historical/current evidence for their exact candidates; RTX 4090 remains
 unassessed until an independent run is recorded.
 
+The [quickstart audit](reports/r1-quickstart-qualification-20261227.md)
+records Windows installed-SDK, mock synthesis, and launcher-routing checks.
+It does not accept a sealed package or qualify a real model.
+
 ### Current model acceptance records
 
 The tracked [acceptance index](reports/acceptance-index.json) is the source of
@@ -147,6 +151,14 @@ comparison against v0.2.2 is recorded in
 three intended effective-text changes and one diagnostic-only change were
 found, with 13 unchanged cases and no regression in the 17-case corpus. Targeted listening for the
 three changed text surfaces remains outside this dependency-only checkout.
+
+The standard C++ target includes [speech composition](experimental-speech-composition.md).
+The [tagged synthesis example](../examples/tagged_synthesis.cpp) uses
+`SpeechSession` for one asynchronous request, cancellation ID and sample
+clock. Plain speech uses the direct client path; compound plans stream via
+a bounded PCM queue. Explicit per-span buffering remains available.
+CPU tests use a scripted QTB peer, a mock process and a mock playback sink.
+Real-model latency, audible joins and physical device behaviour remain unverified.
 
 The bridge also has a verified optional speech-animation adapter. It forwards
 playback PCM first, maps the canonical sample clock to animation-neutral timing,

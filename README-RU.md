@@ -7,11 +7,9 @@ QwenTTSBridge — Windows-ориентированный C++17-мост к ло�
 
 ## Текущий статус
 
-Основной принятый production- и packaging-маршрут — persistent Python/PyTorch
-worker. Native worker на `qwentts.cpp`/GGML доступен как opt-in backend и
-проходит отдельные проверки качества, отмены, ABI и целевого железа. Это не
-означает, что native и Python backend имеют одинаковую производительность или
-одинаковую степень acceptance.
+Для Python/Faster уже есть упаковка. Для Base в R1 приоритетен нативный
+worker на `qwentts.cpp`/GGML. Обе реализации требуют [отдельной приёмки](docs/beta-release-scope.md).
+В конфигурации нативного примера по умолчанию выбран экспериментальный RU-stress.
 
 In-process адаптер `qwen.dll` остаётся экспериментальным. Модели и runtime не
 хранятся в репозитории.
@@ -24,21 +22,23 @@ In-process адаптер `qwen.dll` остаётся экспериментал
 
 ## Что уже работает и проверено
 
-- Persistent Python worker остаётся принятым production- и packaging-маршрутом.
+- У Python worker есть переносимая сборка и пользовательский CLI.
 - Opt-in native path собирает общий `qwen.dll`, загружает split talker/codec
   runtime и выдаёт потоковый PCM на проверенной конфигурации CMP 50HX.
 - Экспериментальный `ru-stress` профиль проверен с голосом
   `kraftwerk_robot_ru_warm`. Расширенный корпус из 12 русских фраз прошёл
   прослушивание: текст понятен, явные ударения слышны в заданных местах,
   естественное завершение и непустой PCM получены во всех случаях.
-- `tts-front-cpp` v0.2.2 передаёт model-neutral `PreparedText` с данными о
-  произношении и семантических ударениях.
+  В [последующих опытах](docs/reports/qwen3-tts-research-consolidation-20261128.md)
+  встречались тишина и обрывы. Ранний результат применим только к своей конфигурации.
+- `tts-front-cpp` на коммите `64f73182` (на основе v0.2.5) передаёт
+  model-neutral `PreparedText` с данными о произношении и семантических ударениях.
 - Опциональный speech-animation adapter проверен на реальном Qwen receipt:
   PCM и animation timeline непрерывны, terminal fade привязан к концу PCM,
   playback вызывается первым, а сбой анимации не меняет lifecycle TTS. Это
   закрывает audio-reactive v0 data path, но не готовую интеграцию аватара.
 
-Русский профиль и native path остаются экспериментальными и opt-in. Полные
+Выбор профиля в шаблоне ZIP не означает, что он прошёл приёмку R1. Полные
 provenance и receipts перечислены в [docs/project-status.md](docs/project-status.md).
 Текущие вердикты по моделям и прослушиванию ведутся через отслеживаемый
 [индекс приёмки](docs/reports/acceptance-index.json) и
@@ -60,22 +60,46 @@ Python worker отклоняет эти поля, чтобы они не тер�
 
 ## Быстрый старт
 
-Для native bundle скопируйте конфигурацию и укажите внешние runtime/GGUF:
+В [распакованном нативном ZIP](docs/native-portable-package.md) используется
+`config/native-package.example.json`. Для своих настроек один раз скопируйте его
+в `config/native-worker.local.json`. Файл `config/native-worker.example.json`
+в исходниках рассчитан на пути разработчика.
+
+Получите точную пару GGUF у владельца пакета или подготовьте её по
+[инструкции](docs/native-portable-package.md#relocation-gate). Для Base разместите
+файлы в `models/base/` и `models/common/` согласно шаблону. В реестре укажите
+WAV и точную расшифровку.
+При запуске из корня пакета укажите свой реестр и идентификатор голоса.
 
 ```powershell
-Copy-Item config/native-worker.example.json config/native-worker.local.json
-.\scripts\start-native-play.ps1 -Text "Привет"
+.\scripts\start-native-play.ps1 -Offline -ModelProfile base `
+  -VoiceRegistryPath .\config\voice-profiles.json -VoiceId approved_voice -Text "Привет."
 ```
 
-Native launcher проверяет существующие модели и скачивает отсутствующие только
-при явно заданных URL и SHA-256. Для закрытого окружения используйте
-`-Offline` или `-NoDownload`.
+`-ModelProfile` выбирает файлы модели при запуске. `-VoiceId` выбирает
+зарегистрированный голос. Шаблон без явного выбора модели использует экспериментальный
+`ru-stress`. Ссылки для загрузки весов в шаблоне отсутствуют.
+[Силу LoRA](docs/russian-stress-model-compatibility.md) можно менять при
+исследовательской сборке весов. Такого параметра в запросе синтеза нет.
+
+Для установки C++17 SDK из дерева с подмодулями откройте Developer PowerShell
+Visual Studio для x64 с Ninja в PATH и выполните:
+
+```powershell
+cmake -S . -B .build/sdk -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build .build/sdk
+cmake --install .build/sdk --prefix "$PWD/.tmp/QwenTTSBridge SDK"
+cmake -S tests/install_consumer -B .build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=$PWD/.tmp/QwenTTSBridge SDK"
+cmake --build .build/consumer
+& .build/consumer/qwen_tts_bridge_install_consumer.exe
+```
 
 Для Python worker установите пакет worker и передайте путь к модели через
 `--model-path`. Подробности упаковки находятся в основном
 [README.md](README.md) и в `scripts/`.
 
-Portable-пакет также предоставляет пользовательский CLI. Он ищет точную
+В переносимой сборке Python (не в нативном ZIP) запустите `.\qwen-tts.cmd`
+или добавьте каталог с ним в PATH для команд `qwen-tts` ниже. CLI ищет точную
 совместимую модель в следующем порядке: явно заданный путь, пользовательская
 конфигурация, каталог `models/` рядом с пакетом, затем Hugging Face cache:
 
@@ -97,8 +121,11 @@ qwen-tts synth --voice-id kraftwerk-ru `
   --language Russian --out .\speech.wav
 ```
 
-`synth` проверяет существующий managed-профиль, выбирает только Base 1.7B и
-передаёт authoritative registry в persistent Python worker. Команда не
+`synth --voice-id` по умолчанию использует Base 1.7B и передаёт реестр
+профилей запущенному Python worker. Для других семейств явно укажите
+`--model-family`: для CustomVoice нужен `--speaker`, для VoiceDesign —
+`--instruction`. [Реализованный маршрут](docs/beta-release-scope.md) ещё не
+гарантирует поддержку в релизе. Команда не
 скачивает модель, не изменяет registry, не откатывается к прямому reference WAV
 и не выбирает native backend неявно. `design` решает другую задачу: создаёт
 новую VoiceDesign rendition по текстовому описанию голоса, а не использует
@@ -110,23 +137,25 @@ qwen-tts synth --voice-id kraftwerk-ru `
 `models verify` отдельно сообщает структурную корректность и проверку
 целостности по полному manifest модели. `models list` не скрывает найденные, но
 повреждённые модели, а показывает причину ошибки. После синтеза `design` и
-`synth` проверяют PCM WAV и result JSON до сообщения об успехе. `--play`
+`synth` проверяют PCM WAV и result JSON до сообщения об успехе. `design --play`
 открывает готовый файл в приложении Windows по умолчанию; это не native WinMM
 playback acceptance проекта.
 
 Python runtime и полный пользовательский дистрибутив собираются разными
 этапами. Полный пакет создаётся из явно выбранного Release
-`qwen_tts_save_wav.exe` и, при необходимости, явно перечисленных runtime DLL:
+`qwen_tts_save_wav.exe`, проигрывателя для `play` и, при необходимости, явно
+перечисленных runtime DLL:
 
 ```powershell
 .\scripts\assemble-portable-release.ps1 `
   -PythonPackageRoot .\dist\QwenTTSBridge `
   -SaveWavExecutable .\.build\default\Release\qwen_tts_save_wav.exe `
+  -PlayExecutable .\.build\default\Release\qwen_tts_play.exe `
   -OutputRoot .\dist\QwenTTSBridge-release
 ```
 
-В собранном каталоге находятся `qwen-tts.cmd`, sealed Python worker, C++ WAV
-executable, примеры конфигурации и release manifest с SHA-256.
+В собранном каталоге находятся `qwen-tts.cmd`, изолированный Python worker,
+утилиты записи и воспроизведения WAV, примеры конфигурации и манифест с SHA-256.
 
 ## VoiceDesign → WAV
 
@@ -159,35 +188,69 @@ Wrapper проверяет terminal result JSON и PCM16 WAV: sample rate, чи�
 а полный минимальный исполняемый пример — в
 [`examples/basic_synthesis.cpp`](examples/basic_synthesis.cpp).
 
+Пример для запущенного Base worker с реестром голосов. Python Base отклоняет
+`instruction`. Для смены подачи выбирайте заранее подготовленный `voice_id`.
+
 ```cpp
-QwenTtsClient tts;
-tts.start("qwen_tts_worker.exe");
+#include <qwen_tts_bridge/client.hpp>
+#include <algorithm>
+#include <string>
+#include <utility>
 
-TtsRequest request;
-request.text = "Первая фраза";
-request.language = "Russian";
-request.instruction = "Спокойный тёплый голос.";
-
-const auto id = tts.synthesize_async(std::move(request), callbacks);
-if (id == 0) {
-    tts.stop();
-    return 1;
+// Use a running Base worker. The caller owns callback state until termination.
+qwen_tts_bridge::RequestId submit(
+    qwen_tts_bridge::QwenTtsClient& client,
+    const std::string& voice,
+    qwen_tts_bridge::TtsCallbacks callbacks) {
+    const auto ids = client.available_voice_ids();
+    if (std::find(ids.begin(), ids.end(), voice) == ids.end()) {
+        return 0;
+    }
+    qwen_tts_bridge::TtsRequest request;
+    request.voice_id = voice;
+    request.language = "Russian";
+    request.text = u8"Привет!";
+    return client.synthesize_async(std::move(request), std::move(callbacks));
 }
-// Условное ожидание: реальный пример использует condition_variable.
-wait_until_terminal();
-tts.stop();
 ```
+
+При нулевом ID запрос не принят. Некоторые ошибки подготовки могут вызвать
+`on_error` синхронно. При нулевом ID нельзя ждать следующего события.
+Для принятого запроса обработайте `on_completed`, `on_error` и `on_cancelled`.
+Ограничьте время ожидания и вызовите `cancel(id)` при тайм-ауте. Состояние
+обработчиков должно жить до окончания их работы. См. [DTO](src/qwen_tts_bridge/client/client_types.hpp)
+и [позиции PCM в сэмплах](src/qwen_tts_bridge/data/audio_types.hpp).
 
 Worker и transport скрыты за `QwenTtsClient`. Внутри используются framed
 stdin/stdout, request IDs, очередь запросов, dispatcher и отдельные terminal
 events (`completed`, `cancelled`, `error`).
+
+### Теги, паузы и пользовательские звуки
+
+В [стандартном SDK](docs/experimental-speech-composition.md) для обычных и
+составных реплик есть единый [потоковый API](examples/tagged_synthesis.cpp).
+Обычная речь идёт прямо в клиент. Для речи с паузами и зарегистрированными
+WAV используется одна временная шкала и один ID на всю реплику.
+
+```cpp
+#include <qwen_tts_bridge/composition.hpp>
+
+// Клиент уже запущен. Сохраняйте оба объекта до завершения запроса.
+qwen_tts_bridge::composition::SpeechSession speech(client);
+const auto id = speech.synthesize_async(u8"Привет![pause:400ms]Как дела?", callbacks);
+```
+
+Если ID равен нулю, запрос не принят. Теги включены по умолчанию.
+Чтобы произнести `[1]` буквально, напишите `[[1]]`. Разбор можно отключить
+для одной реплики через `SpeechOptions::literal` или для сессии через
+`ComposerOptions::enabled = false`. Прямые вызовы `QwenTtsClient` теги не разбирают.
 
 ## Архитектура и границы
 
 ```text
 Application
     |
-    +--> optional tts-front-cpp v0.2.2
+    +--> optional tts-front-cpp 64f73182
     |        |
     |        v
     |     PreparedText / pronunciation evidence
@@ -220,9 +283,8 @@ Qwen-специфическую логику в bridge. `speech-animation` по�
 sideband отдельно от playback.
 
 Подробная схема границ и evidence собрана в
-[docs/project-status.md](docs/project-status.md). Python worker остаётся
-production-маршрутом; native DLL, русский stress-профиль и speech-animation
-являются отдельными opt-in/experimental слоями и не меняют PCM-контракт.
+[docs/project-status.md](docs/project-status.md). Python/Faster и нативный
+worker проходят приёмку отдельно. Экспериментальные модули не меняют PCM-контракт.
 `tts-front-cpp` является опциональным: приложение может передавать уже
 подготовленный запрос или использовать другой pronunciation provider. Receipt
 speech-animation подтверждает sample-addressed timeline, но не физическую

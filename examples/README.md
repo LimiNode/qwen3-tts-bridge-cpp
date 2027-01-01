@@ -5,17 +5,41 @@ async client API as an application; pass the worker executable as the first
 argument after building the project. Native worker options are forwarded with
 repeated `--worker-arg` switches.
 
-1. `basic_synthesis <worker.exe> [--worker-arg <arg>]... [--text <text>]`
+1. `basic_synthesis <worker.exe> [--worker-arg <arg>]... [--text <text>] [--voice-id <id>]`
    starts a persistent worker and prints the size of each streamed PCM chunk.
+   An unaccepted request fails immediately. After five minutes without a terminal
+   event it requests cancellation and shuts down the client.
 2. `async_cancel <worker.exe> [--worker-arg <arg>]...` demonstrates request-ID
    cancellation without restarting the worker.
 3. `post_processing` shows the backend-neutral audio post-processing chain.
+4. [`tagged_synthesis`](tagged_synthesis.cpp) uses the standard SDK to stream
+   ordinary speech, pauses, registered voices and local clips through a single
+   asynchronous request. It prints callback timing, not sound-device latency.
+   For a model-free smoke test from the repository root in PowerShell:
+
+   ```powershell
+   $env:PYTHONPATH = (Resolve-Path worker/src).Path
+   .\build\Release\tagged_synthesis.exe python --worker-arg -m --worker-arg qwen_tts_bridge_worker --worker-arg --mock --text "Hello.[pause:400ms]Ready?"
+   ```
+
+   Replace `python` and the worker arguments with those of your worker.
+   `--voice-id` selects the starting voice; `--warm-voice` maps an advertised
+   ID to `[warm]`, and `--laugh-dir` registers a trusted WAV directory.
+   For tagged runs with a sound catalog, the example draws one local seed and
+   prints it as `effect_seed` on success. Replay the clip selection with
+   `--effect-seed 42` (use the reported unsigned 32-bit value, including zero).
+   Keep the same ordered catalog and sequence of random tags. `--seed` controls
+   speech synthesis separately. `[laugh:2]` always selects slot two.
+   `--literal` disables the tag grammar; `--raw` bypasses the text frontend.
+   Use `--language russian --explicit-stress` only with a compatible profile
+   and a frontend-enabled build. The timer starts before submission. The
+   speech-only counts exclude local inserts, not silence produced by the model.
+   An unavailable timing is printed as `-1` (for example, no speech).
 
 The Windows `qwen_tts_play` example is the interactive player and accepts the
-native worker's runtime arguments. The production release bundle should put
-`qwen_tts_play.exe`, `qwen_tts_native_worker.exe`, the CUDA runtime, and a
-user-managed `models/` directory beside one another; model weights are never
-part of this repository.
+native worker's runtime arguments. The [native bundle](../docs/native-portable-package.md)
+keeps executables in `bin/`, runtime DLLs in `runtime/qwentts/`, and user-supplied
+weights in `models/`. The ZIP does not contain models or recordings.
 
 When configured with `-DQWEN_TTS_BRIDGE_BUILD_SPEECH_ANIMATION=ON`, the player
 can also emit playback-locked presentation selections without changing the

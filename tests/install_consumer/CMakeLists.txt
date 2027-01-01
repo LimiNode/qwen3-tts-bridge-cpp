@@ -30,7 +30,7 @@ endif()
 
 # Compile the new installed entry points separately, not after main.cpp's
 # other umbrellas; missing installed dependencies must not be masked.
-set(_entry_headers qwen_tts_bridge/transport/stdio.hpp)
+set(_entry_headers qwen_tts_bridge/transport/stdio.hpp qwen_tts_bridge/composition.hpp)
 if(QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_WINMM)
     list(APPEND _entry_headers
         qwen_tts_bridge/playback/winmm.hpp
@@ -42,3 +42,11 @@ foreach(_header IN LISTS _entry_headers)
     file(WRITE "${_source}" "#include <${_header}>\n")
     target_sources(qwen_tts_bridge_install_consumer PRIVATE "${_source}")
 endforeach()
+
+enable_testing()
+add_test(NAME installed_consumer COMMAND qwen_tts_bridge_install_consumer)
+
+# The preview target must also work as the only link dependency.
+add_executable(composition_compat_consumer main.cpp)
+target_link_libraries(composition_compat_consumer PRIVATE QwenTTSBridge::qwen_tts_bridge_composition)
+add_test(NAME composition_compat_consumer COMMAND composition_compat_consumer)

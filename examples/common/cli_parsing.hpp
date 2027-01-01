@@ -9,6 +9,18 @@
 
 namespace qwen_tts_examples::cli {
 
+#ifdef QWEN_TTS_BRIDGE_HAS_TTS_FRONT
+inline constexpr bool default_tts_front = true;
+#else
+inline constexpr bool default_tts_front = false;
+#endif
+
+inline constexpr const char* text_options_help = default_tts_front
+    ? "  --tts-front                    Apply tts-front-cpp once before synthesis (default).\n"
+      "  --no-tts-front                 Send raw text without frontend preparation.\n"
+      "  --tts-front-explicit-stress    Render combining stress (RU-stress only).\n"
+    : "  --no-tts-front                 Send raw text (default; built without tts-front-cpp).\n";
+
 template <typename ArgumentGetter>
 std::string require_value(
     int& index,

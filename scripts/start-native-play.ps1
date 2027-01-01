@@ -31,7 +31,7 @@ if ($NoDownload -and $Offline) {
     throw '-NoDownload and -Offline are mutually exclusive'
 }
 if (-not (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
-    throw "native worker config was not found: $ConfigPath (copy config/native-worker.example.json to native-worker.local.json)"
+    throw "native worker config was not found: $ConfigPath (check config/native-package.example.json or provide -ConfigPath)"
 }
 $config = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $required = 'player', 'worker', 'runtime_dir'
