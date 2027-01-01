@@ -5,9 +5,51 @@ start a worker, use CUDA, download assets, play audio, or change the package
 example or the user's configuration. Speech, playback and release acceptance
 remain **not run; R1 NO-GO**.
 
-## What was checked
+## Current offline pairing: f4f5e62b
 
-The existing runtime package at Bridge `cbe59dabc253707d7b1aea81cc5bb8c5766786d7`
+For the [matched SDK and native ZIPs](r1-sdk-review-f4f5e62b.md) the runtime
+release-manifest SHA-256 is `9beb82c66f90e05fdc1229f290ae09ed2165011af34fe345f4afdaf8c0780c76`.
+The exact Bridge revision is `f4f5e62bb4fa27d968bfa3060af360279f210181`.
+The engine, ABI, frontend, model and aligned reference pins below are
+unchanged. The new record is independent of the historical check:
+
+- `.tmp/base-acceptance/r1-b048-pair-f4f5e62b-01/preflight.json`,
+  4,159 bytes, SHA-256 `bb61187b4b76917da8065f9867baf006cc89c02ad3d85326119d5dff15f75fd7`.
+  Creation and read-only recheck passed. Wrong profile, voice, Bridge
+  revision, release-manifest hash and transcript were rejected.
+- The seeded consumer linked against this installed SDK has SHA-256
+  `b93dc19b2005667d770fe680bbd2e9af8f15e075390dabcae6c542ec4f7c7638`.
+  With a synthetic worker, all 16 cold mock takes and 20 children preserved
+  the correct seeds, input text and PCM timeline, including four 9,600-sample
+  pauses. No synthetic WAV is listening evidence. The mock summary is
+  `.tmp/base-acceptance/r1-b048-seeded-sdk-f4f5e62b-mock-001/summary.json`,
+  858 bytes, SHA-256 `636e2db8f86df4426723761f99723530cd288edc83de5d6ef5a8ceef0862e316`.
+- Offline checks of 30 historical P01/P05 input and output files passed,
+  including the two original workers' shared executable, runtime, ICL
+  sidecars, codes, PCM and WAV. A simulated transport using the archived
+  PCM, traces and terminal events also reproduced both WAVs, and 32 offline
+  rejection checks covered resource thresholds, bad traces, incorrect
+  inputs and output mismatches. This is **not** a fresh GPU replay.
+
+All eight plain/marked pairs had different SDK effective inputs. The
+CPU-only tokenizer read the pinned Talker's GGUF metadata and produced
+the following IDs (speech text only, excluding prompt wrappers):
+
+| Plain | Plain IDs | Marked | Marked IDs |
+| --- | --- | --- | --- |
+| Да. | 24110, 1478, 13 | Да́. | 24110, 1478, 53839, 13 |
+| Сейчас. | 19311, 127112, 13 | Сейча́с. | 19311, 21032, 128629, 53839, 2247, 13 |
+| Уже? | 40582, 58038, 30 | Уже́? | 40582, 58038, 53839, 30 |
+
+The first tagged speech span matches the standalone “Да.” pair. For
+“Сейчас.” the tokenization changes beyond the extra accent token. This
+is a text observation, not a causal explanation for EOS or a pronunciation
+verdict. The 20-segment `tokenization.json` next to the mock summary is
+4,991 bytes, SHA-256 `d1010357f40c7c90053d4e6f663f80bd053237d79c5ab288fc9fb84ac1b579e7`.
+
+## Historical offline pairing: cbe59dab
+
+The earlier runtime package at Bridge `cbe59dabc253707d7b1aea81cc5bb8c5766786d7`
 has release-manifest SHA-256
 `4b9c9f4cebf9568d6fb37dd649d6d3eef4439ce63645b10ed0a15052a7ee8a09`.
 Its source pins are qwentts.cpp `130cb99af9ae12d554962fd0920e08fb4268af01`
