@@ -107,6 +107,21 @@ void test_audio_format_mismatch_marks_terminal_error() {
     remove_file(path);
 }
 
+void test_completion_without_pcm_is_not_a_saved_utterance() {
+    const std::string path = output_path("save_wav_callbacks_empty.wav");
+    remove_file(path);
+    SaveWavState state;
+    AudioFormat expected;
+    WavWriter writer(path, expected.sample_rate, 1, 16);
+    auto callbacks = make_save_wav_callbacks(state, writer, expected);
+    callbacks.on_completed();
+    callbacks.on_completed();
+    CHECK(wait_for_save_wav_terminal(state, std::chrono::seconds(1)));
+    CHECK(!state.success && state.audio_bytes == 0 && writer.data_size() == 0);
+    CHECK(state.message == "completed without PCM");
+    remove_file(path);
+}
+
 void test_valid_audio_then_completed_marks_success() {
     const std::string path = output_path("save_wav_callbacks_success.wav");
     remove_file(path);
@@ -297,6 +312,7 @@ void test_default_wav_open_mode_retains_truncation() {
 
 int main() {
     test_audio_format_mismatch_marks_terminal_error();
+    test_completion_without_pcm_is_not_a_saved_utterance();
     test_valid_audio_then_completed_marks_success();
     test_optional_tail_fades_completion_and_appends_silence();
     test_optional_tail_fades_cancellation_without_default_pause();

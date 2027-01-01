@@ -24,7 +24,7 @@ struct SaveWavState {
     std::mutex writer_mutex; ///< Serializes WAV writer access from callbacks.
     std::condition_variable condition; ///< Notifies terminal state changes.
     bool terminal = false; ///< Whether a terminal callback was received.
-    bool success = false; ///< Whether the terminal state was completion.
+    bool success = false; ///< Completed and wrote a non-empty PCM payload.
     std::string message; ///< Terminal diagnostic when unsuccessful.
     std::size_t audio_chunks = 0; ///< Number of PCM chunks written.
     std::uint64_t audio_bytes = 0; ///< Number of PCM bytes written.
@@ -42,6 +42,8 @@ bool wait_for_save_wav_terminal(
     std::chrono::milliseconds timeout);
 
 /// \brief Builds callbacks that stream matching PCM chunks into a WAV writer.
+/// A header-only WAV is unsuccessful. A non-empty payload may still be silent.
+/// Callers decide whether to retain or discard incomplete output files.
 TtsCallbacks make_save_wav_callbacks(
     SaveWavState& state,
     WavWriter& writer,
