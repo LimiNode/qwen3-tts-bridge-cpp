@@ -85,9 +85,7 @@ struct ProgramOptions {
     std::chrono::milliseconds startup_timeout{30000};
     std::chrono::milliseconds request_timeout{60000};
     bool require_natural_eos = false;
-    // The native user-facing path uses the model-neutral frontend by default.
-    // Callers that need byte-for-byte raw input can opt out explicitly.
-    bool tts_front_enabled = true;
+    bool tts_front_enabled = qwen_tts_examples::cli::default_tts_front;
     bool tts_front_explicit_stress = false;
     bool terminal_fade_enabled = false;
     TerminalFadeOptions terminal_fade;
@@ -116,9 +114,7 @@ void print_usage(std::ostream& out, const char* executable_name) {
         << "  --startup-timeout-ms <ms>      Worker startup timeout, default: 30000.\n"
         << "  --request-timeout-ms <ms>      Request timeout, 0 disables it.\n"
         << "  --require-natural-eos          Fail unless worker reports natural EOS.\n"
-        << "  --tts-front                    Apply tts-front-cpp once before synthesis (default).\n"
-        << "  --no-tts-front                 Send raw text without frontend preparation.\n"
-        << "  --tts-front-explicit-stress    Render combining stress (RU-stress only).\n"
+        << qwen_tts_examples::cli::text_options_help
         << "  --tail                         Fade and pad terminal audio.\n"
         << "  --tail-fade-ms <ms>            Terminal fade duration, default: 15.\n"
         << "  --tail-silence-ms <ms>         Completion silence, default: 85.\n"

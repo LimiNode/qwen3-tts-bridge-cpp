@@ -70,9 +70,7 @@ void print_usage(std::ostream& out, const std::string& executable_name) {
         << "  --cwd <path>                   Worker working directory.\n"
         << "  --text <utf8>                  One-shot playback instead of interactive mode.\n"
         << "  --language <name>              Request language, default: auto.\n"
-        << "  --tts-front                    Apply tts-front-cpp once before synthesis (default).\n"
-        << "  --no-tts-front                 Send raw text without frontend preparation.\n"
-        << "  --tts-front-explicit-stress    Render combining stress (RU-stress only).\n"
+        << qwen_tts_examples::cli::text_options_help
         << "  --speaker <name>               Optional request speaker or voice name.\n"
         << "  --voice-id <name>              Registered Base voice profile identifier.\n"
         << "  --instruction <utf8>           Natural-language style instruction.\n"
