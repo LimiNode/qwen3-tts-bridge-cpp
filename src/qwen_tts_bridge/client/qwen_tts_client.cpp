@@ -479,7 +479,7 @@ RequestId QwenTtsClient::synthesize_async(
     }
 
     ActiveRequest active_request;
-    active_request.callbacks = std::move(callbacks);
+    auto callback_owner = std::make_shared<const TtsCallbacks>(std::move(callbacks));
     active_request.audio_format = request.output;
     active_request.prepared_text = std::move(prepared);
 
@@ -490,7 +490,7 @@ RequestId QwenTtsClient::synthesize_async(
             return 0;
         }
 
-        request_id = allocate_request_id_locked(request.id);
+        request_id = candidate_request_id_locked(request.id);
         if (request_id == 0) {
             return 0;
         }
@@ -499,11 +499,24 @@ RequestId QwenTtsClient::synthesize_async(
         command.request_id = request_id;
         command.message = std::move(control_message);
 
-        active_requests_.emplace(request_id, std::move(active_request));
-        if (!enqueue_outbound_locked(std::move(command))) {
-            active_requests_.erase(request_id);
+        auto inserted = active_requests_.emplace(request_id, std::move(active_request));
+        if (!inserted.second) {
             return 0;
         }
+        try {
+            if (!enqueue_outbound_locked(std::move(command))) {
+                active_requests_.erase(inserted.first);
+                return 0;
+            }
+        }
+        catch (...) {
+            active_requests_.erase(inserted.first);
+            throw;
+        }
+        inserted.first->second.callbacks = std::move(callback_owner);
+        // Only a successful enqueue consumes the ID, including UINT64_MAX.
+        next_request_id_ = request_id == std::numeric_limits<RequestId>::max()
+            ? 0 : request_id + 1;
     }
 
     outbound_condition_.notify_one();
@@ -675,34 +688,11 @@ void QwenTtsClient::stop() {
     ownership_guard.release();
 }
 
-RequestId QwenTtsClient::allocate_request_id_locked(RequestId requested_id) {
-    // Zero is the exhausted sentinel.  Request IDs are strictly increasing
-    // by acceptance order within a client/worker session; do not wrap around
-    // and do not accept an explicitly requested lower ID.
-    if (next_request_id_ == 0) {
+RequestId QwenTtsClient::candidate_request_id_locked(RequestId requested_id) const {
+    // IDs increase in acceptance order. Zero denotes an exhausted session.
+    const RequestId candidate = requested_id == 0 ? next_request_id_ : requested_id;
+    if (next_request_id_ == 0 || candidate < next_request_id_) {
         return 0;
-    }
-
-    if (requested_id != 0) {
-        if (requested_id < next_request_id_ ||
-            active_requests_.find(requested_id) != active_requests_.end()) {
-            return 0;
-        }
-        if (requested_id == std::numeric_limits<RequestId>::max()) {
-            next_request_id_ = 0;
-        }
-        else {
-            next_request_id_ = requested_id + 1;
-        }
-        return requested_id;
-    }
-
-    const RequestId candidate = next_request_id_;
-    if (candidate == std::numeric_limits<RequestId>::max()) {
-        next_request_id_ = 0;
-    }
-    else {
-        next_request_id_ = candidate + 1;
     }
     return candidate;
 }
@@ -719,8 +709,8 @@ bool QwenTtsClient::enqueue_outbound_locked(OutboundCommand command) {
     }
 
     command.queued_bytes = command_bytes;
-    queued_outbound_bytes_ += command_bytes;
     outbound_queue_.push_back(std::move(command));
+    queued_outbound_bytes_ += command_bytes;
     return true;
 }
 
@@ -870,24 +860,22 @@ void QwenTtsClient::handle_control_event(const WorkerSessionEvent& event) {
     switch (control_message_type(event.control)) {
     case ControlMessageType::Started: {
         const auto& started = std::get<StartedMessage>(event.control);
-        TtsCallbacks callbacks;
+        std::shared_ptr<const TtsCallbacks> callbacks;
         std::optional<PreparedText> prepared_text;
         {
             std::lock_guard<std::mutex> lock(mutex_);
             auto it = active_requests_.find(event.request_id);
             if (it != active_requests_.end()) {
                 it->second.audio_format = started.audio_format;
-                if (it->second.prepared_text.has_value() &&
-                    !it->second.text_context_delivered) {
+                if (it->second.prepared_text) {
                     callbacks = it->second.callbacks;
-                    prepared_text = it->second.prepared_text;
-                    it->second.text_context_delivered = true;
+                    prepared_text = std::exchange(it->second.prepared_text, std::nullopt);
                 }
             }
         }
-        if (prepared_text.has_value() && callbacks.on_text_prepared) {
+        if (prepared_text.has_value() && callbacks->on_text_prepared) {
             invoke_user_callback([&callbacks, &prepared_text]() {
-                callbacks.on_text_prepared(prepared_text.value());
+                callbacks->on_text_prepared(prepared_text.value());
             });
         }
         break;
@@ -912,7 +900,7 @@ void QwenTtsClient::handle_control_event(const WorkerSessionEvent& event) {
 }
 
 void QwenTtsClient::handle_audio_event(WorkerSessionEvent event) {
-    TtsCallbacks callbacks;
+    std::shared_ptr<const TtsCallbacks> callbacks;
     AudioFormat format;
     std::optional<PreparedText> prepared_text;
     std::uint64_t first_sample = 0;
@@ -930,10 +918,8 @@ void QwenTtsClient::handle_audio_event(WorkerSessionEvent event) {
         const auto count = sample_count_for_audio(format, event.audio.size());
         invalid_timeline = !event.audio.empty() && !count.has_value();
         if (!invalid_timeline) {
-            if (it->second.prepared_text.has_value() &&
-                !it->second.text_context_delivered) {
-                prepared_text = it->second.prepared_text;
-                it->second.text_context_delivered = true;
+            if (it->second.prepared_text) {
+                prepared_text = std::exchange(it->second.prepared_text, std::nullopt);
             }
             first_sample = it->second.next_sample;
             if (count.has_value()) {
@@ -952,10 +938,20 @@ void QwenTtsClient::handle_audio_event(WorkerSessionEvent event) {
         return;
     }
 
-    if (prepared_text.has_value() && callbacks.on_text_prepared) {
+    // A user callback (or its exception hook) may synchronously stop the
+    // client and deliver a terminal error before it returns. Never dispatch
+    // another chunk callback for that request after the terminal event.
+    const auto still_active = [this, id = event.request_id]() {
+        std::lock_guard<std::mutex> lock(mutex_);
+        return active_requests_.find(id) != active_requests_.end();
+    };
+    if (prepared_text.has_value() && callbacks->on_text_prepared) {
         invoke_user_callback([&callbacks, &prepared_text]() {
-            callbacks.on_text_prepared(prepared_text.value());
+            callbacks->on_text_prepared(prepared_text.value());
         });
+        if (!still_active()) {
+            return;
+        }
     }
 
     PcmChunk chunk;
@@ -966,19 +962,20 @@ void QwenTtsClient::handle_audio_event(WorkerSessionEvent event) {
     chunk.bytes = std::move(event.audio);
 
     if (!chunk.bytes.empty()) {
-        if (callbacks.on_audio) {
+        if (callbacks->on_audio) {
             invoke_user_callback([&callbacks, &chunk]() {
-                callbacks.on_audio(chunk);
+                callbacks->on_audio(chunk);
             });
         }
-        if (callbacks.on_timing && chunk.sample_count != 0) {
+        if (callbacks->on_timing && chunk.sample_count != 0 &&
+            (!callbacks->on_audio || still_active())) {
             SpeechTimingChunk timing;
             timing.request_id = chunk.request_id;
             timing.first_sample = chunk.first_sample;
             timing.sample_count = chunk.sample_count;
             timing.sample_rate = chunk.format.sample_rate;
             invoke_user_callback([&callbacks, &timing]() {
-                callbacks.on_timing(timing);
+                callbacks->on_timing(timing);
             });
         }
     }
@@ -1035,7 +1032,7 @@ void QwenTtsClient::handle_local_error(
 void QwenTtsClient::complete_request(
     RequestId request_id,
     const CompletedMessage& completed) {
-    TtsCallbacks callbacks;
+    std::shared_ptr<const TtsCallbacks> callbacks;
     {
         std::lock_guard<std::mutex> lock(mutex_);
         auto it = active_requests_.find(request_id);
@@ -1047,7 +1044,7 @@ void QwenTtsClient::complete_request(
         active_requests_.erase(it);
     }
 
-    if (callbacks.on_completion_metadata) {
+    if (callbacks->on_completion_metadata) {
         TtsCompletion completion;
         completion.execution_outcome = completed.execution_outcome;
         completion.has_generation_trace = completed.has_generation_trace;
@@ -1060,17 +1057,17 @@ void QwenTtsClient::complete_request(
         completion.emitted_steps = completed.generation_trace.emitted_steps;
         completion.terminal_step_index = completed.generation_trace.terminal_step_index;
         invoke_user_callback([&callbacks, &completion]() {
-            callbacks.on_completion_metadata(completion);
+            callbacks->on_completion_metadata(completion);
         });
     }
 
-    if (callbacks.on_completed) {
-        invoke_user_callback(callbacks.on_completed);
+    if (callbacks->on_completed) {
+        invoke_user_callback(callbacks->on_completed);
     }
 }
 
 void QwenTtsClient::cancel_request_locally(RequestId request_id) {
-    TtsCallbacks callbacks;
+    std::shared_ptr<const TtsCallbacks> callbacks;
     {
         std::lock_guard<std::mutex> lock(mutex_);
         auto it = active_requests_.find(request_id);
@@ -1082,13 +1079,13 @@ void QwenTtsClient::cancel_request_locally(RequestId request_id) {
         active_requests_.erase(it);
     }
 
-    if (callbacks.on_cancelled) {
-        invoke_user_callback(callbacks.on_cancelled);
+    if (callbacks->on_cancelled) {
+        invoke_user_callback(callbacks->on_cancelled);
     }
 }
 
 void QwenTtsClient::fail_request(RequestId request_id, TtsError error) {
-    TtsCallbacks callbacks;
+    std::shared_ptr<const TtsCallbacks> callbacks;
     {
         std::lock_guard<std::mutex> lock(mutex_);
         auto it = active_requests_.find(request_id);
@@ -1100,16 +1097,16 @@ void QwenTtsClient::fail_request(RequestId request_id, TtsError error) {
         active_requests_.erase(it);
     }
 
-    if (callbacks.on_error) {
+    if (callbacks->on_error) {
         invoke_user_callback([&callbacks, &error]() {
-            callbacks.on_error(error);
+            callbacks->on_error(error);
         });
     }
 }
 
 void QwenTtsClient::fail_all_requests(TtsError error) noexcept {
     try {
-        std::vector<std::pair<RequestId, TtsCallbacks>> callbacks;
+        std::vector<std::pair<RequestId, std::shared_ptr<const TtsCallbacks>>> callbacks;
         {
             std::lock_guard<std::mutex> lock(mutex_);
             callbacks.reserve(active_requests_.size());
@@ -1120,7 +1117,7 @@ void QwenTtsClient::fail_all_requests(TtsError error) noexcept {
         }
 
         for (auto& item : callbacks) {
-            auto& callback_set = item.second;
+            auto& callback_set = *item.second;
             if (callback_set.on_error) {
                 TtsError request_error = error;
                 if (request_error.request_id == 0) {

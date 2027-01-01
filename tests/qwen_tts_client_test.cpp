@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <cstdlib>
 #include <iostream>
+#include <limits>
 #include <memory>
 #include <mutex>
 #include <stdexcept>
@@ -490,6 +491,13 @@ void test_available_voice_ids_snapshot() {
     CHECK(voice_ids[1] == "kraftwerk");
     client.stop();
     CHECK(client.available_voice_ids().empty());
+    ReadyMessage ready;
+    CHECK(!client.ready_message(ready));
+    CHECK(client.start(std::make_unique<BlockingTransport>(), make_client_options()));
+    CHECK(client.ready_message(ready));
+    CHECK(ready.voice_ids == voice_ids);
+    CHECK(client.available_voice_ids() == voice_ids);
+    client.stop();
 }
 
 void test_multiple_async_requests_complete() {
@@ -1041,12 +1049,15 @@ void test_outbound_count_overflow_is_rejected() {
     CHECK(client.synthesize_async(
         make_request("Queued request."),
         make_callbacks(second)) != 0);
-    CHECK(client.synthesize_async(
-        make_request("Overflow request."),
-        make_callbacks(third)) == 0);
+    auto overflow = make_request("Overflow request.");
+    overflow.id = std::numeric_limits<RequestId>::max();
+    CHECK(client.synthesize_async(std::move(overflow), make_callbacks(third)) == 0);
 
     raw_transport->release();
+    CHECK(raw_transport->wait_until_send_count(3));
+    CHECK(client.synthesize_async(make_request("Retry."), {}) == 3);
     client.stop();
+    CHECK(third.errors.empty());
 }
 
 void test_outbound_byte_overflow_is_rejected() {
@@ -1064,6 +1075,96 @@ void test_outbound_byte_overflow_is_rejected() {
         std::move(request),
         make_callbacks(probe)) == 0);
 
+    client.stop();
+}
+
+void test_rejected_request_does_not_consume_id() {
+    for (RequestId id : {RequestId{0}, RequestId{999},
+                         std::numeric_limits<RequestId>::max()}) {
+        auto options = make_client_options();
+        options.max_outbound_command_bytes = 1024;
+        QwenTtsClient client;
+        CHECK(client.start(std::make_unique<BlockingTransport>(), options));
+        TtsRequest too_big = make_request(std::string(4096, 'a'));
+        too_big.id = id;
+        CHECK(client.synthesize_async(std::move(too_big), {}) == 0);
+        CHECK(client.synthesize_async(make_request("ok"), {}) == 1);
+        client.stop();
+    }
+}
+
+void test_no_chunk_callbacks_after_reentrant_stop() {
+    for (bool send_started : {true, false}) {
+        for (bool stop_in_text : {true, false}) {
+            TestBarrier sent;
+            TestBarrier stopped;
+            std::string events;
+            auto transport = std::make_unique<BlockingTransport>();
+            auto* raw = transport.get();
+            QwenTtsClient client;
+            CHECK(client.start(std::move(transport), make_client_options()));
+            const auto stop_here = [&]() {
+                // Let the test transport finish emitting before it can be freed.
+                CHECK(sent.wait_until_arrived());
+                client.stop();
+                stopped.arrive();
+            };
+            TtsCallbacks callbacks;
+            callbacks.on_text_prepared = [&](const PreparedText&) {
+                events += "prepared ";
+                if (stop_in_text) {
+                    stop_here();
+                }
+            };
+            callbacks.on_audio = [&](const PcmChunk&) {
+                events += "audio ";
+                if (!stop_in_text) {
+                    stop_here();
+                }
+            };
+            callbacks.on_timing = [&](const SpeechTimingChunk&) {
+                events += "timing ";
+            };
+            callbacks.on_error = [&](const TtsError& error) {
+                events += error.code;
+            };
+            const auto id = client.synthesize_async(make_request("ok"), std::move(callbacks));
+            CHECK(id != 0 && raw->wait_until_send_count(2));
+            if (send_started) {
+                raw->emit(started_frame_bytes(id, "s16le"));
+            }
+            raw->emit(audio_frame_bytes(id));
+            sent.arrive();
+            CHECK(stopped.wait_until_arrived());
+            client.stop(); // Join dispatcher before observing the trace.
+            CHECK(events == (stop_in_text ? "prepared client_stopped"
+                                          : "prepared audio client_stopped"));
+        }
+    }
+}
+
+void test_dispatch_never_copies_admitted_callable() {
+    TestBarrier received;
+    auto fail_copy = std::make_shared<std::atomic<bool>>(false);
+    auto transport = std::make_unique<BlockingTransport>();
+    auto* raw = transport.get();
+    QwenTtsClient client;
+    CHECK(client.start(std::move(transport), make_client_options()));
+    TtsCallbacks callbacks;
+    callbacks.on_audio = [target = ThrowingCopyCallback(fail_copy), &received,
+                          count = 0](const PcmChunk&) mutable {
+        target(nullptr);
+        if (++count == 2) {
+            received.arrive();
+        }
+    };
+    const auto id = client.synthesize_async(make_request("ok"), std::move(callbacks));
+    CHECK(id != 0 && raw->wait_until_send_count(2));
+    fail_copy->store(true);
+    raw->emit(started_frame_bytes(id, "s16le"));
+    raw->emit(audio_frame_bytes(id));
+    raw->emit(audio_frame_bytes(id));
+    CHECK(received.wait_until_arrived());
     client.stop();
 }
 
@@ -1593,6 +1694,9 @@ int main() {
     test_error_callback_exception_is_reported_once();
     test_outbound_count_overflow_is_rejected();
     test_outbound_byte_overflow_is_rejected();
+    test_rejected_request_does_not_consume_id();
+    test_no_chunk_callbacks_after_reentrant_stop();
+    test_dispatch_never_copies_admitted_callable();
     test_invalid_request_is_rejected_before_id_assignment();
     test_text_preprocessor_changes_spoken_text_only();
     test_text_preprocessor_preserves_utf8_and_reference_text();
