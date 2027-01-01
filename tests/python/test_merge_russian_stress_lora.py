@@ -147,7 +147,7 @@ class MergeRussianStressLoraTests(unittest.TestCase):
                 )
                 * 2.0
             )
-            for strength in (0.0, 0.25, 0.5, 0.75, 1.0):
+            for strength in (0.0, 0.25, 0.48, 0.5, 0.75, 1.0):
                 with self.subTest(dtype=dtype, strength=strength):
                     receipt, output_dir = self._merge(
                         strength, f"candidate-{dtype}-{strength}"
@@ -175,6 +175,94 @@ class MergeRussianStressLoraTests(unittest.TestCase):
                     )
                     self.assertEqual(receipt["adapter_strength"], strength)
                     self.assertEqual(receipt["effective_scale"], 2.0 * strength)
+
+    def test_candidate_preflight_rejects_serialized_drift(self) -> None:
+        audit_path = (
+            Path(__file__).parents[2] / "scripts" / "preflight-ru-stress-b048.py"
+        )
+        spec = importlib.util.spec_from_file_location("preflight", audit_path)
+        assert spec is not None and spec.loader is not None
+        audit = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(audit)
+        base = {k: v.bfloat16() for k, v in self.base_tensors.items()}
+        save_file(base, str(self.base_dir / "model.safetensors"))
+        _, output = self._merge(0.48)
+        sha = self.merger.sha256_file
+        lab = self.root / "shards"
+        for folder in (self.base_dir, lab):
+            (folder / "speech_tokenizer").mkdir(parents=True)
+            for name in (
+                "config.json",
+                "configuration.json",
+                "model.safetensors",
+                "preprocessor_config.json",
+            ):
+                (folder / "speech_tokenizer" / name).write_bytes(b"fixture")
+            for file in self.merger.CONVERTER_METADATA_FILES:
+                if folder != self.base_dir:
+                    (folder / file).write_bytes((self.base_dir / file).read_bytes())
+        index = lab / "model.safetensors.index.json"
+        filename = "model-00001-of-00001.safetensors"
+        index.write_text(
+            json.dumps({"weight_map": dict.fromkeys(base, filename)}), encoding="utf-8"
+        )
+        save_file(base, str(lab / filename))
+        aux = {
+            p.relative_to(lab).as_posix(): {"bytes": p.stat().st_size, "sha256": sha(p)}
+            for p in lab.rglob("*")
+            if p.is_file() and p.name != filename
+        }
+        tensors = {
+            key: {
+                "dtype": "BF16",
+                "shape": list(v.shape),
+                "bytes": v.nbytes,
+                "sha256": audit.tensor_sha(v),
+            }
+            for key, v in base.items()
+        }
+        checkpoint = output / "model.safetensors"
+        candidate = load_file(str(checkpoint))
+        controls = {
+            "EXPECTED_BASE_SHA256": sha(self.base_dir / "model.safetensors"),
+            "EXPECTED_ADAPTER_SHA256": sha(self.adapter_dir / "adapter.safetensors"),
+            "EXPECTED_BASE_REVISION": "test-revision",
+            "EXPECTED_LORA_PAIRS": 1,
+        }
+        pins = {
+            "INDEX": sha(index),
+            "BASE_TENSORS": audit.digest(tensors),
+            "AUXILIARY": audit.digest(aux),
+            "B048_TARGETS": audit.digest(
+                {self.target_key: audit.tensor_sha(candidate[self.target_key])}
+            ),
+            "ADAPTER_JSON": sha(self.adapter_dir / "adapter.json"),
+        }
+        with (
+            patch.dict(vars(self.merger), controls),
+            patch.object(audit.runpy, "run_path", return_value=vars(self.merger)),
+            patch.dict(vars(audit), pins),
+        ):
+            paths = self.base_dir, lab, self.adapter_dir
+            self.assertIsNone(audit.verify_sources(*paths)["merged_sha256"])
+            verified = audit.verify_sources(*paths, output)
+            self.assertEqual(verified["merged_sha256"], sha(checkpoint))
+            self.assertEqual(verified["non_targets"], 2)
+            for name in candidate:
+                changed = dict(candidate)
+                changed[name] = candidate[name] + 1
+                save_file(changed, str(checkpoint))
+                with self.assertRaisesRegex(ValueError, "serialized tensor"):
+                    audit.verify_sources(*paths, output)
+            save_file(
+                {**base, self.target_key: candidate[self.target_key]},
+                str(lab / filename),
+            )
+            with self.assertRaisesRegex(ValueError, "Base bytes"):
+                audit.verify_sources(*paths)
+            (lab / "speech_tokenizer" / "config.json").write_bytes(b"other codec")
+            with self.assertRaisesRegex(ValueError, "auxiliary file"):
+                audit.verify_sources(*paths)
 
     def test_bf16_changed_after_cast_counts_rounded_output_not_raw_delta(self) -> None:
         second_target = "talker.model.layers.0.mlp.down_proj.weight"

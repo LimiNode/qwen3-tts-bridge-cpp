@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28",
+  "generated_at": "2026-12-30",
   "canonical_receipts": [
     {
       "acceptance_id": "base-portable-cmp50hx-20261030",
@@ -24,6 +24,102 @@
       "model_family": "other",
       "backend": "native",
       "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-cpu-20261228",
+      "receipt": "docs/reports/native-ru-stress-b048-cpu-20261228.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "not_run",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-cmp50hx-20261228",
+      "receipt": "docs/reports/native-ru-stress-cmp50hx-20261228.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-cmp50hx-20261228",
+      "receipt": "docs/reports/native-ru-stress-b048-cmp50hx-20261228.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-precision-q8-cmp50hx-20261229",
+      "receipt": "docs/reports/native-ru-stress-b048-precision-q8-cmp50hx-20261229.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "not_run",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-precision-f32-cmp50hx-20261229",
+      "receipt": "docs/reports/native-ru-stress-b048-precision-f32-cmp50hx-20261229.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "not_run",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-precision-q8-cmp50hx-20261229-002",
+      "receipt": "docs/reports/native-ru-stress-b048-precision-q8-cmp50hx-20261229-002.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-precision-f32-cmp50hx-20261229-002",
+      "receipt": "docs/reports/native-ru-stress-b048-precision-f32-cmp50hx-20261229-002.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-accents-cmp50hx-20261230",
+      "receipt": "docs/reports/native-ru-stress-b048-accents-cmp50hx-20261230.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-composition-cmp50hx-20261230",
+      "receipt": "docs/reports/native-ru-stress-b048-composition-cmp50hx-20261230.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "fail",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-tail-offline-20261230",
+      "receipt": "docs/reports/native-ru-stress-b048-tail-offline-20261230.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "partial_pass",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-tail-offline-20261230-002",
+      "receipt": "docs/reports/native-ru-stress-b048-tail-offline-20261230-002.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "partial_pass",
+      "release_status": "blocked"
+    },
+    {
+      "acceptance_id": "native-ru-stress-b048-tail-offline-20261230-003",
+      "receipt": "docs/reports/native-ru-stress-b048-tail-offline-20261230-003.json",
+      "model_family": "RU-stress",
+      "backend": "native",
+      "human_listening": "partial_pass",
       "release_status": "blocked"
     }
   ],

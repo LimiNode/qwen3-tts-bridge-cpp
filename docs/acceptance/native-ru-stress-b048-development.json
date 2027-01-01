@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_generation",
+  "scope": "development_only_not_final_holdout",
+  "candidate": {
+    "id": "ru-stress-b048",
+    "adapter_strength": 0.48,
+    "quantization": "Q8_0"
+  },
+  "control": {
+    "id": "ru-stress",
+    "talker_sha256": "f4672741608d145fae169075cb0ec775a5382cbe9183eccb59c7ab9cc4797427"
+  },
+  "codec_sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94",
+  "reference": {
+    "wav_sha256": "90e5f7576991ea5b9f0a85e9109f7bd31ff667c4a12d58783a06c650796c3ca1",
+    "transcript_utf8_sha256": "5e52183b1b467a0c91813ea1805ca2db5f685460b2ca0f0e7fea75d2163bed1c",
+    "conditioning": "original_aligned_icl_preserve_lf",
+    "x_vector_only": false
+  },
+  "development_seeds": [
+    381221,
+    572441
+  ],
+  "development": [
+    {
+      "id": "ru-brief",
+      "language": "russian",
+      "text": "Верно."
+    },
+    {
+      "id": "ru-brief-query",
+      "language": "russian",
+      "text": "Уже?"
+    },
+    {
+      "id": "en-brief",
+      "language": "english",
+      "text": "Absolutely."
+    },
+    {
+      "id": "en-brief-query",
+      "language": "english",
+      "text": "Ready now?"
+    },
+    {
+      "id": "ru-verb-first",
+      "language": "russian",
+      "text": "Она произнесла: «пи́ли»."
+    },
+    {
+      "id": "ru-verb-last",
+      "language": "russian",
+      "text": "Она произнесла: «пили́»."
+    },
+    {
+      "id": "ru-belki-first",
+      "language": "russian",
+      "text": "Она произнесла: «бе́лки»."
+    },
+    {
+      "id": "ru-belki-final",
+      "language": "russian",
+      "text": "Она произнесла: «белки́»."
+    },
+    {
+      "id": "ru-cases",
+      "language": "russian",
+      "text": "Камень лежит у окна́, а за окном видны крыши и башни."
+    },
+    {
+      "id": "ru-counts",
+      "language": "russian",
+      "text": "У кассы я отдал 3 билета и получил 18 рублей сдачи."
+    },
+    {
+      "id": "en-abbreviations",
+      "language": "english",
+      "text": "The CPU and the GPU both passed the HDMI test."
+    },
+    {
+      "id": "ru-long",
+      "language": "russian",
+      "text": "Полярная станция проснулась ещё до рассвета. Пока техник заносил в журнал температуру и скорость ветра, дежурная наливала горячий чай и просматривала карту маршрута. До ближайшего посёлка было далеко, но к вечеру за перевалом уже показались огни. Последнее сообщение пришло без помех."
+    }
+  ],
+  "regressions": [
+    {
+      "id": "yes",
+      "language": "russian",
+      "text": "Да.",
+      "seeds": [
+        83
+      ],
+      "mode": "raw"
+    },
+    {
+      "id": "abbreviations",
+      "language": "russian",
+      "text": "МГУ находится в Москве. Инженер проверил USB-порт, GPS и новый процессор.",
+      "seeds": [
+        2,
+        4,
+        14,
+        21,
+        31
+      ],
+      "mode": "raw"
+    },
+    {
+      "id": "stress",
+      "language": "russian",
+      "text": "Он произнёс слово за́мок, а затем слово замо́к.",
+      "seeds": [
+        83,
+        97
+      ],
+      "mode": "raw"
+    },
+    {
+      "id": "lock",
+      "language": "russian",
+      "text": "На двери блестел замо́к.",
+      "seeds": [
+        83,
+        97
+      ],
+      "mode": "raw"
+    },
+    {
+      "id": "pain",
+      "language": "russian",
+      "text": "Он произнёс слово му́ка.",
+      "seeds": [
+        83,
+        97
+      ],
+      "mode": "raw"
+    },
+    {
+      "id": "cry",
+      "language": "russian",
+      "text": "Я пла́чу от боли.",
+      "seeds": [
+        83,
+        97
+      ],
+      "mode": "raw"
+    },
+    {
+      "id": "workshop-unmarked",
+      "language": "russian",
+      "text": "Сегодня в мастерской тихо. Я проверяю связь и читаю новую команду спокойным голосом.",
+      "seeds": [
+        83
+      ],
+      "mode": "frontend"
+    },
+    {
+      "id": "workshop",
+      "language": "russian",
+      "text": "Сегодня в мастерско́й тихо. Я проверяю связь и читаю новую команду спокойным голосом.",
+      "seeds": [
+        83
+      ],
+      "mode": "explicit_combining_stress"
+    },
+    {
+      "id": "en-numbers-dates",
+      "language": "english",
+      "text": "I bought 2 books for 12.50 dollars on November 21, 2026. The next meeting starts at 14:35.",
+      "seeds": [
+        83
+      ],
+      "mode": "frontend"
+    }
+  ]
+}

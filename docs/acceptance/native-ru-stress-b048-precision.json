@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "scope": "native_b048_precision_diagnostic_only",
+  "parent_manifest_sha256": "b87c9b19a4bcd390742b3d2f48d5c669cb099703d1b23cbd3cc414fb95052f80",
+  "prior_receipt": "native-ru-stress-b048-cmp50hx-20261228",
+  "prior_plan_file_sha256": "efe94f1e148429ce913b7e4ef930f7c60dfd5e5c555659db7c0fc684b93bf8d2",
+  "prior_matrix_file_sha256": "afed1e697dce658374c98cb5bc1418143dd19f7ad5a4525294a4dfefd1cba8e2",
+  "talker_sha256": {
+    "ru-stress-b048": "ffe0e7858c445654f5b7ae7e4ede1b78d4c282d81be775f923e0bfb6d9cfad20",
+    "ru-stress-b048-f32": "186132ebfcefa451f0f61a22de0036e6c4a80eb87c49dc0f85742dd1f70f56e4"
+  },
+  "codec_sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94",
+  "worker_sha256": "e8b5077aabbae72e6f54d654dbf542e6767558364c05479fbf4c6e1d8b81d539",
+  "runtime_manifest_sha256": "18714c1564c6c69dd72091f5e2423ea22f07532e8edaf470284ccc5e710ed373",
+  "primary": ["R01", "D04"],
+  "comparison": ["R01", "D04", "D03", "D01", "D02", "R04", "R06", "R08"],
+  "sessions": [
+    {
+      "voice": "extract",
+      "rows": ["D01", "D02", "D03", "D04", "R01", "D04"]
+    },
+    {
+      "voice": "persisted",
+      "rows": ["R01", "R04", "R06", "R08", "R01", "D04"]
+    }
+  ],
+  "q8_expected_frames": {
+    "D01": 14,
+    "D02": 11,
+    "D03": 9,
+    "D04": 4,
+    "R01": 2,
+    "R04": 27,
+    "R06": 27,
+    "R08": 26
+  },
+  "repeat_checks": ["R01", "D04"],
+  "arm_order": ["ru-stress-b048", "ru-stress-b048-f32"],
+  "matching": "Q8 must reproduce archived requests, EOS, full codes, PCM and WAV before F32. Compare equal draws only over common steps.",
+  "limits": {
+    "seconds": 1800,
+    "gpu_gib": 18,
+    "outputs_gib": 1,
+    "disk_start_gib": 3,
+    "disk_stop_gib": 2,
+    "commit_start_gib": 40,
+    "commit_stop_gib": 8
+  }
+}
