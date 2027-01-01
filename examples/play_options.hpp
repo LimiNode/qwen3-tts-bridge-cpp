@@ -1,5 +1,7 @@
 #pragma once
 
+#include "common/cli_parsing.hpp"
+
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
@@ -15,9 +17,7 @@ struct ProgramOptions {
     bool use_mock_worker = false;
     bool playback_enabled = true;
     bool use_mock_playback_sink = false;
-    // Keep text preparation enabled for the user-facing native player unless
-    // --no-tts-front is explicitly requested.
-    bool tts_front_enabled = true;
+    bool tts_front_enabled = cli::default_tts_front;
     bool tts_front_explicit_stress = false;
     bool require_natural_eos = true;
     std::string worker_executable;

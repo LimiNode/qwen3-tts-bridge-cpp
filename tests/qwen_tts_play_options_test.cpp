@@ -44,7 +44,15 @@ int main() {
         require(options.text == u8"\u041f\u0440\u0438\u0432\u0435\u0442", "UTF-8 text changed");
         require(options.top_k == 12 && options.seed == 42, "numeric options changed");
         require(options.auto_fast_max_bytes == 100, "legacy option alias changed");
+#ifdef QWEN_TTS_BRIDGE_HAS_TTS_FRONT
         require(options.tts_front_enabled, "tts-front must be enabled by default");
+#else
+        require(!options.tts_front_enabled, "a raw-only build must accept plain text");
+        for (const auto* flag : {L"--tts-front", L"--tts-front-explicit-stress"}) {
+            rejects([&] { validate_options(parse({L"play", L"--mock", flag})); },
+                "has no tts-front-cpp support");
+        }
+#endif
         auto raw_options = parse({L"play", L"--mock", L"--no-tts-front"});
         require(!raw_options.tts_front_enabled &&
             !raw_options.tts_front_explicit_stress,
