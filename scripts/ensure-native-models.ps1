@@ -34,7 +34,7 @@ function Ensure-Artifact([string]$Path, [string]$Url, [string]$Sha256, [string]$
         return [pscustomobject]@{ name = $Name; path = $resolved; action = 'existing' }
     }
     if ($Offline -or -not $Download) {
-        throw "$Name is missing: $resolved (pass -Download with an explicit URL, or install it while offline)"
+        throw "$Name is missing: $resolved (install locally or run ensure-native-models.ps1 -Download with explicit URLs and hashes)"
     }
     if (-not $Url) {
         throw "$Name is missing and no download URL was supplied"

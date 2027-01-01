@@ -37,6 +37,22 @@ class NativeBeta048ProtocolTests(unittest.TestCase):
             )
         )
 
+    def test_b048_profile_matches_frozen_weights(self) -> None:
+        root = Path(__file__).parents[2]
+        package = json.loads((root / "config/native-package.example.json").read_bytes())
+        report = root / "docs/reports/native-ru-stress-b048-cpu-20261228.json"
+        build = json.loads(report.read_bytes())
+        profile = package["model_profiles"]["ru-stress-b048"]
+        self.assertTrue(profile["experimental"])
+        self.assertEqual(profile["text_render_capability"], "explicit_combining_stress")
+        self.assertEqual(
+            profile["model_download"],
+            {
+                "talker_sha256": build["model_revision"].split("sha256:")[1],
+                "codec_sha256": build["runtime_revision"]["codec_sha256"],
+            },
+        )
+
     def test_precision_pairs_match_original_native_capture(self) -> None:
         docs = Path(__file__).parents[2] / "docs"
         manifest = docs / "acceptance/native-ru-stress-b048-precision.json"

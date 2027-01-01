@@ -24,6 +24,16 @@
         "talker_sha256": "f4672741608d145fae169075cb0ec775a5382cbe9183eccb59c7ab9cc4797427",
         "codec_sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
       }
+    },
+    "ru-stress-b048": {
+      "experimental": true,
+      "talker_model": "ru-stress-b048/qwen-talker-1.7b-ru-stress-b048-Q8_0.gguf",
+      "codec_model": "common/qwen-tokenizer-12hz-Q8_0.gguf",
+      "text_render_capability": "explicit_combining_stress",
+      "model_download": {
+        "talker_sha256": "ffe0e7858c445654f5b7ae7e4ede1b78d4c282d81be775f923e0bfb6d9cfad20",
+        "codec_sha256": "1883beeed99348fc35e23dd225e9082f93f6f8c109330a33d935baa8acdbfd94"
+      }
     }
   },
   "warmup_synthesis": false
