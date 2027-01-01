@@ -4,12 +4,11 @@ QwenTTSBridge is a Windows-oriented C++17 client library for local streaming
 speech synthesis with Qwen3-TTS.
 
 The project exposes a stable native C++ API to a persistent local worker
-process. The Python/PyTorch worker is the currently accepted production and
-packaging route. The native `qwen_tts_native_worker.exe` and pinned
-`qwentts.cpp`/GGML runtime are available as an opt-in backend while their model,
-quality, cancellation, and target-hardware gates continue to be validated. Both
-workers keep the model loaded and stream PCM audio chunks through the same
-protocol.
+process. Python/Faster has portable packaging. The native
+`qwen_tts_native_worker.exe` with `qwentts.cpp`/GGML is a priority Base
+candidate for R1. Both routes require their own [release checks](docs/beta-release-scope.md).
+Both workers keep the model loaded and stream PCM audio chunks through the same
+protocol. The native package template selects experimental RU-stress by default.
 
 Status: the persistent-worker async API is the supported surface. The direct
 in-process `qwen.dll` adapter remains experimental and opt-in.
@@ -18,19 +17,19 @@ For a concise, evidence-backed summary of the current system and completed
 milestones, see [docs/project-status.md](docs/project-status.md). In
 particular, the repository already contains a successful opt-in native
 `qwen.dll`/qwentts.cpp build and a hardware/listening-validated experimental
-Russian stress profile; neither is the production default.
+Russian stress profile. The release scope is still conditional.
 
 ## Verified milestones
 
-- The persistent Python worker remains the accepted production and packaging
-  route.
+- The persistent Python worker has portable packaging and a user CLI.
 - The opt-in native qwentts.cpp path builds the shared `qwen.dll`, loads the
   split talker/codec runtime, and streams PCM on the validated CMP 50HX setup.
 - The converted `ru-stress` profile has been tested with the
   `kraftwerk_robot_ru_warm` voice. A 12-utterance Russian corpus passed human
   listening with intended explicit stresses, natural EOS, non-empty PCM, and no
-  starvation. The profile is still experimental and opt-in.
-- `tts-front-cpp` v0.2.5 supplies model-neutral `PreparedText`, including
+  starvation. Later [listening results](docs/reports/qwen3-tts-research-consolidation-20261128.md)
+  include silent or incomplete outputs. The earlier result only covers its recorded setup.
+- [`tts-front-cpp` at `64f73182`](docs/tts-front-integration.md) supplies model-neutral `PreparedText`, including
   pronunciation evidence and semantic stress decisions.
 - The optional speech-animation adapter has a real-Qwen receipt with contiguous
   sample-addressed PCM/animation timelines and playback-first failure
@@ -44,25 +43,41 @@ and the [acceptance evidence contract](docs/acceptance-evidence-contract.md).
 
 ## Quick start
 
-Build the library and examples with CMake. For a native release bundle, copy
-`config/native-worker.example.json` to `config/native-worker.local.json`, edit
-the model/runtime paths, and use the bundle launcher. It validates existing
-models before starting and can download missing models only when the local
-configuration supplies a pinned URL and SHA-256 for each artifact:
+Build the SDK and examples with CMake, or start in an extracted
+[native package](docs/native-portable-package.md). In the ZIP the launcher uses
+`config/native-package.example.json` unless `config/native-worker.local.json` exists.
+To customize, copy the package example to the local name once. The separate
+`config/native-worker.example.json` in the source tree uses development paths.
+
+Provision the external GGUF pair and [register a reference WAV with its
+transcript](docs/native-portable-package.md#relocation-gate). For Base, put the
+hash-pinned files under `models/base/` and `models/common/` as named in the template.
+Run from the package root, replacing the voice ID with yours:
 
 ```powershell
-.\scripts\start-native-play.ps1 -Text "Hello"
+.\scripts\start-native-play.ps1 -Offline -ModelProfile base `
+  -VoiceRegistryPath .\config\voice-profiles.json -VoiceId approved_voice -Text "Hello."
 ```
 
-The native worker still needs its runtime directory and GGUF model files. Keep
-those files outside the repository (for example under `runtime/` and
-`models/`). `scripts/ensure-native-models.ps1` downloads into a temporary file,
-verifies SHA-256, and promotes it atomically; use `-Offline` or `-NoDownload`
-when the bundle must not access the network. The repository does not claim a
-canonical public model URL for the split Q8 artifacts, so the URLs and hashes
-must be supplied by the release bundle owner.
+`-ModelProfile` selects model files at startup. `-VoiceId` selects a registered
+voice. The package template selects experimental `ru-stress` if no model
+profile is specified. Weights and reference audio are external. The package
+template has no download URLs. The research-only [LoRA preparation command](docs/russian-stress-model-compatibility.md)
+changes a local checkpoint. The worker does not accept a per-request LoRA strength.
 
-For an installed CMake package:
+To install the C++17 SDK from a recursive checkout in an x64 Developer
+PowerShell with Ninja on PATH:
+
+```powershell
+cmake -S . -B .build/sdk -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build .build/sdk
+cmake --install .build/sdk --prefix "$PWD/.tmp/QwenTTSBridge SDK"
+cmake -S tests/install_consumer -B .build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=$PWD/.tmp/QwenTTSBridge SDK"
+cmake --build .build/consumer
+& .build/consumer/qwen_tts_bridge_install_consumer.exe
+```
+
+In the consumer's CMake project:
 
 ```cmake
 find_package(QwenTTSBridge CONFIG REQUIRED)
@@ -94,8 +109,9 @@ same bridge API. VoiceDesign uses a natural-language `instruction` rather than
 a preset speaker; the reproducible WAV smoke path is documented in
 [docs/voice-design-acceptance.md](docs/voice-design-acceptance.md).
 
-The portable package also exposes the user-facing CLI. It discovers an exact
-compatible model from explicit input, user configuration, the package-local
+In the Python portable distribution (not the native ZIP), run `.\qwen-tts.cmd`
+from its folder or add that folder to PATH to use `qwen-tts` below.
+The CLI discovers a compatible model from explicit input, user configuration, the package-local
 `models/` directory, or the Hugging Face cache, in that order:
 
 ```powershell
@@ -135,9 +151,8 @@ Base 0.6B/1.7B, CustomVoice 0.6B/1.7B, or VoiceDesign; CustomVoice requires a
 preset `--speaker`, while VoiceDesign requires `--instruction`. Implemented
 routes are not universal hardware or release-support claims; see the
 [release scope](docs/beta-release-scope.md).
-Synthesis does not
-download a model, mutate the registry, fall back to a reference WAV, or select
-the native backend implicitly. `design` is different: it creates a new
+Synthesis does not download a model, mutate the registry, fall back to a
+reference WAV, or select the native backend implicitly. `design` creates a new
 VoiceDesign rendition from a natural-language instruction rather than reusing
 a registered Base voice.
 
@@ -160,7 +175,8 @@ documented in [Voice Library CLI](docs/voice-library-cli.md).
 
 The Python runtime package and the complete user distribution are separate
 build stages. Assemble the latter from an explicitly selected Release
-`qwen_tts_save_wav.exe` (plus any explicitly named non-system runtime DLLs):
+`qwen_tts_save_wav.exe`, the player for `play`, and any explicitly named
+non-system runtime DLLs:
 
 ```powershell
 .\scripts\assemble-portable-release.ps1 `
@@ -171,7 +187,8 @@ build stages. Assemble the latter from an explicitly selected Release
 ```
 
 The assembled directory contains `qwen-tts.cmd`, the sealed Python worker,
-the C++ WAV executable, configuration examples, and a SHA-256 release manifest.
+the C++ WAV and player executables, configuration examples, and a SHA-256
+release manifest.
 
 ## Goals
 
@@ -212,7 +229,7 @@ The first version does not attempt to:
 ```text
 Application
     |
-    +--> optional tts-front-cpp v0.2.5
+    +--> optional tts-front-cpp 64f73182
     |        |
     |        v
     |     PreparedText / pronunciation evidence
@@ -260,13 +277,10 @@ The native worker (when selected):
 4. streams PCM chunks to the client;
 5. remains alive for subsequent requests.
 
-The Python worker follows the same lifecycle with Python/PyTorch model loading
-and is the accepted production/packaging baseline. See
-[docs/native-qwentts-backend.md](docs/native-qwentts-backend.md) for the native
-promotion gates.
+The Python worker follows the same lifecycle with Python/PyTorch model loading.
+See [R1 release scope](docs/beta-release-scope.md) for the promotion gates.
 
-The complete boundary decision, including why Python remains the release path
-while native and animation remain opt-in, is documented in
+The two acceptance tracks and the limits of the optional adapters are documented in
 [docs/project-status.md](docs/project-status.md) and
 [docs/architecture/adr-native-engine-boundaries.md](docs/architecture/adr-native-engine-boundaries.md).
 
@@ -284,88 +298,39 @@ declarations live in [`src/qwen_tts_bridge/client/qwen_tts_client.hpp`](src/qwen
 [`examples/basic_synthesis.cpp`](examples/basic_synthesis.cpp) is the smallest
 complete executable example.
 
-```cpp
-QwenTtsClient tts;
-StdIoTransportOptions transport;
-transport.arguments = {"qwen_tts_worker.exe"};
-if (!tts.start(transport, {})) {
-    return 1;
-}
-
-TtsRequest request;
-request.text = "First phrase";
-std::mutex mutex;
-std::condition_variable done;
-bool terminal = false;
-TtsCallbacks callbacks;
-callbacks.on_audio = [](const PcmChunk& chunk) { /* consume PCM */ };
-callbacks.on_completed = [&] {
-    std::lock_guard lock(mutex);
-    terminal = true;
-    done.notify_one();
-};
-callbacks.on_error = [&](const TtsError& error) {
-    std::lock_guard lock(mutex);
-    terminal = true;
-    done.notify_one();
-};
-callbacks.on_cancelled = [&] {
-    std::lock_guard lock(mutex);
-    terminal = true;
-    done.notify_one();
-};
-
-const auto request_id = tts.synthesize_async(std::move(request), callbacks);
-if (request_id == 0) {
-    tts.stop();
-    return 1;
-}
-{
-    std::unique_lock lock(mutex);
-    done.wait(lock, [&] { return terminal; });
-}
-tts.stop();
-```
-
-The explicit request form is extensible:
+For a running Base worker with a voice registry, submit the spoken text and a
+registered voice ID. Use a single preparation pass for prepared requests.
 
 ```cpp
-struct TtsRequest {
-    std::uint64_t id = 0;
-    std::string text;              // UTF-8 text
-    std::string language = "auto";
-    std::string speaker;           // optional per-request voice/speaker id
-    std::string instruction;       // emotion, whispering, prosody, etc.
-};
+#include <qwen_tts_bridge/client.hpp>
+#include <algorithm>
+#include <string>
+#include <utility>
 
-struct PcmChunk {
-    std::uint64_t request_id = 0;
-    AudioFormat format;
-    std::vector<std::byte> bytes;
-};
+// Use a running Base worker. The caller owns callback state until termination.
+qwen_tts_bridge::RequestId submit(
+    qwen_tts_bridge::QwenTtsClient& client,
+    const std::string& voice,
+    qwen_tts_bridge::TtsCallbacks callbacks) {
+    const auto ids = client.available_voice_ids();
+    if (std::find(ids.begin(), ids.end(), voice) == ids.end()) {
+        return 0;
+    }
+    qwen_tts_bridge::TtsRequest request;
+    request.voice_id = voice;
+    request.language = "Russian";
+    request.text = u8"Привет!";
+    return client.synthesize_async(std::move(request), std::move(callbacks));
+}
 ```
 
-The callback contract is:
-
-```cpp
-using RequestId = std::uint64_t;
-
-struct TtsCallbacks {
-    std::function<void(const PcmChunk&)> on_audio;
-    std::function<void()> on_completed;
-    std::function<void(const TtsError&)> on_error;
-    std::function<void()> on_cancelled;
-};
-
-class QwenTtsClient {
-public:
-    RequestId synthesize_async(
-        TtsRequest request,
-        TtsCallbacks callbacks);
-
-    bool cancel(RequestId request_id);
-};
-```
+A zero return means the request was not admitted. Some preparation failures
+can also invoke `on_error` synchronously. Do not wait for another terminal
+callback after a zero return. For an admitted request, handle `on_completed`,
+`on_cancelled` and `on_error`, use a bounded wait, and cancel by ID on timeout.
+Keep state alive until callbacks have finished. The [request and callback types](src/qwen_tts_bridge/client/client_types.hpp)
+include timing, preparation and completion metadata. [PCM chunks](src/qwen_tts_bridge/data/audio_types.hpp)
+carry `first_sample` and `sample_count` in sample frames.
 
 Async API and parallel inference are separate decisions. The first worker can
 accept and queue multiple requests while running GPU inference sequentially:
@@ -384,14 +349,9 @@ Parallel model inference can be evaluated later because it may increase VRAM
 usage, conflict with static KV-cache or CUDA Graphs, and hurt per-request
 latency.
 
-Emotional speech, whispering, speaking rate, prosody, and similar controls are
-passed to the worker as UTF-8 text or a natural-language style instruction. The
-primary C++ API intentionally keeps this field open-ended because Qwen3-TTS
-exposes much of this control through natural-language instructions. Singing is
-an engine capability and is not promised by the bridge without a backend
-acceptance result.
-
-The protocol should keep spoken text and style instruction separate:
+Keep spoken text and instructions separate. Python Base cloning rejects
+`instruction`. Use a compatible CustomVoice speaker and a backend that supports
+style instructions for the following illustrative control message.
 
 ```json
 {
@@ -673,15 +633,15 @@ qwen_tts_native_worker.exe
 
 The C++ component is built with CMake and a C++17 compiler.
 
-The accepted release baseline is the persistent process worker. The Python
-worker is the current production and packaging baseline; the native process
-worker is an opt-in route gated by the checks in
+The release boundary is a persistent process worker. Native Base is evaluated
+first; Python/Faster remains a separate packaging route. See
 [docs/native-qwentts-backend.md](docs/native-qwentts-backend.md). To build the
 experimental in-process qwentts.cpp/GGML adapter and its shared `qwen.dll`,
 configure with `-DQWEN_TTS_BRIDGE_BUILD_NATIVE_BACKEND=ON`; normal builds leave
 that path out.
 
-The Python worker is packaged using Nuitka in standalone directory mode.
+The portable Python distribution uses a private interpreter. The separate
+experimental Nuitka build uses standalone directory mode.
 Onefile packaging is not the initial target because PyTorch and CUDA
 distributions are large and often need runtime files next to the executable.
 

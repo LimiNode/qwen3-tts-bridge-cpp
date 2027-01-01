@@ -1292,6 +1292,17 @@ if(QWEN_TTS_BRIDGE_BUILD_TESTS)
 
         if(QWEN_TTS_BRIDGE_BUILD_EXAMPLES)
             add_test(
+                NAME basic_synthesis_mock
+                COMMAND basic_synthesis "${Python3_EXECUTABLE}"
+                    --worker-arg -m --worker-arg qwen_tts_bridge_worker
+                    --worker-arg --mock --worker-arg --mock-chunks --worker-arg 3
+                    --voice-id approved_voice --text "Registered voice example."
+            )
+            set_tests_properties(basic_synthesis_mock PROPERTIES
+                ENVIRONMENT "PYTHONPATH=${QWEN_TTS_BRIDGE_TEST_WORKER_DIR}"
+                TIMEOUT 30)
+
+            add_test(
                 NAME qwen_tts_save_wav_mock_cleanup
                 COMMAND "${CMAKE_COMMAND}" -E rm -f
                     "${CMAKE_CURRENT_BINARY_DIR}/qwen_tts_save_wav_mock.wav"
