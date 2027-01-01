@@ -168,17 +168,41 @@ void test_local_audio_markers() {
     auto* peer = transport.get();
     CHECK(client.start(std::move(transport)));
     ComposerOptions tags;
+    tags.voice_tags["warm"] = "warm";
     tags.sound_tags["laugh"].files = {clips.a, clips.b};
     SpeechSession session(client, tags);
     SpeechOptions options;
-    Probe cancelled, failed, mixed;
-    options.on_local_audio = [&](Kind kind, const SpeechTimingChunk& range) {
-        CHECK(kind == Kind::Silence && range.first_sample == 2);
-        CHECK(session.cancel(range.request_id));
-    };
-    CHECK(session.synthesize_async("First.[pause]Never!", cancelled.callbacks(), options));
-    cancelled.wait(RenderStatus::Cancelled);
-    CHECK(cancelled.cursor == 2 && cancelled.timed == 2 && peer->requests().size() == 1);
+    Probe failed, mixed;
+    for (auto target : {Kind::Silence, Kind::Clip}) {
+        Probe cancelled;
+        const auto admitted = peer->requests().size();
+        options.on_local_audio = [&](Kind kind, const SpeechTimingChunk& range) {
+            CHECK(kind == target);
+            if (range.first_sample == 2) {
+                CHECK(range.sample_count == 480);
+                return;
+            }
+            CHECK(range.first_sample == 482 && session.cancel(range.request_id));
+        };
+        TtsRequest request;
+        request.voice_id = "base";
+        request.text = target == Kind::Silence ? "[warm]First.[pause:21ms]Never!"
+                                              : "[warm]First.[laugh:2]Never!";
+        const auto id = session.synthesize_async(request, cancelled.callbacks(), options);
+        CHECK(id);
+        cancelled.wait(RenderStatus::Cancelled);
+        CHECK(cancelled.pcm_id == id && cancelled.cursor == 482 && cancelled.timed == 482);
+        const auto sent = peer->requests();
+        CHECK(sent.size() == admitted + 1 && sent.back().voice_id == "warm");
+
+        Probe recovery;
+        request.text = "Recovered.";
+        CHECK(session.synthesize_async(request, recovery.callbacks()) > id);
+        recovery.wait();
+        const auto resumed = peer->requests();
+        CHECK(recovery.cursor == 2 && recovery.timed == 2);
+        CHECK(resumed.size() == admitted + 2 && resumed.back().voice_id == "base");
+    }
 
     options.on_local_audio = [](Kind kind, const SpeechTimingChunk&) {
         CHECK(kind == Kind::Clip);
@@ -188,7 +212,7 @@ void test_local_audio_markers() {
     CHECK(failed_id);
     failed.wait(RenderStatus::Failed);
     CHECK(failed.error.request_id == failed_id && failed.error.code == "composition_exception");
-    CHECK(!failed.cursor && !failed.timed && peer->requests().size() == 1);
+    CHECK(!failed.cursor && !failed.timed && peer->requests().size() == 4);
 
     // Both 20 ms blocks and their partial tails must precede the matching PCM.
     const std::array<unsigned, 4> expected{480, 24, 480, 1};
@@ -200,13 +224,19 @@ void test_local_audio_markers() {
         CHECK(seen < expected.size() && range.sample_count == expected[seen]);
         ++seen;
     };
-    const auto id = session.synthesize_async(
-        "Speech.[pause:21ms][laugh:2]Next.", mixed.callbacks(), options);
+    TtsRequest request;
+    request.voice_id = "base";
+    request.text = "Speech.[pause:21ms][warm][laugh:2]Next.[reset]End.";
+    const auto id = session.synthesize_async(request, mixed.callbacks(), options);
     CHECK(id);
     mixed.wait();
     CHECK(mixed.pcm_id == id && seen == expected.size());
-    CHECK(mixed.cursor == 989 && mixed.timed == 989 && peer->requests().size() == 3);
-    CHECK(std::all_of(mixed.bytes.begin() + 4, mixed.bytes.end() - 4,
+    const auto sent = peer->requests();
+    CHECK(mixed.cursor == 991 && mixed.timed == 991 && sent.size() == 7);
+    CHECK(sent[4].voice_id == "base" && sent[4].text == "Speech.");
+    CHECK(sent[5].voice_id == "warm" && sent[5].text == "Next.");
+    CHECK(sent[6].voice_id == "base" && sent[6].text == "End.");
+    CHECK(std::all_of(mixed.bytes.begin() + 4, mixed.bytes.end() - 8,
                       [](std::byte b) { return b == std::byte{}; }));
     session.stop();
     client.stop();
