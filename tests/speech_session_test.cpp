@@ -119,6 +119,27 @@ void test_routes() {
     CHECK(local.cursor == 7202 && local.timed == 7202 && local.pcm_id == id);
     CHECK(local.bytes[14402] == std::byte{2} && local.metadata.empty() && local.prepared.empty());
     CHECK(peer->requests().size() == before);
+
+    // Both local choices and worker seed must survive a second submission.
+    // Two known draws from mt19937 select slots 1,2 at seed 0 and 2,2 at 1.
+    const auto seeded = [&](std::uint32_t effect_seed, std::uint64_t model_seed) {
+        request.text = "Hi.[laugh][laugh:2][laugh]";
+        request.seed = model_seed;
+        SpeechOptions options;
+        options.effect_seed = effect_seed;
+        Probe probe;
+        CHECK(session.synthesize_async(request, probe.callbacks(), options));
+        probe.wait();
+        const auto sent = peer->requests().back();
+        CHECK(sent.text == "Hi." && sent.has_seed && sent.seed == model_seed);
+        CHECK(probe.cursor == 5 && probe.bytes.size() == 10);
+        CHECK(probe.bytes[6] == std::byte{2}); // indexed clip does not advance the RNG
+        return probe.bytes;
+    };
+    const auto zero = seeded(0, 83);
+    CHECK(zero[4] == std::byte{1} && zero[8] == std::byte{2});
+    CHECK(seeded(1, 83) != zero);
+    CHECK(seeded(0, 42) == zero);
     session.stop();
     client.stop();
 }

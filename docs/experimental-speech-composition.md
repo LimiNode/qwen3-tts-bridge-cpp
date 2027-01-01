@@ -111,6 +111,13 @@ sc::RenderResult speak(
   `[laugh:2]`, `[track:3]`. A single-file alias
   always selects that file. List order determines indices; directories are
   nonrecursive and sorted by the byte order of UTF-8 filenames.
+  The SDK defaults `SpeechOptions::effect_seed` to zero and restarts the
+  effect generator for every plan. Supply a fresh effect seed for each
+  submission to vary clip choices; repeats remain possible. The tagged
+  example draws one automatically for a tagged run with a sound catalog.
+  Use `--effect-seed` with the reported value, including zero, to repeat
+  the selection with the same catalog and sequence of random tags. Changing
+  the model seed does not select clips.
 - `[[pause]]` produces literal `[pause]`.
   Unknown tags, malformed arguments, incompatible voice IDs, invalid UTF-8
   and separators inside a likely word are rejected. The boundary check is

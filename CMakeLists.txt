@@ -1374,6 +1374,16 @@ if(QWEN_TTS_BRIDGE_BUILD_TESTS)
                 TIMEOUT 30)
 
             add_test(
+                NAME tagged_effect_seed_mock
+                COMMAND "${Python3_EXECUTABLE}"
+                    "${CMAKE_CURRENT_SOURCE_DIR}/tests/python/verify_tagged_effect_seed.py"
+                    "$<TARGET_FILE:tagged_synthesis>"
+            )
+            set_tests_properties(tagged_effect_seed_mock PROPERTIES
+                ENVIRONMENT "PYTHONPATH=${QWEN_TTS_BRIDGE_TEST_WORKER_DIR}"
+                TIMEOUT 120)
+
+            add_test(
                 NAME qwen_tts_latency_benchmark_mock_example
                 COMMAND qwen_tts_latency_benchmark
                     --mock

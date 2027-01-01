@@ -6,9 +6,11 @@
 
 #include <charconv>
 #include <chrono>
+#include <cstdint>
 #include <filesystem>
 #include <future>
 #include <iostream>
+#include <random>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -19,11 +21,20 @@ namespace sc = qwen_tts_bridge::composition;
 using Clock = std::chrono::steady_clock;
 
 namespace {
+// Both seeds require a full unsigned decimal value, but have different ranges.
+template <typename UInt>
+void parse_seed(const std::string& value, UInt& seed, const char* error) {
+    const auto* end = value.data() + value.size();
+    const auto result = std::from_chars(value.data(), end, seed);
+    if (result.ec != std::errc{} || result.ptr != end) throw std::invalid_argument(error);
+}
+
 int run(const std::vector<std::string>& args) {
     if (args.size() < 2) {
         std::cerr << "usage: tagged_synthesis <worker> [--worker-arg <arg>]... [--text <text>] "
                      "[--language <language>] [--voice-id <id>] [--warm-voice <id>] "
-                     "[--laugh-dir <dir>] [--seed <n>] [--literal] [--raw | --explicit-stress]\n";
+                     "[--laugh-dir <dir>] [--effect-seed <u32>] [--seed <n>] "
+                     "[--literal] [--raw | --explicit-stress]\n";
         return 2;
     }
 
@@ -34,6 +45,7 @@ int run(const std::vector<std::string>& args) {
     TtsRequest request;
     request.text = "Hello.[pause:400ms]Ready?";
     bool raw = false, explicit_stress = false;
+    bool effect_seed_given = false;
     for (std::size_t i = 2; i < args.size(); ++i) {
         const auto& flag = args[i];
         if (flag == "--literal") options.literal = true;
@@ -46,14 +58,21 @@ int run(const std::vector<std::string>& args) {
         else if (flag == "--voice-id") request.voice_id = args[i];
         else if (flag == "--warm-voice") tags.voice_tags["warm"] = args[i];
         else if (flag == "--laugh-dir") tags.sound_tags["laugh"].directory = std::filesystem::u8path(args[i]);
+        else if (flag == "--effect-seed") {
+            parse_seed(args[i], options.effect_seed, "invalid effect seed");
+            effect_seed_given = true;
+        }
         else if (flag == "--seed") {
-            const auto* end = args[i].data() + args[i].size();
-            const auto result = std::from_chars(args[i].data(), end, request.seed);
-            if (result.ec != std::errc{} || result.ptr != end) throw std::invalid_argument("invalid seed");
+            parse_seed(args[i], request.seed, "invalid seed");
             request.has_seed = true;
         } else throw std::invalid_argument("unknown option: " + flag);
     }
     if (raw && explicit_stress) throw std::invalid_argument("choose --raw or --explicit-stress");
+    // Zero is a valid replay seed, not a request for a random draw.
+    const bool report_effect_seed = !options.literal && !tags.sound_tags.empty();
+    if (report_effect_seed && !effect_seed_given) {
+        options.effect_seed = static_cast<std::uint32_t>(std::random_device{}());
+    }
     QwenTtsClientOptions config;
 #ifdef QWEN_TTS_BRIDGE_HAS_TTS_FRONT
     if (!raw) {
@@ -120,7 +139,9 @@ int run(const std::vector<std::string>& args) {
     if (!success) return 1;
     std::cout << "id=" << id << " frames=" << total << " speech_frames=" << speech_frames
               << " first_pcm_us=" << first_pcm << " first_speech_pcm_us=" << first_speech
-              << " first_80ms_speech_us=" << first_80ms << " completed_us=" << finished << '\n';
+              << " first_80ms_speech_us=" << first_80ms << " completed_us=" << finished;
+    if (report_effect_seed) std::cout << " effect_seed=" << options.effect_seed;
+    std::cout << '\n';
     return 0;
 }
 } // namespace

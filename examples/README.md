@@ -23,6 +23,11 @@ repeated `--worker-arg` switches.
    Replace `python` and the worker arguments with those of your worker.
    `--voice-id` selects the starting voice; `--warm-voice` maps an advertised
    ID to `[warm]`, and `--laugh-dir` registers a trusted WAV directory.
+   For tagged runs with a sound catalog, the example draws one local seed and
+   prints it as `effect_seed` on success. Replay the clip selection with
+   `--effect-seed 42` (use the reported unsigned 32-bit value, including zero).
+   Keep the same ordered catalog and sequence of random tags. `--seed` controls
+   speech synthesis separately. `[laugh:2]` always selects slot two.
    `--literal` disables the tag grammar; `--raw` bypasses the text frontend.
    Use `--language russian --explicit-stress` only with a compatible profile
    and a frontend-enabled build. The timer starts before submission. The
