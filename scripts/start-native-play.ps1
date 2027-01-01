@@ -136,24 +136,12 @@ $ensureParams = @{
 }
 if ($config.require_model_hashes) { $ensureParams.RequireHash = $true }
 if ($download) {
-    if ($download.talker_url) { $ensureParams.TalkerUrl = [string]$download.talker_url }
-    if ($download.codec_url) { $ensureParams.CodecUrl = [string]$download.codec_url }
     if ($download.talker_sha256) { $ensureParams.TalkerSha256 = [string]$download.talker_sha256 }
     if ($download.codec_sha256) { $ensureParams.CodecSha256 = [string]$download.codec_sha256 }
 }
-$model_missing =
-    -not (Test-Path -LiteralPath $talkerModel -PathType Leaf) -or
-    -not (Test-Path -LiteralPath $codecModel -PathType Leaf)
-if ($config.require_model_hashes -or -not $NoDownload) {
-    if ($Offline -or $NoDownload) {
-        $ensureParams.Offline = $true
-    }
-    elseif ($model_missing) {
-        $ensureParams.Download = $true
-        $ensureParams.RequireHash = $true
-    }
-    & $ensureScript @ensureParams | Out-Host
-}
+# Synthesis is local even if an old configuration contains download URLs.
+# Installation is a separate, explicit ensure-native-models.ps1 -Download step.
+& $ensureScript @ensureParams -Offline | Out-Host
 
 $workerArgs = @(
     '--runtime-dir', (Resolve-BundlePath $config.runtime_dir),

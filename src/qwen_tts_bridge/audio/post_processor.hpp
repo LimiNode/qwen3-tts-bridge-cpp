@@ -90,11 +90,13 @@ private:
 /// \brief Wraps callbacks with a client-side PCM post-processing pipeline.
 ///
 /// Audio emitted while finalizing is delivered before the corresponding
-/// terminal callback. Completion metadata passes through unchanged.
+/// terminal callback. If a tail audio/timing callback throws, the adapter
+/// still attempts the original terminal notification, then rethrows the
+/// first exception. Completion metadata passes through unchanged.
 ///
 /// If a processor throws, the adapter converts it to one local
 /// ``client_error/audio_post_processing_failed`` terminal error, suppresses
-/// all later audio and terminal callbacks, and keeps the exception out of the
+/// all later downstream callbacks, and keeps the processor exception out of the
 /// client dispatcher thread. This local adapter error does not implicitly
 /// cancel upstream synthesis; applications that own the client may use the
 /// error's request ID to request best-effort cancellation.

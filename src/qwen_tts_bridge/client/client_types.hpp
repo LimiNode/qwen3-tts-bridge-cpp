@@ -165,7 +165,8 @@ struct TtsCompletion {
 /// \struct TtsCallbacks
 /// \brief Callback set for one synthesis request.
 struct TtsCallbacks {
-    /// \brief Called once before audio when prepared frontend context exists.
+    /// \brief Reports prepared text before audio for the corresponding speech span.
+    /// A compound SpeechSession plan may report multiple prepared spans.
     ///
     /// The callback receives the exact original, normalized, pronunciation,
     /// and stress metadata produced by the preparation stage. The bridge does
@@ -184,7 +185,8 @@ struct TtsCallbacks {
     /// \brief Called exactly once when synthesis completes successfully.
     std::function<void()> on_completed; ///< Called exactly once after completion.
 
-    /// \brief Called exactly once with optional worker terminal metadata.
+    /// \brief Reports a completed direct request's worker metadata.
+    /// For compound plans, observe individual completions through stream.on_step.
     std::function<void(const TtsCompletion&)> on_completion_metadata; ///< Completed metadata callback.
 
     /// \brief Called exactly once when synthesis is cancelled.

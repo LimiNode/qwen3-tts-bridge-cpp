@@ -479,6 +479,72 @@ void test_callback_adapter_converts_finish_exception_to_one_error() {
     CHECK(errors[0].message.find("finish exploded") != std::string::npos);
 }
 
+void test_terminal_after_tail_callback_throws() {
+    for (bool timing : {false, true}) {
+        for (auto reason : {AudioTerminalReason::Completed, AudioTerminalReason::Cancelled,
+                            AudioTerminalReason::Error}) {
+            auto chain = std::make_shared<AudioPostProcessorChain>();
+            chain->add(fade());
+            int terminals = 0;
+            TtsCallbacks downstream, cb;
+            const auto fail_tail = [&] {
+                CHECK(terminals == 0);
+                cb.on_cancelled(); // Reentrant duplicate, not a change of outcome.
+                throw std::runtime_error("tail");
+            };
+            if (timing) {
+                downstream.on_timing = [&](const SpeechTimingChunk&) { fail_tail(); };
+            }
+            else {
+                downstream.on_audio = [&](const PcmChunk&) { fail_tail(); };
+            }
+            downstream.on_completed = [&] {
+                CHECK(reason == AudioTerminalReason::Completed);
+                ++terminals;
+                throw std::runtime_error("terminal"); // The first exception must win.
+            };
+            downstream.on_cancelled = [&] {
+                CHECK(reason == AudioTerminalReason::Cancelled);
+                ++terminals;
+            };
+            downstream.on_error = [&](const qwen_tts_bridge::TtsError& error) {
+                CHECK(reason == AudioTerminalReason::Error && error.code == "original");
+                ++terminals;
+            };
+            cb = with_audio_post_processing(chain, std::move(downstream));
+            cb.on_audio(constant_chunk(1));
+            bool threw = false;
+            try {
+                if (reason == AudioTerminalReason::Completed) cb.on_completed();
+                else if (reason == AudioTerminalReason::Cancelled) cb.on_cancelled();
+                else cb.on_error({7, "worker_error", "original", "injected"});
+            }
+            catch (const std::runtime_error& e) {
+                threw = std::string(e.what()) == "tail";
+            }
+            cb.on_completed();
+            CHECK(threw && terminals == 1);
+        }
+    }
+}
+
+void test_no_prepared_text_after_local_audio_error() {
+    auto chain = std::make_shared<AudioPostProcessorChain>();
+    chain->add(std::make_unique<ThrowingProcessor>(false));
+    int prepared = 0, errors = 0;
+    TtsCallbacks downstream, cb;
+    downstream.on_text_prepared = [&](const qwen_tts_bridge::PreparedText&) { ++prepared; };
+    downstream.on_error = [&](const qwen_tts_bridge::TtsError&) {
+        ++errors;
+        cb.on_text_prepared({});
+    };
+    cb = with_audio_post_processing(chain, std::move(downstream));
+    cb.on_text_prepared({});
+    cb.on_audio(constant_chunk(1));
+    cb.on_text_prepared({});
+    CHECK(errors == 1 && prepared == 1);
+}
+
 void test_callback_adapter_reports_format_mismatch() {
     auto chain = std::make_shared<AudioPostProcessorChain>();
     chain->add(fade());
@@ -516,5 +582,7 @@ int main() {
     test_callback_adapter_converts_process_exception_to_one_error();
     test_callback_adapter_converts_finish_exception_to_one_error();
     test_callback_adapter_reports_format_mismatch();
+    test_terminal_after_tail_callback_throws();
+    test_no_prepared_text_after_local_audio_error();
     return EXIT_SUCCESS;
 }

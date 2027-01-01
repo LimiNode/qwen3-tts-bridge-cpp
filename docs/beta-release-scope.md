@@ -221,8 +221,8 @@ included in a release claim.
 
 The beta candidate promises Windows x64, UTF-8 request text, the versioned QTB
 protocol, async request IDs, streaming PCM, cancellation, WAV output and the
-selected Python/Faster Base 1.7B profile only after the clean-package and
-listening gates pass. It does not promise:
+selected Base 1.7B backend or backends only after their respective hardware,
+clean-package and listening gates pass. It does not promise:
 
 * every Qwen model family or size;
 * native backend parity by default;

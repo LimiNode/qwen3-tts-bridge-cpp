@@ -7,7 +7,9 @@ Baseline: `8b19399cb84eb81556f84f2542bfae337c41b46f`.
 
 Follow-up: [local SDK and native worker previews](r1-local-integration.md#two-local-packages-two-source-revisions)
 were measured separately and relocated on the development PC. These
-measurements do not close the clean-Windows gate below.
+measurements do not close the clean-Windows gate below. A subsequent
+[matched pair at f4f5e62b](r1-sdk-review-f4f5e62b.md) has independent ZIP,
+manifest and unpacked-directory checks; it also remains a local preview.
 
 ## Why this is a separate gate
 

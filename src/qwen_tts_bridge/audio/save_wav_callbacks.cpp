@@ -109,11 +109,14 @@ TtsCallbacks make_save_wav_callbacks(
         }
 
         try {
+            bool has_pcm = false;
             {
                 std::lock_guard<std::mutex> writer_lock(state.writer_mutex);
                 writer.close();
+                has_pcm = writer.data_size() != 0;
             }
-            mark_save_wav_finished(state, true, "completed");
+            mark_save_wav_finished(state, has_pcm,
+                                   has_pcm ? "completed" : "completed without PCM");
         }
         catch (const std::exception& exc) {
             mark_save_wav_finished(state, false, exc.what());

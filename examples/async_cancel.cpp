@@ -2,9 +2,11 @@
 #include <qwen_tts_bridge/client.hpp>
 
 #include <chrono>
+#include <future>
 #include <iostream>
+#include <memory>
 #include <string>
-#include <thread>
+#include <utility>
 #include <vector>
 
 int main(int argc, char** argv) {
@@ -31,27 +33,41 @@ int main(int argc, char** argv) {
     if (!client.start(transport)) {
         return 1;
     }
+    enum class Outcome { Completed, Cancelled, Failed };
+    using namespace std::chrono_literals;
+    const auto done = std::make_shared<std::promise<Outcome>>();
+    auto result = done->get_future();
     qwen_tts_bridge::TtsCallbacks callbacks;
-    callbacks.on_audio = [](const qwen_tts_bridge::PcmChunk&) {};
-    callbacks.on_cancelled = [] { std::cout << "request cancelled\n"; };
-    callbacks.on_completed = [] { std::cout << "request completed\n"; };
-    callbacks.on_error = [](const qwen_tts_bridge::TtsError& error) {
+    callbacks.on_cancelled = [done] { done->set_value(Outcome::Cancelled); };
+    callbacks.on_completed = [done] { done->set_value(Outcome::Completed); };
+    callbacks.on_error = [done](const qwen_tts_bridge::TtsError& error) {
         std::cerr << error.code << ": " << error.message << "\n";
+        done->set_value(Outcome::Failed);
     };
     qwen_tts_bridge::TtsRequest request;
     request.text = "This request is intentionally cancelled.";
     const auto request_id = client.synthesize_async(std::move(request), std::move(callbacks));
     if (request_id == 0) {
+        std::cerr << "request was not admitted\n";
         client.stop();
         return 1;
     }
-    std::this_thread::sleep_for(std::chrono::milliseconds(100));
-    if (!client.cancel(request_id)) {
-        std::cerr << "cancel was not accepted\n";
+    // A request can finish before or during cancel(). Observe its actual outcome.
+    if (result.wait_for(100ms) != std::future_status::ready && !client.cancel(request_id)) {
+        std::cerr << "cancel not admitted, waiting for terminal event\n";
+    }
+    if (result.wait_for(5s) != std::future_status::ready) {
+        std::cerr << "terminal timeout\n";
         client.stop();
         return 1;
     }
-    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    const auto status = result.get();
     client.stop();
+    if (status == Outcome::Failed) return 1;
+    if (status == Outcome::Completed) {
+        std::cout << "request completed before cancellation took effect\n";
+        return 0;
+    }
+    std::cout << "request cancelled\n";
     return 0;
 }

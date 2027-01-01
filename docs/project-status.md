@@ -28,6 +28,10 @@ experiment tags, not R1 releases. A final release candidate is not frozen.
 The baseline is suitable for release preparation, not yet a public
 support claim: clean portable-package acceptance, independent hardware
 evidence, and the declared human-listening scope remain gates.
+The [matched SDK and native previews](reports/r1-sdk-review-f4f5e62b.md)
+have been checked locally, including offline [b048 input identity](reports/r1-b048-short-reply-preflight.md).
+The native launcher never downloads models. Select `ru-stress-b048`
+explicitly for the premerged candidate.
 
 Keep these evidence layers separate:
 

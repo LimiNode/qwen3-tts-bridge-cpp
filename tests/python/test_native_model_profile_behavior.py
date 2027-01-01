@@ -100,11 +100,16 @@ class NativeModelProfileBehaviorTests(unittest.TestCase):
             "codec_url": "https://example.invalid/base-codec.gguf",
             "codec_sha256": "BASE-CODEC",
         }
-        result = self.run_launcher(config, "-ModelProfile", "ru-stress")
+        # With an existing file, inheriting the global hash would produce
+        # a hash mismatch instead of the required missing-hash failure.
+        config["require_model_hashes"] = True
+        result = self.run_launcher(
+            config, "-ModelProfile", "ru-stress", "-TalkerModel", str(_LAUNCHER)
+        )
 
         self.assertNotEqual(0, result.returncode)
         output = result.stdout + result.stderr
-        self.assertIn("no download URL was supplied", output)
+        self.assertIn("talker_model exists but no SHA-256 was supplied", output)
         self.assertNotIn("example.invalid", output)
 
     def run_relocated_bundle(
@@ -206,6 +211,34 @@ class NativeModelProfileBehaviorTests(unittest.TestCase):
             )
             self.assertEqual(text, arguments[arguments.index("--text") + 1])
             self.assertNotIn("--tts-front-explicit-stress", arguments)
+
+    def test_missing_model_never_triggers_configured_download(self) -> None:
+        config = self.base_config()
+        config["model_profiles"] = {
+            "test": {
+                "talker_model": "absent/talker.gguf",
+                "codec_model": "absent/codec.gguf",
+                "model_download": {
+                    "talker_url": "invalid-scheme://must-not-be-fetched",
+                    "talker_sha256": "a" * 64,
+                },
+            }
+        }
+        result = self.run_launcher(config, "-ModelProfile", "test")
+        self.assertNotEqual(0, result.returncode)
+        self.assertIn("talker_model is missing", result.stdout + result.stderr)
+
+    def test_relocated_b048_is_explicit_and_uses_its_own_talker(self) -> None:
+        result, arguments = self.run_relocated_bundle(
+            "-ModelProfile", "ru-stress-b048", "-Text", "Ве́рно.",
+        )
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        assert arguments is not None
+        self.assertIn(
+            "<bundle>/models/ru-stress-b048/qwen-talker-1.7b-ru-stress-b048-Q8_0.gguf",
+            arguments,
+        )
+        self.assertIn("--tts-front-explicit-stress", arguments)
 
     def test_relocated_package_defaults_and_unicode_wav_receipt(self) -> None:
         text = "За́мок у двери́. Вчера купил 2 книги."

@@ -15,7 +15,8 @@ voice catalog. Replace it between utterances to change settings or after
 the worker publishes a new catalog. Neither policy requires a model reload.
 
 Direct `QwenTtsClient::synthesize_async` requests keep their literal contract.
-The installed CLI has no new markup handler.
+The packaged player and WAV writer do not parse tags. See the
+[two-voice WAV walkthrough](../examples/tagged_wav.md) for native export.
 
 ## One asynchronous utterance
 
@@ -56,6 +57,12 @@ const auto id = speech.synthesize_async("First.[pause]Second.", callbacks);
   `on_completion_metadata` is for the direct route. A child can report
   `natural_eos` and still omit a word. Each speech span inherits the request
   seed; `effect_seed` only selects a local clip.
+- Do not throw from callbacks. A post-processor flushing its tail attempts
+  the original terminal notification even if the PCM or timing sink throws.
+  This does not guarantee successful output. The direct client reports the
+  first callback exception to `on_callback_exception` when configured; the
+  compound session isolates terminal callback exceptions on its own thread
+  without invoking that client hook. Record sink failures in application state.
 - Optional `SpeechOptions::on_local_audio` runs on the session thread just
   before each local PCM block, never for speech. It identifies
   `Kind::Silence` or `Kind::Clip` and borrows a `SpeechTimingChunk` with
