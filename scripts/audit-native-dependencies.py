@@ -312,7 +312,9 @@ def audit(
         try:
             machine, optional_magic = _pe_machine_and_magic(path)
         except PeFormatError as error:
-            imports.append({"path": relative, "status": "invalid_pe", "error": str(error)})
+            imports.append(
+                {"path": relative, "status": "invalid_pe", "error": str(error)}
+            )
             non_pe.append(relative)
             continue
         if machine != 0x8664 or optional_magic != 0x20B:
@@ -370,9 +372,9 @@ def audit(
         for item in imports
         if item["status"] == "declared_prerequisite"
     })
-    status = "fail" if missing or non_pe or duplicate_names or architecture_failures else (
-        "pass_with_prerequisites" if external_prerequisites else "pass"
-    )
+    status = "pass_with_prerequisites" if external_prerequisites else "pass"
+    if missing or non_pe or duplicate_names or architecture_failures or export_failures:
+        status = "fail"
     return {
         "schema_version": 1,
         "package_root": str(root),
@@ -385,7 +387,7 @@ def audit(
         "export_failures": export_failures,
         "architecture_failures": architecture_failures,
         "duplicate_bundled_names": duplicate_names,
-        "status": "fail" if export_failures else status,
+        "status": status,
     }
 
 
@@ -405,6 +407,10 @@ def main() -> int:
         args.dynamic,
         args.require_export,
     )
+    # An inventory shipped at the package root must survive the staging rename
+    # and extraction elsewhere. External audit logs still identify the input.
+    if args.output and args.output.resolve().parent == args.root.resolve():
+        result["package_root"] = "."
     payload = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

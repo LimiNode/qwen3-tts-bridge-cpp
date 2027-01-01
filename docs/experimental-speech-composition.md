@@ -56,6 +56,14 @@ const auto id = speech.synthesize_async("First.[pause]Second.", callbacks);
   `on_completion_metadata` is for the direct route. A child can report
   `natural_eos` and still omit a word. Each speech span inherits the request
   seed; `effect_seed` only selects a local clip.
+- Optional `SpeechOptions::on_local_audio` runs on the session thread just
+  before each local PCM block, never for speech. It identifies
+  `Kind::Silence` or `Kind::Clip` and borrows a `SpeechTimingChunk` with
+  the parent ID, first sample, count and rate. A long insertion has multiple
+  blocks. Copy ranges before returning; do not wait for playback. Cancelling
+  from this callback suppresses the current block and the remaining plan.
+  An exception fails the plan with `composition_exception`. Discard pending
+  ranges when abandoning output. See [animation and pause boundaries](speech-animation-integration.md#pauses-in-composed-speech).
 - Use `speech.set_tags(tags)` to change settings for future submissions. It
   may read files; keep it off latency-sensitive threads. Each request starts
   with its own base voice. Finish submissions before calling `speech.stop()`
@@ -201,5 +209,10 @@ the emit function. Atomic WAV publication, a physical playback device and
 animation integration require application handling and validation. CPU
 tests use a scripted QTB peer, a mock worker process and generated WAV fixtures:
 sequential admission, exact PCM timing, cancellation, rejection and reuse.
-Quality, continuity at speech boundaries, and voice identity on real models
-have not been assessed.
+
+The [single-voice CMP study](cmp50hx-research/native-b048-accents.md#single-voice-composition)
+also compared buffered and streamed output on a real model. Three of four
+distinct assembled WAVs were rated normal, yet one of them started with the
+same inaudible word as a failed standalone control. Check individual speech
+spans as well as the final mix. Physical playback, two-voice identity and
+general join quality are not qualified.

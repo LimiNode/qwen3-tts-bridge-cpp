@@ -32,13 +32,19 @@ bundled DLLs from guaranteed Windows files and explicitly declared deployment
 prerequisites. Missing CUDA/VC++ files, delay-load imports, and declared
 dynamic backend modules fail the audit unless the policy names them explicitly.
 The policy is evidence about deployment requirements, not proof that a clean
-machine can load the package.
+machine can load the package. In the shipped `dependency-inventory.json`,
+`package_root` is `.` relative to the inventory file. A separate audit log
+outside the bundle keeps the absolute path of the audited directory.
 
 ## Build and assemble
 
 Build the worker and the two Windows utilities with the same x64 Release
 configuration. Prepare a real qwentts.cpp runtime directory containing
-`qwen.dll`, its complete GGML/CUDA DLL closure, and its manifest. Then run:
+`qwen.dll`, its complete GGML/CUDA DLL closure, and its manifest. The
+`-EngineCommit` check is an exact string comparison: the verified ABI 6
+bundle records `130cb99` for `130cb99af9ae12d554962fd0920e08fb4268af01`.
+Use the full pin instead if your matching runtime records all 40 characters.
+Then run:
 
 ```powershell
 # Give notices unique names; colliding basenames are rejected before staging.
@@ -56,7 +62,7 @@ $notices = @("$noticeRoot/bridge-LICENSE.txt", "$noticeRoot/qwentts-LICENSE.txt"
   -SaveWavExecutable .build/default/Release/qwen_tts_save_wav.exe `
   -PlayExecutable .build/default/Release/qwen_tts_play.exe `
   -NoticeFile $notices `
-  -EngineCommit 130cb99af9ae12d554962fd0920e08fb4268af01 `
+  -EngineCommit 130cb99 `
   -OutputRoot dist/QwenTTSBridge-native `
   -ZipPath dist/QwenTTSBridge-native.zip `
   -Clean
@@ -69,9 +75,9 @@ relocation. It intentionally contains no CMP-specific runtime name or checkout
 path.
 The shipped example selects experimental `ru-stress` when no profile is
 specified. A template default is not an accepted release default. The
-[R1 backend decision](architecture/adr-r1-backend-selection.md) prioritizes
-Base for evaluation and requires independent quality and hardware receipts.
-It pins the converted native Q8_0 talker and shared codec SHA-256 values from
+[R1 backend decision in the source repository](https://github.com/LimiNode/qwen3-tts-bridge-cpp/blob/59f5cd8ea6a41ab1f6f834d0a1c9a8f220485da0/docs/architecture/adr-r1-backend-selection.md)
+requires independent quality and hardware receipts. The package configuration
+pins the converted native Q8_0 talker and shared codec SHA-256 values from
 the recorded model provenance. Both are checked before launch, including when
 `-NoDownload` is supplied. Models are external; URLs are intentionally absent.
 
@@ -102,7 +108,7 @@ is an error, not permission to silently substitute another model.
 
 Obtain the hash-pinned pair from the package owner. To prepare external weights
 from source, follow the pinned [qwentts.cpp converter instructions](https://github.com/LimiNode/qwentts.cpp/blob/130cb99af9ae12d554962fd0920e08fb4268af01/README.md)
-and, for RU-stress, the [LoRA conversion procedure](russian-stress-model-compatibility.md).
+and, for RU-stress, the [LoRA conversion procedure in the source repository](https://github.com/LimiNode/qwen3-tts-bridge-cpp/blob/59f5cd8ea6a41ab1f6f834d0a1c9a8f220485da0/docs/russian-stress-model-compatibility.md).
 Check both output hashes against the selected profile before running the
 unchanged package config. A conversion that produces different hashes needs
 its own model profile and receipt; never change the template hashes to hide a

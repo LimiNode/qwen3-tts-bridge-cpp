@@ -85,6 +85,7 @@ void test_routes() {
         options.literal = literal;
         // A direct route must not use a composition queue or its block size.
         options.stream.max_queued_frames = 1;
+        options.on_local_audio = [](Kind, const SpeechTimingChunk&) { CHECK(false); };
         const auto id = session.synthesize_async(request, probe.callbacks(), options);
         CHECK(id > last);
         last = id;
@@ -113,10 +114,21 @@ void test_routes() {
     }
     request.speaker.clear();
     Probe local;
-    const auto id = session.synthesize_async("[pause][laugh][laugh:2]", local.callbacks());
+    SpeechOptions options;
+    std::vector<SpeechTimingChunk> markers;
+    options.on_local_audio = [&](Kind kind, const SpeechTimingChunk& range) {
+        CHECK(range.first_sample == local.cursor && range.first_sample == local.timed);
+        CHECK(range.sample_rate == 24000);
+        CHECK(kind == (markers.size() < 15 ? Kind::Silence : Kind::Clip));
+        CHECK(range.sample_count == (kind == Kind::Silence ? 480 : 1));
+        markers.push_back(range);
+    };
+    const auto id = session.synthesize_async("[pause][laugh][laugh:2]", local.callbacks(), options);
     CHECK(id > last);
     local.wait();
     CHECK(local.cursor == 7202 && local.timed == 7202 && local.pcm_id == id);
+    CHECK(markers.size() == 17);
+    for (const auto& range : markers) CHECK(range.request_id == id);
     CHECK(local.bytes[14402] == std::byte{2} && local.metadata.empty() && local.prepared.empty());
     CHECK(peer->requests().size() == before);
 
@@ -140,6 +152,92 @@ void test_routes() {
     CHECK(zero[4] == std::byte{1} && zero[8] == std::byte{2});
     CHECK(seeded(1, 83) != zero);
     CHECK(seeded(0, 42) == zero);
+    session.stop();
+    client.stop();
+}
+
+void test_local_audio_markers() {
+    Fixtures clips;
+    // Silent WAV bytes are indistinguishable from a pause by amplitude.
+    const PcmBytes silent(481 * 2);
+    audio::WavWriter writer(clips.b.u8string(), 24000, 1, 16);
+    writer.write_pcm(silent.data(), silent.size());
+    writer.close();
+    QwenTtsClient client;
+    auto transport = std::make_unique<FixtureTransport>();
+    auto* peer = transport.get();
+    CHECK(client.start(std::move(transport)));
+    ComposerOptions tags;
+    tags.voice_tags["warm"] = "warm";
+    tags.sound_tags["laugh"].files = {clips.a, clips.b};
+    SpeechSession session(client, tags);
+    SpeechOptions options;
+    Probe failed, mixed;
+    for (auto target : {Kind::Silence, Kind::Clip}) {
+        Probe cancelled;
+        const auto admitted = peer->requests().size();
+        options.on_local_audio = [&](Kind kind, const SpeechTimingChunk& range) {
+            CHECK(kind == target);
+            if (range.first_sample == 2) {
+                CHECK(range.sample_count == 480);
+                return;
+            }
+            CHECK(range.first_sample == 482 && session.cancel(range.request_id));
+        };
+        TtsRequest request;
+        request.voice_id = "base";
+        request.text = target == Kind::Silence ? "[warm]First.[pause:21ms]Never!"
+                                              : "[warm]First.[laugh:2]Never!";
+        const auto id = session.synthesize_async(request, cancelled.callbacks(), options);
+        CHECK(id);
+        cancelled.wait(RenderStatus::Cancelled);
+        CHECK(cancelled.pcm_id == id && cancelled.cursor == 482 && cancelled.timed == 482);
+        const auto sent = peer->requests();
+        CHECK(sent.size() == admitted + 1 && sent.back().voice_id == "warm");
+
+        Probe recovery;
+        request.text = "Recovered.";
+        CHECK(session.synthesize_async(request, recovery.callbacks()) > id);
+        recovery.wait();
+        const auto resumed = peer->requests();
+        CHECK(recovery.cursor == 2 && recovery.timed == 2);
+        CHECK(resumed.size() == admitted + 2 && resumed.back().voice_id == "base");
+    }
+
+    options.on_local_audio = [](Kind kind, const SpeechTimingChunk&) {
+        CHECK(kind == Kind::Clip);
+        throw std::runtime_error("marker");
+    };
+    const auto failed_id = session.synthesize_async("[laugh]Never!", failed.callbacks(), options);
+    CHECK(failed_id);
+    failed.wait(RenderStatus::Failed);
+    CHECK(failed.error.request_id == failed_id && failed.error.code == "composition_exception");
+    CHECK(!failed.cursor && !failed.timed && peer->requests().size() == 4);
+
+    // Both 20 ms blocks and their partial tails must precede the matching PCM.
+    const std::array<unsigned, 4> expected{480, 24, 480, 1};
+    std::size_t seen = 0;
+    options.on_local_audio = [&](Kind kind, const SpeechTimingChunk& range) {
+        CHECK(range.request_id == mixed.pcm_id && range.first_sample == mixed.cursor);
+        CHECK(range.first_sample == mixed.timed && range.sample_rate == 24000);
+        CHECK(kind == (seen < 2 ? Kind::Silence : Kind::Clip));
+        CHECK(seen < expected.size() && range.sample_count == expected[seen]);
+        ++seen;
+    };
+    TtsRequest request;
+    request.voice_id = "base";
+    request.text = "Speech.[pause:21ms][warm][laugh:2]Next.[reset]End.";
+    const auto id = session.synthesize_async(request, mixed.callbacks(), options);
+    CHECK(id);
+    mixed.wait();
+    CHECK(mixed.pcm_id == id && seen == expected.size());
+    const auto sent = peer->requests();
+    CHECK(mixed.cursor == 991 && mixed.timed == 991 && sent.size() == 7);
+    CHECK(sent[4].voice_id == "base" && sent[4].text == "Speech.");
+    CHECK(sent[5].voice_id == "warm" && sent[5].text == "Next.");
+    CHECK(sent[6].voice_id == "base" && sent[6].text == "End.");
+    CHECK(std::all_of(mixed.bytes.begin() + 4, mixed.bytes.end() - 8,
+                      [](std::byte b) { return b == std::byte{}; }));
     session.stop();
     client.stop();
 }
@@ -468,6 +566,7 @@ void test_playback_epoch() {
 
 int main() {
     test_routes();
+    test_local_audio_markers();
     test_russian_routes(false);
 #ifdef QWEN_TTS_BRIDGE_HAS_TTS_FRONT
     test_russian_routes(true);

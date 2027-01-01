@@ -388,6 +388,13 @@ install(
     DIRECTORY "${QWEN_TTS_BRIDGE_EXTERNAL_CPP_DIR}/nlohmann-json/include/"
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
 )
+if(MSVC)
+    # Match the install interface of the exported nlohmann_json target.
+    install(
+        FILES "${QWEN_TTS_BRIDGE_EXTERNAL_CPP_DIR}/nlohmann-json/nlohmann_json.natvis"
+        DESTINATION "."
+    )
+endif()
 install(
     DIRECTORY "${QWEN_TTS_BRIDGE_EXTERNAL_CPP_DIR}/tiny-process-library/"
     DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/tiny-process-library"
@@ -429,10 +436,6 @@ if(QWEN_TTS_BRIDGE_BUILD_TTS_FRONT)
         DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/qwen_tts_bridge"
     )
 endif()
-install(
-    FILES "${QWEN_TTS_BRIDGE_SRC_DIR}/qwen_tts_bridge/playback.hpp"
-    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/qwen_tts_bridge"
-)
 install(
     FILES
         "${QWEN_TTS_BRIDGE_SRC_DIR}/qwen_tts_bridge/playback/playback_cursor.hpp"
@@ -891,6 +894,12 @@ if(QWEN_TTS_BRIDGE_BUILD_TESTS)
     endif()
 
     if(QWEN_TTS_BRIDGE_BUILD_QWENTTS_WORKER)
+        add_test(NAME native_worker_help_test
+            COMMAND ${CMAKE_COMMAND}
+                "-DWORKER=$<TARGET_FILE:qwen_tts_native_worker>"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/native/worker_help.cmake"
+        )
+
         # Fault injection belongs to a separate test executable.  The
         # distributable qwen_tts_native_worker remains production-only even
         # when a Release build also enables the repository test suite.
@@ -1381,7 +1390,7 @@ if(QWEN_TTS_BRIDGE_BUILD_TESTS)
             )
             set_tests_properties(tagged_synthesis_mock PROPERTIES
                 ENVIRONMENT "PYTHONPATH=${QWEN_TTS_BRIDGE_TEST_WORKER_DIR}"
-                PASS_REGULAR_EXPRESSION "frames=24000 speech_frames=14400"
+                PASS_REGULAR_EXPRESSION "frames=24000 speech_frames=14400 pause_frames=9600 clip_frames=0"
                 TIMEOUT 30)
 
             add_test(

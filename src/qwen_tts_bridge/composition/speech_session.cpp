@@ -27,13 +27,18 @@ struct Utterance {
             };
         }
         return stream_with_client(plan, client, request,
-            [&](Kind, std::uint64_t first, const std::byte* data, std::size_t count) {
+            [&](Kind kind, std::uint64_t first, const std::byte* data, std::size_t count) {
                 const auto frames = static_cast<std::uint32_t>(count / 2);
+                const SpeechTimingChunk timing{id, first, frames, request.output.sample_rate};
+                if (kind != Kind::Speech && options.on_local_audio) {
+                    options.on_local_audio(kind, timing);
+                    if (cancelled) return false;
+                }
                 if (callbacks.on_audio) {
                     callbacks.on_audio({id, request.output, {data, data + count}, first, frames});
                 }
                 if (!cancelled && callbacks.on_timing) {
-                    callbacks.on_timing({id, first, frames, request.output.sample_rate});
+                    callbacks.on_timing(timing);
                 }
                 return true;
             }, options.deadline, [&] { return cancelled.load(); }, std::move(stream));

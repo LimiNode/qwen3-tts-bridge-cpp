@@ -1,6 +1,15 @@
 cmake_minimum_required(VERSION 3.16)
 project(QwenTTSBridgeInstallConsumer LANGUAGES CXX)
 find_package(QwenTTSBridge CONFIG REQUIRED)
+
+# LINK_ONLY hides private interface sources from a normal Bridge consumer.
+get_property(_json_sources TARGET QwenTTSBridge::nlohmann_json PROPERTY INTERFACE_SOURCES)
+foreach(_source IN LISTS _json_sources)
+    if(NOT EXISTS "${_source}")
+        message(FATAL_ERROR "Missing installed nlohmann_json interface source: ${_source}")
+    endif()
+endforeach()
+
 option(QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_WINMM
     "Exercise the optional installed WinMM playback target" OFF)
 option(QWEN_TTS_BRIDGE_INSTALL_CONSUMER_USE_TTS_FRONT

@@ -67,13 +67,18 @@ std::uint64_t PlaybackAnimationRuntime::begin(
         SpeechAnimationAdapter::QueuePushResult::Accepted) {
         throw std::runtime_error("failed to begin playback animation pipeline");
     }
-    auto state = state_;
+    // State owns the adapter. Retained callbacks must not keep the runtime alive.
+    const std::weak_ptr<State> owner = state_;
     std::lock_guard<std::mutex> lock(state_->mutex);
     const std::uint64_t generation = ++state_->generation;
     auto adapter = std::make_shared<SpeechAnimationAdapter>(
         pipeline,
-        [state, generation, playback_epoch, request_id](
+        [owner, generation, playback_epoch, request_id](
             const SpeechAnimationAdapter::Receipt& receipt) {
+            const auto state = owner.lock();
+            if (!state) {
+                return;
+            }
             DiagnosticHandler handler;
             SpeechAnimationAdapter::AdapterDiagnostic diagnostic;
             {
@@ -101,8 +106,12 @@ std::uint64_t PlaybackAnimationRuntime::begin(
                 handler(diagnostic);
             }
         },
-        [state, generation, playback_epoch](
+        [owner, generation, playback_epoch](
             const SpeechAnimationAdapter::AdapterDiagnostic& diagnostic) {
+            const auto state = owner.lock();
+            if (!state) {
+                return;
+            }
             DiagnosticHandler handler;
             {
                 std::lock_guard<std::mutex> lock(state->mutex);

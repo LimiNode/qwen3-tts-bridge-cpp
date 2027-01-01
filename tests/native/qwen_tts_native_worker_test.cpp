@@ -63,10 +63,43 @@ struct Probe {
     std::vector<TtsCompletion> completions;
 };
 
+// A terminal frame on stdout does not imply the corresponding diagnostics
+// have reached the stderr callback. Chunks may also split a single metric.
+class StderrCapture {
+public:
+    void append(const std::string& message) {
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            text_ += message;
+        }
+        changed_.notify_all();
+    }
+
+    bool wait_for(const std::string& expected) {
+        std::unique_lock<std::mutex> lock(mutex_);
+        return changed_.wait_for(lock, std::chrono::seconds(5), [&]() {
+            return text_.find(expected) != std::string::npos;
+        });
+    }
+
+    bool loaded_without_extraction() {
+        // Wait for the worker's positive load marker before checking absence.
+        if (!wait_for("\"source\":\"persisted\"")) {
+            return false;
+        }
+        std::lock_guard<std::mutex> lock(mutex_);
+        return text_.find("fake voice_ref_samples=") == std::string::npos;
+    }
+
+private:
+    std::mutex mutex_;
+    std::condition_variable changed_;
+    std::string text_;
+};
+
 StdIoTransportOptions options(
     int stream_max_chunk_frames = 8,
-    std::string* stderr_capture = nullptr,
-    std::atomic<bool>* cadence_observed = nullptr,
+    StderrCapture* stderr_capture = nullptr,
     int max_text_bytes = 0,
     bool precompute_voice_ref = false,
     bool warmup_synthesis = false,
@@ -115,13 +148,9 @@ StdIoTransportOptions options(
             "QTB_TEST_NATIVE_CALLBACK_FAILURE",
             callback_failure_mode);
     }
-    result.stderr_handler = [stderr_capture, cadence_observed](std::string message) {
+    result.stderr_handler = [stderr_capture](std::string message) {
         if (stderr_capture != nullptr) {
-            *stderr_capture += message;
-        }
-        if (cadence_observed != nullptr &&
-            message.find("stream_max_chunk_frames=4") != std::string::npos) {
-            cadence_observed->store(true, std::memory_order_release);
+            stderr_capture->append(message);
         }
         std::cerr << "[native-worker-stderr] " << message << '\n';
     };
@@ -143,24 +172,8 @@ StdIoTransportOptions missing_dll_options() {
 
 StdIoTransportOptions manifest_options(
     const std::filesystem::path& manifest,
-    std::string* stderr_capture = nullptr,
-    std::atomic<bool>* mismatch_observed = nullptr) {
-    auto result = options();
-    if (stderr_capture != nullptr) {
-        result.stderr_handler = [stderr_capture](std::string message) {
-            *stderr_capture += message;
-        };
-        if (mismatch_observed != nullptr) {
-            result.stderr_handler = [stderr_capture, mismatch_observed](std::string message) {
-                if (stderr_capture != nullptr) {
-                    *stderr_capture += message;
-                }
-                if (message.find("engine commit does not match") != std::string::npos) {
-                    mismatch_observed->store(true, std::memory_order_release);
-                }
-            };
-        }
-    }
+    StderrCapture& stderr_capture) {
+    auto result = options(8, &stderr_capture);
     result.arguments = {
         QWEN_TTS_NATIVE_WORKER_EXE,
         "--runtime-dir", manifest.parent_path().string(),
@@ -173,7 +186,7 @@ StdIoTransportOptions manifest_options(
 
 StdIoTransportOptions voice_registry_options(
     const std::filesystem::path& registry,
-    std::string* stderr_capture = nullptr) {
+    StderrCapture* stderr_capture = nullptr) {
     auto result = options(8, stderr_capture);
     result.arguments.push_back("--voice-registry-path");
     result.arguments.push_back(registry.string());
@@ -785,7 +798,7 @@ int run_raw_native_request_id_policy_test() {
 }
 
 int run_raw_native_admission_test() {
-    RawNativeWorker worker(options(1, nullptr, nullptr, 0, false, false, {}, false, 1));
+    RawNativeWorker worker(options(1, nullptr, 0, false, false, {}, false, 1));
     CHECK(worker.start());
     CHECK(worker.send(0, ControlMessage{HelloMessage{"admission-test", "0.2.0"}}));
 
@@ -829,7 +842,6 @@ int run_raw_native_running_admission_test() {
 
     RawNativeWorker worker(options(
         1,
-        nullptr,
         nullptr,
         0,
         false,
@@ -965,7 +977,6 @@ int run_callback_failure_e2e(const std::string& failure_mode, bool expect_audio)
     client_options.session.startup_timeout = std::chrono::seconds(5);
     auto transport_options = options(
         8,
-        nullptr,
         nullptr,
         0,
         false,
@@ -1336,34 +1347,25 @@ int main(int argc, char** argv) {
         std::ofstream output(mismatch_manifest, std::ios::binary);
         output << text;
     }
+    StderrCapture mismatch_stderr;
     QwenTtsClient mismatched_client;
     QwenTtsClientOptions mismatched_options;
     mismatched_options.session.startup_timeout = std::chrono::seconds(2);
-    std::string mismatch_stderr;
-    std::atomic<bool> mismatch_observed{false};
     CHECK(!mismatched_client.start(
-        manifest_options(mismatch_manifest, &mismatch_stderr, &mismatch_observed), mismatched_options));
-    for (int attempt = 0; attempt < 20 &&
-         !mismatch_observed.load(std::memory_order_acquire); ++attempt) {
-        std::this_thread::sleep_for(std::chrono::milliseconds(10));
-    }
-    CHECK(mismatch_observed.load(std::memory_order_acquire));
+        manifest_options(mismatch_manifest, mismatch_stderr), mismatched_options));
+    CHECK(mismatch_stderr.wait_for("engine commit does not match"));
 
     QwenTtsClient invalid_client;
     QwenTtsClientOptions invalid_options;
     invalid_options.session.startup_timeout = std::chrono::seconds(2);
     CHECK(!invalid_client.start(missing_dll_options(), invalid_options));
 
+    StderrCapture cadence_stderr;
     QwenTtsClient client;
     QwenTtsClientOptions client_options;
     client_options.session.startup_timeout = std::chrono::seconds(5);
-    std::atomic<bool> cadence_observed{false};
-    CHECK(client.start(options(4, nullptr, &cadence_observed), client_options));
-    for (int attempt = 0; attempt < 20 &&
-         !cadence_observed.load(std::memory_order_acquire); ++attempt) {
-        std::this_thread::sleep_for(std::chrono::milliseconds(10));
-    }
-    CHECK(cadence_observed.load(std::memory_order_acquire));
+    CHECK(client.start(options(4, &cadence_stderr), client_options));
+    CHECK(cadence_stderr.wait_for("stream_max_chunk_frames=4"));
 
     ReadyMessage ready;
     CHECK(client.ready_message(ready));
@@ -1373,7 +1375,7 @@ int main(int argc, char** argv) {
     QwenTtsClient warmed_client;
     QwenTtsClientOptions warmed_options;
     warmed_options.session.startup_timeout = std::chrono::seconds(5);
-    CHECK(warmed_client.start(options(8, nullptr, nullptr, 0, false, true), warmed_options));
+    CHECK(warmed_client.start(options(8, nullptr, 0, false, true), warmed_options));
     ReadyMessage warmed_ready;
     CHECK(warmed_client.ready_message(warmed_ready));
     CHECK(warmed_ready.has_warmed_up);
@@ -1491,12 +1493,12 @@ int main(int argc, char** argv) {
     const auto reference_wav = runtime / "reference-cache-test.wav";
     const auto diagnostic_dump_dir = runtime / "diagnostic-dump";
     write_reference_wav(reference_wav);
-    std::string reference_stderr;
+    StderrCapture reference_stderr;
     QwenTtsClient cached_client;
     QwenTtsClientOptions cached_options;
     cached_options.session.startup_timeout = std::chrono::seconds(5);
     CHECK(cached_client.start(
-        options(8, &reference_stderr, nullptr, 0, true, false, diagnostic_dump_dir), cached_options));
+        options(8, &reference_stderr, 0, true, false, diagnostic_dump_dir), cached_options));
     Probe reference_probe;
     TtsCallbacks reference_callbacks;
     reference_callbacks.on_completed = [&reference_probe]() {
@@ -1523,16 +1525,16 @@ int main(int argc, char** argv) {
     }
     CHECK(reference_probe.errors.empty());
     CHECK(reference_probe.completed == 2);
-    CHECK(reference_stderr.find("\"voice_reference_cache_hit\":false") != std::string::npos);
-    CHECK(reference_stderr.find("\"voice_reference_cache_hit\":true") != std::string::npos);
-    CHECK(reference_stderr.find("fake voice_ref_samples=4") != std::string::npos);
-    CHECK(reference_stderr.find("fake diagnostic_dump_dir=") != std::string::npos);
+    CHECK(reference_stderr.wait_for("\"voice_reference_cache_hit\":false"));
+    CHECK(reference_stderr.wait_for("\"voice_reference_cache_hit\":true"));
+    CHECK(reference_stderr.wait_for("fake voice_ref_samples=4"));
+    CHECK(reference_stderr.wait_for("fake diagnostic_dump_dir="));
     CHECK(std::filesystem::is_directory(diagnostic_dump_dir));
-    CHECK(reference_stderr.find("\"reference_audio_decode_ms\":") != std::string::npos);
-    CHECK(reference_stderr.find("\"synthesis_ms\":") != std::string::npos);
+    CHECK(reference_stderr.wait_for("\"reference_audio_decode_ms\":"));
+    CHECK(reference_stderr.wait_for("\"synthesis_ms\":"));
     cached_client.stop();
 
-    auto exhausted_cache_options = options(8, nullptr, nullptr, 0, true);
+    auto exhausted_cache_options = options(8, nullptr, 0, true);
     exhausted_cache_options.arguments.push_back("--max-dynamic-voice-refs");
     exhausted_cache_options.arguments.push_back("0");
     QwenTtsClient exhausted_cache_client;
@@ -1572,11 +1574,11 @@ int main(int argc, char** argv) {
     CHECK(exhausted_cache_probe.errors.front().code == "voice_reference_cache_exhausted");
     exhausted_cache_client.stop();
 
-    std::string icl_stderr;
+    StderrCapture icl_stderr;
     QwenTtsClient icl_client;
     QwenTtsClientOptions icl_options;
     icl_options.session.startup_timeout = std::chrono::seconds(5);
-    CHECK(icl_client.start(options(8, &icl_stderr, nullptr, 0, true), icl_options));
+    CHECK(icl_client.start(options(8, &icl_stderr, 0, true), icl_options));
     Probe icl_probe;
     TtsCallbacks icl_callbacks;
     icl_callbacks.on_completed = [&icl_probe]() {
@@ -1602,7 +1604,7 @@ int main(int argc, char** argv) {
     }
     CHECK(icl_probe.errors.empty());
     CHECK(icl_probe.completed == 1);
-    CHECK(icl_stderr.find("fake voice_ref_samples=12004") != std::string::npos);
+    CHECK(icl_stderr.wait_for("fake voice_ref_samples=12004"));
     icl_client.stop();
 
     const auto voice_registry = runtime / "voice-registry.json";
@@ -1612,7 +1614,7 @@ int main(int argc, char** argv) {
                    "\"reference_audio_path\":\"reference-cache-test.wav\","
                    "\"reference_text\":\"Fake reference\",\"x_vector_only\":false}]}";
     }
-    std::string registry_stderr;
+    StderrCapture registry_stderr;
     QwenTtsClient registry_client;
     QwenTtsClientOptions registry_options;
     registry_options.session.startup_timeout = std::chrono::seconds(5);
@@ -1623,7 +1625,7 @@ int main(int argc, char** argv) {
     CHECK(registry_ready.capabilities.voice_profiles);
     CHECK(registry_ready.voice_ids.size() == 1);
     CHECK(registry_ready.voice_ids.front() == "fake-voice");
-    CHECK(registry_stderr.find("fake voice_ref_samples=12004") != std::string::npos);
+    CHECK(registry_stderr.wait_for("fake voice_ref_samples=12004"));
     Probe registry_probe;
     TtsCallbacks registry_callbacks;
     registry_callbacks.on_completed = [&registry_probe]() {
@@ -1648,7 +1650,7 @@ int main(int argc, char** argv) {
     }
     CHECK(registry_probe.errors.empty());
     CHECK(registry_probe.completed == 1);
-    CHECK(registry_stderr.find("\"voice_reference_cache_hit\":true") != std::string::npos);
+    CHECK(registry_stderr.wait_for("\"voice_reference_cache_hit\":true"));
     registry_client.stop();
 
     // An explicitly supplied empty registry is equivalent to no registered
@@ -1774,7 +1776,7 @@ int main(int argc, char** argv) {
         std::ofstream output(prepared_registry, std::ios::binary);
         output << prepared_registry_json;
     }
-    std::string prepare_stderr;
+    StderrCapture prepare_stderr;
     QwenTtsClient prepare_client;
     QwenTtsClientOptions prepare_options;
     prepare_options.session.startup_timeout = std::chrono::seconds(5);
@@ -1790,7 +1792,7 @@ int main(int argc, char** argv) {
         prepared_manifest_json.at("rvq").at("path").get<std::string>();
     CHECK(std::filesystem::is_regular_file(prepared_speaker_path));
     CHECK(std::filesystem::is_regular_file(prepared_rvq_path));
-    CHECK(prepare_stderr.find("fake voice_ref_samples=12004") != std::string::npos);
+    CHECK(prepare_stderr.wait_for("fake voice_ref_samples=12004"));
     Probe prepared_probe;
     TtsCallbacks prepared_callbacks;
     prepared_callbacks.on_audio = [&prepared_probe](const PcmChunk& chunk) {
@@ -1918,14 +1920,14 @@ int main(int argc, char** argv) {
         killed_after_manifest_options, killed_after_manifest_client_options));
     killed_after_manifest.stop();
     CHECK(std::filesystem::is_regular_file(committed_directory / "manifest.json"));
-    std::string committed_restart_stderr;
+    StderrCapture committed_restart_stderr;
     QwenTtsClient committed_restart;
     QwenTtsClientOptions committed_restart_options;
     committed_restart_options.session.startup_timeout = std::chrono::seconds(5);
     CHECK(committed_restart.start(
         voice_registry_options(committed_registry, &committed_restart_stderr),
         committed_restart_options));
-    CHECK(committed_restart_stderr.find("fake voice_ref_samples=") == std::string::npos);
+    CHECK(committed_restart_stderr.loaded_without_extraction());
     CHECK(!std::filesystem::exists(committed_directory / ".qtb-publication.incomplete"));
     committed_restart.stop();
 
@@ -1961,14 +1963,14 @@ int main(int argc, char** argv) {
     CHECK(std::filesystem::is_regular_file(failed_rvq));
     const auto failed_speaker_bytes = read_file_bytes(failed_speaker);
     const auto failed_rvq_bytes = read_file_bytes(failed_rvq);
-    std::string failed_restart_stderr;
+    StderrCapture failed_restart_stderr;
     QwenTtsClient failed_restart;
     QwenTtsClientOptions failed_restart_options;
     failed_restart_options.session.startup_timeout = std::chrono::seconds(5);
     CHECK(failed_restart.start(
         voice_registry_options(failed_after_manifest_registry, &failed_restart_stderr),
         failed_restart_options));
-    CHECK(failed_restart_stderr.find("fake voice_ref_samples=") == std::string::npos);
+    CHECK(failed_restart_stderr.loaded_without_extraction());
     CHECK(read_file_bytes(failed_manifest) == failed_manifest_bytes);
     CHECK(read_file_bytes(failed_speaker) == failed_speaker_bytes);
     CHECK(read_file_bytes(failed_rvq) == failed_rvq_bytes);
@@ -2079,13 +2081,13 @@ int main(int argc, char** argv) {
     CHECK(read_file_bytes(conflict_directory / ".qtb-recovery-conflict" / "reference-conflict.spk") ==
           std::vector<char>({'t', 'a', 'r', 'g', 'e', 't', '-', 's', 'e', 'n', 't', 'i', 'n', 'e', 'l'}));
 
-    std::string reload_stderr;
+    StderrCapture reload_stderr;
     QwenTtsClient reload_client;
     QwenTtsClientOptions reload_options;
     reload_options.session.startup_timeout = std::chrono::seconds(5);
     CHECK(reload_client.start(
         voice_registry_options(prepared_registry, &reload_stderr), reload_options));
-    CHECK(reload_stderr.find("fake voice_ref_samples=") == std::string::npos);
+    CHECK(reload_stderr.loaded_without_extraction());
     Probe reload_probe;
     TtsCallbacks reload_callbacks;
     reload_callbacks.on_audio = [&reload_probe](const PcmChunk& chunk) {
@@ -2370,7 +2372,7 @@ int main(int argc, char** argv) {
     QwenTtsClient limited_client;
     QwenTtsClientOptions limited_options;
     limited_options.session.startup_timeout = std::chrono::seconds(5);
-    CHECK(limited_client.start(options(8, nullptr, nullptr, 4), limited_options));
+    CHECK(limited_client.start(options(8, nullptr, 4), limited_options));
     Probe limited_probe;
     TtsCallbacks limited_callbacks;
     limited_callbacks.on_error = [&limited_probe](const TtsError& error) {
@@ -2459,12 +2461,12 @@ int main(int argc, char** argv) {
     CHECK(recovery_probe.errors.empty());
     CHECK(recovery_probe.completed == 1);
 
-    std::string guard_stderr;
+    StderrCapture guard_stderr;
     QwenTtsClient guard_client;
     QwenTtsClientOptions guard_options;
     guard_options.session.startup_timeout = std::chrono::seconds(5);
     CHECK(guard_client.start(
-        options(8, &guard_stderr, nullptr, 0, false, false, {}, true), guard_options));
+        options(8, &guard_stderr, 0, false, false, {}, true), guard_options));
     Probe guard_probe;
     TtsCallbacks guard_callbacks;
     guard_callbacks.on_completed = [&guard_probe]() {
@@ -2486,7 +2488,7 @@ int main(int argc, char** argv) {
     }
     CHECK(guard_probe.errors.empty());
     CHECK(guard_probe.completed == 1);
-    CHECK(guard_stderr.find("fake eos_guard_enabled=true") != std::string::npos);
+    CHECK(guard_stderr.wait_for("fake eos_guard_enabled=true"));
     guard_client.stop();
 
     Probe max_probe;

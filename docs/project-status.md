@@ -105,7 +105,7 @@ split runtime and exercised with the registered
 explicit combining-accent contract: U+0301 is rendered only when the selected
 profile advertises `explicit_combining_stress`.
 
-The canonical CMP 50HX acceptance receipt records:
+The October CMP 50HX receipt for this specific setup records:
 
 * 12 Russian utterances, including homographs, numbers, abbreviations, plain
   text, and a long operational sentence;
@@ -122,11 +122,13 @@ Primary evidence:
 * [`russian-stress-model-compatibility.md`](russian-stress-model-compatibility.md)
 * [`russian-stress-oracle-parity.json`](reports/russian-stress-oracle-parity.json)
 
-The result remains **experimental**, and the upstream stress repository is not
-treated as directly compatible with the native split loader without the
-documented conversion. The R1 native example/package configuration now names
-`ru-stress` as the intended default, but that product default is conditional
-on the remaining listening, dual-GPU, and release-package acceptance gates.
+The [later comparison](cmp50hx-research/native-b048-development.md) found
+silent or incomplete speech. The [β=0.48 Q8_0 candidate](cmp50hx-research/native-b048-accents.md)
+preserved all eight independent marked readings, but one of the 20 new
+takes was just a short sound. Neither result qualifies a release profile.
+The native package template selects full-strength `ru-stress`, **not** β=0.48.
+Both remain experimental and require converted weights. Base cannot
+substitute for the required Russian stress contrasts.
 
 ### Text preparation and playback/animation plumbing
 
@@ -158,7 +160,10 @@ The [tagged synthesis example](../examples/tagged_synthesis.cpp) uses
 clock. Plain speech uses the direct client path; compound plans stream via
 a bounded PCM queue. Explicit per-span buffering remains available.
 CPU tests use a scripted QTB peer, a mock process and a mock playback sink.
-Real-model latency, audible joins and physical device behaviour remain unverified.
+The [single-voice CMP study](cmp50hx-research/native-b048-accents.md#single-voice-composition)
+measured first application PCM and checked eight inserted pauses. A short
+word could remain inaudible even with a complete PCM timeline. These checks
+do not establish physical playback quality or two-voice continuity.
 
 The bridge also has a verified optional speech-animation adapter. It forwards
 playback PCM first, maps the canonical sample clock to animation-neutral timing,

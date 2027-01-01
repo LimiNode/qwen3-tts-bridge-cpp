@@ -5,6 +5,10 @@ backend is promoted by this report.
 
 Baseline: `8b19399cb84eb81556f84f2542bfae337c41b46f`.
 
+Follow-up: [local SDK and native worker previews](r1-local-integration.md#two-local-packages-two-source-revisions)
+were measured separately and relocated on the development PC. These
+measurements do not close the clean-Windows gate below.
+
 ## Why this is a separate gate
 
 The Python portable runtime is not comparable to a C++ launcher executable.
@@ -19,7 +23,7 @@ The native-first R1 direction therefore changes evaluation priority, but does
 not permit a size claim before the complete functioning dependency closure is
 measured in a clean Windows relocation test.
 
-## Measurements currently available
+## Measurements at the baseline
 
 | Candidate | Result | Evidence and interpretation |
 | --- | --- | --- |

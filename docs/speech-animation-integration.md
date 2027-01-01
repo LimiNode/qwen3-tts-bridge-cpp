@@ -88,6 +88,40 @@ reported through the adapter diagnostic handler; the original bridge
 `on_audio`, `on_completed`, `on_cancelled`, and `on_error` callbacks continue to
 be forwarded unchanged.
 
+## Pauses in composed speech
+
+The animation queue counts **chunks**, not samples or milliseconds. A 400 ms
+pause is twenty 480-frame blocks at 24 kHz. A fast sink can receive several
+blocks between two presentation ticks. Drain on a consumer thread and size
+the queue for the largest burst, including local clips and delayed ticks.
+For example, the probe's 64-slot setting is explicit:
+
+```cpp
+speech_animation::integration::PipelineConfig config;
+config.queue_capacity = 64;
+auto pipeline = std::make_shared<
+    qwen_tts_bridge::speech_animation::SpeechAnimationAdapter::Pipeline>(config);
+```
+
+In an offline replay of twelve archived single-voice timelines, the default
+eight slots overflowed on seven timelines for at least one simulated tick
+schedule. Sixteen and 64 slots both preserved all cues on these traces.
+Neither is an upper bound for other workloads. Check the animation diagnostic
+handler; a successfully completed audio request does not prove cue delivery.
+
+The audio-reactive analyzer smooths energy and mouth opening. Its activity
+can remain nonzero during a digital pause. If the character must rest during
+an explicit pause, use [`SpeechOptions::on_local_audio`](experimental-speech-composition.md#one-asynchronous-utterance)
+to record the half-open range `[first_sample, first_sample + sample_count)`
+of each `composition::Kind::Silence` block. With the lower-level
+`stream_with_client` sink, the count is `byte_count / 2` for mono s16le.
+Associate the range with the current request and playback epoch. A marker
+precedes the PCM, not its playback. At presentation time, override
+only the matching selected cue while the **playback cursor** is in the range.
+Discard old ranges on cancellation or reset. Keep feeding the exact PCM to the analyzer,
+including silence. Do not treat every quiet speech block or local clip as a
+pause. The SDK does not apply a character-specific pose automatically.
+
 ## Predictive viseme contract
 
 The pinned `speech-animation` dependency exposes the engine-neutral
